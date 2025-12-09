@@ -29,7 +29,7 @@ const UserSchema = new mongoose.Schema(
 
     user_image: {
       type: String,
-      alias: "avatarUrl",
+      alias: "userImage",
     },
   },
   {
