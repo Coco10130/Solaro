@@ -1,16 +1,18 @@
 const jwt = require("jsonwebtoken");
 const secretKey = process.env.JWT_SECRET;
 
-const tokenDecode = (token) => {
+const tokenDecode = (jwtToken) => {
   try {
-    if (!token) {
-      throw new Error("No token provided.");
+    if (!jwtToken || !jwtToken.startsWith("Bearer ")) {
+      throw new Error("Invalid token format");
     }
 
-    const decoded = jwt.verify(token, secretKey);
-    return { id: decoded._id || decoded.id, role: decoded.role };
+    const authorizationHeader = jwtToken;
+    const token = authorizationHeader.split(" ")[1];
+    const decode = jwt.verify(token, secretKey);
+    return { id: decode.id, role: decode.role };
   } catch (error) {
-    throw new Error("Invalid or expired token.");
+    return error;
   }
 };
 

@@ -8,7 +8,8 @@ const mongoose = require("mongoose");
 require("dotenv").config();
 require("./lib/PassportConfig");
 
-const AuthRoute = require("./routes/AuthRoute");
+const authRoute = require("./routes/AuthRoute");
+const profileRoute = require("./routes/ProfileRoute");
 
 const { app, server } = require("./lib/Socket");
 
@@ -31,7 +32,8 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(cors(corsOptions));
 
-app.use("/api/auth", AuthRoute);
+app.use("/api/auth", authRoute);
+app.use("/api/profile", profileRoute);
 
 app.get("/", (req, res) => {
   res.send("Astrology Dating App Server is running");
