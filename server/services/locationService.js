@@ -1,0 +1,1 @@
+const searchLocations = require("./openStreetService");

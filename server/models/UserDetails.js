@@ -1,5 +1,27 @@
 const mongoose = require("mongoose");
 
+const BirthPlaceSchema = mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+  },
+
+  lat: {
+    type: Number,
+    required: true,
+  },
+
+  lot: {
+    type: Number,
+    required: true,
+  },
+
+  timezone: {
+    type: String,
+    required: true,
+  },
+});
+
 const UserDetailsSchema = new mongoose.Schema(
   {
     user_id: {
@@ -21,7 +43,7 @@ const UserDetailsSchema = new mongoose.Schema(
     },
 
     birth_place: {
-      type: String,
+      type: BirthPlaceSchema,
       alias: "birthPlace",
       required: true,
     },
