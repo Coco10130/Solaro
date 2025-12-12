@@ -28,7 +28,8 @@ dependencies:
   google_fonts: ^4.0.4
   animations: ^2.0.11
   shimmer: ^3.0.0
-
+  flutter_holo_date_picker: ^2.0.0
+  numberpicker: ^2.1.2
 
   # Utilities
   intl: ^0.20.2
@@ -47,6 +48,9 @@ dependencies:
 
   # comparing dart objects
   equatable: ^2.0.7
+
+  # Annotations
+  meta: ^1.17.0
 
 dev_dependencies:
   flutter_test:

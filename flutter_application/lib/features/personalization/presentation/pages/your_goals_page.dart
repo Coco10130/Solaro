@@ -2,26 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/personalization/data/goals_data.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/goals.dart';
-import 'package:flutter_application/shared/widget/app_background.dart';
-import 'package:flutter_application/features/personalization/presentation/widget/page_header.dart';
-import 'package:flutter_application/shared/widget/primary_button.dart';
-import 'package:flutter_application/shared/widget/progress_bar.dart';
 
 class YourGoalsPage extends StatelessWidget {
   const YourGoalsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: AppBackground(child: body(context)));
+    return Container(child: body(context));
   }
 
   Widget body(BuildContext context) {
     return Column(
       children: [
-        PageHeader(header: 'Your Goals'),
-        SizedBox(height: 32),
-        ProgressBar(),
-        SizedBox(height: 32),
         Text(
           'What are your goals?',
           style: TextStyle(
@@ -38,8 +30,6 @@ class YourGoalsPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Expanded(child: goals(context, goalsList)),
-        const SizedBox(height: 10),
-        PrimaryButton(text: 'NEXT'),
       ],
     );
   }

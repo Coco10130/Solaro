@@ -44,7 +44,7 @@ class LoginPage extends StatelessWidget {
             ),
             Spacer(),
             Text(
-              'Explore the Astrolite',
+              'Explore the Solaro',
               style: TextStyle(
                 color: AppColors.textPrimary,
                 fontWeight: FontWeight.bold,
@@ -53,7 +53,7 @@ class LoginPage extends StatelessWidget {
             ),
             SizedBox(height: 12),
             Text(
-              "Astrolite helps you explore cosmic wisdom, uncover hidden patterns, and find clarity in life's path.",
+              "Solaro helps you explore cosmic wisdom, uncover hidden patterns, and find clarity in life's path.",
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.textSecondary),
             ),

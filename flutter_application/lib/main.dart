@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application/config/router/app_router.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +22,7 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurpleAccent),
+        colorScheme: .fromSeed(seedColor: AppColors.primary),
         fontFamily: 'Poppins',
       ),
       routerConfig: AppRouter.router,
