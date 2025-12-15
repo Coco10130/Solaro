@@ -48,3 +48,6 @@ app.*.map.json
 flutter_application/linux/flutter/generated_*
 flutter_application/windows/flutter/generated_*
 flutter_application/macos/Flutter/GeneratedPluginRegistrant.swift
+**/linux/flutter/generated_*
+**/windows/flutter/generated_*
+**/macos/Flutter/GeneratedPluginRegistrant.swift
