@@ -4,6 +4,7 @@
         "ephe",
         "luxon",
         "Nominatim",
-        "Solaro"
+        "Solaro",
+        "swisseph"
     ]
 }
