@@ -10,13 +10,11 @@ const UserSchema = new mongoose.Schema(
     auth_provider: {
       type: String,
       enum: ["apple", "google"],
-      required: true,
       alias: "authProvider",
     },
 
     provider_user_id: {
       type: String,
-      required: true,
       index: true,
       alias: "providerUserId",
     },
@@ -29,8 +27,19 @@ const UserSchema = new mongoose.Schema(
 
     user_image: {
       type: String,
-      alias: "avatarUrl",
+      alias: "userImage",
     },
+
+    role: {
+      type: String,
+      enum: ["user", "admin"],
+      default: "user",
+    },
+
+    password: {
+      type: String,
+      required: false,
+    }
   },
   {
     timestamps: {
