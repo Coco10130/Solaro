@@ -1,0 +1,25 @@
+from flask import Flask
+import os
+import swisseph as swe
+from dotenv import load_dotenv
+
+load_dotenv()
+
+def create_app():
+    app = Flask(__name__)
+
+    # Swiss Ephemeris setup
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    EPHE_PATH = os.getenv("EPHE_PATH", os.path.join(BASE_DIR, "..", "ephe"))
+    swe.set_ephe_path(EPHE_PATH)
+
+    # Register controllers (blueprints)
+    from app.controllers.health_controller import health_bp
+    from app.controllers.daily_controller import daily_bp
+    from app.controllers.chart_controller import chart_bp
+
+    app.register_blueprint(health_bp)
+    app.register_blueprint(daily_bp)
+    app.register_blueprint(chart_bp)
+
+    return app

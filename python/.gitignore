@@ -1,1 +1,30 @@
-ephe
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+env/
+swe-env/
+
+# -------------------------
+# Environment variables
+# -------------------------
+.env
+.flaskenv
+
+# -------------------------
+# Swiss Ephemeris
+# -------------------------
+ephe/
+
+# -------------------------
+# OS / Editor
+# -------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
