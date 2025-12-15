@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Generated Flutter plugin files
+flutter_application/linux/flutter/generated_*
+flutter_application/windows/flutter/generated_*
+flutter_application/macos/Flutter/GeneratedPluginRegistrant.swift
