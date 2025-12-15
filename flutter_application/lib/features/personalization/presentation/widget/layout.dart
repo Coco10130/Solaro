@@ -119,6 +119,10 @@ class Layout extends StatelessWidget {
     switch (state.currentPageIndex) {
       case 0:
         return state.selectedGoals.isNotEmpty;
+      case 7:
+        return state.selectedGender.isNotEmpty;
+      case 8:
+        return state.selectedRelationshipStatus.isNotEmpty;
       default:
         return true;
     }
@@ -131,9 +135,17 @@ class Layout extends StatelessWidget {
       case 0:
         message = 'Please select one goal to continue';
         break;
+      case 7:
+        message = 'Please select your gender to continue';
+        break;
+      case 8:
+        message = 'Please select your relationship status to continue';
+        break;
       default:
         message = 'Please complete this setup to continue';
     }
     snackBar(context, message, type: SnackbarType.error);
   }
+
+  
 }

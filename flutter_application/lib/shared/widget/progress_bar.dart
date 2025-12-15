@@ -16,7 +16,7 @@ class ProgressBar extends StatelessWidget {
           builder: (context, constraints) {
             return Container(
               width: double.infinity,
-              height: 8,
+              height: 6,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(60),
@@ -25,7 +25,7 @@ class ProgressBar extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Container(
                   width: constraints.maxWidth * value.clamp(0.0, 1.0),
-                  height: 8,
+                  height: 6,
                   decoration: BoxDecoration(
                     gradient: AppGradients.primary,
                     borderRadius: BorderRadius.circular(60),

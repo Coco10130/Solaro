@@ -28,3 +28,21 @@ class GoalToggledEvent extends PersonalizationEvent {
   @override
   List<Object?> get props => [goalText];
 }
+
+class SelectGenderEvent extends PersonalizationEvent {
+  final String genderText;
+
+  const SelectGenderEvent(this.genderText);
+
+  @override
+  List<Object?> get props => [genderText];
+}
+
+class SelectRelationshipStatusEvent extends PersonalizationEvent {
+  final String relationshipStatusText;
+
+  const SelectRelationshipStatusEvent(this.relationshipStatusText);
+
+  @override
+  List<Object?> get props => [relationshipStatusText];
+}

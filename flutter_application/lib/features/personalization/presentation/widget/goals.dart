@@ -65,7 +65,7 @@ class Goals extends StatelessWidget {
                 end: AppGradients.primary.end,
               )
             : null,
-        color: value == 0 ? Colors.black87 : null,
+        color: value == 0 ? Color(0xFF0E0E0E) : null,
         borderRadius: BorderRadius.circular(500),
       ),
       child: Row(

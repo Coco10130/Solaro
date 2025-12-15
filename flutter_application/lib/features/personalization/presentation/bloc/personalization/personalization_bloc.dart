@@ -12,6 +12,8 @@ class PersonalizationBloc
     on<NextPageRequestedEvent>(_onNextPageRequested);
     on<PreviousPageRequestedEvent>(_onPreviousPageRequested);
     on<GoalToggledEvent>(_onGoalToggle);
+    on<SelectGenderEvent>(_selectGenderEvent);
+    on<SelectRelationshipStatusEvent>(_selectRelationshipStatusEvent);
   }
 
   void _onNextPageRequested(
@@ -45,5 +47,21 @@ class PersonalizationBloc
     }
 
     emit(state.copyWith(selectedGoals: updatedGoals));
+  }
+
+  void _selectGenderEvent(
+    SelectGenderEvent event,
+    Emitter<PersonalizationState> emit,
+  ) {
+    emit(state.copyWith(selectedGender: event.genderText));
+  }
+
+  void _selectRelationshipStatusEvent(
+    SelectRelationshipStatusEvent event,
+    Emitter<PersonalizationState> emit,
+  ) {
+    emit(
+      state.copyWith(selectedRelationshipStatus: event.relationshipStatusText),
+    );
   }
 }

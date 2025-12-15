@@ -62,14 +62,18 @@ class LoginPage extends StatelessWidget {
               text: 'Continue with Google',
               icon: 'assets/icons/google.png',
               type: SecondaryButtonType.google,
-              onPressed: () {},
+              onPressed: () {
+                context.go('/home');
+              },
             ),
             SizedBox(height: 14),
             SecondaryButton(
               text: 'Continue with Apple',
               icon: 'assets/icons/apple.png',
               type: SecondaryButtonType.apple,
-              onPressed: () {},
+              onPressed: () {
+                context.go('/home');
+              },
             ),
             SizedBox(height: 32),
             Row(

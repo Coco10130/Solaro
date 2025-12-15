@@ -29,40 +29,27 @@ class SecondaryButtonBackground extends StatelessWidget {
           end: Alignment.bottomCenter,
         ),
       ),
-      child: DecoratedBox(
+      child: Container(
+        margin: EdgeInsets.all(1),
         decoration: BoxDecoration(
+          color: Color(0xFF0E0E0E),
           borderRadius: BorderRadius.circular(500),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x1EB1B4FF),
-              blurRadius: 3,
-              offset: Offset(0, 4),
-              spreadRadius: -5,
-            ),
-          ],
         ),
-        child: Container(
-          margin: EdgeInsets.all(1),
-          decoration: BoxDecoration(
-            color: Colors.black87,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onPressed,
             borderRadius: BorderRadius.circular(500),
-          ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: onPressed,
-              borderRadius: BorderRadius.circular(500),
-              splashColor: Colors.white.withValues(alpha: 0.1),
-              highlightColor: Colors.white.withValues(alpha: 0.05),
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: leftPad,
-                  right: rightPad,
-                  top: topPad,
-                  bottom: bottomPad,
-                ),
-                child: child,
+            splashColor: Colors.white.withValues(alpha: 0.1),
+            highlightColor: Colors.white.withValues(alpha: 0.05),
+            child: Padding(
+              padding: EdgeInsets.only(
+                left: leftPad,
+                right: rightPad,
+                top: topPad,
+                bottom: bottomPad,
               ),
+              child: child,
             ),
           ),
         ),

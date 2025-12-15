@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
+import 'package:flutter_application/features/chat/presentation/chat_page.dart';
+import 'package:flutter_application/features/connection/presentation/connection_page.dart';
+import 'package:flutter_application/features/home/presentation/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/creating_account_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/your_goals_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/layout.dart';
+import 'package:flutter_application/features/profile/presentation/profile_page.dart';
+import 'package:flutter_application/features/void/presentation/void_page.dart';
 import 'package:flutter_application/opening_page.dart';
+import 'package:flutter_application/shared/widget/wrapper.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
+  static final _rootNavigatorKey = GlobalKey<NavigatorState>();
+  static final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
   static CustomTransitionPage _buildPageWithFadeTransition({
     required LocalKey key,
     required Widget child,
@@ -21,6 +30,7 @@ class AppRouter {
   }
 
   static final GoRouter router = GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: '/welcome',
     routes: [
       GoRoute(
@@ -60,6 +70,46 @@ class AppRouter {
           key: state.pageKey,
           child: CreatingAccountPage(),
         ),
+      ),
+      ShellRoute(
+        navigatorKey: _shellNavigatorKey,
+        builder: (context, state, child) {
+          return Wrapper(child: child);
+        },
+        routes: [
+          GoRoute(
+            path: '/home',
+            name: 'home',
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: HomePage()),
+          ),
+          GoRoute(
+            path: '/void',
+            name: 'void',
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: VoidPage()),
+          ),
+          GoRoute(
+            path: '/connection',
+            name: 'connection',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: ConnectionPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/chat',
+            name: 'chat',
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: ChatPage()),
+          ),
+          GoRoute(
+            path: '/profile',
+            name: 'profile',
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: ProfilePage()),
+          ),
+        ],
       ),
     ],
   );
