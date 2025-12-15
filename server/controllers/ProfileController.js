@@ -40,10 +40,13 @@ const createUserInfo = async (req, res) => {
         interest,
         birthDate,
         birthTime,
-        timezone, // required for birth date-time accuracy
         birthPlace,
+        timezone,
+        lon,
+        lat,
         gender,
         contact,
+        zodiacSign,
       } = req.body;
 
       const user = await User.findById(userId);
@@ -66,10 +69,19 @@ const createUserInfo = async (req, res) => {
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
       if (!contact) throw new HttpError("Contact is required", 400);
+      if (!lon) throw new HttpError("Longitude is required", 400);
+      if (!lat) throw new HttpError("Latitude is required", 400);
       if (!interest) throw new HttpError("Interest is required", 400);
       if (!Array.isArray(goalsLists) || goalsLists.length === 0) {
         throw new HttpError("Goal/s is required", 400);
       }
+
+      const birth_place = {
+        name: birthPlace,
+        lon,
+        lat,
+        timezone,
+      };
 
       const newGoalsDetails = {
         user_id: userId,
@@ -80,9 +92,10 @@ const createUserInfo = async (req, res) => {
       const newUserDetails = {
         user_id: userId,
         birth_date: birthDateJS,
-        birth_place: birthPlace,
+        birth_place,
         gender,
         contact,
+        zodiac_sign: zodiacSign,
       };
 
       await Goals.create([newGoalsDetails], { session });

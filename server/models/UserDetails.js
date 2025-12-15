@@ -11,7 +11,7 @@ const BirthPlaceSchema = mongoose.Schema({
     required: true,
   },
 
-  lot: {
+  lon: {
     type: Number,
     required: true,
   },
