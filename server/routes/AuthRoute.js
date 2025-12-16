@@ -6,20 +6,34 @@ const {
   clientLogin,
 } = require("../controllers/AuthController");
 
+// Start Google login
 router.get(
-  "/v1/google",
+  "/v1/google/login",
   passport.authenticate("google", {
     scope: ["profile", "email"],
     prompt: "select_account",
   })
 );
 
+// Start Apple login
+router.get("/v1/apple/login", passport.authenticate("apple"));
+
+// Google callback
 router.get(
   "/v1/google/callback",
   passport.authenticate("google", {
     session: false,
   }),
   googleAuthCallback
+);
+
+// Apple callback
+router.post(
+  "/v1/apple/callback",
+  passport.authenticate("apple", {
+    failureRedirect: "/login",
+    successRedirect: "/dashboard",
+  })
 );
 
 router.post("/client/login", clientLogin);

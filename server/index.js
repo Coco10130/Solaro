@@ -6,12 +6,14 @@ const session = require("express-session");
 const passport = require("passport");
 const mongoose = require("mongoose");
 require("dotenv").config();
-require("./lib/PassportConfig");
+require("./lib/GooglePassportConfig");
+require("./lib/ApplePassportConfig");
 
 const authRoute = require("./routes/AuthRoute");
 const profileRoute = require("./routes/ProfileRoute");
 const horoscopeRoute = require("./routes/HoroscopeRoute");
 const locationRoute = require("./routes/LocationRoute");
+const notificationRoute = require("./routes/NotificationRoute");
 
 const { app, server } = require("./lib/Socket");
 
@@ -38,9 +40,10 @@ app.use("/api/auth", authRoute);
 app.use("/api/profile", profileRoute);
 app.use("/api/horoscope", horoscopeRoute);
 app.use("/api/location", locationRoute);
+app.use("/api/notification", notificationRoute);
 
 app.get("/", (req, res) => {
-  res.send("Astrology Dating App Server is running");
+  res.send("Solaro server is running");
 });
 
 const port = process.env.PORT || 8080;

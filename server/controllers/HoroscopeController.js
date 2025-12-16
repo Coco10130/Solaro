@@ -28,8 +28,8 @@ const generateHoroscope = async (req, res) => {
     const userDetails = await UserDetails.findOne({ user_id: userId });
     if (!userDetails) throw new HttpError("User not found.", 404);
 
-    // const normalizedSign = userDetails.zodiacSign.toLowerCase().trim();
-    const normalizedSign = "libra";
+    const normalizedSign = userDetails.zodiacSign.toLowerCase().trim();
+    // const normalizedSign = "libra";
 
     if (!VALID_SIGNS.includes(normalizedSign)) {
       throw new HttpError(
