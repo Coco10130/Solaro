@@ -1,0 +1,54 @@
+const Location = require("../models/LocationModel");
+const searchLocations = require("./openStreetService");
+const timezoneService = require("./timezoneService");
+
+class LocationService {
+  async getLocation(query) {
+    const normalizedQuery = query.toLowerCase().trim();
+
+    const cached = await Location.find({ query: normalizedQuery })
+      .sort({ updated_at: -1 })
+      .limit(10)
+      .lean();
+
+    if (cached.length) return cached;
+
+    const rawResults = await searchLocations(normalizedQuery);
+
+    const enriched = await Promise.all(
+      rawResults.map(async (r) => {
+        const tz = await timezoneService.getTimezone(r.lon, r.lat);
+
+        return {
+          query: normalizedQuery,
+          lat: r.lat,
+          lon: r.lon,
+          timezone: tz.data.zoneName,
+          place_name: r.place_name,
+          place_type: r.place_type,
+          source: "nominatim",
+        };
+      })
+    );
+
+    const ops = enriched.map((doc) => ({
+      updateOne: {
+        filter: {
+          query: doc.query,
+          lat: doc.lat,
+          lon: doc.lon,
+          source: doc.source,
+          timezone: doc.timezone,
+        },
+        update: { $set: doc },
+        upsert: true,
+      },
+    }));
+
+    if (ops.length) await Location.bulkWrite(ops, { ordered: false });
+
+    return enriched;
+  }
+}
+
+module.exports = new LocationService();
