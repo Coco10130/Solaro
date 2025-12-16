@@ -2,7 +2,7 @@ const axios = require("axios");
 const HttpError = require("../utils/HttpError");
 
 async function searchLocations(input) {
-  const res = axios.get(`${process.env.OPEN_STREET_URL}/search`, {
+  const res = await axios.get(`${process.env.OPEN_STREET_URL}/search`, {
     params: {
       q: input,
       format: "json",
@@ -14,7 +14,7 @@ async function searchLocations(input) {
     },
   });
 
-  if (!(await res).data.length) {
+  if (!res.data.length) {
     throw new HttpError("Location not found", 404);
   }
 

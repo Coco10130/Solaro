@@ -10,6 +10,8 @@ require("./lib/PassportConfig");
 
 const authRoute = require("./routes/AuthRoute");
 const profileRoute = require("./routes/ProfileRoute");
+const horoscopeRoute = require("./routes/HoroscopeRoute");
+const locationRoute = require("./routes/LocationRoute");
 
 const { app, server } = require("./lib/Socket");
 
@@ -34,6 +36,8 @@ app.use(cors(corsOptions));
 
 app.use("/api/auth", authRoute);
 app.use("/api/profile", profileRoute);
+app.use("/api/horoscope", horoscopeRoute);
+app.use("/api/location", locationRoute);
 
 app.get("/", (req, res) => {
   res.send("Astrology Dating App Server is running");
