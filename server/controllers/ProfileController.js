@@ -113,7 +113,26 @@ const createUserInfo = async (req, res) => {
   }
 };
 
+const getProfile = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const userDetails = await UserDetails.findOne({ user_id: userId }).populate(
+      {
+        path: "user_id",
+        select: "-password",
+      }
+    );
+
+    return res.status(200).json({ data: userDetails });
+  } catch (error) {
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   updateProfile,
   createUserInfo,
+  getProfile,
 };
