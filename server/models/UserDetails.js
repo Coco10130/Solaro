@@ -32,7 +32,7 @@ const UserDetailsSchema = new mongoose.Schema(
     },
 
     birth_date: {
-      type: Date,
+      type: String,
       alias: "birthDate",
     },
 

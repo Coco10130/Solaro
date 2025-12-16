@@ -12,13 +12,18 @@ def jsonify_daily(meta, sun, moon, moon_phase_name, planets, aspects):
     })
 
 
-def jsonify_chart(meta, sun, moon, ascendant):
-    return jsonify({
+def jsonify_chart(meta, sun, moon, ascendant, natal_summary=None):
+    payload = {
         "meta": meta,
         "sun": sun,
         "moon": moon,
         "ascendant": ascendant,
-    })
+    }
+
+    if natal_summary:
+        payload["natal_summary"] = natal_summary
+
+    return jsonify(payload)
 
 
 def jsonify_weekly_energy(sun_sign, birth_date, weekly_forecast):

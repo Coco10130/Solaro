@@ -54,6 +54,6 @@ const LocationSchema = new mongoose.Schema(
 
 LocationSchema.index({ query: 1, lat: 1, lon: 1, source: 1 }, { unique: true });
 
-const Location = new mongoose.model("location", LocationSchema);
+const Location = new mongoose.model("Location", LocationSchema);
 
 module.exports = Location;

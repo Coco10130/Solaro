@@ -56,15 +56,19 @@ const createUserInfo = async (req, res) => {
       if (!user) throw new HttpError("User not found", 404);
 
       // Combine birthDate and birthTime
-      const birthDateTime = DateTime.fromISO(`${birthDate}T${birthTime}`, {
+      const birthDateTimeLocal = DateTime.fromISO(`${birthDate}T${birthTime}`, {
         zone: timezone,
       });
 
-      if (!birthDateTime.isValid) {
+      if (!birthDateTimeLocal.isValid) {
         throw new HttpError("Invalid birth date or time.", 400);
       }
 
-      const birthDateJS = birthDateTime.toJSDate();
+      // Store LOCAL datetime as ISO (NO UTC conversion)
+      const birthDateLocalISO = birthDateTimeLocal.toISO({
+        suppressMilliseconds: true,
+        includeOffset: false,
+      });
 
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
@@ -91,7 +95,7 @@ const createUserInfo = async (req, res) => {
 
       const newUserDetails = {
         user_id: userId,
-        birth_date: birthDateJS,
+        birth_date: birthDateLocalISO,
         birth_place,
         gender,
         contact,

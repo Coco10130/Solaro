@@ -1,5 +1,11 @@
 import swisseph as swe
 from app.constants import SIGNS, ASPECTS, DAILY_PLANETS
+from app.constants import (
+    SIGNS,
+    SIGN_ELEMENTS,
+    SIGN_QUALITIES,
+    SIGN_RULERS,
+)
 
 
 def norm360(x):
@@ -14,10 +20,15 @@ def diff180(a, b):
 def sign_info(lon):
     lon = norm360(lon)
     sign_index = int(lon // 30)
+    sign = SIGNS[sign_index]
+
     return {
         "lon": round(lon, 6),
-        "sign": SIGNS[sign_index],
+        "sign": sign,
         "deg_in_sign": round(lon % 30, 6),
+        "element": SIGN_ELEMENTS[sign],
+        "quality": SIGN_QUALITIES[sign],
+        "ruler": SIGN_RULERS[sign],
     }
 
 
@@ -75,3 +86,13 @@ def calculate_aspects(longs):
                     })
                     break
     return aspects
+
+def natal_summary(sun, moon, rising):
+
+    return {
+        "title": f"{rising['sign']} Rising",
+        "subtitle": f"Sun in {sun['sign']} • Moon in {moon['sign']}",
+        "element": rising["element"],
+        "quality": rising["quality"],
+        "ruling_planet": rising["ruler"]
+    }
