@@ -1,12 +1,15 @@
-from app.constants import SIGNS, ASPECTS, DAILY_PLANETS
 import swisseph as swe
+from app.constants import SIGNS, ASPECTS, DAILY_PLANETS
+
 
 def norm360(x):
     return x % 360.0
 
+
 def diff180(a, b):
     d = abs(norm360(a) - norm360(b))
     return 360 - d if d > 180 else d
+
 
 def sign_info(lon):
     lon = norm360(lon)
@@ -16,6 +19,11 @@ def sign_info(lon):
         "sign": SIGNS[sign_index],
         "deg_in_sign": round(lon % 30, 6),
     }
+
+
+def get_sign(lon):
+    return SIGNS[int(lon % 360 // 30)]
+
 
 def moon_phase(jd):
     sun_lon = swe.calc_ut(jd, swe.SUN)[0][0]
@@ -39,6 +47,7 @@ def moon_phase(jd):
     else:
         return "Waning Crescent"
 
+
 def calculate_planets(jd):
     planets = {}
     longs = []
@@ -48,6 +57,7 @@ def calculate_planets(jd):
         planets[name] = sign_info(lon)
         longs.append((name, lon))
     return planets, longs
+
 
 def calculate_aspects(longs):
     aspects = []
