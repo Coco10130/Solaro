@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter_application/features/chat/presentation/chat_page.dart';
 import 'package:flutter_application/features/connection/presentation/connection_page.dart';
-import 'package:flutter_application/features/home/presentation/home_page.dart';
+import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/creating_account_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/your_goals_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/layout.dart';

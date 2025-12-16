@@ -47,7 +47,9 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: AppBackground(child: body(context)));
+    return Scaffold(
+      body: AppBackground(type: Type.personalization, child: body(context)),
+    );
   }
 
   Widget body(BuildContext context) {
@@ -62,7 +64,7 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
           percent: percent,
           radius: 100.0,
           lineWidth: 16.0,
-          animation: false, 
+          animation: false,
           linearGradient: AppGradients.primary,
           backgroundColor: Colors.grey.shade900,
           circularStrokeCap: CircularStrokeCap.round,

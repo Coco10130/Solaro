@@ -24,7 +24,7 @@ class SecondaryButtonBackground extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(500),
         gradient: LinearGradient(
-          colors: [Color(0x40E7E5FC), Colors.black.withValues(alpha: 0.1)],
+          colors: [Color(0x40E7E5FC), Colors.black.withValues(alpha: 0.0)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -32,7 +32,7 @@ class SecondaryButtonBackground extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.all(1),
         decoration: BoxDecoration(
-          color: Color(0xFF0E0E0E),
+          color: Color(0xFF090B11),
           borderRadius: BorderRadius.circular(500),
         ),
         child: Material(

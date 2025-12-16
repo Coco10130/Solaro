@@ -6,6 +6,7 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: AppBackground(child: Container()));
+    return Scaffold(body: AppBackground(
+      type: Type.personalization,child: Container()));
   }
 }

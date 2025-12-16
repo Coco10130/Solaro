@@ -49,56 +49,44 @@ class _WrapperState extends State<Wrapper> {
     return Scaffold(
       body: widget.child,
       extendBody: true,
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-        child: Container(
-          height: 70,
-          decoration: BoxDecoration(
-            color: const Color(0xFF090219),
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.3),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildNavItem(
-                icon: FontAwesomeIcons.house,
-                label: 'Home',
-                index: 0,
-                selectedIndex: selectedIndex,
-              ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.message,
-                label: 'Void',
-                index: 1,
-                selectedIndex: selectedIndex,
-              ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.heart,
-                label: 'Connect',
-                index: 2,
-                selectedIndex: selectedIndex,
-              ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.message,
-                label: 'Chat',
-                index: 3,
-                selectedIndex: selectedIndex,
-              ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.user,
-                label: 'Profile',
-                index: 4,
-                selectedIndex: selectedIndex,
-              ),
-            ],
-          ),
+      bottomNavigationBar: Container(
+        height: 70,
+        // margin: const EdgeInsets.all(0.5),
+        decoration: BoxDecoration(color: AppColors.background),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _buildNavItem(
+              icon: FontAwesomeIcons.house,
+              label: 'Home',
+              index: 0,
+              selectedIndex: selectedIndex,
+            ),
+            _buildNavItem(
+              icon: FontAwesomeIcons.message,
+              label: 'Void',
+              index: 1,
+              selectedIndex: selectedIndex,
+            ),
+            _buildNavItem(
+              icon: FontAwesomeIcons.heart,
+              label: 'Connect',
+              index: 2,
+              selectedIndex: selectedIndex,
+            ),
+            _buildNavItem(
+              icon: FontAwesomeIcons.message,
+              label: 'Chat',
+              index: 3,
+              selectedIndex: selectedIndex,
+            ),
+            _buildNavItem(
+              icon: FontAwesomeIcons.user,
+              label: 'Profile',
+              index: 4,
+              selectedIndex: selectedIndex,
+            ),
+          ],
         ),
       ),
     );

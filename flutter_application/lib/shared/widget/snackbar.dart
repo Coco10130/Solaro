@@ -14,11 +14,11 @@ void snackBar(
   switch (type) {
     case SnackbarType.success:
       icon = Icons.check_circle;
-      backgroundColor = Colors.green;
+      backgroundColor = AppColors.success;
       break;
     case SnackbarType.error:
       icon = Icons.error;
-      backgroundColor = Color(0xFFFF6062);
+      backgroundColor = AppColors.error;
       break;
   }
 

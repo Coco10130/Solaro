@@ -3,7 +3,19 @@ import 'package:flutter_application/config/theme/app_gradients.dart';
 
 class ProgressBar extends StatelessWidget {
   final double progress;
-  const ProgressBar({super.key, required this.progress});
+  final Gradient? gradient;
+  final double? width;
+  final double? height;
+  final Color? color;
+  final Color? backgroundColor;
+  const ProgressBar({
+    super.key,
+    required this.progress,
+    this.gradient,
+    this.width,
+    this.color,
+    this.height, this.backgroundColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,20 +26,24 @@ class ProgressBar extends StatelessWidget {
       builder: (context, value, child) {
         return LayoutBuilder(
           builder: (context, constraints) {
+            final containerWidth = width ?? constraints.maxWidth;
             return Container(
-              width: double.infinity,
-              height: 6,
+              width: containerWidth,
+              height: height ?? 6,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: backgroundColor ?? Colors.black,
                 borderRadius: BorderRadius.circular(60),
               ),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Container(
-                  width: constraints.maxWidth * value.clamp(0.0, 1.0),
+                  width: containerWidth * value.clamp(0.0, 1.0),
                   height: 6,
                   decoration: BoxDecoration(
-                    gradient: AppGradients.primary,
+                    color: color,
+                    gradient: color == null
+                        ? (gradient ?? AppGradients.primary)
+                        : null,
                     borderRadius: BorderRadius.circular(60),
                   ),
                 ),

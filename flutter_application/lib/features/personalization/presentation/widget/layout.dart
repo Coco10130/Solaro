@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/create_account_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/date_of_birth_page.dart';
@@ -66,7 +67,12 @@ class Layout extends StatelessWidget {
                 );
               }
             },
-            child: Scaffold(body: AppBackground(child: body(context, state))),
+            child: Scaffold(
+              body: AppBackground(
+                type: Type.personalization,
+                child: body(context, state),
+              ),
+            ),
           );
         },
       ),
@@ -82,9 +88,11 @@ class Layout extends StatelessWidget {
           usePersonalizationNav: true,
         ),
         SizedBox(height: 32),
-        ProgressBar(progress: state.progress),
+        ProgressBar(
+          progress: state.progress,
+          backgroundColor: AppColors.textPrimary,
+        ),
         SizedBox(height: 32),
-
         Expanded(
           child: AnimatedSwitcher(
             duration: Duration(milliseconds: 300),
@@ -146,6 +154,4 @@ class Layout extends StatelessWidget {
     }
     snackBar(context, message, type: SnackbarType.error);
   }
-
-  
 }
