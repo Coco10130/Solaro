@@ -6,5 +6,6 @@
         "Nominatim",
         "Solaro",
         "swisseph"
-    ]
+    ],
+    "java.configuration.updateBuildConfiguration": "interactive"
 }
