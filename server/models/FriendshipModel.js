@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const FriendshipSchema = (mongoose.Schema = new mongoose.Schema(
+const FriendshipSchema = new mongoose.Schema(
   {
     user_id: {
       type: mongoose.Schema.Types.ObjectId,
@@ -22,7 +22,7 @@ const FriendshipSchema = (mongoose.Schema = new mongoose.Schema(
       updated_at: "updated_at",
     },
   }
-));
+);
 
 FriendshipSchema.index({ user_id: 1, friend_id: 1 }, { unique: true });
 

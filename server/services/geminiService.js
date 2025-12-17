@@ -1,7 +1,9 @@
 const { GoogleGenAI } = require("@google/genai");
 const config = require("../config");
-const prompts = require("../config/prompts");
+const prompts = require("../config/horoscopePrompts");
 const normalizeDailyAstro = require("../utils/normalizeDailyAstro");
+const cosmicPrompts = require("../config/cosmicTipsPrompts");
+const parseGeminiJSON = require("../utils/parseGeminiJSON");
 
 class GeminiService {
   constructor() {
@@ -43,6 +45,30 @@ class GeminiService {
       date: normalizedAstro.date,
       horoscope: response.text.trim(),
     };
+  }
+
+  async generateCosmicTips(cosmicSignals, interests) {
+    const userPrompt = cosmicPrompts.buildUserPrompt(cosmicSignals, interests);
+
+    const response = await this.client.models.generateContent({
+      model: this.model,
+      systemInstruction: {
+        parts: [{ text: cosmicPrompts.systemPrompt }],
+      },
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: userPrompt }],
+        },
+      ],
+      generationConfig: this.generationConfig,
+    });
+
+    const rawText = response.text.trim();
+
+    const formatted = parseGeminiJSON(rawText);
+
+    return formatted;
   }
 }
 

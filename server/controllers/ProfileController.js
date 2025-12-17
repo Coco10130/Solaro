@@ -1,9 +1,9 @@
 const User = require("../models/UserModel");
 const Goals = require("../models/GoalsModel");
 const UserDetails = require("../models/UserDetails");
-const tokenDecode = require("../helpers/TokenDecoder");
-const withTransaction = require("../utils/WithTransaction");
-const HttpError = require("../utils/HttpError");
+const tokenDecode = require("../helpers/tokenDecoder");
+const withTransaction = require("../utils/withTransaction");
+const HttpError = require("../utils/httpError");
 const { DateTime } = require("luxon");
 
 const updateProfile = async (req, res) => {
@@ -37,7 +37,7 @@ const createUserInfo = async (req, res) => {
 
       const {
         goalsLists,
-        interest,
+        interests,
         birthDate,
         birthTime,
         birthPlace,
@@ -75,7 +75,7 @@ const createUserInfo = async (req, res) => {
       if (!contact) throw new HttpError("Contact is required", 400);
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
-      if (!interest) throw new HttpError("Interest is required", 400);
+      if (!interests) throw new HttpError("Interest is required", 400);
       if (!Array.isArray(goalsLists) || goalsLists.length === 0) {
         throw new HttpError("Goal/s is required", 400);
       }
@@ -90,7 +90,7 @@ const createUserInfo = async (req, res) => {
       const newGoalsDetails = {
         user_id: userId,
         goals_lists: goalsLists,
-        interest,
+        interests,
       };
 
       const newUserDetails = {

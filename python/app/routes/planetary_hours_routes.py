@@ -4,7 +4,7 @@ from app.controllers.planetary_hours_controller import get_planetary_hours
 planetary_hours_bp = Blueprint("planetary_hours", __name__)
 
 @planetary_hours_bp.route("/planetary-hours", methods=["GET"])
-def planetary_hours():
+def planetary_hours_route():
     try:
         # Required - birth date
         year = int(request.args["year"])

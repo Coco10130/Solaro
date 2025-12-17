@@ -14,6 +14,8 @@ const profileRoute = require("./routes/ProfileRoute");
 const horoscopeRoute = require("./routes/HoroscopeRoute");
 const locationRoute = require("./routes/LocationRoute");
 const notificationRoute = require("./routes/NotificationRoute");
+const friendRoute = require("./routes/FriendRoute");
+const astrologyRoute = require("./routes/AstrologyReadingRoute");
 
 const { app, server } = require("./lib/Socket");
 
@@ -41,6 +43,8 @@ app.use("/api/profile", profileRoute);
 app.use("/api/horoscope", horoscopeRoute);
 app.use("/api/location", locationRoute);
 app.use("/api/notification", notificationRoute);
+app.use("/api/friend", friendRoute);
+app.use("/api/astrology", astrologyRoute);
 
 app.get("/", (req, res) => {
   res.send("Solaro server is running");

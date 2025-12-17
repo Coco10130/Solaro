@@ -1,5 +1,5 @@
 const User = require("../models/UserModel");
-const signToken = require("../helpers/SignToken");
+const signToken = require("../helpers/signToken");
 
 const { comparePassword } = require("../helpers/AuthenticationHelper");
 

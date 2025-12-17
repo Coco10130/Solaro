@@ -1,8 +1,9 @@
 const FriendRequest = require("../models/FriendRequestModel");
 const Friendship = require("../models/FriendshipModel");
-const withTransaction = require("../utils/WithTransaction");
-const HttpError = require("../utils/HttpError");
-const tokenDecode = require("../utils/tokenDecode");
+const User = require("../models/UserModel");
+const withTransaction = require("../utils/withTransaction");
+const HttpError = require("../utils/httpError.js");
+const tokenDecode = require("../helpers/tokenDecoder");
 
 const sendFriendRequest = async (req, res) => {
   try {
@@ -50,8 +51,7 @@ const sendFriendRequest = async (req, res) => {
         [
           {
             sender_id: senderId,
-            receiver_id,
-            receiverId,
+            receiver_id: receiverId,
           },
         ],
         { session }
@@ -76,7 +76,7 @@ const acceptFriendRequest = async (req, res) => {
     const result = await withTransaction(async (session) => {
       const userToken = tokenDecode(req.headers.authorization);
       const userId = userToken.id;
-      const { requestId } = req.body;
+      const { requestId } = req.params;
 
       if (!requestId) throw new HttpError("Request ID is required", 400);
 
@@ -91,7 +91,7 @@ const acceptFriendRequest = async (req, res) => {
       friendRequest.status = "accepted";
       await friendRequest.save({ session });
 
-      await Friendship.create(
+      await Friendship.insertMany(
         [
           {
             user_id: friendRequest.sender_id,
@@ -102,7 +102,7 @@ const acceptFriendRequest = async (req, res) => {
             friend_id: friendRequest.sender_id,
           },
         ],
-        { session }
+        { session, ordered: true }
       );
 
       return { message: "Friend request accepted" };
@@ -117,4 +117,140 @@ const acceptFriendRequest = async (req, res) => {
   }
 };
 
-module.exports = { sendFriendRequest, acceptFriendRequest };
+const rejectFriendRequest = async (req, res) => {
+  try {
+    const result = await withTransaction(async (session) => {
+      const userToken = tokenDecode(req.headers.authorization);
+      const userId = userToken.id;
+      const { requestId } = req.params;
+
+      const friendRequest = await FriendRequest.findOneAndDelete(
+        { _id: requestId, receiver_id: userId, status: "pending" },
+        { session }
+      );
+
+      if (!friendRequest) throw new HttpError("Friend request not found", 404);
+
+      return { message: "Friend request rejected" };
+    });
+
+    return res.status(200).json(result);
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
+const cancelFriendRequest = async (req, res) => {
+  try {
+    const result = await withTransaction(async (session) => {
+      const userToken = tokenDecode(req.headers.authorization);
+      const userId = userToken.id;
+      const { requestId } = req.params;
+
+      if (!requestId) throw new HttpError("Request ID is required", 400);
+
+      const friendRequest = await FriendRequest.findOneAndDelete({
+        _id: requestId,
+        sender_id: userId,
+        status: "pending",
+      }).session(session);
+
+      if (!friendRequest) throw new HttpError("Friend request not found", 404);
+
+      return { message: "Friend request cancelled" };
+    });
+
+    return res.status(200).json(result);
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
+const getPendingRequests = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const requests = await FriendRequest.find({
+      receiver_id: userId,
+      status: "pending",
+    }).populate("sender_id", "name email user_image");
+
+    return res.status(200).json({ data: requests });
+  } catch (error) {
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
+const getFriends = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const friendships = await Friendship.find({
+      user_id: userId,
+    }).populate("friend_id", "name email user_image");
+
+    const friends = friendships.map((f) => f.friend_id);
+
+    return res.status(200).json({ friends });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
+const removeFriend = async (req, res) => {
+  try {
+    const result = await withTransaction(async (session) => {
+      const userToken = tokenDecode(req.headers.authorization);
+      const userId = userToken.id;
+      const { friendId } = req.params;
+
+      const friendship = await Friendship.findOne({
+        user_id: userId,
+        friend_id: friendId,
+      }).session(session);
+
+      if (!friendship) throw new HttpError("Friendship not found", 404);
+
+      await Friendship.deleteMany({
+        $or: [
+          { user_id: userId, friend_id: friendId },
+          { user_id: friendId, friend_id: userId },
+        ],
+      }).session(session);
+
+      await FriendRequest.deleteOne({
+        $or: [
+          { sender_id: userId, receiver_id: friendId },
+          { sender_id: friendId, receiver_id: userId },
+        ],
+      }).session(session);
+
+      return { message: "Friend removed successfully" };
+    });
+
+    return res.status(200).json(result);
+  } catch (error) {
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
+module.exports = {
+  sendFriendRequest,
+  acceptFriendRequest,
+  rejectFriendRequest,
+  getPendingRequests,
+  getFriends,
+  cancelFriendRequest,
+  removeFriend,
+};

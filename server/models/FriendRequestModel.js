@@ -1,4 +1,4 @@
-const mongoose = request("mongoose");
+const mongoose = require("mongoose");
 
 const FriendRequestSchema = new mongoose.Schema(
   {

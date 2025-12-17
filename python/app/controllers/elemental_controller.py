@@ -6,7 +6,7 @@ from app.constants import (
     ELEMENT_COLORS, ELEMENT_TRAITS
 )
 
-
+    
 def get_elemental_balance(year, month, day, hour, minute, tz_offset, lat, lon):
     """Calculate elemental balance based on birth chart"""
     
