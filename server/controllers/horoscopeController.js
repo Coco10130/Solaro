@@ -1,9 +1,9 @@
-const UserDetails = require("../models/_UserDetails");
+const UserDetails = require("../models/userDetails");
 const astrologyService = require("../services/astroService");
 const geminiService = require("../services/geminiService");
-const HttpError = require("../utils/_httpError");
-const tokenDecode = require("../helpers/_tokenDecoder");
-const getTimezoneOffset = require("../helpers/_GetTimezoneOffset");
+const HttpError = require("../utils/httpError");
+const tokenDecode = require("../helpers/tokenDecoder");
+const getTimezoneOffset = require("../helpers/getTimezoneOffset");
 
 const VALID_SIGNS = [
   "aries",

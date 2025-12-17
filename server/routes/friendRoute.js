@@ -1,5 +1,5 @@
 const express = require("express");
-const { clientAuthMiddleware } = require("../middlewares/AuthMiddleware");
+const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 const {
   sendFriendRequest,
   acceptFriendRequest,
@@ -8,7 +8,7 @@ const {
   getFriends,
   cancelFriendRequest,
   removeFriend,
-} = require("../controllers/FriendController");
+} = require("../controllers/friendController");
 
 const router = express.Router();
 

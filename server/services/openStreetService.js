@@ -1,5 +1,5 @@
 const axios = require("axios");
-const HttpError = require("../utils/_httpError");
+const HttpError = require("../utils/httpError");
 
 async function searchLocations(input) {
   const res = await axios.get(`${process.env.OPEN_STREET_URL}/search`, {

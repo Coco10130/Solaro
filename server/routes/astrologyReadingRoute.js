@@ -5,8 +5,8 @@ const {
   getElementalBalance,
   getPlanetaryHours,
   getCosmicTips,
-} = require("../controllers/AstrologyReadingsController");
-const { clientAuthMiddleware } = require("../middlewares/AuthMiddleware");
+} = require("../controllers/astrologyReadingsController");
+const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 
 router.use(clientAuthMiddleware);
 

@@ -1,9 +1,9 @@
-const User = require("../models/_UserModel");
-const Goals = require("../models/_GoalsModel");
-const UserDetails = require("../models/_UserDetails");
-const tokenDecode = require("../helpers/_tokenDecoder");
-const withTransaction = require("../utils/_withTransaction");
-const HttpError = require("../utils/_httpError");
+const User = require("../models/userModel");
+const Goals = require("../models/goalsModel");
+const UserDetails = require("../models/userDetails");
+const tokenDecode = require("../helpers/tokenDecoder");
+const withTransaction = require("../utils/withTransaction");
+const HttpError = require("../utils/httpError");
 const { DateTime } = require("luxon");
 
 const updateProfile = async (req, res) => {

@@ -1,10 +1,10 @@
-const UserDetails = require("../models/_UserDetails");
-const Goals = require("../models/_GoalsModel");
+const UserDetails = require("../models/userDetails");
+const Goals = require("../models/goalsModel");
 const astrologyService = require("../services/astroService");
 const geminiService = require("../services/geminiService");
 const HttpError = require("../utils/httpError");
-const tokenDecode = require("../helpers/_tokenDecoder");
-const getTimezoneOffset = require("../helpers/_GetTimezoneOffset");
+const tokenDecode = require("../helpers/tokenDecoder");
+const getTimezoneOffset = require("../helpers/getTimezoneOffset");
 const formatCosmicTips = require("../utils/formatCosmicTips");
 
 const getNatalSummary = async (req, res) => {

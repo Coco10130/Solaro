@@ -6,18 +6,18 @@ const session = require("express-session");
 const passport = require("passport");
 const mongoose = require("mongoose");
 require("dotenv").config();
-require("./lib/GooglePassportConfig");
-require("./lib/ApplePassportConfig");
+require("./lib/googlePassportConfig");
+require("./lib/applePassportConfig");
 
-const authRoute = require("./routes/AuthRoute");
-const profileRoute = require("./routes/ProfileRoute");
-const horoscopeRoute = require("./routes/HoroscopeRoute");
-const locationRoute = require("./routes/LocationRoute");
-const notificationRoute = require("./routes/NotificationRoute");
-const friendRoute = require("./routes/FriendRoute");
-const astrologyRoute = require("./routes/AstrologyReadingRoute");
+const authRoute = require("./routes/authRoute");
+const profileRoute = require("./routes/profileRoute");
+const horoscopeRoute = require("./routes/horoscopeRoute");
+const locationRoute = require("./routes/locationRoute");
+const notificationRoute = require("./routes/notificationRoute");
+const friendRoute = require("./routes/friendRoute");
+const astrologyRoute = require("./routes/astrologyReadingRoute");
 
-const { app, server } = require("./lib/Socket");
+const { app, server } = require("./lib/socket");
 
 const corsOptions = {
   origin: true,

@@ -1,9 +1,9 @@
 const passport = require("passport");
 const AppleStrategy = require("passport-apple");
-const User = require("../models/_UserModel.js");
+const User = require("../models/userModel.js");
 const axios = require("axios");
-const { uploadImage } = require("../helpers/CloudinaryUploader.js");
-const generateRandomUsername = require("../helpers/GenerateRandomUsername.js");
+const { uploadImage } = require("../helpers/cloudinaryUploader.js");
+const generateRandomUsername = require("../helpers/generateRandomUsername.js");
 
 const callbackUrl =
   process.env.NODE === "production"

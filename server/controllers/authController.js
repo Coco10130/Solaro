@@ -1,7 +1,7 @@
-const User = require("../models/_UserModel");
-const signToken = require("../helpers/_signToken");
+const User = require("../models/userModel");
+const signToken = require("../helpers/signToken");
 
-const { comparePassword } = require("../helpers/_AuthenticationHelper");
+const { comparePassword } = require("../helpers/authenticationHelper");
 
 // Client login for (testing purposes)
 const clientLogin = async (req, res) => {

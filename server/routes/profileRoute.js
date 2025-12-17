@@ -3,8 +3,8 @@ const router = express.Router();
 const {
   createUserInfo,
   getProfile,
-} = require("../controllers/ProfileController");
-const { clientAuthMiddleware } = require("../middlewares/AuthMiddleware");
+} = require("../controllers/profileController");
+const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 
 router.use(clientAuthMiddleware);
 

@@ -4,7 +4,7 @@ const passport = require("passport");
 const {
   googleAuthCallback,
   clientLogin,
-} = require("../controllers/AuthController");
+} = require("../controllers/authController");
 
 // Start Google login
 router.get(

@@ -1,6 +1,6 @@
 const express = require("express");
-const { getNotifications } = require("../controllers/NotificationController");
-const { clientAuthMiddleware } = require("../middlewares/AuthMiddleware");
+const { getNotifications } = require("../controllers/notificationController");
+const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 const router = express.Router();
 
 router.use(clientAuthMiddleware);

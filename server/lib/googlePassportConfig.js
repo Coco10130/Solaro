@@ -1,8 +1,8 @@
 const passport = require("passport");
 const GoogleStrategy = require("passport-google-oauth20").Strategy;
-const User = require("../models/_UserModel.js");
+const User = require("../models/userModel.js");
 const axios = require("axios");
-const { uploadImage } = require("../helpers/CloudinaryUploader.js");
+const { uploadImage } = require("../helpers/cloudinaryUploader.js");
 
 const callbackUrl =
   process.env.NODE_ENV === "production"

@@ -1,5 +1,5 @@
 const axios = require("axios");
-const HttpError = require("../utils/_httpError");
+const HttpError = require("../utils/httpError");
 const getUserLocalDate = require("../utils/userLocalDate");
 
 // this is from sub-server (python) url
