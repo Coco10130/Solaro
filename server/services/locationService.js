@@ -1,4 +1,4 @@
-const Location = require("../models/LocationModel");
+const Location = require("../models/_LocationModel");
 const searchLocations = require("./openStreetService");
 const timezoneService = require("./timezoneService");
 

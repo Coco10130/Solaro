@@ -1,9 +1,9 @@
-const FriendRequest = require("../models/FriendRequestModel");
-const Friendship = require("../models/FriendshipModel");
-const User = require("../models/UserModel");
-const withTransaction = require("../utils/withTransaction");
-const HttpError = require("../utils/httpError.js");
-const tokenDecode = require("../helpers/tokenDecoder");
+const FriendRequest = require("../models/_FriendRequestModel.js");
+const Friendship = require("../models/_FriendshipModel.js");
+const User = require("../models/_UserModel.js");
+const withTransaction = require("../utils/_withTransaction.js");
+const HttpError = require("../utils/_httpError.js");
+const tokenDecode = require("../helpers/_tokenDecoder.js");
 
 const sendFriendRequest = async (req, res) => {
   try {

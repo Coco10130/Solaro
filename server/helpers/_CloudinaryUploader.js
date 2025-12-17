@@ -1,4 +1,4 @@
-const cloudinary = require("../lib/cloudinary");
+const cloudinary = require("../lib/_Cloudinary");
 
 const uploadImage = (fileBuffer, folder = "general", isVideo = false) => {
   return new Promise((resolve, reject) => {
