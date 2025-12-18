@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const { generateHoroscope } = require("../controllers/HoroscopeController");
-const { clientAuthMiddleware } = require("../middlewares/AuthMiddleware");
+const { generateHoroscope } = require("../controllers/horoscopeController");
+const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 
 router.use(clientAuthMiddleware);
 

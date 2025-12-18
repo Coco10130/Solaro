@@ -1,13 +1,13 @@
 const passport = require("passport");
 const GoogleStrategy = require("passport-google-oauth20").Strategy;
-const User = require("../models/UserModel.js");
+const User = require("../models/userModel.js");
 const axios = require("axios");
-const { uploadImage } = require("../helpers/CloudinaryUploader");
+const { uploadImage } = require("../helpers/cloudinaryUploader.js");
 
 const callbackUrl =
   process.env.NODE_ENV === "production"
-    ? process.env.PROD_CALLBACK_URL
-    : process.env.DEV_CALLBACK_URL;
+    ? process.env.PROD_GOOGLE_CALLBACK_URL
+    : process.env.DEV_GOOGLE_CALLBACK_URL;
 
 passport.use(
   new GoogleStrategy(

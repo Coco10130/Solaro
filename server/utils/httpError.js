@@ -4,5 +4,5 @@ class HttpError extends Error {
     this.statusCode = statusCode;
   }
 }
-
+// this is test only
 module.exports = HttpError;

@@ -1,9 +1,9 @@
-const User = require("../models/UserModel");
-const Goals = require("../models/GoalsModel");
-const UserDetails = require("../models/UserDetails");
-const tokenDecode = require("../helpers/TokenDecoder");
-const withTransaction = require("../utils/WithTransaction");
-const HttpError = require("../utils/HttpError");
+const User = require("../models/userModel");
+const Goals = require("../models/goalsModel");
+const UserDetails = require("../models/userDetails");
+const tokenDecode = require("../helpers/tokenDecoder");
+const withTransaction = require("../utils/withTransaction");
+const HttpError = require("../utils/httpError");
 const { DateTime } = require("luxon");
 
 const updateProfile = async (req, res) => {
@@ -37,7 +37,7 @@ const createUserInfo = async (req, res) => {
 
       const {
         goalsLists,
-        interest,
+        interests,
         birthDate,
         birthTime,
         birthPlace,
@@ -56,22 +56,26 @@ const createUserInfo = async (req, res) => {
       if (!user) throw new HttpError("User not found", 404);
 
       // Combine birthDate and birthTime
-      const birthDateTime = DateTime.fromISO(`${birthDate}T${birthTime}`, {
+      const birthDateTimeLocal = DateTime.fromISO(`${birthDate}T${birthTime}`, {
         zone: timezone,
       });
 
-      if (!birthDateTime.isValid) {
+      if (!birthDateTimeLocal.isValid) {
         throw new HttpError("Invalid birth date or time.", 400);
       }
 
-      const birthDateJS = birthDateTime.toJSDate();
+      // Store LOCAL datetime as ISO (NO UTC conversion)
+      const birthDateLocalISO = birthDateTimeLocal.toISO({
+        suppressMilliseconds: true,
+        includeOffset: false,
+      });
 
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
       if (!contact) throw new HttpError("Contact is required", 400);
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
-      if (!interest) throw new HttpError("Interest is required", 400);
+      if (!interests) throw new HttpError("Interest is required", 400);
       if (!Array.isArray(goalsLists) || goalsLists.length === 0) {
         throw new HttpError("Goal/s is required", 400);
       }
@@ -86,12 +90,12 @@ const createUserInfo = async (req, res) => {
       const newGoalsDetails = {
         user_id: userId,
         goals_lists: goalsLists,
-        interest,
+        interests,
       };
 
       const newUserDetails = {
         user_id: userId,
-        birth_date: birthDateJS,
+        birth_date: birthDateLocalISO,
         birth_place,
         gender,
         contact,
@@ -113,7 +117,26 @@ const createUserInfo = async (req, res) => {
   }
 };
 
+const getProfile = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const userDetails = await UserDetails.findOne({ user_id: userId }).populate(
+      {
+        path: "user_id",
+        select: "-password",
+      }
+    );
+
+    return res.status(200).json({ data: userDetails });
+  } catch (error) {
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   updateProfile,
   createUserInfo,
+  getProfile,
 };

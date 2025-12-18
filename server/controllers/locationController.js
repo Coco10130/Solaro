@@ -1,4 +1,4 @@
-const HttpError = require("../utils/HttpError");
+const HttpError = require("../utils/httpError");
 const normalizeLocation = require("../utils/normalize");
 const locationService = require("../services/locationService");
 

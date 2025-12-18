@@ -15,8 +15,8 @@ const GoalsSchema = new mongoose.Schema(
       alias: "goalsList",
     },
 
-    interest: {
-      type: String,
+    interests: {
+      type: [String],
       required: true,
     },
   },

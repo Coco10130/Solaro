@@ -6,14 +6,18 @@ const session = require("express-session");
 const passport = require("passport");
 const mongoose = require("mongoose");
 require("dotenv").config();
-require("./lib/PassportConfig");
+require("./lib/googlePassportConfig");
+require("./lib/applePassportConfig");
 
-const authRoute = require("./routes/AuthRoute");
-const profileRoute = require("./routes/ProfileRoute");
-const horoscopeRoute = require("./routes/HoroscopeRoute");
-const locationRoute = require("./routes/LocationRoute");
+const authRoute = require("./routes/authRoute");
+const profileRoute = require("./routes/profileRoute");
+const horoscopeRoute = require("./routes/horoscopeRoute");
+const locationRoute = require("./routes/locationRoute");
+const notificationRoute = require("./routes/notificationRoute");
+const friendRoute = require("./routes/friendRoute");
+const astrologyRoute = require("./routes/astrologyReadingRoute");
 
-const { app, server } = require("./lib/Socket");
+const { app, server } = require("./lib/socket");
 
 const corsOptions = {
   origin: true,
@@ -38,9 +42,12 @@ app.use("/api/auth", authRoute);
 app.use("/api/profile", profileRoute);
 app.use("/api/horoscope", horoscopeRoute);
 app.use("/api/location", locationRoute);
+app.use("/api/notification", notificationRoute);
+app.use("/api/friend", friendRoute);
+app.use("/api/astrology", astrologyRoute);
 
 app.get("/", (req, res) => {
-  res.send("Astrology Dating App Server is running");
+  res.send("Solaro server is running");
 });
 
 const port = process.env.PORT || 8080;

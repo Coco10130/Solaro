@@ -1,9 +1,9 @@
-const UserDetails = require("../models/UserDetails");
-const pythonAstrologyService = require("../services/astroService");
+const UserDetails = require("../models/userDetails");
+const astrologyService = require("../services/astroService");
 const geminiService = require("../services/geminiService");
-const HttpError = require("../utils/HttpError");
-const tokenDecode = require("../helpers/TokenDecoder");
-const getTimezoneOffset = require("../helpers/GetTimezoneOffset");
+const HttpError = require("../utils/httpError");
+const tokenDecode = require("../helpers/tokenDecoder");
+const getTimezoneOffset = require("../helpers/getTimezoneOffset");
 
 const VALID_SIGNS = [
   "aries",
@@ -25,11 +25,10 @@ const generateHoroscope = async (req, res) => {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
-    const userDetails = await UserDetails.findOne({ user_id: userId });
-    if (!userDetails) throw new HttpError("User not found.", 404);
+    const userDetail = await UserDetails.findOne({ user_id: userId });
+    if (!userDetail) throw new HttpError("User not found.", 404);
 
-    // const normalizedSign = userDetails.zodiacSign.toLowerCase().trim();
-    const normalizedSign = "libra";
+    const normalizedSign = userDetail.zodiacSign.toLowerCase().trim();
 
     if (!VALID_SIGNS.includes(normalizedSign)) {
       throw new HttpError(
@@ -38,8 +37,10 @@ const generateHoroscope = async (req, res) => {
       );
     }
 
-    const astroData = await pythonAstrologyService.getDailyAstrology({
-      tz: getTimezoneOffset("Asia/Manila"),
+    const userBirthPlace = userDetail.birth_place;
+
+    const astroData = await astrologyService.getDailyAstrology({
+      tz: getTimezoneOffset(userBirthPlace.timezone),
     });
 
     if (!astroData || typeof astroData !== "object") {

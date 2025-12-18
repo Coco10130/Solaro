@@ -13,13 +13,22 @@ def create_app():
     EPHE_PATH = os.getenv("EPHE_PATH", os.path.join(BASE_DIR, "..", "ephe"))
     swe.set_ephe_path(EPHE_PATH)
 
-    # Register controllers (blueprints)
-    from app.controllers.health_controller import health_bp
-    from app.controllers.daily_controller import daily_bp
-    from app.controllers.chart_controller import chart_bp
+    # ✅ Register ROUTES (Blueprints)
+    from app.routes.health_routes import health_bp
+    from app.routes.daily_routes import daily_bp
+    from app.routes.chart_routes import chart_bp
+    from app.routes.energy_routes import energy_bp
+    from app.routes.cosmic_signal_routes import cosmic_signal_bp
+    from app.routes.planetary_hours_routes import planetary_hours_bp
+    from app.routes.elemental_routes import elemental_bp
+
 
     app.register_blueprint(health_bp)
     app.register_blueprint(daily_bp)
     app.register_blueprint(chart_bp)
+    app.register_blueprint(energy_bp)
+    app.register_blueprint(cosmic_signal_bp)
+    app.register_blueprint(planetary_hours_bp) 
+    app.register_blueprint(elemental_bp) 
 
     return app
