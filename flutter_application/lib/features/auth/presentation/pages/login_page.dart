@@ -3,6 +3,7 @@ import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/widget/app_background.dart';
 import 'package:flutter_application/core/widget/back_button.dart';
+import 'package:flutter_application/core/widget/custom_loading_indicator.dart';
 import 'package:flutter_application/core/widget/secondary_button.dart';
 import 'package:flutter_application/core/widget/snackbar.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_bloc.dart';
@@ -21,7 +22,7 @@ class LoginPage extends StatelessWidget {
       child: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state.status == AuthStatus.success) {
-            // context.go('/home');
+            context.go('/home');
           } else if (state.status == AuthStatus.error) {
             snackBar(
               context,
@@ -31,10 +32,27 @@ class LoginPage extends StatelessWidget {
           }
         },
         builder: (context, state) {
+          final isLoading = state.status == AuthStatus.loading;
           return Scaffold(
-            body: AppBackground(
-              type: AppBackgroundType.personalization,
-              child: body(context, state),
+            body: Stack(
+              children: [
+                AppBackground(
+                  type: AppBackgroundType.personalization,
+                  child: body(context, isLoading),
+                ),
+                if (isLoading)
+                  Positioned(
+                    top: 0,
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      alignment: Alignment.center,
+                      color: AppColors.background.withValues(alpha: 0.5),
+                      child: const CustomLoadingIndicator(),
+                    ),
+                  ),
+              ],
             ),
           );
         },
@@ -42,7 +60,7 @@ class LoginPage extends StatelessWidget {
     );
   }
 
-  Widget body(BuildContext context, AuthState state) {
+  Widget body(BuildContext context, bool isLoading) {
     return Stack(
       children: [
         Positioned(
@@ -59,68 +77,72 @@ class LoginPage extends StatelessWidget {
           top: 80,
           child: Image.asset('assets/images/pisces.png'),
         ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.end,
+        AbsorbPointer(absorbing: isLoading, child: content(context)),
+      ],
+    );
+  }
+
+  Widget content(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: BackButtonWidget(
+            onPressed: () {
+              context.pop();
+            },
+          ),
+        ),
+        Spacer(),
+        Text(
+          'Explore the Solaro',
+          style: TextStyle(
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.bold,
+            fontSize: 24,
+          ),
+        ),
+        SizedBox(height: 12),
+        Text(
+          "Solaro helps you explore cosmic wisdom, uncover hidden patterns, and find clarity in life's path.",
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppColors.textSecondary),
+        ),
+        SizedBox(height: 32),
+        SecondaryButton(
+          text: 'Continue with Google',
+          icon: 'assets/icons/google.png',
+          type: SecondaryButtonType.google,
+          onPressed: () {
+            // context.go('/home');
+            context.read<AuthBloc>().add(AuthGoogleLoginEvent());
+          },
+        ),
+        SizedBox(height: 14),
+        SecondaryButton(
+          text: 'Continue with Apple',
+          icon: 'assets/icons/apple.png',
+          type: SecondaryButtonType.apple,
+          onPressed: () {
+            context.go('/home');
+          },
+        ),
+        SizedBox(height: 32),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: BackButtonWidget(
-                onPressed: () {
-                  context.pop();
-                },
-              ),
-            ),
-            Spacer(),
             Text(
-              'Explore the Solaro',
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.bold,
-                fontSize: 24,
-              ),
+              'Privacy Policy',
+              style: TextStyle(color: AppColors.textMuted, fontSize: 12),
             ),
-            SizedBox(height: 12),
+            SizedBox(width: 4),
+            Text('•', style: TextStyle(color: AppColors.textMuted)),
+            SizedBox(width: 4),
             Text(
-              "Solaro helps you explore cosmic wisdom, uncover hidden patterns, and find clarity in life's path.",
-              textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary),
-            ),
-            SizedBox(height: 32),
-            SecondaryButton(
-              text: 'Continue with Google',
-              icon: 'assets/icons/google.png',
-              type: SecondaryButtonType.google,
-              onPressed: () {
-                // context.go('/home');
-                context.read<AuthBloc>().add(AuthGoogleLoginEvent());
-              },
-            ),
-            SizedBox(height: 14),
-            SecondaryButton(
-              text: 'Continue with Apple',
-              icon: 'assets/icons/apple.png',
-              type: SecondaryButtonType.apple,
-              onPressed: () {
-                context.go('/home');
-              },
-            ),
-            SizedBox(height: 32),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'Privacy Policy',
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 12),
-                ),
-                SizedBox(width: 4),
-                Text('•', style: TextStyle(color: AppColors.textMuted)),
-                SizedBox(width: 4),
-                Text(
-                  'Terms of Service',
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 12),
-                ),
-              ],
+              'Terms of Service',
+              style: TextStyle(color: AppColors.textMuted, fontSize: 12),
             ),
           ],
         ),

@@ -1,6 +1,8 @@
 const User = require("../models/userModel");
 const signToken = require("../helpers/signToken");
 const { OAuth2Client } = require("google-auth-library");
+const axios = require("axios"); 
+const { uploadImage } = require("../helpers/cloudinaryUploader"); 
 
 const { comparePassword } = require("../helpers/authenticationHelper");
 
@@ -66,7 +68,10 @@ const googleAndroidLogin = async (req, res) => {
 
     const ticket = await client.verifyIdToken({
       idToken,
-      audience: process.env.GOOGLE_ANDROID_CLIENT_ID,
+      audience: [
+        process.env.GOOGLE_ANDROID_CLIENT_ID,
+        process.env.GOOGLE_CLIENT_ID,
+      ],
     });
 
     const payload = ticket.getPayload();

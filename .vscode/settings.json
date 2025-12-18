@@ -1,13 +1,14 @@
 {
-    "cSpell.words": [
-        "ascmc",
-        "cupertino",
-        "ephe",
-        "genai",
-        "luxon",
-        "Nominatim",
-        "Solaro",
-        "swisseph"
-    ],
-    "java.configuration.updateBuildConfiguration": "interactive"
+  "cSpell.words": [
+    "ascmc",
+    "cupertino",
+    "ephe",
+    "genai",
+    "luxon",
+    "Nominatim",
+    "Solaro",
+    "swisseph",
+    "usecases"
+  ],
+  "java.configuration.updateBuildConfiguration": "interactive"
 }

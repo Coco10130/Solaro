@@ -12,7 +12,6 @@ class AuthRemoteDatasource {
   AuthRemoteDatasource({required this.apiClient, required this.googleSignIn});
 
   Future<TokenModel> googleLogin() async {
-    // Let GoogleSignInException propagate up
     final GoogleSignInAccount account = await googleSignIn.authenticate(
       scopeHint: ['email', 'profile'],
     );
@@ -27,7 +26,7 @@ class AuthRemoteDatasource {
     try {
       final response = await apiClient.post(
         ApiConstants.googleAuth,
-        data: {'id_token': idToken},
+        data: {'idToken': idToken},
       );
       return TokenModel.fromJson(response.data);
     } catch (e) {
