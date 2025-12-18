@@ -1,6 +1,6 @@
 name: flutter_application
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 
 version: 1.0.0+1
 
@@ -16,7 +16,7 @@ dependencies:
   # State Management
   bloc: ^9.0.0
   flutter_bloc: ^9.1.1
-  
+
   #  Networking
   http: ^0.13.0
   dio: ^5.8.0+1
@@ -63,7 +63,6 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
-
   uses-material-design: true
 
   assets:
