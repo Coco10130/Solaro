@@ -39,12 +39,19 @@ const clientLogin = async (req, res) => {
 
 const googleAuthCallback = (req, res) => {
   if (!req.user) {
-    return res.status(401).json({ errorMessage: "Authentication failed" });
+    return res.redirect("solaro://auth/callback?error=auth_failed");
   }
 
   const token = signToken(req.user);
 
-  res.status(200).json({ token, user: req.user });
+  // OPTIONAL: onboarding flag
+  const onboardingCompleted = req.user.onboarding_completed === true;
+
+  return res.redirect(
+    `solaro://creating-account` +
+      `?token=${token}` +
+      `&onboarding_completed=${onboardingCompleted}`
+  );
 };
 
 module.exports = {
