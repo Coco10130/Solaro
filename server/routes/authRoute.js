@@ -37,7 +37,7 @@ router.post(
   })
 );
 
-router.post("/v1/google/android", googleAndroidLogin);
+router.post("/v1/google/android/login", googleAndroidLogin);
 
 router.post("/client/login", clientLogin);
 
