@@ -1,5 +1,8 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/config/theme/app_gradients.dart';
 import 'package:flutter_application/core/widget/custom_app_bar.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
@@ -77,48 +80,57 @@ class _WrapperState extends State<Wrapper> {
       extendBody: true,
       bottomNavigationBar: Container(
         padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(24)),
-        child: Container(
-          height: 70,
-          // margin: const EdgeInsets.all(0.5),
-          decoration: BoxDecoration(
-            color: AppColors.container,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildNavItem(
-                icon: FontAwesomeIcons.house,
-                label: 'Home',
-                index: 0,
-                selectedIndex: selectedIndex,
+        child: ClipRRect(
+          borderRadius: BorderRadiusGeometry.circular(24),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+            child: Container(
+              decoration: BoxDecoration(gradient: AppGradients.borderGradient),
+              child: Container(
+                height: 70,
+                margin: const EdgeInsets.all(.5),
+                decoration: BoxDecoration(
+                  color: AppColors.container.withValues(alpha: .6),
+                  borderRadius: BorderRadius.circular(24),
+                  // gradient: AppGradients.borderGradient,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _buildNavItem(
+                      icon: FontAwesomeIcons.house,
+                      label: 'Home',
+                      index: 0,
+                      selectedIndex: selectedIndex,
+                    ),
+                    _buildNavItem(
+                      icon: FontAwesomeIcons.message,
+                      label: 'Void',
+                      index: 1,
+                      selectedIndex: selectedIndex,
+                    ),
+                    _buildNavItem(
+                      icon: FontAwesomeIcons.heart,
+                      label: 'Connect',
+                      index: 2,
+                      selectedIndex: selectedIndex,
+                    ),
+                    _buildNavItem(
+                      icon: FontAwesomeIcons.message,
+                      label: 'Chat',
+                      index: 3,
+                      selectedIndex: selectedIndex,
+                    ),
+                    _buildNavItem(
+                      icon: FontAwesomeIcons.user,
+                      label: 'Profile',
+                      index: 4,
+                      selectedIndex: selectedIndex,
+                    ),
+                  ],
+                ),
               ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.message,
-                label: 'Void',
-                index: 1,
-                selectedIndex: selectedIndex,
-              ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.heart,
-                label: 'Connect',
-                index: 2,
-                selectedIndex: selectedIndex,
-              ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.message,
-                label: 'Chat',
-                index: 3,
-                selectedIndex: selectedIndex,
-              ),
-              _buildNavItem(
-                icon: FontAwesomeIcons.user,
-                label: 'Profile',
-                index: 4,
-                selectedIndex: selectedIndex,
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -138,23 +150,23 @@ class _WrapperState extends State<Wrapper> {
       behavior: HitTestBehavior.opaque,
       child: Stack(
         children: [
-          // Positioned(
-          //   top: -6,
-          //   right: 0,
-          //   left: 0,
-          //   child: isSelected
-          //       ? Center(
-          //           child: Container(
-          //             height: 12,
-          //             width: 12,
-          //             decoration: BoxDecoration(
-          //               shape: BoxShape.circle,
-          //               color: AppColors.textPrimary,
-          //             ),
-          //           ),
-          //         )
-          //       : SizedBox.shrink(),
-          // ),
+          Positioned(
+            top: -6,
+            right: 0,
+            left: 0,
+            child: isSelected
+                ? Center(
+                    child: Container(
+                      height: 12,
+                      width: 12,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                  )
+                : SizedBox.shrink(),
+          ),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

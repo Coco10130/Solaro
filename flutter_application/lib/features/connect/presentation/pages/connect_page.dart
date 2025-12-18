@@ -83,7 +83,7 @@ class ConnectPage extends StatelessWidget {
           // PercentageFilter(),
           // const SizedBox(height: 24),
           PrimaryButton(text: 'Check Compatibility'),
-          const SizedBox(height: 24),
+          const SizedBox(height: 120),
         ],
       ),
     );
