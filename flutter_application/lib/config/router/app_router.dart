@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
-import 'package:flutter_application/features/chat/presentation/chat_page.dart';
-import 'package:flutter_application/features/connection/presentation/connection_page.dart';
+import 'package:flutter_application/features/chat/presentation/pages/chat_page.dart';
+import 'package:flutter_application/features/connect/presentation/pages/connect_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/creating_account_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/your_goals_page.dart';
@@ -9,7 +9,7 @@ import 'package:flutter_application/features/personalization/presentation/widget
 import 'package:flutter_application/features/profile/presentation/profile_page.dart';
 import 'package:flutter_application/features/void/presentation/void_page.dart';
 import 'package:flutter_application/opening_page.dart';
-import 'package:flutter_application/shared/widget/wrapper.dart';
+import 'package:flutter_application/core/widget/wrapper.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
@@ -90,11 +90,11 @@ class AppRouter {
                 NoTransitionPage(key: state.pageKey, child: VoidPage()),
           ),
           GoRoute(
-            path: '/connection',
-            name: 'connection',
+            path: '/connect',
+            name: 'connect',
             pageBuilder: (context, state) => NoTransitionPage(
               key: state.pageKey,
-              child: ConnectionPage(),
+              child: ConnectPage(),
             ),
           ),
           GoRoute(

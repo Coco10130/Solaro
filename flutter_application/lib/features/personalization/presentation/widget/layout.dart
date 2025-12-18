@@ -13,10 +13,10 @@ import 'package:flutter_application/features/personalization/presentation/pages/
 import 'package:flutter_application/features/personalization/presentation/pages/your_goals_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/your_goals_personalize_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/page_header.dart';
-import 'package:flutter_application/shared/widget/app_background.dart';
-import 'package:flutter_application/shared/widget/primary_button.dart';
-import 'package:flutter_application/shared/widget/progress_bar.dart';
-import 'package:flutter_application/shared/widget/snackbar.dart';
+import 'package:flutter_application/core/widget/app_background.dart';
+import 'package:flutter_application/core/widget/primary_button.dart';
+import 'package:flutter_application/core/widget/progress_bar.dart';
+import 'package:flutter_application/core/widget/snackbar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,7 +69,7 @@ class Layout extends StatelessWidget {
             },
             child: Scaffold(
               body: AppBackground(
-                type: Type.personalization,
+                type: AppBackgroundType.personalization,
                 child: body(context, state),
               ),
             ),

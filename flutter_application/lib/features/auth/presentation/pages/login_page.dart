@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/shared/widget/app_background.dart';
-import 'package:flutter_application/shared/widget/back_button.dart';
-import 'package:flutter_application/shared/widget/secondary_button.dart';
+import 'package:flutter_application/core/widget/app_background.dart';
+import 'package:flutter_application/core/widget/back_button.dart';
+import 'package:flutter_application/core/widget/secondary_button.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginPage extends StatelessWidget {
@@ -11,7 +11,7 @@ class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AppBackground(type: Type.personalization, child: body(context)),
+      body: AppBackground(type: AppBackgroundType.personalization, child: body(context)),
     );
   }
 

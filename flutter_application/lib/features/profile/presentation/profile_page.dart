@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/shared/widget/app_background.dart';
+import 'package:flutter_application/core/widget/app_background.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -7,6 +7,6 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(body: AppBackground(
-      type: Type.personalization,child: Container()));
+      type: AppBackgroundType.personalization,child: Container()));
   }
 }

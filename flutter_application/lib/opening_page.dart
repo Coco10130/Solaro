@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/shared/widget/app_background.dart';
-import 'package:flutter_application/shared/widget/primary_button.dart';
+import 'package:flutter_application/core/widget/app_background.dart';
+import 'package:flutter_application/core/widget/primary_button.dart';
 import 'package:go_router/go_router.dart';
 
 class OpeningPage extends StatelessWidget {
@@ -10,7 +10,10 @@ class OpeningPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AppBackground(type: Type.personalization, child: body(context)),
+      body: AppBackground(
+        type: AppBackgroundType.personalization,
+        child: body(context),
+      ),
     );
   }
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/shared/widget/custom_border_radius.dart';
+import 'package:flutter_application/core/widget/custom_border_radius.dart';
 
 enum StatusCardType { type1, type2 }
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/home/data/planetary_hours_data.dart';
-import 'package:flutter_application/shared/widget/custom_border_radius.dart';
-import 'package:flutter_application/shared/widget/progress_bar.dart';
+import 'package:flutter_application/core/widget/custom_border_radius.dart';
+import 'package:flutter_application/core/widget/progress_bar.dart';
 
 class PlanetaryHoursCard extends StatelessWidget {
   final PlanetaryHoursData planetaryHoursData;

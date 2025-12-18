@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/shared/widget/secondary_button_background.dart';
+import 'package:flutter_application/core/widget/secondary_button_background.dart';
 
 class BackButtonWidget extends StatelessWidget {
   final VoidCallback? onPressed;

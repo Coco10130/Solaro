@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/shared/widget/secondary_button_background.dart';
+import 'package:flutter_application/core/widget/secondary_button_background.dart';
 
 enum SecondaryButtonType { google, apple }
 

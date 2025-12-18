@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/shared/widget/app_background.dart';
+import 'package:flutter_application/core/widget/app_background.dart';
 
 class VoidPage extends StatelessWidget {
   const VoidPage({super.key});
@@ -7,7 +7,7 @@ class VoidPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(body: AppBackground(
-      type: Type.personalization,
+      type: AppBackgroundType.personalization,
       child: Container()));
   }
 }

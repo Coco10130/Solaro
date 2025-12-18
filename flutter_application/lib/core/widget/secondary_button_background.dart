@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
 
 class SecondaryButtonBackground extends StatelessWidget {
   final Widget child;
@@ -32,7 +33,7 @@ class SecondaryButtonBackground extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.all(1),
         decoration: BoxDecoration(
-          color: Color(0xFF090B11),
+          color: AppColors.container,
           borderRadius: BorderRadius.circular(500),
         ),
         child: Material(

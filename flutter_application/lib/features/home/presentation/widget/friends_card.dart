@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/features/home/data/friends_data.dart';
+import 'package:flutter_application/core/entities/user_entities.dart';
 
 class FriendsCard extends StatelessWidget {
-  final List<FriendsData> friendsList;
+  final List<UserEntities> friendsList;
   const FriendsCard({super.key, required this.friendsList});
 
   @override
@@ -31,7 +31,14 @@ class FriendsCard extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: ClipRRect(
-                        child: Image.asset('assets/images/image_1.png'),
+                        borderRadius: BorderRadiusGeometry.circular(500),
+                        child: friend.image != null
+                            ? Image.network(friend.image!)
+                            : Icon(
+                                Icons.person,
+                                color: Colors.grey.shade700,
+                                size: 16,
+                              ),
                       ),
                     ),
                     Positioned(
@@ -42,7 +49,9 @@ class FriendsCard extends StatelessWidget {
                         width: 10,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: AppColors.success,
+                          color: friend.status == true
+                              ? AppColors.success
+                              : null,
                         ),
                       ),
                     ),

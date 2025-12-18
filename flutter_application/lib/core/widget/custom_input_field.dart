@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/shared/widget/secondary_button_background.dart';
+import 'package:flutter_application/core/widget/secondary_button_background.dart';
 
 class CustomInputField extends StatelessWidget {
   final String hintText;
-  const CustomInputField({super.key, required this.hintText});
+  final Icon? leftIcon;
+  final Icon? rightIcon;
+  const CustomInputField({
+    super.key,
+    required this.hintText,
+    this.leftIcon,
+    this.rightIcon,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +33,8 @@ class CustomInputField extends StatelessWidget {
             borderRadius: BorderRadius.circular(500),
             borderSide: const BorderSide(color: Colors.transparent),
           ),
+          prefixIcon: leftIcon,
+          suffixIcon: rightIcon,
         ),
       ),
     );
