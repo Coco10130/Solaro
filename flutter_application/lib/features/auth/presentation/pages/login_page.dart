@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/widget/app_background.dart';
 import 'package:flutter_application/core/widget/back_button.dart';
 import 'package:flutter_application/core/widget/secondary_button.dart';
+import 'package:flutter_application/core/widget/snackbar.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/auth_event.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/auth_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginPage extends StatelessWidget {
@@ -10,12 +16,33 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AppBackground(type: AppBackgroundType.personalization, child: body(context)),
+    return BlocProvider(
+      create: (context) => getIt<AuthBloc>(),
+      child: BlocConsumer<AuthBloc, AuthState>(
+        listener: (context, state) {
+          if (state.status == AuthStatus.success) {
+            // context.go('/home');
+          } else if (state.status == AuthStatus.error) {
+            snackBar(
+              context,
+              state.errorMessage ?? 'Error',
+              type: SnackbarType.error,
+            );
+          }
+        },
+        builder: (context, state) {
+          return Scaffold(
+            body: AppBackground(
+              type: AppBackgroundType.personalization,
+              child: body(context, state),
+            ),
+          );
+        },
+      ),
     );
   }
 
-  Widget body(BuildContext context) {
+  Widget body(BuildContext context, AuthState state) {
     return Stack(
       children: [
         Positioned(
@@ -65,7 +92,8 @@ class LoginPage extends StatelessWidget {
               icon: 'assets/icons/google.png',
               type: SecondaryButtonType.google,
               onPressed: () {
-                context.go('/home');
+                // context.go('/home');
+                context.read<AuthBloc>().add(AuthGoogleLoginEvent());
               },
             ),
             SizedBox(height: 14),

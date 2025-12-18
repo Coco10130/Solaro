@@ -24,7 +24,7 @@ class _ChatPageState extends State<ChatPage> {
             SliverToBoxAdapter(child: CustomSearchBar()),
             SliverToBoxAdapter(child: const SizedBox(height: 24)),
             sliverList(context),
-            SliverToBoxAdapter(child: const SizedBox(height: 8)),
+            SliverToBoxAdapter(child: const SizedBox(height: 112)),
           ],
         ),
       ),

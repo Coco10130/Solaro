@@ -92,10 +92,8 @@ class AppRouter {
           GoRoute(
             path: '/connect',
             name: 'connect',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: ConnectPage(),
-            ),
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: ConnectPage()),
           ),
           GoRoute(
             path: '/chat',

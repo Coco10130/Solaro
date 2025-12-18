@@ -41,6 +41,7 @@ dependencies:
 
   # Authentication / Web Auth
   flutter_web_auth_2: ^4.1.0
+  google_sign_in: ^7.2.0
 
   # App Assets & Branding
   flutter_native_splash: ^2.4.4
