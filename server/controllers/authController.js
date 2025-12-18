@@ -1,7 +1,10 @@
 const User = require("../models/userModel");
 const signToken = require("../helpers/signToken");
+const { OAuth2Client } = require("google-auth-library");
 
 const { comparePassword } = require("../helpers/authenticationHelper");
+
+const client = new OAuth2Client(process.env.GOOGLE_ANDROID_CLIENT_ID);
 
 // Client login for (testing purposes)
 const clientLogin = async (req, res) => {
@@ -39,15 +42,82 @@ const clientLogin = async (req, res) => {
 
 const googleAuthCallback = (req, res) => {
   if (!req.user) {
-    return res.status(401).json({ errorMessage: "Authentication failed" });
+    return res.redirect("solaro://auth/callback?error=auth_failed");
   }
 
   const token = signToken(req.user);
 
-  res.status(200).json({ token, user: req.user });
+  const onboardingCompleted = req.user.onboarding_completed === true;
+
+  return res.redirect(
+    `solaro://creating-account` +
+      `?token=${token}` +
+      `&onboarding_completed=${onboardingCompleted}`
+  );
+};
+
+const googleAndroidLogin = async (req, res) => {
+  try {
+    const { idToken } = req.body;
+
+    if (!idToken) {
+      return res.status(400).json({ message: "Missing idToken" });
+    }
+
+    const ticket = await client.verifyIdToken({
+      idToken,
+      audience: process.env.GOOGLE_ANDROID_CLIENT_ID,
+    });
+
+    const payload = ticket.getPayload();
+
+    const { sub, email, name, picture, email_verified } = payload;
+
+    if (!email_verified) {
+      return res.status(401).json({ message: "Google email not verified" });
+    }
+
+    let user = await User.findOne({
+      auth_provider: "google",
+      provider_user_id: sub,
+    });
+
+    if (!user) {
+      let cloudinaryUrl = null;
+
+      if (picture) {
+        const response = await axios.get(picture, {
+          responseType: "arraybuffer",
+        });
+
+        const buffer = Buffer.from(response.data, "binary");
+        const uploadResult = await uploadImage(buffer, "profiles");
+        cloudinaryUrl = uploadResult.url;
+      }
+
+      user = await User.create({
+        auth_provider: "google",
+        provider_user_id: sub,
+        user_name: name,
+        email,
+        user_image: cloudinaryUrl,
+      });
+    }
+
+    const token = signToken(user);
+
+    return res.json({
+      token,
+      onboarding_completed: user.onboarding_completed === true,
+    });
+  } catch (error) {
+    console.error("Google Android Login Error:", error);
+    return res.status(401).json({ message: "Invalid Google token" });
+  }
 };
 
 module.exports = {
   googleAuthCallback,
   clientLogin,
+  googleAndroidLogin,
 };
