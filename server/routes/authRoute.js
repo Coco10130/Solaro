@@ -4,6 +4,7 @@ const passport = require("passport");
 const {
   googleAuthCallback,
   clientLogin,
+  googleAndroidLogin,
 } = require("../controllers/authController");
 
 // Start Google login
@@ -35,6 +36,8 @@ router.post(
     successRedirect: "/dashboard",
   })
 );
+
+router.post("/v1/google/android", googleAndroidLogin);
 
 router.post("/client/login", clientLogin);
 
