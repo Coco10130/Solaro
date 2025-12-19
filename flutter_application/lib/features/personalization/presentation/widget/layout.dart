@@ -161,6 +161,14 @@ class Layout extends StatelessWidget {
     switch (state.currentPageIndex) {
       case 0:
         return state.selectedGoals.isNotEmpty;
+      case 3:
+        return state.dateOfBirth.isNotEmpty;
+      case 4:
+        return state.timeOfBirth.isNotEmpty;
+      case 5:
+        return state.placeOfBirth.isNotEmpty;
+      case 6:
+        return state.username.isNotEmpty;
       case 7:
         return state.selectedGender.isNotEmpty;
       case 8:
@@ -178,6 +186,18 @@ class Layout extends StatelessWidget {
     switch (pageIndex) {
       case 0:
         message = 'Please select one goal to continue';
+        break;
+      case 3:
+        message = 'Please put your date of birth to continue';
+        break;
+      case 4:
+        message = 'Please put your time of birth to continue';
+        break;
+      case 5:
+        message = 'Please put your place of birth to continue';
+        break;
+      case 6:
+        message = 'Please put your username to continue';
         break;
       case 7:
         message = 'Please select your gender to continue';

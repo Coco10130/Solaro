@@ -1,0 +1,31 @@
+import 'package:flutter_application/core/network/api_client.dart';
+import 'package:flutter_application/core/network/api_constants.dart';
+import 'package:flutter_application/features/personalization/data/model/mapbox_places_model.dart';
+
+class SearchPlacesRemoteDatasource {
+  final ApiClient apiClient;
+
+  SearchPlacesRemoteDatasource({required this.apiClient});
+
+  Future<List<MapboxPlacesModel>> searchPlaces(
+    String query,
+    String sessionToken,
+    String mapboxToken,
+    String? country,
+    int? limit,
+  ) async {
+    final response = await apiClient.get(
+      ApiConstants.mapboxUriSearch,
+      queryParameters: {
+        'q': query,
+        'limit': limit ?? 5,
+        if (country != null) 'country': country,
+        'language': 'en',
+        'session_token': sessionToken,
+        'access_token': mapboxToken,
+      },
+    );
+    final List suggestions = response.data['suggestions'] ?? [];
+    return suggestions.map((json) => MapboxPlacesModel.fromJson(json)).toList();
+  }
+}

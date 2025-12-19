@@ -17,6 +17,11 @@ import 'package:flutter_application/features/personalization/data/datasources/pe
 import 'package:flutter_application/features/personalization/data/repositories/personalization_repository_impl.dart';
 import 'package:flutter_application/features/personalization/domain/repositories/personalization_repository.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
+import 'package:flutter_application/features/personalization/data/datasource/search_places_remote_datasource.dart';
+import 'package:flutter_application/features/personalization/data/repositories/search_places_repository_impl.dart';
+import 'package:flutter_application/features/personalization/domain/repositories/search_places_repository.dart';
+import 'package:flutter_application/features/personalization/domain/usecases/search_places_usecases.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -30,18 +35,18 @@ Future<void> setup() async {
     () => ApiClient(getIt<Dio>(), getIt<SecureStorage>()),
   );
 
-  // Google Sign In - async initialization for v7
   getIt.registerSingletonAsync<GoogleSignIn>(() async {
     final googleSignIn = GoogleSignIn.instance;
     await googleSignIn.initialize();
     return googleSignIn;
   });
 
-  // IMPORTANT: Wait for async registrations to complete
   await getIt.allReady();
 
+
+
+
   // ------------------ AUTH ------------------ //
-  // Register AFTER allReady() so GoogleSignIn is available
 
   getIt.registerLazySingleton<AuthRemoteDatasource>(
     () => AuthRemoteDatasource(
@@ -110,5 +115,29 @@ Future<void> setup() async {
 
   getIt.registerFactory<HomeBloc>(
     () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
+  
+  
+  
+  // ------------------ PERSONALIZATION ------------------ //
+
+  // -------- SEARCH PLACES -------- //
+   getIt.registerLazySingleton<SearchPlacesRemoteDatasource>(
+    () => SearchPlacesRemoteDatasource(apiClient: getIt<ApiClient>()),
+  );
+
+  getIt.registerLazySingleton<SearchPlacesRepository>(
+    () => SearchPlacesRepositoryImpl(
+      searchPlacesRemoteDatasource: getIt<SearchPlacesRemoteDatasource>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<SearchPlacesUsecases>(
+    () => SearchPlacesUsecases(
+      searchPlacesRepository: getIt<SearchPlacesRepository>(),
+    ),
+  );
+
+  getIt.registerFactory<SearchPlacesBloc>(
+    () => SearchPlacesBloc(searchPlacesUsecases: getIt<SearchPlacesUsecases>()),
   );
 }
