@@ -25,7 +25,7 @@ class AuthRemoteDatasource {
 
     try {
       final response = await apiClient.post(
-        ApiConstants.googleAuth,
+        ApiConstants.googleAuthLogin,
         data: {'idToken': idToken},
       );
       return TokenModel.fromJson(response.data);

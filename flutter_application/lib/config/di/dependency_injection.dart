@@ -22,7 +22,10 @@ Future<void> setup() async {
   // Google Sign In - async initialization for v7
   getIt.registerSingletonAsync<GoogleSignIn>(() async {
     final googleSignIn = GoogleSignIn.instance;
-    await googleSignIn.initialize();
+    await googleSignIn.initialize(
+      serverClientId:
+          "270635490138-nps8gjb6g3adbf535gfrhdj5gambuob4.apps.googleusercontent.com",
+    );
     return googleSignIn;
   });
 

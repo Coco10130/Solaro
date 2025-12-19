@@ -5,6 +5,7 @@ const {
   googleAuthCallback,
   clientLogin,
   googleAndroidLogin,
+  googleAndroidRegister,
 } = require("../controllers/authController");
 
 // Start Google login
@@ -38,6 +39,8 @@ router.post(
 );
 
 router.post("/v1/google/android/login", googleAndroidLogin);
+
+router.post("/v1/google/android/register", googleAndroidRegister);
 
 router.post("/client/login", clientLogin);
 

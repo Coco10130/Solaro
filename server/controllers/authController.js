@@ -1,8 +1,8 @@
 const User = require("../models/userModel");
 const signToken = require("../helpers/signToken");
 const { OAuth2Client } = require("google-auth-library");
-const axios = require("axios"); 
-const { uploadImage } = require("../helpers/cloudinaryUploader"); 
+const axios = require("axios");
+const { uploadImage } = require("../helpers/cloudinaryUploader");
 
 const { comparePassword } = require("../helpers/authenticationHelper");
 
@@ -76,7 +76,7 @@ const googleAndroidLogin = async (req, res) => {
 
     const payload = ticket.getPayload();
 
-    const { sub, email, name, picture, email_verified } = payload;
+    const { sub, email_verified } = payload;
 
     if (!email_verified) {
       return res.status(401).json({ message: "Google email not verified" });
@@ -88,25 +88,7 @@ const googleAndroidLogin = async (req, res) => {
     });
 
     if (!user) {
-      let cloudinaryUrl = null;
-
-      if (picture) {
-        const response = await axios.get(picture, {
-          responseType: "arraybuffer",
-        });
-
-        const buffer = Buffer.from(response.data, "binary");
-        const uploadResult = await uploadImage(buffer, "profiles");
-        cloudinaryUrl = uploadResult.url;
-      }
-
-      user = await User.create({
-        auth_provider: "google",
-        provider_user_id: sub,
-        user_name: name,
-        email,
-        user_image: cloudinaryUrl,
-      });
+      return res.status(404).json({ errorMessage: "User not found." });
     }
 
     const token = signToken(user);
@@ -116,8 +98,73 @@ const googleAndroidLogin = async (req, res) => {
       onboarding_completed: user.onboarding_completed === true,
     });
   } catch (error) {
+    console.error("Google Android Login Error (controller):", error);
+    return res.status(500).json({ message: "Invalid Google token" });
+  }
+};
+
+const googleAndroidRegister = async (req, res) => {
+  try {
+    const { idToken } = req.body;
+
+    if (!idToken) {
+      return res.status(400).json({ message: "Missing idToken" });
+    }
+
+    const ticket = await client.verifyIdToken({
+      idToken,
+      audience: [
+        process.env.GOOGLE_ANDROID_CLIENT_ID,
+        process.env.GOOGLE_CLIENT_ID,
+      ],
+    });
+
+    const payload = ticket.getPayload();
+
+    const { sub, email, name, picture, email_verified } = payload;
+
+    if (!email_verified) {
+      return res.status(401).json({ message: "Google email not verified" });
+    }
+
+    const user = await User.findOne({
+      auth_provider: "google",
+      provider_user_id: sub,
+    });
+
+    if (user) {
+      return res.status(400).json({ errorMessage: "User already exists" });
+    }
+
+    let cloudinaryUrl = null;
+
+    if (picture) {
+      const response = await axios.get(picture, {
+        responseType: "arraybuffer",
+      });
+
+      const buffer = Buffer.from(response.data, "binary");
+      const uploadResult = await uploadImage(buffer, "profiles");
+      cloudinaryUrl = uploadResult.url;
+    }
+
+    const newUser = await User.create({
+      auth_provider: "google",
+      provider_user_id: sub,
+      user_name: name,
+      email,
+      user_image: cloudinaryUrl,
+    });
+
+    const token = signToken(newUser);
+
+    return res.json({
+      token,
+      onboarding_completed: user.onboarding_completed === true,
+    });
+  } catch (error) {
     console.error("Google Android Login Error:", error);
-    return res.status(401).json({ message: "Invalid Google token" });
+    return res.status(500).json({ message: "Invalid Google token" });
   }
 };
 
@@ -125,4 +172,5 @@ module.exports = {
   googleAuthCallback,
   clientLogin,
   googleAndroidLogin,
+  googleAndroidRegister,
 };
