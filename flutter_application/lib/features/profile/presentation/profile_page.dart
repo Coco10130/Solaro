@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/storage/secure_storage.dart';
-import 'package:flutter_application/core/widget/app_background.dart';
+import 'package:flutter_application/core/ui/app_background.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});

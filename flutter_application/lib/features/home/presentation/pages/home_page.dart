@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/entities/user_entities.dart';
-import 'package:flutter_application/core/widget/section_title.dart';
+import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
+import 'package:flutter_application/core/ui/section_title.dart';
 import 'package:flutter_application/features/home/data/planetary_hours_data.dart';
 import 'package:flutter_application/features/home/presentation/widget/birth_chart_card.dart';
 import 'package:flutter_application/features/home/presentation/widget/daily_insights.dart';
@@ -9,7 +9,7 @@ import 'package:flutter_application/features/home/presentation/widget/friends_ca
 import 'package:flutter_application/features/home/presentation/widget/header.dart';
 import 'package:flutter_application/features/home/presentation/widget/planetary_hours_card.dart';
 import 'package:flutter_application/features/home/presentation/widget/status_card.dart';
-import 'package:flutter_application/core/widget/app_background.dart';
+import 'package:flutter_application/core/ui/app_background.dart';
 import 'package:flutter_application/features/home/presentation/widget/todays_guidance.dart';
 
 class HomePage extends StatelessWidget {

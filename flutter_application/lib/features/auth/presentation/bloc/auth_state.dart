@@ -1,15 +1,16 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_application/features/auth/domain/entities/token_entity.dart';
 
 enum AuthStatus { initial, loading, success, error }
 
-class AuthState {
+class AuthState extends Equatable {
   final AuthStatus status;
   final TokenEntity? token;
   final String? errorMessage;
 
-  AuthState._({required this.status, this.token, this.errorMessage});
+  const AuthState._({required this.status, this.token, this.errorMessage});
 
-  factory AuthState.initial() => AuthState._(status: AuthStatus.initial);
+  factory AuthState.initial() => const AuthState._(status: AuthStatus.initial);
 
   AuthState copyWith({
     AuthStatus? status,
@@ -19,7 +20,10 @@ class AuthState {
     return AuthState._(
       status: status ?? this.status,
       token: token ?? this.token,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: errorMessage,
     );
   }
+
+  @override
+  List<Object?> get props => [status, token, errorMessage];
 }

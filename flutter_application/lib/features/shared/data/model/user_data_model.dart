@@ -1,4 +1,4 @@
-import 'package:flutter_application/core/entities/user_entities.dart';
+import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
 class UserDataModel {
   final int id;

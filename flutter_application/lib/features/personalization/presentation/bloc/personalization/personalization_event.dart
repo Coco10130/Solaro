@@ -46,3 +46,12 @@ class SelectRelationshipStatusEvent extends PersonalizationEvent {
   @override
   List<Object?> get props => [relationshipStatusText];
 }
+
+class SelectInterestEvent extends PersonalizationEvent {
+  final String selectInterest;
+
+  const SelectInterestEvent(this.selectInterest);
+
+  @override
+  List<Object?> get props => [selectInterest];
+}

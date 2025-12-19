@@ -13,10 +13,10 @@ import 'package:flutter_application/features/personalization/presentation/pages/
 import 'package:flutter_application/features/personalization/presentation/pages/your_goals_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/your_goals_personalize_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/page_header.dart';
-import 'package:flutter_application/core/widget/app_background.dart';
-import 'package:flutter_application/core/widget/primary_button.dart';
-import 'package:flutter_application/core/widget/progress_bar.dart';
-import 'package:flutter_application/core/widget/snackbar.dart';
+import 'package:flutter_application/core/ui/app_background.dart';
+import 'package:flutter_application/core/ui/primary_button.dart';
+import 'package:flutter_application/core/ui/progress_bar.dart';
+import 'package:flutter_application/core/ui/snackbar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -131,6 +131,8 @@ class Layout extends StatelessWidget {
         return state.selectedGender.isNotEmpty;
       case 8:
         return state.selectedRelationshipStatus.isNotEmpty;
+      case 9:
+        return state.selectedInterest.isNotEmpty;
       default:
         return true;
     }
@@ -148,6 +150,9 @@ class Layout extends StatelessWidget {
         break;
       case 8:
         message = 'Please select your relationship status to continue';
+        break;
+      case 9:
+        message = 'Please select your most interest in life to continue';
         break;
       default:
         message = 'Please complete this setup to continue';

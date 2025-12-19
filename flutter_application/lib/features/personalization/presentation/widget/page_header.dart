@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_application/core/widget/back_button.dart';
+import 'package:flutter_application/core/ui/back_button.dart';
 import 'package:go_router/go_router.dart';
 
 class PageHeader extends StatelessWidget {

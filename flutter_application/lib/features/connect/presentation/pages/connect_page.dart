@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
-import 'package:flutter_application/core/widget/app_background.dart';
-import 'package:flutter_application/core/widget/primary_button.dart';
+import 'package:flutter_application/core/ui/app_background.dart';
+import 'package:flutter_application/core/ui/primary_button.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/percentage_filter.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/person_details.dart';
 

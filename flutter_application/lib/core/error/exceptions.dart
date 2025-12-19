@@ -1,15 +1,19 @@
 class ServerException implements Exception {
   final String message;
-  final int? statusCode;
-  ServerException(this.message, {this.statusCode});
+  ServerException(this.message);
 }
 
-class GoogleAuthException implements Exception {
+class NetworkException implements Exception {
   final String message;
-  GoogleAuthException(this.message);
+  NetworkException(this.message);
+}
+
+class UnauthorizedException implements Exception {
+  final String message;
+  UnauthorizedException(this.message);
 }
 
 class CacheException implements Exception {
   final String message;
-  CacheException([this.message = 'Cache error']);
+  CacheException(this.message);
 }

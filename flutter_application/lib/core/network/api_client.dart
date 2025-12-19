@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
+import 'package:flutter_application/core/network/api_interceptor.dart';
+import 'package:flutter_application/core/utils/dio_error_handler.dart';
 
 class ApiClient {
   final Dio _dio;
@@ -15,9 +17,22 @@ class ApiClient {
       },
     );
 
+    _dio.interceptors.add(ApiInterceptor());
+
     _dio.interceptors.add(
       LogInterceptor(requestBody: true, responseBody: true),
     );
+  }
+
+  Future<Response> get(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    try {
+      return await _dio.get(path, queryParameters: queryParameters);
+    } on DioException catch (e) {
+      throw DioErrorHandler.handle(e);
+    }
   }
 
   Future<Response> post(
@@ -25,14 +40,15 @@ class ApiClient {
     dynamic data,
     Map<String, dynamic>? queryParameters,
   }) async {
-    return await _dio.post(path, data: data, queryParameters: queryParameters);
-  }
-
-  Future<Response> get(
-    String path, {
-    Map<String, dynamic>? queryParameters,
-  }) async {
-    return await _dio.get(path, queryParameters: queryParameters);
+    try {
+      return await _dio.post(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+      );
+    } on DioException catch (e) {
+      throw DioErrorHandler.handle(e);
+    }
   }
 
   Future<Response> put(
@@ -40,7 +56,11 @@ class ApiClient {
     dynamic data,
     Map<String, dynamic>? queryParameters,
   }) async {
-    return await _dio.put(path, data: data, queryParameters: queryParameters);
+    try {
+      return await _dio.put(path, data: data, queryParameters: queryParameters);
+    } on DioException catch (e) {
+      throw DioErrorHandler.handle(e);
+    }
   }
 
   Future<Response> delete(
@@ -48,10 +68,14 @@ class ApiClient {
     dynamic data,
     Map<String, dynamic>? queryParameters,
   }) async {
-    return await _dio.delete(
-      path,
-      data: data,
-      queryParameters: queryParameters,
-    );
+    try {
+      return await _dio.delete(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+      );
+    } on DioException catch (e) {
+      throw DioErrorHandler.handle(e);
+    }
   }
 }

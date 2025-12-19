@@ -25,12 +25,12 @@ class AuthRepositoryImpl implements AuthRepository {
       final entity = model.toEntity();
       await authLocalDatasource.saveData(model);
       return Right(entity);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
     } on ServerException catch (e) {
-      log('Error on AuthRepoImpl Server: ${e.toString()}');
-      return Left(ServerFailure(e.message, statusCode: e.statusCode));
-    } on CacheException catch (e) {
-      log('Error on AuthRepoImpl Cache: ${e.toString()}');
-      return Left(CacheFailure(e.message));
+      return Left(ServerFailure(e.message));
     } catch (e) {
       log('Error on AuthRepoImpl Catch: ${e.toString()}');
       return Left(ServerFailure('Unexpected error: ${e.toString()}'));
@@ -39,6 +39,10 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> saveToken(TokenEntity token) async {
-    await authLocalDatasource.saveData(TokenModel(token: token.token));
+    try {
+      await authLocalDatasource.saveData(TokenModel(token: token.token));
+    } catch (e) {
+      throw CacheException('Failed to save token');
+    }
   }
 }

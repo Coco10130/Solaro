@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/widget/custom_border_radius.dart';
+import 'package:flutter_application/core/ui/custom_border_radius.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CosmicTips extends StatelessWidget {

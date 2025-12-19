@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
 import 'package:flutter_application/features/home/presentation/widget/birth_chart_info_card.dart';
-import 'package:flutter_application/core/widget/custom_border_radius.dart';
+import 'package:flutter_application/core/ui/custom_border_radius.dart';
 
 class BirthChartCard extends StatelessWidget {
   const BirthChartCard({super.key});

@@ -9,7 +9,7 @@ import 'package:flutter_application/features/personalization/presentation/widget
 import 'package:flutter_application/features/profile/presentation/profile_page.dart';
 import 'package:flutter_application/features/void/presentation/void_page.dart';
 import 'package:flutter_application/opening_page.dart';
-import 'package:flutter_application/core/widget/wrapper.dart';
+import 'package:flutter_application/core/ui/wrapper.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/widget/app_background.dart';
+import 'package:flutter_application/core/ui/app_background.dart';
 
 class VoidPage extends StatelessWidget {
   const VoidPage({super.key});

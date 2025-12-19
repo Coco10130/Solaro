@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/widget/secondary_button.dart';
+import 'package:flutter_application/core/ui/secondary_button.dart';
 
 class CreateAccountPage extends StatelessWidget {
   const CreateAccountPage({super.key});

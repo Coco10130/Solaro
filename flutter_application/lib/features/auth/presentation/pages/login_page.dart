@@ -1,11 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/widget/app_background.dart';
-import 'package:flutter_application/core/widget/back_button.dart';
-import 'package:flutter_application/core/widget/custom_loading_indicator.dart';
-import 'package:flutter_application/core/widget/secondary_button.dart';
-import 'package:flutter_application/core/widget/snackbar.dart';
+import 'package:flutter_application/core/ui/app_background.dart';
+import 'package:flutter_application/core/ui/back_button.dart';
+import 'package:flutter_application/core/ui/custom_loading_indicator.dart';
+import 'package:flutter_application/core/ui/secondary_button.dart';
+import 'package:flutter_application/core/ui/snackbar.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_event.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_state.dart';
@@ -24,6 +26,7 @@ class LoginPage extends StatelessWidget {
           if (state.status == AuthStatus.success) {
             context.go('/home');
           } else if (state.status == AuthStatus.error) {
+            log('Login page error: ${state.errorMessage}');
             snackBar(
               context,
               state.errorMessage ?? 'Error',

@@ -1,7 +1,7 @@
 part of 'personalization_bloc.dart';
 
 @immutable
-class PersonalizationState {
+class PersonalizationState extends Equatable {
   final int currentPageIndex;
   final int totalPages;
   final Set<String> selectedGoals;
@@ -9,14 +9,14 @@ class PersonalizationState {
   final String selectedRelationshipStatus;
   final String selectedInterest;
 
-  const PersonalizationState({
+  PersonalizationState({
     required this.currentPageIndex,
     required this.totalPages,
-    this.selectedGoals = const {},
+    Set<String> selectedGoals = const {},
     this.selectedGender = '',
     this.selectedRelationshipStatus = '',
     this.selectedInterest = '',
-  });
+  }) : selectedGoals = Set.unmodifiable(selectedGoals);
 
   bool get isFirstPage => currentPageIndex == 0;
   bool get isLastPage => currentPageIndex >= totalPages - 1;
@@ -41,11 +41,13 @@ class PersonalizationState {
     );
   }
 
+  @override
   List<Object?> get props => [
     currentPageIndex,
     totalPages,
     selectedGoals,
     selectedGender,
+    selectedRelationshipStatus,
     selectedInterest,
   ];
 }

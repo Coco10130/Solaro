@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/interest_card.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class InterestPage extends StatelessWidget {
+class InterestPage extends StatefulWidget {
   const InterestPage({super.key});
 
+  @override
+  State<InterestPage> createState() => _InterestPageState();
+}
+
+class _InterestPageState extends State<InterestPage> {
   static final List<String> interest = [
     'money',
     'business',
@@ -13,12 +20,18 @@ class InterestPage extends StatelessWidget {
     'other',
   ];
 
+  final Set<String> selectedInterests = {};
+
   @override
   Widget build(BuildContext context) {
-    return Container(child: body());
+    return BlocBuilder<PersonalizationBloc, PersonalizationState>(
+      builder: (context, state) {
+        return Container(child: body(state));
+      },
+    );
   }
 
-  Widget body() {
+  Widget body(PersonalizationState state) {
     return Column(
       children: [
         Text(
@@ -39,7 +52,17 @@ class InterestPage extends StatelessWidget {
               ),
               itemCount: interest.length,
               itemBuilder: (context, index) {
-                return InterestCard(interest: interest[index]);
+                final item = interest[index];
+                final isSelected = state.selectedInterest.contains(item);
+                return InterestCard(
+                  interest: item,
+                  isSelected: isSelected,
+                  onTap: () {
+                    context.read<PersonalizationBloc>().add(
+                      SelectInterestEvent(item),
+                    );
+                  },
+                );
               },
             ),
           ),
