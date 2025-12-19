@@ -8,7 +8,7 @@ class LocationService {
 
     const cached = await Location.find({ query: normalizedQuery })
       .sort({ updated_at: -1 })
-      .limit(10)
+      .limit(5)
       .lean();
 
     if (cached.length) return cached;
@@ -16,14 +16,19 @@ class LocationService {
     const rawResults = await searchLocations(normalizedQuery);
 
     const enriched = await Promise.all(
-      rawResults.map(async (r) => {
-        const tz = await timezoneService.getTimezone(r.lon, r.lat);
+      rawResults.map(async (r, index) => {
+        let timezone = null;
+
+        if (index === 0) {
+          const tz = await timezoneService.getTimezone(r.lon, r.lat);
+          timezone = tz.data.zoneName;
+        }
 
         return {
           query: normalizedQuery,
           lat: r.lat,
           lon: r.lon,
-          timezone: tz.data.zoneName,
+          timezone,
           place_name: r.place_name,
           place_type: r.place_type,
           source: "nominatim",
