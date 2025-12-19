@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
-import 'package:flutter_application/features/home/presentation/widget/birth_chart_info_card.dart';
 import 'package:flutter_application/core/ui/custom_border_radius.dart';
+import 'package:flutter_application/features/home/presentation/widget/birth_chart_info_card.dart';
+import 'package:flutter_application/features/shared/domain/entities/natal_summary_entity.dart';
 
 class BirthChartCard extends StatelessWidget {
-  const BirthChartCard({super.key});
+  final NatalSummaryEntity? natalSummary;
+
+  const BirthChartCard({super.key, this.natalSummary});
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +17,7 @@ class BirthChartCard extends StatelessWidget {
       child: CustomBorderRadius(
         child: Stack(
           children: [
+            // Background image
             Positioned(
               bottom: -120,
               right: -180,
@@ -22,10 +26,12 @@ class BirthChartCard extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
+
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
+                  // Header row
                   Row(
                     children: [
                       Container(
@@ -37,24 +43,31 @@ class BirthChartCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 12),
+
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Pisces Rising',
+                              natalSummary?.title ?? 'Your Rising Sign',
                               style: TextStyle(
                                 color: AppColors.textPrimary,
                                 fontSize: 18,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
+                            const SizedBox(height: 4),
                             Text(
-                              'Sun in Pisces • Moon in Cancer',
-                              style: TextStyle(color: AppColors.textSecondary),
+                              natalSummary?.subtitle ?? 'Sun • Moon',
+                              style: TextStyle(
+                                color: AppColors.textSecondary,
+                                fontSize: 14,
+                              ),
                             ),
                           ],
                         ),
                       ),
+
                       Container(
                         height: 24,
                         width: 24,
@@ -65,16 +78,25 @@ class BirthChartCard extends StatelessWidget {
                       ),
                     ],
                   ),
+
                   const SizedBox(height: 24),
+
+                  // Info cards
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      BirthChartInfoCard(title: 'Element', info: 'Water'),
+                      BirthChartInfoCard(
+                        title: 'Element',
+                        info: natalSummary?.element ?? '--',
+                      ),
                       BirthChartInfoCard(
                         title: 'Ruling Planet',
-                        info: 'Neptune',
+                        info: natalSummary?.rulingPlanet ?? '--',
                       ),
-                      BirthChartInfoCard(title: 'Quality', info: 'Mutable'),
+                      BirthChartInfoCard(
+                        title: 'Quality',
+                        info: natalSummary?.quality ?? '--',
+                      ),
                     ],
                   ),
                 ],

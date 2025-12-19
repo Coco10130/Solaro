@@ -1,12 +1,14 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
 import 'package:flutter_application/core/network/api_interceptor.dart';
+import 'package:flutter_application/core/storage/secure_storage.dart';
 import 'package:flutter_application/core/utils/dio_error_handler.dart';
 
 class ApiClient {
   final Dio _dio;
+  final SecureStorage secureStorage;
 
-  ApiClient(this._dio) {
+  ApiClient(this._dio, this.secureStorage) {
     _dio.options = BaseOptions(
       baseUrl: ApiConstants.baseUrl,
       connectTimeout: const Duration(seconds: 30),
@@ -17,7 +19,7 @@ class ApiClient {
       },
     );
 
-    _dio.interceptors.add(ApiInterceptor());
+    _dio.interceptors.add(ApiInterceptor(secureStorage: secureStorage));
 
     _dio.interceptors.add(
       LogInterceptor(requestBody: true, responseBody: true),

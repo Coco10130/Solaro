@@ -7,6 +7,11 @@ import 'package:flutter_application/features/auth/data/repositories/auth_reposit
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_application/features/auth/domain/usecases/auth_use_cases.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:flutter_application/features/home/data/datasources/home_remote_datasource.dart';
+import 'package:flutter_application/features/home/data/repositories/home_repository_impl.dart';
+import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
+import 'package:flutter_application/features/home/domain/usecases/home_use_cases.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
 import 'package:flutter_application/features/personalization/data/datasources/personalization_local_datasource.dart';
 import 'package:flutter_application/features/personalization/data/datasources/personalization_remote_datasource.dart';
 import 'package:flutter_application/features/personalization/data/repositories/personalization_repository_impl.dart';
@@ -20,8 +25,10 @@ final getIt = GetIt.instance;
 Future<void> setup() async {
   // ------------------ CORE ------------------ //
   getIt.registerLazySingleton<Dio>(() => Dio());
-  getIt.registerLazySingleton<ApiClient>(() => ApiClient(getIt<Dio>()));
   getIt.registerLazySingleton<SecureStorage>(() => SecureStorage());
+  getIt.registerLazySingleton<ApiClient>(
+    () => ApiClient(getIt<Dio>(), getIt<SecureStorage>()),
+  );
 
   // Google Sign In - async initialization for v7
   getIt.registerSingletonAsync<GoogleSignIn>(() async {
@@ -62,6 +69,7 @@ Future<void> setup() async {
     () => AuthBloc(authUseCases: getIt<AuthUseCases>()),
   );
 
+  // PERSONALIZATION
   getIt.registerLazySingleton<PersonalizationRemoteDatasource>(
     () => PersonalizationRemoteDatasource(
       apiClient: getIt<ApiClient>(),
@@ -84,5 +92,23 @@ Future<void> setup() async {
     () => PersonalizationUseCases(
       personalizationRepository: getIt<PersonalizationRepository>(),
     ),
+  );
+
+  // HOME
+  getIt.registerLazySingleton<HomeRemoteDatasource>(
+    () => HomeRemoteDatasource(apiClient: getIt<ApiClient>()),
+  );
+
+  getIt.registerLazySingleton<HomeRepository>(
+    () =>
+        HomeRepositoryImpl(homeRemoteDatasource: getIt<HomeRemoteDatasource>()),
+  );
+
+  getIt.registerLazySingleton<HomeUseCases>(
+    () => HomeUseCases(homeRepository: getIt<HomeRepository>()),
+  );
+
+  getIt.registerFactory<HomeBloc>(
+    () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
   );
 }

@@ -1,23 +1,27 @@
 import 'package:dio/dio.dart';
 import 'dart:developer';
+import 'package:flutter_application/core/storage/secure_storage.dart';
 
 class ApiInterceptor extends Interceptor {
+  final SecureStorage secureStorage;
+
+  ApiInterceptor({required this.secureStorage});
+
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+  Future<void> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    final data = await secureStorage.getData();
+    final token = data['token'];
+
+    if (token != null && token.isNotEmpty) {
+      options.headers['Authorization'] = 'Bearer $token';
+    }
+
     log('REQUEST[${options.method}] => PATH: ${options.path}');
-    super.onRequest(options, handler);
-  }
+    log('HEADERS: ${options.headers}');
 
-  @override
-  void onResponse(Response response, ResponseInterceptorHandler handler) {
-    log('RESPONSE[${response.statusCode}] => PATH: ${response.requestOptions.path}');
-    super.onResponse(response, handler);
-  }
-
-  @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
-    log('ERROR[${err.response?.statusCode}] => PATH: ${err.requestOptions.path}');
-    log('ERROR MESSAGE: ${err.message}');
-    super.onError(err, handler);
+    handler.next(options);
   }
 }

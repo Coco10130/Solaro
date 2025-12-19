@@ -95,7 +95,6 @@ const googleAndroidLogin = async (req, res) => {
 
     return res.json({
       token,
-      onboarding_completed: user.onboarding_completed === true,
     });
   } catch (error) {
     console.error("Google Android Login Error (controller):", error);
