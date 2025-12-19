@@ -4,7 +4,7 @@ class SecureStorage {
   static const _secureStorage = FlutterSecureStorage();
   static const _prefix = 'user_';
 
-  static Future<String?> getField(String key) async {
+  Future<String?> getField(String key) async {
     try {
       return await _secureStorage.read(key: '$_prefix$key');
     } catch (e) {
@@ -12,7 +12,7 @@ class SecureStorage {
     }
   }
 
-  static Future<void> saveField(String key, String value) async {
+  Future<void> saveField(String key, String value) async {
     try {
       await _secureStorage.write(key: '$_prefix$key', value: value);
     } catch (e) {
@@ -20,7 +20,7 @@ class SecureStorage {
     }
   }
 
-  static Future<void> deleteField(String key) async {
+  Future<void> deleteField(String key) async {
     try {
       await _secureStorage.delete(key: '$_prefix$key');
     } catch (e) {
@@ -28,7 +28,7 @@ class SecureStorage {
     }
   }
 
-  static Future<void> saveData({
+  Future<void> saveData({
     String? token,
   }) async {
     try {
@@ -40,7 +40,7 @@ class SecureStorage {
     }
   }
 
-  static Future<Map<String, String?>> getData() async {
+  Future<Map<String, String?>> getData() async {
     try {
       final userData = await Future.wait([
         getField('token'),
@@ -53,7 +53,7 @@ class SecureStorage {
     }
   }
 
-  static Future<void> deleteData() async {
+  Future<void> deleteData() async {
     try {
       await Future.wait([
         deleteField('token'),

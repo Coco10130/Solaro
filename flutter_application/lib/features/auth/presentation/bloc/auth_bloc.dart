@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter_application/features/auth/domain/usecases/auth_use_cases.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_event.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_state.dart';
@@ -17,10 +15,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(state.copyWith(status: AuthStatus.loading));
     try {
-      final token = await authUseCases.googleLogin();
-      emit(state.copyWith(status: AuthStatus.success, token: token));
+      final result = await authUseCases.googleLogin();
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            status: AuthStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (token) =>
+            emit(state.copyWith(status: AuthStatus.success, token: token)),
+      );
     } catch (e) {
-      log(e.toString());
       emit(
         state.copyWith(status: AuthStatus.error, errorMessage: e.toString()),
       );

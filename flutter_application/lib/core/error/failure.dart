@@ -4,17 +4,18 @@ abstract class Failure {
 }
 
 class ServerFailure extends Failure {
-  const ServerFailure(super.message);
+  final int? statusCode;
+  const ServerFailure(super.message, {this.statusCode});
 }
 
-class CacheFailure extends Failure {
-  const CacheFailure(super.message);
+class GoogleAuthFailure extends Failure {
+  const GoogleAuthFailure(super.message);
 }
 
 class NetworkFailure extends Failure {
-  const NetworkFailure(super.message);
+  const NetworkFailure([super.message = 'No internet connection']);
 }
 
-class AuthFailure extends Failure {
-  const AuthFailure(super.message);
+class CacheFailure extends Failure {
+  const CacheFailure([super.message = 'Failed to save data locally']);
 }

@@ -7,6 +7,7 @@ class PersonalizationState {
   final Set<String> selectedGoals;
   final String selectedGender;
   final String selectedRelationshipStatus;
+  final String selectedInterest;
 
   const PersonalizationState({
     required this.currentPageIndex,
@@ -14,6 +15,7 @@ class PersonalizationState {
     this.selectedGoals = const {},
     this.selectedGender = '',
     this.selectedRelationshipStatus = '',
+    this.selectedInterest = '',
   });
 
   bool get isFirstPage => currentPageIndex == 0;
@@ -26,6 +28,7 @@ class PersonalizationState {
     Set<String>? selectedGoals,
     String? selectedGender,
     String? selectedRelationshipStatus,
+    String? selectedInterest,
   }) {
     return PersonalizationState(
       currentPageIndex: currentPageIndex ?? this.currentPageIndex,
@@ -34,6 +37,7 @@ class PersonalizationState {
       selectedGender: selectedGender ?? this.selectedGender,
       selectedRelationshipStatus:
           selectedRelationshipStatus ?? this.selectedRelationshipStatus,
+      selectedInterest: selectedInterest ?? this.selectedInterest,
     );
   }
 
@@ -42,5 +46,6 @@ class PersonalizationState {
     totalPages,
     selectedGoals,
     selectedGender,
+    selectedInterest,
   ];
 }

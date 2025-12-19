@@ -24,6 +24,9 @@ dependencies:
   # Storage and Security
   flutter_secure_storage: ^9.2.4
 
+  # Functional programming
+  dartz: ^0.10.1  
+
   #  UI & Animation
   google_fonts: ^4.0.4
   animations: ^2.0.11

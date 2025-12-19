@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/personalization/data/goals_data.dart';
-import 'package:flutter_application/features/personalization/presentation/widget/goals.dart';
+import 'package:flutter_application/features/personalization/presentation/widget/goals_card.dart';
 
 class YourGoalsPage extends StatelessWidget {
   const YourGoalsPage({super.key});
@@ -39,7 +39,7 @@ class YourGoalsPage extends StatelessWidget {
       itemCount: goalsList.length,
       itemBuilder: (context, index) {
         final goal = goalsList[index];
-        return Goals(emoji: goal.emoji, text: goal.text);
+        return GoalsCard(emoji: goal.emoji, text: goal.text);
       },
     );
   }
