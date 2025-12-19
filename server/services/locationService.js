@@ -8,7 +8,7 @@ class LocationService {
 
     const cached = await Location.find({ query: normalizedQuery })
       .sort({ updated_at: -1 })
-      .limit(10)
+      .limit(5)
       .lean();
 
     if (cached.length) return cached;
