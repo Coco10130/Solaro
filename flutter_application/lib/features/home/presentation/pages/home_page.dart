@@ -1,7 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home_event.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home_state.dart';
 import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 import 'package:flutter_application/core/ui/section_title.dart';
-import 'package:flutter_application/features/home/data/planetary_hours_data.dart';
+import 'package:flutter_application/features/home/data/model/planetary_hours_data.dart';
 import 'package:flutter_application/features/home/presentation/widget/birth_chart_card.dart';
 import 'package:flutter_application/features/home/presentation/widget/daily_insights.dart';
 import 'package:flutter_application/features/home/presentation/widget/elemental_balance_container.dart';
@@ -11,43 +17,69 @@ import 'package:flutter_application/features/home/presentation/widget/planetary_
 import 'package:flutter_application/features/home/presentation/widget/status_card.dart';
 import 'package:flutter_application/core/ui/app_background.dart';
 import 'package:flutter_application/features/home/presentation/widget/todays_guidance.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AppBackground(
-        type: AppBackgroundType.home,
-        botPad: 0,
-        child: CustomScrollView(
-          slivers: [
-            friends(),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: BirthChartCard()),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            status(),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: SectionTitle(title: 'Planetary Hours')),
-            SliverToBoxAdapter(child: const SizedBox(height: 16)),
-            planetaryHours(),
-            SliverToBoxAdapter(child: const SizedBox(height: 8)),
-            SliverToBoxAdapter(child: DailyInsights()),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(
-              child: SectionTitle(title: 'Your Elemental Balance'),
+    return BlocProvider(
+      create: (context) => getIt<HomeBloc>()..add(GetNatalSummaryEvent()),
+      child: BlocConsumer<HomeBloc, HomeState>(
+        listener: (context, state) {
+          if (state.status == HomeStateStatus.failed) {
+            log(
+              'The error in fetching natal summary is: ${state.errorMessage}',
+            );
+          }
+        },
+        builder: (context, state) {
+          return Scaffold(
+            body: AppBackground(
+              type: AppBackgroundType.home,
+              botPad: 0,
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  context.read<HomeBloc>().add(GetNatalSummaryEvent());
+                },
+                child: body(context, state),
+              ),
             ),
-            SliverToBoxAdapter(child: const SizedBox(height: 16)),
-            SliverToBoxAdapter(child: ElementalBalanceContainer()),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: SectionTitle(title: "Today's Guidance")),
-            SliverToBoxAdapter(child: const SizedBox(height: 16)),
-            SliverToBoxAdapter(child: TodaysGuidance()),
-            SliverToBoxAdapter(child: const SizedBox(height: 120)),
-          ],
-        ),
+          );
+        },
       ),
+    );
+  }
+
+  Widget body(BuildContext context, HomeState state) {
+    return CustomScrollView(
+      slivers: [
+        friends(),
+        SliverToBoxAdapter(child: const SizedBox(height: 24)),
+        SliverToBoxAdapter(
+          child: BirthChartCard(natalSummaryEntity: state.natalSummaryEntity),
+        ),
+        SliverToBoxAdapter(child: const SizedBox(height: 24)),
+        status(),
+        SliverToBoxAdapter(child: const SizedBox(height: 24)),
+        SliverToBoxAdapter(child: SectionTitle(title: 'Planetary Hours')),
+        SliverToBoxAdapter(child: const SizedBox(height: 16)),
+        planetaryHours(),
+        SliverToBoxAdapter(child: const SizedBox(height: 8)),
+        SliverToBoxAdapter(child: DailyInsights()),
+        SliverToBoxAdapter(child: const SizedBox(height: 24)),
+        SliverToBoxAdapter(
+          child: SectionTitle(title: 'Your Elemental Balance'),
+        ),
+        SliverToBoxAdapter(child: const SizedBox(height: 16)),
+        SliverToBoxAdapter(child: ElementalBalanceContainer()),
+        SliverToBoxAdapter(child: const SizedBox(height: 24)),
+        SliverToBoxAdapter(child: SectionTitle(title: "Today's Guidance")),
+        SliverToBoxAdapter(child: const SizedBox(height: 16)),
+        SliverToBoxAdapter(child: TodaysGuidance()),
+        SliverToBoxAdapter(child: const SizedBox(height: 120)),
+      ],
     );
   }
 

@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'dart:developer';
 
-class ApiInterceptor extends Interceptor {
+class LoggingInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     log('REQUEST[${options.method}] => PATH: ${options.path}');

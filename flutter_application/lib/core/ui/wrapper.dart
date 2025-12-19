@@ -79,7 +79,7 @@ class _WrapperState extends State<Wrapper> {
       body: widget.child,
       extendBody: true,
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.only(left: 16, right: 16, bottom: 24),
+        padding: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
         child: ClipRRect(
           borderRadius: BorderRadiusGeometry.circular(24),
           child: BackdropFilter(
@@ -95,7 +95,7 @@ class _WrapperState extends State<Wrapper> {
                   // gradient: AppGradients.borderGradient,
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _buildNavItem(
                       icon: FontAwesomeIcons.house,

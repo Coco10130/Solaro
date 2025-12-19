@@ -18,7 +18,6 @@ import 'package:flutter_application/core/ui/primary_button.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
 import 'package:flutter_application/core/ui/snackbar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 class Layout extends StatelessWidget {
   const Layout({super.key});
@@ -56,12 +55,12 @@ class Layout extends StatelessWidget {
     return BlocProvider(
       create: (context) => PersonalizationBloc(totalPages: pages.length),
       child: BlocConsumer<PersonalizationBloc, PersonalizationState>(
-        listener: (context, state) {},
-        builder: (context, state) {
+        listener: (context, personalizationState) {},
+        builder: (context, personalizationState) {
           return PopScope(
-            canPop: state.isFirstPage,
+            canPop: personalizationState.isFirstPage,
             onPopInvokedWithResult: (didPop, result) {
-              if (!didPop && !state.isFirstPage) {
+              if (!didPop && !personalizationState.isFirstPage) {
                 context.read<PersonalizationBloc>().add(
                   PreviousPageRequestedEvent(),
                 );
@@ -70,7 +69,7 @@ class Layout extends StatelessWidget {
             child: Scaffold(
               body: AppBackground(
                 type: AppBackgroundType.personalization,
-                child: body(context, state),
+                child: body(context, personalizationState),
               ),
             ),
           );
@@ -79,17 +78,17 @@ class Layout extends StatelessWidget {
     );
   }
 
-  Widget body(BuildContext context, PersonalizationState state) {
-    final canProceed = _canProceed(state);
+  Widget body(BuildContext context, PersonalizationState personalizationState) {
+    final canProceed = _canProceed(personalizationState);
     return Column(
       children: [
         PageHeader(
-          header: pageHeaders[state.currentPageIndex],
+          header: pageHeaders[personalizationState.currentPageIndex],
           usePersonalizationNav: true,
         ),
         SizedBox(height: 32),
         ProgressBar(
-          progress: state.progress,
+          progress: personalizationState.progress,
           backgroundColor: AppColors.textPrimary,
         ),
         SizedBox(height: 32),
@@ -97,17 +96,37 @@ class Layout extends StatelessWidget {
           child: AnimatedSwitcher(
             duration: Duration(milliseconds: 300),
             child: KeyedSubtree(
-              key: ValueKey(state.currentPageIndex),
-              child: pages[state.currentPageIndex],
+              key: ValueKey(personalizationState.currentPageIndex),
+              child: pages[personalizationState.currentPageIndex],
             ),
           ),
         ),
 
+        // personalizationState.currentPageIndex == 10
+        //     ? const SizedBox.shrink()
+        //     : PrimaryButton(
+        //         text: personalizationState.isLastPage ? 'FINISH' : 'NEXT',
+        //         onPressed: () {
+        //           if (personalizationState.isLastPage) {
+        //             context.read<PersonalizationBloc>().add(ShowDataEvent());
+        //           } else {
+        //             if (canProceed) {
+        //               context.read<PersonalizationBloc>().add(
+        //                 NextPageRequestedEvent(),
+        //               );
+        //             } else {
+        //               _showValidationMessage(
+        //                 context,
+        //                 personalizationState.currentPageIndex,
+        //               );
+        //             }
+        //           }
+        //         },
+        //       ),
         PrimaryButton(
-          text: state.isLastPage ? 'FINISH' : 'NEXT',
+          text: personalizationState.isLastPage ? 'FINISH' : 'NEXT',
           onPressed: () {
-            if (state.isLastPage) {
-              // context.push('/creating-account');
+            if (personalizationState.isLastPage) {
               context.read<PersonalizationBloc>().add(ShowDataEvent());
             } else {
               if (canProceed) {
@@ -115,7 +134,10 @@ class Layout extends StatelessWidget {
                   NextPageRequestedEvent(),
                 );
               } else {
-                _showValidationMessage(context, state.currentPageIndex);
+                _showValidationMessage(
+                  context,
+                  personalizationState.currentPageIndex,
+                );
               }
             }
           },

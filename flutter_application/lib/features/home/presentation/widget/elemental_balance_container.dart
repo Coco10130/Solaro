@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/custom_border_radius.dart';
-import 'package:flutter_application/features/home/data/elemental_balance_data.dart';
+import 'package:flutter_application/features/home/data/model/elemental_balance_data.dart';
 import 'package:flutter_application/features/home/presentation/widget/elemental_balance_card.dart';
 
 class ElementalBalanceContainer extends StatelessWidget {

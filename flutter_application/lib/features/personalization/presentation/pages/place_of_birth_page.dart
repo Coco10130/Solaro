@@ -182,7 +182,11 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
         onTap: () {
           _searchPlacesController.text = fullAddress;
           context.read<PersonalizationBloc>().add(
-            PlaceOfBirthEvent(placeOfBirth: fullAddress),
+            PlaceOfBirthEvent(
+              placeOfBirth: fullAddress,
+              longitude: place.longitude,
+              latitude: place.latitude,
+            ),
           );
         },
       ),

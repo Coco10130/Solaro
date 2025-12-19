@@ -4,5 +4,6 @@ import 'package:flutter_application/features/auth/domain/entities/token_entity.d
 
 abstract class AuthRepository {
   Future<Either<Failure, TokenEntity>> googleLogin();
+  Future<Either<Failure, TokenEntity>> googleRegister();
   Future<void> saveToken(TokenEntity token);
 }

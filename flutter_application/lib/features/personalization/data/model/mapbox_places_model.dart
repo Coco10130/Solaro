@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
 
 class MapboxPlacesModel {
@@ -16,7 +18,9 @@ class MapboxPlacesModel {
   });
 
   factory MapboxPlacesModel.fromJson(Map<String, dynamic> json) {
+    log('Full JSON: $json');
     final coordinates = json['geometry']?['coordinates'] as List?;
+    log(('Coordinates: $coordinates'));
     return MapboxPlacesModel(
       mapboxId: json['mapbox_id'],
       name: json['name'] ?? '',
