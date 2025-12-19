@@ -4,10 +4,10 @@ import 'package:flutter_application/config/theme/app_gradients.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class Goals extends StatelessWidget {
+class GoalsCard extends StatelessWidget {
   final String emoji;
   final String text;
-  const Goals({super.key, required this.emoji, required this.text});
+  const GoalsCard({super.key, required this.emoji, required this.text});
 
   @override
   Widget build(BuildContext context) {
