@@ -7,6 +7,11 @@ import 'package:flutter_application/features/auth/data/repositories/auth_reposit
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_application/features/auth/domain/usecases/auth_use_cases.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:flutter_application/features/personalization/data/datasources/personalization_local_datasource.dart';
+import 'package:flutter_application/features/personalization/data/datasources/personalization_remote_datasource.dart';
+import 'package:flutter_application/features/personalization/data/repositories/personalization_repository_impl.dart';
+import 'package:flutter_application/features/personalization/domain/repositories/personalization_repository.dart';
+import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -55,5 +60,29 @@ Future<void> setup() async {
 
   getIt.registerFactory<AuthBloc>(
     () => AuthBloc(authUseCases: getIt<AuthUseCases>()),
+  );
+
+  getIt.registerLazySingleton<PersonalizationRemoteDatasource>(
+    () => PersonalizationRemoteDatasource(
+      apiClient: getIt<ApiClient>(),
+      googleSignIn: getIt<GoogleSignIn>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<PersonalizationLocalDatasource>(
+    () => PersonalizationLocalDatasource(secureStorage: getIt<SecureStorage>()),
+  );
+
+  getIt.registerLazySingleton<PersonalizationRepository>(
+    () => PersonalizationRepositoryImpl(
+      personalizationRemoteDatasource: getIt<PersonalizationRemoteDatasource>(),
+      personalizationLocalDatasource: getIt<PersonalizationLocalDatasource>(),
+    ),
+  );
+
+  getIt.registerLazySingleton<PersonalizationUseCases>(
+    () => PersonalizationUseCases(
+      personalizationRepository: getIt<PersonalizationRepository>(),
+    ),
   );
 }

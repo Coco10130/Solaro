@@ -1,5 +1,5 @@
 import 'package:flutter_application/core/storage/secure_storage.dart';
-import 'package:flutter_application/features/auth/data/models/token_model.dart';
+import 'package:flutter_application/features/shared/data/model/token_model.dart';
 
 class AuthLocalDatasource {
   final SecureStorage secureStorage;

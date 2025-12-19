@@ -1,4 +1,4 @@
-import 'package:flutter_application/features/auth/domain/entities/token_entity.dart';
+import 'package:flutter_application/features/shared/domain/entities/token_entity.dart';
 
 class TokenModel {
   final String token;

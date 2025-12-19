@@ -55,3 +55,5 @@ class SelectInterestEvent extends PersonalizationEvent {
   @override
   List<Object?> get props => [selectInterest];
 }
+
+class GoogleRegisterEvent extends PersonalizationEvent {}

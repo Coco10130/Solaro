@@ -44,7 +44,9 @@ class UserListCard extends StatelessWidget {
                     width: 10,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: friendsList.status == true ? AppColors.success : null,
+                      color: friendsList.status == true
+                          ? AppColors.success
+                          : null,
                     ),
                   ),
                 ),

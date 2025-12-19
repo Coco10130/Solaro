@@ -1,5 +1,7 @@
 part of 'personalization_bloc.dart';
 
+enum PersonalizationStatus { initial, loading, success, error }
+
 @immutable
 class PersonalizationState extends Equatable {
   final int currentPageIndex;
@@ -8,15 +10,21 @@ class PersonalizationState extends Equatable {
   final String selectedGender;
   final String selectedRelationshipStatus;
   final String selectedInterest;
+  final PersonalizationStatus status;
+  final TokenEntity? token;
+  final String? errorMessage;
 
-  PersonalizationState({
+  const PersonalizationState({
     required this.currentPageIndex,
     required this.totalPages,
-    Set<String> selectedGoals = const {},
+    this.selectedGoals = const {},
     this.selectedGender = '',
     this.selectedRelationshipStatus = '',
     this.selectedInterest = '',
-  }) : selectedGoals = Set.unmodifiable(selectedGoals);
+    this.status = PersonalizationStatus.initial,
+    this.token,
+    this.errorMessage,
+  });
 
   bool get isFirstPage => currentPageIndex == 0;
   bool get isLastPage => currentPageIndex >= totalPages - 1;
@@ -29,6 +37,9 @@ class PersonalizationState extends Equatable {
     String? selectedGender,
     String? selectedRelationshipStatus,
     String? selectedInterest,
+    PersonalizationStatus? status,
+    TokenEntity? token,
+    String? errorMessage,
   }) {
     return PersonalizationState(
       currentPageIndex: currentPageIndex ?? this.currentPageIndex,
@@ -38,6 +49,9 @@ class PersonalizationState extends Equatable {
       selectedRelationshipStatus:
           selectedRelationshipStatus ?? this.selectedRelationshipStatus,
       selectedInterest: selectedInterest ?? this.selectedInterest,
+      status: status ?? this.status,
+      token: token ?? this.token,
+      errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 
@@ -49,5 +63,9 @@ class PersonalizationState extends Equatable {
     selectedGender,
     selectedRelationshipStatus,
     selectedInterest,
+    selectedRelationshipStatus,
+    status,
+    token,
+    errorMessage,
   ];
 }

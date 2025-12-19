@@ -1,5 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
+import 'package:flutter_application/features/shared/domain/entities/token_entity.dart';
 import 'package:meta/meta.dart';
 
 part 'personalization_event.dart';
@@ -7,7 +9,9 @@ part 'personalization_state.dart';
 
 class PersonalizationBloc
     extends Bloc<PersonalizationEvent, PersonalizationState> {
-  PersonalizationBloc({required int totalPages})
+  final PersonalizationUseCases? personalizationUseCases;
+
+  PersonalizationBloc({required int totalPages, this.personalizationUseCases})
     : super(PersonalizationState(currentPageIndex: 0, totalPages: totalPages)) {
     on<NextPageRequestedEvent>(_onNextPageRequested);
     on<PreviousPageRequestedEvent>(_onPreviousPageRequested);
@@ -15,6 +19,7 @@ class PersonalizationBloc
     on<SelectGenderEvent>(_selectGenderEvent);
     on<SelectRelationshipStatusEvent>(_selectRelationshipStatusEvent);
     on<SelectInterestEvent>(_selectInterestEvent);
+    on<GoogleRegisterEvent>(_onGoogleRegister);
   }
 
   void _onNextPageRequested(
@@ -71,5 +76,44 @@ class PersonalizationBloc
     Emitter<PersonalizationState> emit,
   ) {
     emit(state.copyWith(selectedInterest: event.selectInterest));
+  }
+
+  Future<void> _onGoogleRegister(
+    GoogleRegisterEvent event,
+    Emitter<PersonalizationState> emit,
+  ) async {
+    if (personalizationUseCases == null) {
+      emit(
+        state.copyWith(
+          status: PersonalizationStatus.error,
+          errorMessage: 'PersonalizationUseCases not provided',
+        ),
+      );
+      return;
+    }
+
+    emit(state.copyWith(status: PersonalizationStatus.loading));
+
+    try {
+      final result = await personalizationUseCases!.googleRegister();
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            status: PersonalizationStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (token) => emit(
+          state.copyWith(status: PersonalizationStatus.success, token: token),
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: PersonalizationStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
   }
 }
