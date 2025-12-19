@@ -5,18 +5,27 @@ class PersonalizationState extends Equatable {
   final int currentPageIndex;
   final int totalPages;
   final Set<String> selectedGoals;
+  final String dateOfBirth;
+  final String timeOfBirth;
+  final String placeOfBirth;
+  final String username;
   final String selectedGender;
   final String selectedRelationshipStatus;
-  final String selectedInterest;
+  final Set<String> selectedInterest;
 
   PersonalizationState({
     required this.currentPageIndex,
     required this.totalPages,
     Set<String> selectedGoals = const {},
+    this.dateOfBirth = '',
+    this.timeOfBirth = '',
+    this.placeOfBirth = '',
+    this.username = '',
     this.selectedGender = '',
     this.selectedRelationshipStatus = '',
-    this.selectedInterest = '',
-  }) : selectedGoals = Set.unmodifiable(selectedGoals);
+    Set<String> selectedInterest = const {},
+  }) : selectedGoals = Set.unmodifiable(selectedGoals),
+       selectedInterest = Set.unmodifiable(selectedInterest);
 
   bool get isFirstPage => currentPageIndex == 0;
   bool get isLastPage => currentPageIndex >= totalPages - 1;
@@ -26,14 +35,22 @@ class PersonalizationState extends Equatable {
     int? currentPageIndex,
     int? totalPages,
     Set<String>? selectedGoals,
+    String? dateOfBirth,
+    String? timeOfBirth,
+    String? placeOfBirth,
+    String? username,
     String? selectedGender,
     String? selectedRelationshipStatus,
-    String? selectedInterest,
+    Set<String>? selectedInterest,
   }) {
     return PersonalizationState(
       currentPageIndex: currentPageIndex ?? this.currentPageIndex,
       totalPages: totalPages ?? this.totalPages,
       selectedGoals: selectedGoals ?? this.selectedGoals,
+      dateOfBirth: dateOfBirth ?? this.dateOfBirth,
+      timeOfBirth: timeOfBirth ?? this.timeOfBirth,
+      placeOfBirth: placeOfBirth ?? this.placeOfBirth,
+      username: username ?? this.username,
       selectedGender: selectedGender ?? this.selectedGender,
       selectedRelationshipStatus:
           selectedRelationshipStatus ?? this.selectedRelationshipStatus,
@@ -46,6 +63,10 @@ class PersonalizationState extends Equatable {
     currentPageIndex,
     totalPages,
     selectedGoals,
+    dateOfBirth,
+    timeOfBirth,
+    placeOfBirth,
+    username,
     selectedGender,
     selectedRelationshipStatus,
     selectedInterest,

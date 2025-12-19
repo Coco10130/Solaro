@@ -13,11 +13,11 @@ class InterestPage extends StatefulWidget {
 
 class _InterestPageState extends State<InterestPage> {
   static final List<String> interest = [
-    'money',
-    'business',
-    'family',
-    'career',
-    'other',
+    'Money',
+    'Business',
+    'Family',
+    'Career',
+    'Other',
   ];
 
   final Set<String> selectedInterests = {};

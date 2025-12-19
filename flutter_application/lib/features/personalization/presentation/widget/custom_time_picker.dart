@@ -1,18 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/utils/time_utils.dart';
 import 'package:numberpicker/numberpicker.dart';
 
 class CustomTimePicker extends StatefulWidget {
-  const CustomTimePicker({super.key});
+  final ValueChanged<String> onTimeChanged;
+  final String? initialTime;
+
+  const CustomTimePicker({
+    super.key,
+    required this.onTimeChanged,
+    this.initialTime,
+  });
 
   @override
   State<CustomTimePicker> createState() => _CustomTimePickerState();
 }
 
 class _CustomTimePickerState extends State<CustomTimePicker> {
-  var hour = 0;
-  var minute = 0;
-  var timeFormat = 0;
+  late int hour;
+  late int minute;
+  late int timeFormat;
+
+  @override
+  void initState() {
+    super.initState();
+    _parseInitialTime();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +42,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
             setState(() {
               hour = value;
             });
+            _emitTime();
           },
         ),
         const SizedBox(width: 32),
@@ -39,6 +54,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
             setState(() {
               minute = value;
             });
+            _emitTime();
           },
         ),
         const SizedBox(width: 32),
@@ -51,6 +67,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
             setState(() {
               timeFormat = value;
             });
+            _emitTime();
           },
           textMapper: (numberText) {
             if (numberText == '0') {
@@ -61,6 +78,16 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         ),
       ],
     );
+  }
+
+  void _emitTime() {
+    final time = TimeUtils.to24HourFormat(
+      hour: hour == 0 ? 12 : hour,
+      minute: minute,
+      timeFormat: timeFormat,
+    );
+
+    widget.onTimeChanged(time);
   }
 
   Widget numberPicker({
@@ -99,5 +126,43 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         ),
       ),
     );
+  }
+
+  void _parseInitialTime() {
+    if (widget.initialTime != null && widget.initialTime!.isNotEmpty) {
+      try {
+        // Assuming initialTime is in 24-hour format like "14:30" or "HH:mm"
+        final parts = widget.initialTime!.split(':');
+        if (parts.length == 2) {
+          final hour24 = int.parse(parts[0]);
+          final min = int.parse(parts[1]);
+
+          // Convert 24-hour to 12-hour format
+          if (hour24 == 0) {
+            hour = 12;
+            timeFormat = 0; // AM
+          } else if (hour24 < 12) {
+            hour = hour24;
+            timeFormat = 0; // AM
+          } else if (hour24 == 12) {
+            hour = 12;
+            timeFormat = 1; // PM
+          } else {
+            hour = hour24 - 12;
+            timeFormat = 1; // PM
+          }
+
+          minute = min;
+          return;
+        }
+      } catch (e) {
+        // If parsing fails, use default values
+      }
+    }
+
+    // Default values if no initial time or parsing failed
+    hour = 0;
+    minute = 0;
+    timeFormat = 0;
   }
 }

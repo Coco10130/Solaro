@@ -29,6 +29,42 @@ class GoalToggledEvent extends PersonalizationEvent {
   List<Object?> get props => [goalText];
 }
 
+class DateOfBirthEvent extends PersonalizationEvent {
+  final String dateOfBirth;
+
+  const DateOfBirthEvent({required this.dateOfBirth});
+
+  @override
+  List<Object?> get props => [dateOfBirth];
+}
+
+class TimeOfBirthEvent extends PersonalizationEvent {
+  final String timeOfBirth;
+
+  const TimeOfBirthEvent({required this.timeOfBirth});
+
+  @override
+  List<Object?> get props => [timeOfBirth];
+}
+
+class PlaceOfBirthEvent extends PersonalizationEvent {
+  final String placeOfBirth;
+
+  const PlaceOfBirthEvent({required this.placeOfBirth});
+
+  @override
+  List<Object?> get props => [placeOfBirth];
+}
+
+class UsernameEvent extends PersonalizationEvent {
+  final String username;
+
+  const UsernameEvent({required this.username});
+
+  @override
+  List<Object?> get props => [username];
+}
+
 class SelectGenderEvent extends PersonalizationEvent {
   final String genderText;
 
@@ -55,3 +91,5 @@ class SelectInterestEvent extends PersonalizationEvent {
   @override
   List<Object?> get props => [selectInterest];
 }
+
+class ShowDataEvent extends PersonalizationEvent {}

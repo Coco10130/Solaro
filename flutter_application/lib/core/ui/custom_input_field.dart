@@ -6,11 +6,17 @@ class CustomInputField extends StatelessWidget {
   final String hintText;
   final Icon? leftIcon;
   final Icon? rightIcon;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
+  final VoidCallback? onTap;
   const CustomInputField({
     super.key,
     required this.hintText,
     this.leftIcon,
     this.rightIcon,
+    this.controller,
+    this.onChanged,
+    this.onTap,
   });
 
   @override
@@ -21,6 +27,9 @@ class CustomInputField extends StatelessWidget {
       topPad: 0,
       bottomPad: 0,
       child: TextFormField(
+        controller: controller,
+        onChanged: onChanged,
+        onTap: onTap,
         style: TextStyle(color: AppColors.textPrimary, fontSize: 16),
         decoration: InputDecoration(
           hintText: hintText,
