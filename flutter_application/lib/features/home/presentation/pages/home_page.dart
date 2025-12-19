@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/entities/user_entities.dart';
+import 'package:flutter_application/core/model/user_entities.dart';
 import 'package:flutter_application/core/widget/section_title.dart';
 import 'package:flutter_application/features/home/data/planetary_hours_data.dart';
 import 'package:flutter_application/features/home/presentation/widget/birth_chart_card.dart';

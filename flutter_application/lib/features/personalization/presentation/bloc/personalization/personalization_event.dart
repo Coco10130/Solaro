@@ -46,3 +46,5 @@ class SelectRelationshipStatusEvent extends PersonalizationEvent {
   @override
   List<Object?> get props => [relationshipStatusText];
 }
+
+class GoogleRegisterEvent extends PersonalizationEvent {}

@@ -1,6 +1,6 @@
+import 'package:flutter_application/core/model/token_model.dart';
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
-import 'package:flutter_application/features/auth/data/models/token_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthRemoteDatasource {

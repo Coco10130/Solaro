@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/entities/user_entities.dart';
+import 'package:flutter_application/core/model/user_entities.dart';
 import 'package:flutter_application/core/widget/custom_border_radius.dart';
 import 'package:getwidget/getwidget.dart';
 

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/widget/custom_loading_indicator.dart';
+import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/create_account_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/date_of_birth_page.dart';
@@ -54,10 +57,24 @@ class Layout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => PersonalizationBloc(totalPages: pages.length),
+      create: (context) => PersonalizationBloc(
+        totalPages: pages.length,
+        personalizationUseCases: getIt<PersonalizationUseCases>(),
+      ),
       child: BlocConsumer<PersonalizationBloc, PersonalizationState>(
-        listener: (context, state) {},
+        listener: (context, state) {
+          if (state.status == PersonalizationStatus.success) {
+            context.go('/home');
+          } else if (state.status == PersonalizationStatus.error) {
+            snackBar(
+              context,
+              state.errorMessage ?? 'Registration failed',
+              type: SnackbarType.error,
+            );
+          }
+        },
         builder: (context, state) {
+          final isLoading = state.status == PersonalizationStatus.loading;
           return PopScope(
             canPop: state.isFirstPage,
             onPopInvokedWithResult: (didPop, result) {
@@ -68,9 +85,24 @@ class Layout extends StatelessWidget {
               }
             },
             child: Scaffold(
-              body: AppBackground(
-                type: AppBackgroundType.personalization,
-                child: body(context, state),
+              body: Stack(
+                children: [
+                  AppBackground(
+                    type: AppBackgroundType.personalization,
+                    child: AbsorbPointer(
+                      absorbing: isLoading,
+                      child: body(context, state),
+                    ),
+                  ),
+                  if (isLoading)
+                    Positioned.fill(
+                      child: Container(
+                        alignment: Alignment.center,
+                        color: AppColors.background.withValues(alpha: 0.5),
+                        child: const CustomLoadingIndicator(),
+                      ),
+                    ),
+                ],
               ),
             ),
           );
@@ -81,6 +113,8 @@ class Layout extends StatelessWidget {
 
   Widget body(BuildContext context, PersonalizationState state) {
     final canProceed = _canProceed(state);
+    final isCreateAccountPage = state.currentPageIndex == pages.length - 1;
+
     return Column(
       children: [
         PageHeader(
@@ -102,23 +136,23 @@ class Layout extends StatelessWidget {
             ),
           ),
         ),
-
-        PrimaryButton(
-          text: state.isLastPage ? 'FINISH' : 'NEXT',
-          onPressed: () {
-            if (state.isLastPage) {
-              context.push('/creating-account');
-            } else {
-              if (canProceed) {
-                context.read<PersonalizationBloc>().add(
-                  NextPageRequestedEvent(),
-                );
+        if (!isCreateAccountPage)
+          PrimaryButton(
+            text: state.isLastPage ? 'FINISH' : 'NEXT',
+            onPressed: () {
+              if (state.isLastPage) {
+                context.push('/creating-account');
               } else {
-                _showValidationMessage(context, state.currentPageIndex);
+                if (canProceed) {
+                  context.read<PersonalizationBloc>().add(
+                    NextPageRequestedEvent(),
+                  );
+                } else {
+                  _showValidationMessage(context, state.currentPageIndex);
+                }
               }
-            }
-          },
-        ),
+            },
+          ),
       ],
     );
   }

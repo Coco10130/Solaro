@@ -3,10 +3,10 @@ import 'dart:developer';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/exceptions.dart';
 import 'package:flutter_application/core/error/failure.dart';
+import 'package:flutter_application/core/model/token_model.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_remote_datasource.dart';
-import 'package:flutter_application/features/auth/data/models/token_model.dart';
-import 'package:flutter_application/features/auth/domain/entities/token_entity.dart';
+import 'package:flutter_application/core/entities/token_entity.dart';
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
