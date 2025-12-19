@@ -16,10 +16,12 @@ import 'package:flutter_application/features/home/data/repositories/home_reposit
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
 import 'package:flutter_application/features/home/domain/usecases/home_use_cases.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
-import 'package:flutter_application/features/personalization/data/datasource/search_places_remote_datasource.dart';
-import 'package:flutter_application/features/personalization/data/repositories/search_places_repository_impl.dart';
-import 'package:flutter_application/features/personalization/domain/repositories/search_places_repository.dart';
+import 'package:flutter_application/features/personalization/data/datasource/places_remote_datasource.dart';
+import 'package:flutter_application/features/personalization/data/repositories/places_repository_impl.dart';
+import 'package:flutter_application/features/personalization/domain/repositories/places_repository.dart';
+import 'package:flutter_application/features/personalization/domain/usecases/retrieve_place_usecases.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/search_places_usecases.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/retrievePlaces/retrieve_places_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -94,21 +96,29 @@ Future<void> setup() async {
   // ------------------ PERSONALIZATION ------------------ //
 
   // -------- SEARCH PLACES -------- //
-  getIt.registerLazySingleton<SearchPlacesRemoteDatasource>(
-    () => SearchPlacesRemoteDatasource(apiClient: getIt<ApiClient>()),
+  getIt.registerLazySingleton<PlacesRemoteDatasource>(
+    () => PlacesRemoteDatasource(apiClient: getIt<ApiClient>()),
   );
-  getIt.registerLazySingleton<SearchPlacesRepository>(
-    () => SearchPlacesRepositoryImpl(
-      searchPlacesRemoteDatasource: getIt<SearchPlacesRemoteDatasource>(),
+  getIt.registerLazySingleton<PlacesRepository>(
+    () => PlacesRepositoryImpl(
+      placesRemoteDatasource: getIt<PlacesRemoteDatasource>(),
     ),
   );
   getIt.registerLazySingleton<SearchPlacesUsecases>(
     () => SearchPlacesUsecases(
-      searchPlacesRepository: getIt<SearchPlacesRepository>(),
+      placesRepository: getIt<PlacesRepository>(),
+    ),
+  );
+  getIt.registerLazySingleton<RetrievePlaceUsecases>(
+    () => RetrievePlaceUsecases(
+      placesRepository: getIt<PlacesRepository>(),
     ),
   );
   getIt.registerFactory<SearchPlacesBloc>(
     () => SearchPlacesBloc(searchPlacesUsecases: getIt<SearchPlacesUsecases>()),
+  );
+  getIt.registerFactory<RetrievePlacesBloc>(
+    () => RetrievePlacesBloc(retrievePlaceUsecases: getIt<RetrievePlaceUsecases>()),
   );
 
 

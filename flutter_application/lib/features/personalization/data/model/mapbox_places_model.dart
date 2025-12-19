@@ -3,14 +3,14 @@ import 'dart:developer';
 import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
 
 class MapboxPlacesModel {
-  final String? mapboxId;
+  final String? mapbox_id;
   final String name;
   final String address;
   final double? latitude;
   final double? longitude;
 
   MapboxPlacesModel({
-    required this.mapboxId,
+    required this.mapbox_id,
     required this.name,
     required this.address,
     this.latitude,
@@ -22,7 +22,7 @@ class MapboxPlacesModel {
     final coordinates = json['geometry']?['coordinates'] as List?;
     log(('Coordinates: $coordinates'));
     return MapboxPlacesModel(
-      mapboxId: json['mapbox_id'],
+      mapbox_id: json['mapbox_id'],
       name: json['name'] ?? '',
       address: json['place_formatted'] ?? json['full_address'] ?? '',
       longitude: coordinates != null && coordinates.isNotEmpty
@@ -36,7 +36,7 @@ class MapboxPlacesModel {
 
   Map<String, dynamic> toJson() {
     return {
-      'mapbox_id': mapboxId,
+      'mapbox_id': mapbox_id,
       'name': name,
       'address': address,
       'geometry': {
@@ -47,7 +47,7 @@ class MapboxPlacesModel {
 
   MapboxPlacesEntity toEntity() {
     return MapboxPlacesEntity(
-      id: mapboxId ?? "",
+      id: mapbox_id ?? "",
       name: name,
       address: address,
       latitude: latitude,
