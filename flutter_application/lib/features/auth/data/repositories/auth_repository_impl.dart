@@ -38,6 +38,25 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, TokenEntity>> googleRegister() async {
+    try {
+      final model = await authRemoteDatasource.googleRegister();
+      final entity = model.toEntity();
+      await authLocalDatasource.saveData(model);
+      return Right(entity);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      log('Error on AuthRepoImpl Catch: ${e.toString()}');
+      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  @override
   Future<void> saveToken(TokenEntity token) async {
     try {
       await authLocalDatasource.saveData(TokenModel(token: token.token));

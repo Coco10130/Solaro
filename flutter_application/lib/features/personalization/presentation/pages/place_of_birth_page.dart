@@ -5,6 +5,9 @@ import 'package:flutter_application/config/theme/app_gradients.dart';
 import 'package:flutter_application/core/ui/custom_input_field.dart';
 import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/retrievePlaces/retrieve_places_bloc.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/retrievePlaces/retrieve_places_event.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/retrievePlaces/retrieve_places_state.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_event.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_state.dart';
@@ -52,12 +55,30 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<SearchPlacesBloc>(),
-      child: BlocBuilder<SearchPlacesBloc, SearchPlacesState>(
-        builder: (context, searchState) {
-          return body(context, searchState);
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => getIt<SearchPlacesBloc>()),
+        BlocProvider(create: (context) => getIt<RetrievePlacesBloc>()),
+      ],
+      child: BlocListener<RetrievePlacesBloc, RetrievePlacesState>(
+        listener: (context, retrievePlacesState) {
+          if (retrievePlacesState.status == RetrievePlacesStateStatus.success &&
+              retrievePlacesState.mapboxPlacesEntity != null) {
+            final retrievedPlace = retrievePlacesState.mapboxPlacesEntity!;
+            context.read<PersonalizationBloc>().add(
+              PlaceOfBirthEvent(
+                placeOfBirth: _searchPlacesController.text,
+                longitude: retrievedPlace.longitude,
+                latitude: retrievedPlace.latitude,
+              ),
+            );
+          }
         },
+        child: BlocBuilder<SearchPlacesBloc, SearchPlacesState>(
+          builder: (context, searchState) {
+            return body(context, searchState);
+          },
+        ),
       ),
     );
   }
@@ -181,8 +202,12 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
         ),
         onTap: () {
           _searchPlacesController.text = fullAddress;
-          context.read<PersonalizationBloc>().add(
-            PlaceOfBirthEvent(placeOfBirth: fullAddress),
+          context.read<RetrievePlacesBloc>().add(
+            RetrieveEvent(
+              mapboxId: place.id,
+              sessionToken: sessionToken!,
+              mapboxToken: mapboxToken,
+            ),
           );
         },
       ),

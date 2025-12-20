@@ -21,7 +21,6 @@ import 'package:flutter_application/core/ui/primary_button.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
 import 'package:flutter_application/core/ui/snackbar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 class Layout extends StatelessWidget {
   const Layout({super.key});
@@ -62,6 +61,7 @@ class Layout extends StatelessWidget {
         personalizationUseCases: getIt<PersonalizationUseCases>(),
       ),
       child: BlocConsumer<PersonalizationBloc, PersonalizationState>(
+<<<<<<< HEAD
         listener: (context, state) {
           if (state.status == PersonalizationStatus.success) {
             context.go('/home');
@@ -75,16 +75,21 @@ class Layout extends StatelessWidget {
         },
         builder: (context, state) {
           final isLoading = state.status == PersonalizationStatus.loading;
+=======
+        listener: (context, personalizationState) {},
+        builder: (context, personalizationState) {
+>>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
           return PopScope(
-            canPop: state.isFirstPage,
+            canPop: personalizationState.isFirstPage,
             onPopInvokedWithResult: (didPop, result) {
-              if (!didPop && !state.isFirstPage) {
+              if (!didPop && !personalizationState.isFirstPage) {
                 context.read<PersonalizationBloc>().add(
                   PreviousPageRequestedEvent(),
                 );
               }
             },
             child: Scaffold(
+<<<<<<< HEAD
               body: Stack(
                 children: [
                   AppBackground(
@@ -103,6 +108,11 @@ class Layout extends StatelessWidget {
                       ),
                     ),
                 ],
+=======
+              body: AppBackground(
+                type: AppBackgroundType.personalization,
+                child: body(context, personalizationState),
+>>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
               ),
             ),
           );
@@ -111,19 +121,24 @@ class Layout extends StatelessWidget {
     );
   }
 
+<<<<<<< HEAD
   Widget body(BuildContext context, PersonalizationState state) {
     final canProceed = _canProceed(state);
     final isCreateAccountPage = state.currentPageIndex == pages.length - 1;
 
+=======
+  Widget body(BuildContext context, PersonalizationState personalizationState) {
+    final canProceed = _canProceed(personalizationState);
+>>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
     return Column(
       children: [
         PageHeader(
-          header: pageHeaders[state.currentPageIndex],
+          header: pageHeaders[personalizationState.currentPageIndex],
           usePersonalizationNav: true,
         ),
         SizedBox(height: 32),
         ProgressBar(
-          progress: state.progress,
+          progress: personalizationState.progress,
           backgroundColor: AppColors.textPrimary,
         ),
         SizedBox(height: 32),
@@ -131,11 +146,12 @@ class Layout extends StatelessWidget {
           child: AnimatedSwitcher(
             duration: Duration(milliseconds: 300),
             child: KeyedSubtree(
-              key: ValueKey(state.currentPageIndex),
-              child: pages[state.currentPageIndex],
+              key: ValueKey(personalizationState.currentPageIndex),
+              child: pages[personalizationState.currentPageIndex],
             ),
           ),
         ),
+<<<<<<< HEAD
         if (!isCreateAccountPage)
           PrimaryButton(
             text: state.isLastPage ? 'FINISH' : 'NEXT',
@@ -150,6 +166,45 @@ class Layout extends StatelessWidget {
                 } else {
                   _showValidationMessage(context, state.currentPageIndex);
                 }
+=======
+
+        // personalizationState.currentPageIndex == 10
+        //     ? const SizedBox.shrink()
+        //     : PrimaryButton(
+        //         text: personalizationState.isLastPage ? 'FINISH' : 'NEXT',
+        //         onPressed: () {
+        //           if (personalizationState.isLastPage) {
+        //             context.read<PersonalizationBloc>().add(ShowDataEvent());
+        //           } else {
+        //             if (canProceed) {
+        //               context.read<PersonalizationBloc>().add(
+        //                 NextPageRequestedEvent(),
+        //               );
+        //             } else {
+        //               _showValidationMessage(
+        //                 context,
+        //                 personalizationState.currentPageIndex,
+        //               );
+        //             }
+        //           }
+        //         },
+        //       ),
+        PrimaryButton(
+          text: personalizationState.isLastPage ? 'FINISH' : 'NEXT',
+          onPressed: () {
+            if (personalizationState.isLastPage) {
+              context.read<PersonalizationBloc>().add(ShowDataEvent());
+            } else {
+              if (canProceed) {
+                context.read<PersonalizationBloc>().add(
+                  NextPageRequestedEvent(),
+                );
+              } else {
+                _showValidationMessage(
+                  context,
+                  personalizationState.currentPageIndex,
+                );
+>>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
               }
             },
           ),

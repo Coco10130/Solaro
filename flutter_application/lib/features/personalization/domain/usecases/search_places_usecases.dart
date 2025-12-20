@@ -1,12 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
-import 'package:flutter_application/features/personalization/domain/repositories/search_places_repository.dart';
+import 'package:flutter_application/features/personalization/domain/repositories/places_repository.dart';
 
 class SearchPlacesUsecases {
-  final SearchPlacesRepository searchPlacesRepository;
+  final PlacesRepository placesRepository;
 
-  SearchPlacesUsecases({required this.searchPlacesRepository});
+  SearchPlacesUsecases({required this.placesRepository});
 
   Future<Either<Failure, List<MapboxPlacesEntity>>> searchPlaces({
     required String query,
@@ -15,7 +15,7 @@ class SearchPlacesUsecases {
     String? country,
     int? limit,
   }) {
-    return searchPlacesRepository.searchPlaces(
+    return placesRepository.searchPlaces(
       query: query,
       sessionToken: sessionToken,
       mapboxToken: mapboxToken,

@@ -26,4 +26,23 @@ class AuthRemoteDatasource {
     );
     return TokenModel.fromJson(response.data);
   }
+
+  Future<TokenModel> googleRegister() async {
+    final GoogleSignInAccount account = await googleSignIn.authenticate(
+      scopeHint: ['email', 'profile'],
+    );
+
+    final GoogleSignInAuthentication googleAuth = account.authentication;
+    final idToken = googleAuth.idToken;
+
+    if (idToken == null) {
+      throw Exception('No ID Token found');
+    }
+
+    final response = await apiClient.post(
+      ApiConstants.googleAuthRegister,
+      data: {'idToken': idToken},
+    );
+    return TokenModel.fromJson(response.data);
+  }
 }

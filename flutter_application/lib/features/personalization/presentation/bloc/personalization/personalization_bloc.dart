@@ -34,7 +34,13 @@ class PersonalizationBloc
     Emitter<PersonalizationState> emit,
   ) async {
     log(
-      'Show data event: ${state.selectedGoals.toList().toString()}, ${state.dateOfBirth}, ${state.timeOfBirth}, ${state.placeOfBirth}, ${state.username}, ${state.selectedGender}, ${state.selectedRelationshipStatus}, ${state.selectedInterest.toList().toString()}',
+      'Show data event: ${state.selectedGoals.toList().toString()}, '
+      '${state.dateOfBirth}, ${state.timeOfBirth}, '
+      '${state.placeOfBirth}, '
+      'Lat: ${state.longitude}, Lng: ${state.latitude}, '
+      '${state.username}, ${state.selectedGender}, '
+      '${state.selectedRelationshipStatus}, '
+      '${state.selectedInterest.toList().toString()}',
     );
   }
 
@@ -89,7 +95,13 @@ class PersonalizationBloc
     PlaceOfBirthEvent event,
     Emitter<PersonalizationState> emit,
   ) {
-    emit(state.copyWith(placeOfBirth: event.placeOfBirth));
+    emit(
+      state.copyWith(
+        placeOfBirth: event.placeOfBirth,
+        longitude: event.longitude,
+        latitude: event.latitude,
+      ),
+    );
   }
 
   void _usernameEvent(UsernameEvent event, Emitter<PersonalizationState> emit) {

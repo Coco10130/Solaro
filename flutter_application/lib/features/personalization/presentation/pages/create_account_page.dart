@@ -28,11 +28,15 @@ class CreateAccountPage extends StatelessWidget {
                 text: 'Continue with Google',
                 icon: 'assets/icons/google.png',
                 type: SecondaryButtonType.google,
+<<<<<<< HEAD
                 onPressed: () {
                   context.read<PersonalizationBloc>().add(
                     GoogleRegisterEvent(),
                   );
                 },
+=======
+                onPressed: () {},
+>>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
               ),
               SizedBox(height: 14),
               SecondaryButton(

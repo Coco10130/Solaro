@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/features/home/data/elemental_balance_data.dart';
+import 'package:flutter_application/features/home/data/model/elemental_balance_data.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
 
 class ElementalBalanceCard extends StatelessWidget {
