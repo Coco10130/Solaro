@@ -43,9 +43,6 @@ Future<void> setup() async {
 
   await getIt.allReady();
 
-
-
-
   // ------------------ AUTH ------------------ //
 
   getIt.registerLazySingleton<AuthRemoteDatasource>(
@@ -115,13 +112,12 @@ Future<void> setup() async {
 
   getIt.registerFactory<HomeBloc>(
     () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
-  
-  
-  
+  );
+
   // ------------------ PERSONALIZATION ------------------ //
 
   // -------- SEARCH PLACES -------- //
-   getIt.registerLazySingleton<SearchPlacesRemoteDatasource>(
+  getIt.registerLazySingleton<SearchPlacesRemoteDatasource>(
     () => SearchPlacesRemoteDatasource(apiClient: getIt<ApiClient>()),
   );
 
