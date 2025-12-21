@@ -35,7 +35,7 @@ class PlacesRemoteDatasource {
     String sessionToken,
   ) async {
     final response = await apiClient.get(
-      '${ApiConstants.mapboxUriSearch}/$mapboxId',
+      '${ApiConstants.mapboxUriRetrieve}/$mapboxId',
       queryParameters: {
         'session_token': sessionToken,
         'access_token': mapboxToken,

@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/exceptions.dart';
 import 'package:flutter_application/core/error/failure.dart';
-import 'package:flutter_application/features/personalization/data/datasource/places_remote_datasource.dart';
+import 'package:flutter_application/features/personalization/data/datasources/places_remote_datasource.dart';
 import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
 import 'package:flutter_application/features/personalization/domain/repositories/places_repository.dart';
 

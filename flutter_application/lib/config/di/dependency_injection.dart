@@ -13,7 +13,7 @@ import 'package:flutter_application/features/home/data/repositories/home_reposit
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
 import 'package:flutter_application/features/home/domain/usecases/home_use_cases.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
-import 'package:flutter_application/features/personalization/data/datasource/places_remote_datasource.dart';
+import 'package:flutter_application/features/personalization/data/datasources/places_remote_datasource.dart';
 import 'package:flutter_application/features/personalization/data/datasources/personalization_local_datasource.dart';
 import 'package:flutter_application/features/personalization/data/datasources/personalization_remote_datasource.dart';
 import 'package:flutter_application/features/personalization/data/repositories/personalization_repository_impl.dart';
