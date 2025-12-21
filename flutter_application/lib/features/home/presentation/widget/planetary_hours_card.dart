@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/features/home/data/model/planetary_hours_data.dart';
 import 'package:flutter_application/core/ui/custom_border_radius.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
+import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 
 class PlanetaryHoursCard extends StatelessWidget {
-  final PlanetaryHoursData planetaryHoursData;
-  const PlanetaryHoursCard({super.key, required this.planetaryHoursData});
+  final PlanetaryHoursEntity data;
+
+  const PlanetaryHoursCard({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -15,78 +16,78 @@ class PlanetaryHoursCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Container(
-              height: 48,
-              width: 48,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [
-                    planetaryHoursData.color1,
-                    planetaryHoursData.color2,
-                  ],
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              child: Center(
-                child: Text(
-                  planetaryHoursData.planet.isNotEmpty
-                      ? planetaryHoursData.planet[0]
-                      : '',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-              ),
-            ),
+            _planetIcon(),
             const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    planetaryHoursData.planet,
-                    style: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                    ),
-                  ),
-                  Text(
-                    planetaryHoursData.time,
-                    style: TextStyle(
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _planetInfo(),
             ProgressBar(
-              progress: planetaryHoursData.percent,
+              progress: data.percentage,
               width: 120,
-              gradient: _getGradient(),
+              gradient: _gradient,
             ),
             const SizedBox(width: 12),
-            Text(
-              '${(planetaryHoursData.percent * 100).round()}%',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            _percentageText(),
           ],
         ),
       ),
     );
   }
 
-  LinearGradient _getGradient() {
+  Widget _planetIcon() {
+    return Container(
+      height: 48,
+      width: 48,
+      decoration: BoxDecoration(shape: BoxShape.circle, gradient: _gradient),
+      child: Center(
+        child: Text(
+          data.planet.isNotEmpty ? data.planet[0] : '',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _planetInfo() {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            data.planet,
+            style: TextStyle(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w500,
+              fontSize: 16,
+            ),
+          ),
+          Text(
+            data.time,
+            style: TextStyle(
+              color: AppColors.textSecondary,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _percentageText() {
+    return Text(
+      '${(data.percentage * 100).round()}%',
+      style: TextStyle(
+        color: AppColors.textSecondary,
+        fontWeight: FontWeight.w500,
+      ),
+    );
+  }
+
+  LinearGradient get _gradient {
     return LinearGradient(
-      colors: [planetaryHoursData.color1, planetaryHoursData.color2],
+      colors: [data.color1, data.color2],
       begin: Alignment.topRight,
       end: Alignment.bottomRight,
     );

@@ -1,13 +1,7 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
+import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
-<<<<<<< HEAD
-=======
-import 'package:flutter_application/features/home/presentation/bloc/home_event.dart';
-import 'package:flutter_application/features/home/presentation/bloc/home_state.dart';
->>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
 import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 import 'package:flutter_application/core/ui/section_title.dart';
 import 'package:flutter_application/features/home/data/model/planetary_hours_data.dart';
@@ -28,8 +22,9 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-<<<<<<< HEAD
-      create: (_) => getIt<HomeBloc>()..add(FetchNatalSummaryEvent()),
+      create: (_) => getIt<HomeBloc>()
+        ..add(FetchNatalSummaryEvent())
+        ..add(FetchPlanetaryHoursEvent()),
       child: Scaffold(
         body: AppBackground(
           type: AppBackgroundType.home,
@@ -73,73 +68,13 @@ class HomePage extends StatelessWidget {
             ],
           ),
         ),
-=======
-      create: (context) => getIt<HomeBloc>()..add(GetNatalSummaryEvent()),
-      child: BlocConsumer<HomeBloc, HomeState>(
-        listener: (context, state) {
-          if (state.status == HomeStateStatus.failed) {
-            log(
-              'The error in fetching natal summary is: ${state.errorMessage}',
-            );
-          }
-        },
-        builder: (context, state) {
-          return Scaffold(
-            body: AppBackground(
-              type: AppBackgroundType.home,
-              botPad: 0,
-              child: RefreshIndicator(
-                onRefresh: () async {
-                  context.read<HomeBloc>().add(GetNatalSummaryEvent());
-                },
-                child: body(context, state),
-              ),
-            ),
-          );
-        },
->>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
       ),
     );
   }
 
-<<<<<<< HEAD
   // ========================= SECTIONS =========================
 
   static SliverToBoxAdapter _friendsSection() {
-=======
-  Widget body(BuildContext context, HomeState state) {
-    return CustomScrollView(
-      slivers: [
-        friends(),
-        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        SliverToBoxAdapter(
-          child: BirthChartCard(natalSummaryEntity: state.natalSummaryEntity),
-        ),
-        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        status(),
-        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        SliverToBoxAdapter(child: SectionTitle(title: 'Planetary Hours')),
-        SliverToBoxAdapter(child: const SizedBox(height: 16)),
-        planetaryHours(),
-        SliverToBoxAdapter(child: const SizedBox(height: 8)),
-        SliverToBoxAdapter(child: DailyInsights()),
-        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        SliverToBoxAdapter(
-          child: SectionTitle(title: 'Your Elemental Balance'),
-        ),
-        SliverToBoxAdapter(child: const SizedBox(height: 16)),
-        SliverToBoxAdapter(child: ElementalBalanceContainer()),
-        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        SliverToBoxAdapter(child: SectionTitle(title: "Today's Guidance")),
-        SliverToBoxAdapter(child: const SizedBox(height: 16)),
-        SliverToBoxAdapter(child: TodaysGuidance()),
-        SliverToBoxAdapter(child: const SizedBox(height: 120)),
-      ],
-    );
-  }
-
-  Widget friends() {
->>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
     return SliverToBoxAdapter(
       child: Column(
         children: [
@@ -194,12 +129,32 @@ class HomePage extends StatelessWidget {
   static SliverList _planetaryHoursSection() {
     return SliverList(
       delegate: SliverChildBuilderDelegate((context, index) {
-        final planetaryHours = planetaryHoursList[index];
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: PlanetaryHoursCard(planetaryHoursData: planetaryHours),
+        return BlocBuilder<HomeBloc, HomeState>(
+          builder: (context, state) {
+            final hours = state.planetaryHours ?? [];
+
+            if (hours.isEmpty) {
+              return Padding(
+                padding: EdgeInsets.only(bottom: 16),
+                child: PlanetaryHoursCard(
+                  data: PlanetaryHoursEntity.fallback(),
+                ),
+              );
+            }
+
+            final visibleHours = hours.take(4).toList();
+
+            if (index >= visibleHours.length) {
+              return const SizedBox.shrink();
+            }
+
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: PlanetaryHoursCard(data: visibleHours[index]),
+            );
+          },
         );
-      }, childCount: planetaryHoursList.length),
+      }, childCount: 4),
     );
   }
 }
