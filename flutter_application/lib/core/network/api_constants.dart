@@ -12,4 +12,7 @@ class ApiConstants {
   static const String natalSummaryEndpoint = 'astrology/v1/natal-summary';
 
   static const String planetaryEndpoint = 'astrology/v1/planetary-hours';
+
+  static const String elementalInsightEndpoint =
+      'astrology/v1/elemental-balance';
 }

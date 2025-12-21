@@ -1,84 +1,124 @@
 import swisseph as swe
-from app.models.astrology_model import get_sign, sign_info, moon_phase
-from app.utils.time_utils import julian_day_from_local, format_time, get_sunrise_sunset
+from app.models.astrology_model import get_sign
+from app.utils.time_utils import julian_day_from_local
 from app.constants import (
-    ALL_PLANETS, PLANET_WEIGHTS, SIGN_ELEMENTS,
-    ELEMENT_COLORS, ELEMENT_TRAITS
+    ALL_PLANETS,
+    PLANET_WEIGHTS,
+    SIGN_ELEMENTS,
+    ELEMENT_COLORS,
+    ELEMENT_TRAITS,
 )
 
-    
+
 def get_elemental_balance(year, month, day, hour, minute, tz_offset, lat, lon):
     """Calculate elemental balance based on birth chart"""
-    
-    jd, local_dt, utc_dt = julian_day_from_local(year, month, day, hour, minute, tz_offset)
-    
-    cusps, ascmc = swe.houses(jd, lat, lon, b'P')
+
+    jd, local_dt, utc_dt = julian_day_from_local(
+        year, month, day, hour, minute, tz_offset
+    )
+
+    # ---------------- ASCENDANT ----------------
+    cusps, ascmc = swe.houses(jd, lat, lon, b"P")
     ascendant_lon = float(ascmc[0])
     ascendant_sign = get_sign(ascendant_lon)
-    
-    elements = {"Fire": 0, "Earth": 0, "Air": 0, "Water": 0}
+
+    # ---------------- INITIAL COUNTERS ----------------
+    elements = {"Fire": 0.0, "Earth": 0.0, "Air": 0.0, "Water": 0.0}
     planet_positions = []
-    total_weight = 0
-    
+    total_weight = 0.0
+
+    # ---------------- PLANET POSITIONS ----------------
     for planet_name, planet_code in ALL_PLANETS.items():
         try:
             result = swe.calc_ut(jd, planet_code)
             longitude = float(result[0][0])
             sign = get_sign(longitude)
             element = SIGN_ELEMENTS[sign]
-            weight = PLANET_WEIGHTS[planet_name]
-            
+            weight = float(PLANET_WEIGHTS[planet_name])
+
             elements[element] += weight
             total_weight += weight
-            
+
             planet_positions.append({
                 "planet": planet_name,
                 "sign": sign,
                 "element": element,
                 "longitude": round(longitude, 2),
-                "deg_in_sign": round(longitude % 30, 2)
+                "deg_in_sign": round(longitude % 30, 2),
             })
-        except:
+        except Exception:
             continue
-    
-    # Add ascendant weight
+
+    # ---------------- ASCENDANT WEIGHT ----------------
     asc_element = SIGN_ELEMENTS[ascendant_sign]
-    elements[asc_element] += 3
-    total_weight += 3
-    
-    # Convert to percentages
-    element_percentages = {}
-    for element, count in elements.items():
-        percentage = int((count / total_weight) * 100) if total_weight > 0 else 25
-        element_percentages[element] = percentage
-    
+    asc_weight = 3.0
+    elements[asc_element] += asc_weight
+    total_weight += asc_weight
+
+    # ---------------- NORMALIZED PERCENTAGES ----------------
+    if total_weight == 0:
+        element_percentages = {
+            "Fire": 25,
+            "Earth": 25,
+            "Air": 25,
+            "Water": 25,
+        }
+    else:
+        raw_percentages = {
+            element: (count / total_weight) * 100
+            for element, count in elements.items()
+        }
+
+        element_percentages = {
+            element: int(round(percent))
+            for element, percent in raw_percentages.items()
+        }
+
+        # Fix rounding drift to ensure sum = 100
+        difference = 100 - sum(element_percentages.values())
+        if difference != 0:
+            dominant = max(elements, key=elements.get)
+            element_percentages[dominant] += difference
+
+    # ---------------- DOMINANT & SECONDARY ----------------
     dominant_element = max(elements, key=elements.get)
-    
-    # Generate insight
-    sorted_elements = sorted(element_percentages.items(), key=lambda x: x[1], reverse=True)
-    secondary = sorted_elements[1][0]
-    
+    sorted_elements = sorted(
+        element_percentages.items(), key=lambda x: x[1], reverse=True
+    )
+    secondary_element = sorted_elements[1][0]
+
+    # ---------------- INSIGHT TEXT ----------------
     insights = {
         "Fire": "This creates a dynamic, passionate personality with natural leadership abilities.",
         "Earth": "This creates a grounded, practical personality with reliable nature.",
         "Air": "This creates an intellectual, communicative personality.",
-        "Water": "This creates an intuitive, emotionally intelligent personality."
+        "Water": "This creates an intuitive, emotionally intelligent personality.",
     }
-    
-    insight = f"Your chart shows strong {dominant_element} energy ({element_percentages[dominant_element]}%). {insights[dominant_element]} Balanced with {secondary} influences."
-    
-    tags = [ELEMENT_TRAITS[sorted_elements[0][0]][0], ELEMENT_TRAITS[sorted_elements[1][0]][0]]
-    
+
+    insight = (
+        f"Your chart shows strong {dominant_element} energy "
+        f"({element_percentages[dominant_element]}%). "
+        f"{insights[dominant_element]} "
+        f"Balanced with {secondary_element} influences."
+    )
+
+    tags = [
+        ELEMENT_TRAITS[dominant_element][0],
+        ELEMENT_TRAITS[secondary_element][0],
+    ]
+
+    # ---------------- SUN & MOON ----------------
     sun_lon = swe.calc_ut(jd, swe.SUN)[0][0]
     moon_lon = swe.calc_ut(jd, swe.MOON)[0][0]
-    
+
+    # ---------------- FINAL RESPONSE ----------------
     return {
         "meta": {
             "birth_date": local_dt.date().isoformat(),
             "birth_time": f"{hour:02d}:{minute:02d}",
             "utc_time": utc_dt.isoformat(),
             "location": {"lat": lat, "lon": lon},
-            "jd": jd
+            "jd": jd,
         },
         "sun_sign": get_sign(sun_lon),
         "moon_sign": get_sign(moon_lon),
@@ -87,10 +127,12 @@ def get_elemental_balance(year, month, day, hour, minute, tz_offset, lat, lon):
         "tags": tags,
         "insight": insight,
         "elements": [
-            {"name": "Fire", "percentage": element_percentages["Fire"], "color": ELEMENT_COLORS["Fire"]},
-            {"name": "Earth", "percentage": element_percentages["Earth"], "color": ELEMENT_COLORS["Earth"]},
-            {"name": "Air", "percentage": element_percentages["Air"], "color": ELEMENT_COLORS["Air"]},
-            {"name": "Water", "percentage": element_percentages["Water"], "color": ELEMENT_COLORS["Water"]}
+            {
+                "element": element,
+                "percent": element_percentages[element],
+                "color": ELEMENT_COLORS[element],
+            }
+            for element in ["Fire", "Earth", "Air", "Water"]
         ],
-        "planet_positions": planet_positions
+        "planet_positions": planet_positions,
     }
