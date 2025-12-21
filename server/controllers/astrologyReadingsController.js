@@ -53,11 +53,10 @@ const getPlanetaryHours = async (req, res) => {
     );
 
     const response = {
-      current: planetaryHours.current,
-      upcoming: planetaryHours.upcoming,
+      data: planetaryHours.hours,
     };
 
-    return res.status(200).json({ data: response });
+    return res.status(200).json(response);
   } catch (error) {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });

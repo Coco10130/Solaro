@@ -159,10 +159,6 @@ const googleAndroidRegister = async (req, res) => {
 
     return res.json({
       token,
-<<<<<<< HEAD
-=======
-      onboarding_completed: newUser.onboarding_completed === true,
->>>>>>> 65abf4590d98b7a4d87f2d8e3cc4da2aa1ef60da
     });
   } catch (error) {
     console.error("Google Android Login Error:", error);
