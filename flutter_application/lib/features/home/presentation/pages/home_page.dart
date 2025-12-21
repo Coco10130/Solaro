@@ -4,7 +4,6 @@ import 'package:flutter_application/features/home/domain/entities/planetary_hour
 import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
 import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 import 'package:flutter_application/core/ui/section_title.dart';
-import 'package:flutter_application/features/home/data/model/planetary_hours_data.dart';
 import 'package:flutter_application/features/home/presentation/widget/birth_chart_card.dart';
 import 'package:flutter_application/features/home/presentation/widget/daily_insights.dart';
 import 'package:flutter_application/features/home/presentation/widget/elemental_balance_container.dart';
@@ -24,7 +23,8 @@ class HomePage extends StatelessWidget {
     return BlocProvider(
       create: (_) => getIt<HomeBloc>()
         ..add(FetchNatalSummaryEvent())
-        ..add(FetchPlanetaryHoursEvent()),
+        ..add(FetchPlanetaryHoursEvent())
+        ..add(FetchElementalInsightEvent()),
       child: Scaffold(
         body: AppBackground(
           type: AppBackgroundType.home,

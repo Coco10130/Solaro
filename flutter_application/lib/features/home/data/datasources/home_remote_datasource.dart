@@ -1,7 +1,9 @@
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
+import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
 import 'package:flutter_application/features/home/data/model/natal_summary_data.dart';
 import 'package:flutter_application/features/home/data/model/planetary_hours_model.dart';
+import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 
@@ -26,5 +28,15 @@ class HomeRemoteDatasource {
     final List data = response.data["data"];
 
     return data.map((e) => PlanetaryHoursModel.fromJson(e).toEntity()).toList();
+  }
+
+  Future<ElementalInsightEntity> fetchElementalInsight() async {
+    final response = await apiClient.get(ApiConstants.elementalInsightEndpoint);
+
+    final data = response.data['data'];
+
+    final model = ElementalInsightModel.fromJson(data);
+
+    return model.toEntity();
   }
 }

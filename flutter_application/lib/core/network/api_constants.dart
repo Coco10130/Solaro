@@ -9,6 +9,9 @@ class ApiConstants {
 
   static const String planetaryEndpoint = 'astrology/v1/planetary-hours';
 
+  static const String elementalInsightEndpoint =
+      'astrology/v1/elemental-balance';
+
   static const String mapboxUriSearch =
       'https://api.mapbox.com/search/searchbox/v1/suggest';
 }

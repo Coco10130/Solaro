@@ -6,3 +6,5 @@ abstract class HomeEvent {}
 class FetchNatalSummaryEvent extends HomeEvent {}
 
 class FetchPlanetaryHoursEvent extends HomeEvent {}
+
+class FetchElementalInsightEvent extends HomeEvent {}
