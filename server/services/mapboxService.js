@@ -41,6 +41,7 @@ async function searchMapBox(query) {
       const [lon, lat] = feature.geometry.coordinates;
 
       return {
+        name: feature.properties.name || s.name,
         place_name:
           feature.properties.full_address || feature.properties.name || s.name,
         lat,

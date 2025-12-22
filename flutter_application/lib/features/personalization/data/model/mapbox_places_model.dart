@@ -1,51 +1,40 @@
 import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
 
 class MapboxPlacesModel {
-  final String? mapbox_id;
   final String name;
-  final String address;
-  final double? latitude;
-  final double? longitude;
+  final String place_name;
+  final double latitude;
+  final double longitude;
 
   MapboxPlacesModel({
-    required this.mapbox_id,
     required this.name,
-    required this.address,
-    this.latitude,
-    this.longitude,
+    required this.place_name,
+    required this.latitude,
+    required this.longitude,
   });
 
   factory MapboxPlacesModel.fromJson(Map<String, dynamic> json) {
-    final coordinates = json['geometry']?['coordinates'] as List?;
     return MapboxPlacesModel(
-      mapbox_id: json['mapbox_id'],
       name: json['name'] ?? '',
-      address: json['place_formatted'] ?? json['full_address'] ?? '',
-      longitude: coordinates != null && coordinates.isNotEmpty
-          ? (coordinates[0] as num?)?.toDouble()
-          : null,
-      latitude: coordinates != null && coordinates.length > 1
-          ? (coordinates[1] as num?)?.toDouble()
-          : null,
+      place_name: json['place_name'],
+      longitude: (json['lon'] as num).toDouble(),
+      latitude: (json['lat'] as num).toDouble(),
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'mapbox_id': mapbox_id,
       'name': name,
-      'address': address,
-      'geometry': {
-        'coordinates': [longitude, latitude],
-      },
+      'place_name': place_name,
+      'longitude': longitude,
+      'latitude': latitude,
     };
   }
 
   MapboxPlacesEntity toEntity() {
     return MapboxPlacesEntity(
-      id: mapbox_id ?? "",
       name: name,
-      address: address,
+      address: place_name,
       latitude: latitude,
       longitude: longitude,
     );

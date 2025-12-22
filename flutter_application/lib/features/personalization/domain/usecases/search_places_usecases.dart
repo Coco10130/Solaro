@@ -10,17 +10,23 @@ class SearchPlacesUsecases {
 
   Future<Either<Failure, List<MapboxPlacesEntity>>> searchPlaces({
     required String query,
-    required String sessionToken,
-    required String mapboxToken,
-    String? country,
-    int? limit,
-  }) {
-    return placesRepository.searchPlaces(
-      query: query,
-      sessionToken: sessionToken,
-      mapboxToken: mapboxToken,
-      country: country,
-      limit: limit,
-    );
+  }) async {
+    return placesRepository.searchPlaces(query: query);
   }
+
+  // Future<Either<Failure, List<MapboxPlacesEntity>>> searchPlaces({
+  //   required String query,
+  //   required String sessionToken,
+  //   required String mapboxToken,
+  //   String? country,
+  //   int? limit,
+  // }) {
+  //   return placesRepository.searchPlaces(
+  //     query: query,
+  //     sessionToken: sessionToken,
+  //     mapboxToken: mapboxToken,
+  //     country: country,
+  //     limit: limit,
+  //   );
+  // }
 }

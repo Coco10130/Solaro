@@ -15,6 +15,8 @@ class ApiConstants {
 
   static const String planetaryEndpoint = 'astrology/v1/planetary-hours';
 
+  static const String searchLocationEndpoint = 'location/v1/search';
+
   static const String elementalInsightEndpoint =
       'astrology/v1/elemental-balance';
 }

@@ -10,9 +10,7 @@ const searchLocationOpenStreet = async (req, res) => {
       return res.status(400).json({ errorMessage: "Location is required" });
 
     const normalizedLocation = normalizeLocation(q);
-    const results = await locationService.getLocationOpenStreet(
-      normalizedLocation
-    );
+    const results = await locationService.searchOpenStreet(normalizedLocation);
 
     return res.status(200).json({ data: results });
   } catch (error) {
@@ -30,7 +28,7 @@ const searchLocationMapBox = async (req, res) => {
       return res.status(400).json({ errorMessage: "Location is required" });
 
     const normalizedLocation = normalizeLocation(q);
-    const results = await locationService.getLocationMapBox(normalizedLocation);
+    const results = await locationService.searchMapBox(normalizedLocation);
 
     return res.status(200).json({ data: results });
   } catch (error) {
