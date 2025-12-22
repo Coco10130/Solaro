@@ -60,7 +60,7 @@ def zodiac_sign_controller():
     # Return only what registration needs
     return jsonify({
         "user_sign": {
-            "sign": sun["sign"],
+            "zodiac_sign": sun["sign"],
             "element": sun["element"],
             "quality": sun["quality"],
             "ruler": sun["ruler"],
