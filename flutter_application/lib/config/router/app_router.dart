@@ -2,13 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
-import 'package:flutter_application/features/chat/presentation/pages/chat_page.dart';
-import 'package:flutter_application/features/connect/presentation/pages/connect_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/pages.dart';
 import 'package:flutter_application/features/personalization/presentation/providers/personalization_flow_provider_.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/layout.dart';
-import 'package:flutter_application/features/profile/presentation/profile_page.dart';
 import 'package:flutter_application/features/void/presentation/void_page.dart';
 import 'package:flutter_application/opening_page.dart';
 import 'package:flutter_application/core/ui/wrapper.dart';
