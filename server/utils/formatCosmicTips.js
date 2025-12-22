@@ -1,15 +1,31 @@
-const INTEREST_MAP = require("../constants/interestMap");
+const GROUP_META = {
+  relationships: {
+    title: "Love & Relationships",
+    icon: "heart",
+  },
+  work_finance: {
+    title: "Career & Finance",
+    icon: "briefcase",
+  },
+  other: {
+    title: "General",
+    icon: "sparkles",
+  },
+};
 
-function formatCosmicTips(geminiResult) {
-  return Object.entries(geminiResult)
-    .map(([key, tip]) => {
-      const meta = INTEREST_MAP[key];
+function formatCosmicTips(geminiResponse) {
+  if (!geminiResponse || typeof geminiResponse !== "object") {
+    return [];
+  }
 
+  return Object.entries(geminiResponse)
+    .map(([groupKey, tip]) => {
+      const meta = GROUP_META[groupKey];
       if (!meta) return null;
 
       return {
-        key,
-        title: meta.label,
+        key: groupKey,
+        title: meta.title,
         icon: meta.icon,
         tip,
       };

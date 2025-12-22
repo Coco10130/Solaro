@@ -47,8 +47,8 @@ class GeminiService {
     };
   }
 
-  async generateCosmicTips(cosmicSignals, interests) {
-    const userPrompt = cosmicPrompts.buildUserPrompt(cosmicSignals, interests);
+  async generateCosmicTips(interests) {
+    const userPrompt = cosmicPrompts.buildUserPrompt(interests);
 
     const response = await this.client.models.generateContent({
       model: this.model,
