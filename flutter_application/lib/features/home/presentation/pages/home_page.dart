@@ -29,7 +29,7 @@ class HomePage extends StatelessWidget {
           listener: (context, state) {},
           builder: (context, state) {
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
               child: CustomScrollView(
                 slivers: [
                   _friendsSection(),
@@ -59,6 +59,7 @@ class HomePage extends StatelessWidget {
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 16)),
                   const SliverToBoxAdapter(child: TodaysGuidance()),
+                  const SliverToBoxAdapter(child: SizedBox(height: 18)),
                 ],
               ),
             );

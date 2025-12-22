@@ -36,7 +36,7 @@ class Header extends StatelessWidget {
         CardBackground(
           radius: 300,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 11, 12, 14),
+            padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
             child: Icon(
               Icons.notifications_outlined,
               color: AppColors.textSecondary,

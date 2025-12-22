@@ -50,6 +50,7 @@ class _WrapperState extends State<Wrapper> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: widget.child,
+      extendBody: true,
       bottomNavigationBar: CustomBottomNavBar(
         selectedIndex: selectedIndex,
         onTabChange: _onItemTapped,
