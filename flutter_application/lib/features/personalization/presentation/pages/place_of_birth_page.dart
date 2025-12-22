@@ -161,13 +161,13 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
     return DecoratedSliver(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        gradient: AppGradients.borderGradient,
+        gradient: AppGradients.border,
       ),
       sliver: SliverPadding(
         padding: const EdgeInsetsGeometry.all(.5),
         sliver: DecoratedSliver(
           decoration: BoxDecoration(
-            color: AppColors.container,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(24),
           ),
           sliver: SliverList(

@@ -150,7 +150,10 @@ void _registerHomeUseCases() {
 
 void _registerHomeBlocs() {
   getIt.registerFactory<HomeBloc>(
-    () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
+    () => HomeBloc(homeUseCases: getIt<HomeUseCases>())
+      ..add(FetchNatalSummaryEvent())
+      ..add(FetchPlanetaryHoursEvent())
+      ..add(FetchElementalInsightEvent()),
   );
 }
 

@@ -33,7 +33,7 @@ class ElementalBalanceCard extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         ProgressBar(
           height: 12,
           progress: progress,

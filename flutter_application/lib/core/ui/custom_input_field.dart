@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/secondary_button_background.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
 
 class CustomInputField extends StatelessWidget {
   final String hintText;
@@ -21,11 +21,8 @@ class CustomInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SecondaryButtonBackground(
-      leftPad: 0,
-      rightPad: 0,
-      topPad: 0,
-      bottomPad: 0,
+    return CardBackground(
+      radius: 24,
       child: TextFormField(
         controller: controller,
         onChanged: onChanged,

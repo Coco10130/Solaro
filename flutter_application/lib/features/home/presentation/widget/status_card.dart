@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/custom_border_radius.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
 
 enum StatusCardType { type1, type2 }
 
@@ -21,7 +21,7 @@ class StatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomBorderRadius(
+    return CardBackground(
       child: Container(
         height: 111,
         padding: const EdgeInsets.all(16),

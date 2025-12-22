@@ -71,14 +71,14 @@ class AppRouter {
               child: const YourGoalsPage(),
             ),
           ),
-          GoRoute(
-            path: '/creating-account',
-            name: 'creating-account',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const CreatingAccountPage(),
-            ),
-          ),
+          // GoRoute(
+          //   path: '/creating-account',
+          //   name: 'creating-account',
+          //   pageBuilder: (context, state) => _buildPageWithFadeTransition(
+          //     key: state.pageKey,
+          //     child: const CreatingAccountPage(),
+          //   ),
+          // ),
         ],
       ),
       ShellRoute(
@@ -97,28 +97,28 @@ class AppRouter {
             pageBuilder: (context, state) =>
                 NoTransitionPage(key: state.pageKey, child: const VoidPage()),
           ),
-          GoRoute(
-            path: '/connect',
-            name: 'connect',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ConnectPage(),
-            ),
-          ),
-          GoRoute(
-            path: '/chat',
-            name: 'chat',
-            pageBuilder: (context, state) =>
-                NoTransitionPage(key: state.pageKey, child: const ChatPage()),
-          ),
-          GoRoute(
-            path: '/profile',
-            name: 'profile',
-            pageBuilder: (context, state) => NoTransitionPage(
-              key: state.pageKey,
-              child: const ProfilePage(),
-            ),
-          ),
+          // GoRoute(
+          //   path: '/connect',
+          //   name: 'connect',
+          //   pageBuilder: (context, state) => NoTransitionPage(
+          //     key: state.pageKey,
+          //     child: const ConnectPage(),
+          //   ),
+          // ),
+          // GoRoute(
+          //   path: '/chat',
+          //   name: 'chat',
+          //   pageBuilder: (context, state) =>
+          //       NoTransitionPage(key: state.pageKey, child: const ChatPage()),
+          // ),
+          // GoRoute(
+          //   path: '/profile',
+          //   name: 'profile',
+          //   pageBuilder: (context, state) => NoTransitionPage(
+          //     key: state.pageKey,
+          //     child: const ProfilePage(),
+          //   ),
+          // ),
         ],
       ),
     ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/custom_border_radius.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
 import 'package:flutter_application/features/home/presentation/widget/elemental_balance_card.dart';
@@ -20,7 +20,7 @@ class ElementalBalanceContainer extends StatelessWidget {
             state.elementalInsight ?? ElementalInsightEntity.fallback();
         final elements = insight.elements;
 
-        return CustomBorderRadius(
+        return CardBackground(
           child: Container(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -37,7 +37,7 @@ class ElementalBalanceContainer extends StatelessWidget {
                   width: double.infinity,
                   height: 1,
                   decoration: BoxDecoration(
-                    color: Colors.black,
+                    color: AppColors.surface,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),

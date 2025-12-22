@@ -4,6 +4,8 @@ import 'package:flutter_application/features/personalization/presentation/bloc/p
 import 'package:flutter_application/features/personalization/presentation/widget/custom_time_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../gen/assets.gen.dart';
+
 class TimeOfBirthPage extends StatelessWidget {
   const TimeOfBirthPage({super.key});
 
@@ -19,17 +21,10 @@ class TimeOfBirthPage extends StatelessWidget {
   Widget body(BuildContext context, PersonalizationState state) {
     return Column(
       children: [
-        Container(
-          height: 300,
-          width: 300,
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.textMuted),
-          ),
-          child: Center(
-            child: Text(
-              'Animation',
-              style: TextStyle(color: AppColors.textMuted, fontSize: 24),
-            ),
+        Expanded(
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Image(image: Assets.images.timeAndDate.provider()),
           ),
         ),
         const SizedBox(height: 24),
@@ -47,6 +42,7 @@ class TimeOfBirthPage extends StatelessWidget {
             );
           },
         ),
+        const Spacer()
       ],
     );
   }

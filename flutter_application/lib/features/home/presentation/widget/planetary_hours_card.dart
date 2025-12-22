@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/custom_border_radius.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 
@@ -11,20 +11,20 @@ class PlanetaryHoursCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomBorderRadius(
+    return CardBackground(
       child: Container(
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
             _planetIcon(),
-            const SizedBox(width: 12),
+            const SizedBox(width: 16),
             _planetInfo(),
             ProgressBar(
               progress: data.percentage,
               width: 120,
               gradient: _gradient,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 16),
             _percentageText(),
           ],
         ),

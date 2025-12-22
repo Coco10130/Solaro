@@ -19,7 +19,7 @@ class AppGradients {
     end: Alignment.bottomCenter,
   );
 
-  static const borderGradient = LinearGradient(
+  static const border = LinearGradient(
     colors: [Color(0x40E7E5FC), Color(0x00000000)],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,

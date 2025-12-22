@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/custom_border_radius.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
 
 class DailyInsights extends StatelessWidget {
   const DailyInsights({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomBorderRadius(
+    return CardBackground(
       child: Container(
         padding: const EdgeInsets.all(16),
         child: Column(
