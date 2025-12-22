@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/secondary_button_background.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
+import 'package:flutter_application/core/ui/custom_ink_well.dart';
+import 'package:flutter_application/gen/assets.gen.dart';
 
 enum SecondaryButtonType { google, apple }
 
 class SecondaryButton extends StatelessWidget {
   final String text;
-  final String icon;
+  final AssetGenImage icon;
   final SecondaryButtonType type;
   final VoidCallback? onPressed;
 
@@ -22,34 +24,36 @@ class SecondaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      child: SecondaryButtonBackground(
-        leftPad: 16,
-        rightPad: 16,
-        topPad: 16,
-        bottomPad: 16,
-        onPressed: onPressed,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Image.asset(
-              icon,
-              width: 20,
-              height: 20,
-              fit: BoxFit.contain,
-              color: type == SecondaryButtonType.apple
-                  ? AppColors.textPrimary
-                  : null,
+      child: CardBackground(
+        radius: 24,
+        child: CustomInkWell(
+          onTap: onPressed,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Image(
+                  image: icon.provider(),
+                  width: 20,
+                  height: 20,
+                  fit: BoxFit.contain,
+                  color: type == SecondaryButtonType.apple
+                      ? AppColors.textPrimary
+                      : null,
+                ),
+                SizedBox(width: 12),
+                Text(
+                  text,
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
             ),
-            SizedBox(width: 12),
-            Text(
-              text,
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

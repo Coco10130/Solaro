@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/custom_loading_indicator.dart';
-import 'package:flutter_application/core/ui/app_background.dart';
-import 'package:flutter_application/core/ui/primary_button.dart';
+import 'package:flutter_application/core/ui/background.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
 import 'package:flutter_application/core/ui/snackbar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../config/theme/app_colors.dart';
+import '../../../../core/ui/custom_loading_indicator.dart';
+import '../../../../core/ui/primary_button.dart';
 import '../bloc/personalization/personalization_bloc.dart';
 import '../pages/pages.dart';
 import 'page_header.dart';
@@ -75,64 +75,58 @@ class Layout extends StatelessWidget {
           context.read<PersonalizationBloc>().add(PreviousPageRequestedEvent());
         }
       },
-      child: Scaffold(
-        body: Stack(
+      child: Background(
+        type: BackgroundType.personalization,
+        child: Stack(
           children: [
-            AppBackground(
-              type: AppBackgroundType.personalization,
-              child: AbsorbPointer(
-                absorbing: isLoading,
-                child: _buildBody(context, state),
-              ),
+            AbsorbPointer(
+              absorbing: isLoading,
+              child: _buildBody(context, state),
             ),
-            if (isLoading) _buildLoadingOverlay(),
+            if (isLoading)
+              Positioned.fill(
+                child: Container(
+                  alignment: Alignment.center,
+                  color: AppColors.background.withValues(alpha: 0.5),
+                  child: const CustomLoadingIndicator(),
+                ),
+              ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildLoadingOverlay() {
-    return Positioned.fill(
-      child: Container(
-        alignment: Alignment.center,
-        color: AppColors.background.withValues(alpha: 0.5),
-        child: const CustomLoadingIndicator(),
-      ),
-    );
-  }
-
   Widget _buildBody(BuildContext context, PersonalizationState state) {
-    return Column(
-      children: [
-        PageHeader(
-          header: pageHeaders[state.currentPageIndex],
-          usePersonalizationNav: true,
-        ),
-        const SizedBox(height: 32),
-        ProgressBar(
-          progress: state.progress,
-          backgroundColor: AppColors.textPrimary,
-        ),
-        const SizedBox(height: 32),
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            child: KeyedSubtree(
-              key: ValueKey(state.currentPageIndex),
-              child: pages[state.currentPageIndex],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: Column(
+        children: [
+          PageHeader(
+            header: pageHeaders[state.currentPageIndex],
+            usePersonalizationNav: true,
+          ),
+          const SizedBox(height: 24),
+          ProgressBar(
+            progress: state.progress,
+            backgroundColor: AppColors.card,
+          ),
+          const SizedBox(height: 24),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 300),
+              child: KeyedSubtree(
+                key: ValueKey(state.currentPageIndex),
+                child: pages[state.currentPageIndex],
+              ),
             ),
           ),
-        ),
-        _buildActionButton(context, state),
-      ],
-    );
-  }
-
-  Widget _buildActionButton(BuildContext context, PersonalizationState state) {
-    return PrimaryButton(
-      text: state.isLastPage ? 'FINISH' : 'NEXT',
-      onPressed: () => _handleButtonPress(context, state),
+          PrimaryButton(
+            text: state.isLastPage ? 'FINISH' : 'NEXT',
+            onPressed: () => _handleButtonPress(context, state),
+          ),
+        ],
+      ),
     );
   }
 

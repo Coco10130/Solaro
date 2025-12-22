@@ -26,13 +26,13 @@ class PageHeader extends StatelessWidget {
                     builder: (context, state) {
                       if (state.isFirstPage) {
                         return BackButtonWidget(
-                          onPressed: () {
+                          onTap: () {
                             context.pop(); 
                           },
                         );
                       }
                       return BackButtonWidget(
-                        onPressed: () {
+                        onTap: () {
                           context.read<PersonalizationBloc>().add(
                             PreviousPageRequestedEvent(),
                           );
@@ -41,7 +41,7 @@ class PageHeader extends StatelessWidget {
                     },
                   )
                 : BackButtonWidget(
-                    onPressed: () {
+                    onTap: () {
                       context.pop();
                     },
                   ),

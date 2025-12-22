@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
 
 class ProgressBar extends StatelessWidget {
@@ -14,7 +15,8 @@ class ProgressBar extends StatelessWidget {
     this.gradient,
     this.width,
     this.color,
-    this.height, this.backgroundColor,
+    this.height,
+    this.backgroundColor,
   });
 
   @override
@@ -31,7 +33,7 @@ class ProgressBar extends StatelessWidget {
               width: containerWidth,
               height: height ?? 6,
               decoration: BoxDecoration(
-                color: backgroundColor ?? Colors.black,
+                color: backgroundColor ?? AppColors.surface,
                 borderRadius: BorderRadius.circular(60),
               ),
               child: Align(

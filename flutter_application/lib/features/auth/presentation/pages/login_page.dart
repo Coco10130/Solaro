@@ -1,18 +1,18 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/app_background.dart';
-import 'package:flutter_application/core/ui/back_button.dart';
+import 'package:flutter_application/core/ui/background.dart';
 import 'package:flutter_application/core/ui/custom_loading_indicator.dart';
-import 'package:flutter_application/core/ui/secondary_button.dart';
-import 'package:flutter_application/core/ui/snackbar.dart';
-import 'package:flutter_application/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:flutter_application/features/auth/presentation/bloc/auth_event.dart';
-import 'package:flutter_application/features/auth/presentation/bloc/auth_state.dart';
+import 'package:flutter_application/core/ui/header.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../../../config/di/dependency_injection.dart';
+import '../../../../core/ui/secondary_button.dart';
+import '../../../../core/ui/snackbar.dart';
+import '../../../../gen/assets.gen.dart';
+import '../bloc/auth_bloc.dart';
+import '../bloc/auth_event.dart';
+import '../bloc/auth_state.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -23,40 +23,28 @@ class LoginPage extends StatelessWidget {
       create: (context) => getIt<AuthBloc>(),
       child: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state.status == AuthStatus.success) {
-            context.go('/home');
-          } else if (state.status == AuthStatus.error) {
-            log('Login page error: ${state.errorMessage}');
-            snackBar(
-              context,
-              state.errorMessage ?? 'Error',
-              type: SnackbarType.error,
-            );
-          }
+          _authListener(context, state);
         },
         builder: (context, state) {
           final isLoading = state.status == AuthStatus.loading;
-          return Scaffold(
-            body: Stack(
-              children: [
-                AppBackground(
-                  type: AppBackgroundType.personalization,
-                  child: body(context, isLoading),
-                ),
-                if (isLoading)
-                  Positioned(
-                    top: 0,
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Container(
-                      alignment: Alignment.center,
-                      color: AppColors.background.withValues(alpha: 0.5),
-                      child: const CustomLoadingIndicator(),
-                    ),
+          return Stack(
+            children: [
+              Background(
+                type: BackgroundType.personalization,
+                child: body(context, isLoading)),
+              if (isLoading)
+                Positioned(
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    alignment: Alignment.center,
+                    color: AppColors.background.withValues(alpha: 0.5),
+                    child: const CustomLoadingIndicator(),
                   ),
-              ],
-            ),
+                ),
+            ],
           );
         },
       ),
@@ -64,24 +52,31 @@ class LoginPage extends StatelessWidget {
   }
 
   Widget body(BuildContext context, bool isLoading) {
-    return Stack(
-      children: [
-        Positioned(
-          top: 40,
-          right: 40,
-          child: Image.asset(
-            'assets/images/star_1.png',
-            color: Colors.grey.shade300,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: Column(
+        children: [
+          Header(),
+          Expanded(
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 40,
+                  right: 40,
+                  child: Image(image: Assets.images.star1.provider()),
+                ),
+                Positioned(
+                  right: 0,
+                  left: 0,
+                  top: 80,
+                  child: Image(image: Assets.images.pisces.provider()),
+                ),
+              ],
+            ),
           ),
-        ),
-        Positioned(
-          right: 0,
-          left: 0,
-          top: 80,
-          child: Image.asset('assets/images/pisces.png'),
-        ),
-        AbsorbPointer(absorbing: isLoading, child: content(context)),
-      ],
+          AbsorbPointer(absorbing: isLoading, child: content(context)),
+        ],
+      ),
     );
   }
 
@@ -90,15 +85,6 @@ class LoginPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: BackButtonWidget(
-            onPressed: () {
-              context.pop();
-            },
-          ),
-        ),
-        Spacer(),
         Text(
           'Explore the Solaro',
           style: TextStyle(
@@ -116,7 +102,7 @@ class LoginPage extends StatelessWidget {
         SizedBox(height: 32),
         SecondaryButton(
           text: 'Continue with Google',
-          icon: 'assets/icons/google.png',
+          icon: Assets.icons.google,
           type: SecondaryButtonType.google,
           onPressed: () {
             // context.go('/home');
@@ -126,13 +112,13 @@ class LoginPage extends StatelessWidget {
         SizedBox(height: 14),
         SecondaryButton(
           text: 'Continue with Apple',
-          icon: 'assets/icons/apple.png',
+          icon: Assets.icons.apple,
           type: SecondaryButtonType.apple,
           onPressed: () {
             context.go('/home');
           },
         ),
-        SizedBox(height: 32),
+        SizedBox(height: 24),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -151,5 +137,22 @@ class LoginPage extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  void _authListener(BuildContext context, AuthState state) {
+    switch (state.status) {
+      case AuthStatus.success:
+        // context.go('/home');
+        break;
+      case AuthStatus.error:
+        snackBar(
+          context,
+          state.errorMessage ?? 'Error',
+          type: SnackbarType.error,
+        );
+        break;
+      default:
+        break;
+    }
   }
 }

@@ -1,5 +1,5 @@
 import 'package:flutter_application/features/home/domain/entities/elemental_balance_entity.dart';
-import 'package:flutter_application/utils/color_util.dart';
+import 'package:flutter_application/core/utils/color_util.dart';
 
 class ElementalBalanceModel {
   final String element;

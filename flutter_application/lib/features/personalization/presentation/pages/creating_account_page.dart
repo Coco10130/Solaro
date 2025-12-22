@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
-import 'package:flutter_application/core/ui/app_background.dart';
 import 'package:flutter_application/core/ui/snackbar.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:percent_indicator/percent_indicator.dart';
+
+import '../../../../core/ui/background.dart';
 
 class CreatingAccountPage extends StatefulWidget {
   const CreatingAccountPage({super.key});
@@ -84,12 +85,10 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
   Widget build(BuildContext context) {
     return BlocListener<PersonalizationBloc, PersonalizationState>(
       listener: _handleBlocStateChange,
-      child: Scaffold(
-        body: AppBackground(
-          type: AppBackgroundType.personalization,
-          child: _buildBody(),
-        ),
-      ),
+      child: Background(
+        type: BackgroundType.personalization,
+        child:  _buildBody(),
+      )
     );
   }
 

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
-import 'package:flutter_application/core/ui/custom_border_radius.dart';
-import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
-import 'package:flutter_application/features/home/presentation/widget/birth_chart_info_card.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
+import 'package:flutter_application/gen/assets.gen.dart';
+
+import '../../../../config/theme/app_colors.dart';
+import '../../../../config/theme/app_gradients.dart';
+import '../../domain/entities/natal_summary_entity.dart';
+import 'birth_chart_info_card.dart';
 
 class BirthChartCard extends StatelessWidget {
   final NatalSummaryEntity? natalSummary;
@@ -12,26 +14,23 @@ class BirthChartCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: CustomBorderRadius(
+    return CardBackground(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
         child: Stack(
           children: [
-            // Background image
             Positioned(
               bottom: -120,
               right: -180,
-              child: Image.asset(
-                'assets/images/birth_chart.png',
+              child: Image(
+                image: Assets.images.birthChart.provider(),
                 fit: BoxFit.cover,
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  // Header row
                   Row(
                     children: [
                       Container(
@@ -42,8 +41,7 @@ class BirthChartCard extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                       ),
-                      const SizedBox(width: 12),
-
+                      const SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,7 +65,7 @@ class BirthChartCard extends StatelessWidget {
                           ],
                         ),
                       ),
-
+                      const SizedBox(width: 16),
                       Container(
                         height: 24,
                         width: 24,
@@ -78,10 +76,7 @@ class BirthChartCard extends StatelessWidget {
                       ),
                     ],
                   ),
-
-                  const SizedBox(height: 24),
-
-                  // Info cards
+                  const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [

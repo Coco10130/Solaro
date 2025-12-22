@@ -1,5 +1,5 @@
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
-import 'package:flutter_application/utils/color_util.dart';
+import 'package:flutter_application/core/utils/color_util.dart';
 
 class PlanetaryHoursModel {
   final String color1;

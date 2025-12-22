@@ -36,22 +36,64 @@ class GenderPage extends StatelessWidget {
     );
   }
 
+  // Widget genderSelection(BuildContext context, String selectedGender) {
+  //   return Center(
+  //     child: Wrap(
+  //       spacing: 16,
+  //       runSpacing: 32,
+  //       alignment: WrapAlignment.center,
+  //       children: genders.map((gender) {
+  //         final label = gender['label'];
+  //         final icon = gender['icon'];
+  //         final isSelected = selectedGender == label;
+  //         return GestureDetector(
+  //           onTap: () {
+  //             context.read<PersonalizationBloc>().add(SelectGenderEvent(label));
+  //           },
+  //           child: SizedBox(
+  //             width: (MediaQuery.of(context).size.width - 48 - 32) / 2,
+  //             child: Column(
+  //               children: [
+  //                 SquareSelection(icon: icon, isSelected: isSelected),
+  //                 const SizedBox(height: 12),
+  //                 AnimatedDefaultTextStyle(
+  //                   duration: const Duration(milliseconds: 300),
+  //                   style: TextStyle(
+  //                     fontFamily: 'Poppins',
+  //                     color: isSelected
+  //                         ? AppColors.textPrimary
+  //                         : AppColors.textSecondary,
+  //                     fontWeight: FontWeight.w600,
+  //                   ),
+  //                   child: Text(label, textAlign: TextAlign.center),
+  //                 ),
+  //               ],
+  //             ),
+  //           ),
+  //         );
+  //       }).toList(),
+  //     ),
+  //   );
+  // }
+
   Widget genderSelection(BuildContext context, String selectedGender) {
-    return Center(
-      child: Wrap(
-        spacing: 16,
-        runSpacing: 32,
-        alignment: WrapAlignment.center,
-        children: genders.map((gender) {
-          final label = gender['label'];
-          final icon = gender['icon'];
-          final isSelected = selectedGender == label;
-          return GestureDetector(
-            onTap: () {
-              context.read<PersonalizationBloc>().add(SelectGenderEvent(label));
-            },
-            child: SizedBox(
-              width: (MediaQuery.of(context).size.width - 48 - 32) / 2,
+    return Expanded(
+      child: Center(
+        child: GridView.count(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisCount: 2,
+          crossAxisSpacing: 32,
+          mainAxisSpacing: 32,
+          childAspectRatio: 0.9,
+          children: genders.map((gender) {
+            final label = gender['label'];
+            final icon = gender['icon'];
+            final isSelected = selectedGender == label;
+            return GestureDetector(
+              onTap: () {
+                context.read<PersonalizationBloc>().add(SelectGenderEvent(label));
+              },
               child: Column(
                 children: [
                   SquareSelection(icon: icon, isSelected: isSelected),
@@ -69,9 +111,9 @@ class GenderPage extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
-          );
-        }).toList(),
+            );
+          }).toList(),
+        ),
       ),
     );
   }

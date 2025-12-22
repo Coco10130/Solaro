@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/secondary_button_background.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
 
 class Header extends StatelessWidget {
   const Header({super.key});
@@ -33,14 +33,14 @@ class Header extends StatelessWidget {
             ],
           ),
         ),
-        SecondaryButtonBackground(
-          leftPad: 12,
-          rightPad: 12,
-          topPad: 12,
-          bottomPad: 12,
-          child: Icon(
-            Icons.notifications_outlined,
-            color: AppColors.textPrimary,
+        CardBackground(
+          radius: 300,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
+            child: Icon(
+              Icons.notifications_outlined,
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
       ],

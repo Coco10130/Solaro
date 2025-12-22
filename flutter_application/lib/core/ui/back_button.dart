@@ -1,19 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/ui/secondary_button_background.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
+import 'package:flutter_application/core/ui/custom_ink_well.dart';
 
 class BackButtonWidget extends StatelessWidget {
-  final VoidCallback? onPressed;
-  const BackButtonWidget({super.key, this.onPressed});
+  final VoidCallback? onTap;
+  const BackButtonWidget({super.key, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return SecondaryButtonBackground(
-      leftPad: 11,
-      rightPad: 14,
-      topPad: 10,
-      bottomPad: 12,
-      onPressed: onPressed,
-      child: Icon(Icons.arrow_back_ios_rounded, color: Colors.white),
+    return CardBackground(
+      radius: 500,
+      child: CustomInkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+          child: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: AppColors.textPrimary,
+          ),
+        ),
+      ),
     );
   }
 }

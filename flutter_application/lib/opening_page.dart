@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/app_background.dart';
+import 'package:flutter_application/core/ui/background.dart';
 import 'package:flutter_application/core/ui/primary_button.dart';
+import 'package:flutter_application/gen/assets.gen.dart';
 import 'package:go_router/go_router.dart';
 
 class OpeningPage extends StatelessWidget {
@@ -9,35 +10,29 @@ class OpeningPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AppBackground(
-        type: AppBackgroundType.personalization,
-        child: body(context),
-      ),
-    );
-  }
-
-  Widget body(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned(
-          top: 40,
-          right: 40,
-          child: Image.asset(
-            'assets/images/star_1.png',
-            color: Colors.grey.shade300,
-          ),
-        ),
-        Positioned(
-          right: 0,
-          left: 0,
-          top: 80,
-          child: Image.asset('assets/images/scorpion.png'),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.end,
+    return Background(
+      type: BackgroundType.personalization,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        child: Column(
           children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  Positioned(
+                    top: 40,
+                    right: 40,
+                    child: Image(image: Assets.images.star1.provider()),
+                  ),
+                  Positioned(
+                    right: 0,
+                    left: 0,
+                    top: 80,
+                    child: Image(image: Assets.images.scorpion.provider()),
+                  ),
+                ],
+              ),
+            ),
             Text(
               'Explore the Solaro',
               style: TextStyle(
@@ -46,7 +41,7 @@ class OpeningPage extends StatelessWidget {
                 fontSize: 24,
               ),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             Text(
               "Solaro helps you explore cosmic wisdom, uncover hidden patterns, and find clarity in life's path.",
               textAlign: TextAlign.center,
@@ -85,7 +80,7 @@ class OpeningPage extends StatelessWidget {
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

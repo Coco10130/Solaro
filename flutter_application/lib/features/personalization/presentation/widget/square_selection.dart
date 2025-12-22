@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
+import 'package:flutter_application/core/ui/animated_card.dart';
 
 class SquareSelection extends StatelessWidget {
   final IconData icon;
@@ -20,56 +20,31 @@ class SquareSelection extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: TweenAnimationBuilder<double>(
-        curve: Curves.easeInOut,
-        tween: Tween<double>(begin: 0, end: isSelected ? 1 : 0),
-        duration: animationDuration,
-        builder: (context, value, child) {
-          return Container(
-            height: 100,
-            width: 100,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: Color.lerp(
-                  Color(0x4D7F5AD4),
-                  Colors.transparent,
-                  value,
-                )!,
-              ),
-              gradient: LinearGradient(
-                colors: AppGradients.primary.colors
-                    .map(
-                      (color) => Color.lerp(Color(0xFF090219), color, value)!,
-                    )
-                    .toList(),
-                begin: AppGradients.primary.begin,
-                end: AppGradients.primary.end,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Color(0xFF7F5AD4).withValues(alpha: 0.4 * value),
-                  blurRadius: 12 * value,
-                  spreadRadius: 2 * value,
-                ),
-              ],
-            ),
-            child: Center(
-              child: Transform.scale(
-                scale: 1.0 + (0.1 * value),
-                child: Icon(
-                  icon,
-                  color: Color.lerp(
-                    AppColors.textSecondary,
-                    AppColors.textPrimary,
-                    value,
+      child: SizedBox(
+        height: 100,
+        width: 100,
+        child: AnimatedCard(
+          isSelected: isSelected,
+          childBuilder: (context, value) {
+            return Padding(
+              padding: const EdgeInsets.all(16),
+              child: Center(
+                child: Transform.scale(
+                  scale: 1.0 + (0.1 * value),
+                  child: Icon(
+                    icon,
+                    color: Color.lerp(
+                      AppColors.textSecondary,
+                      AppColors.textPrimary,
+                      value,
+                    ),
+                    size: 48,
                   ),
-                  size: 48,
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

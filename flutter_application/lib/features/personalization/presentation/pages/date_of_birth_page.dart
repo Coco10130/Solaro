@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
+import 'package:flutter_application/gen/assets.gen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_holo_date_picker/flutter_holo_date_picker.dart';
 import 'package:intl/intl.dart';
@@ -27,17 +28,10 @@ class DateOfBirthPage extends StatelessWidget {
     }
     return Column(
       children: [
-        Container(
-          height: 300,
-          width: 300,
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.textMuted),
-          ),
-          child: Center(
-            child: Text(
-              'Animation',
-              style: TextStyle(color: AppColors.textMuted, fontSize: 24),
-            ),
+        Expanded(
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Image(image: Assets.images.timeAndDate.provider()),
           ),
         ),
         const SizedBox(height: 24),
@@ -70,6 +64,7 @@ class DateOfBirthPage extends StatelessWidget {
             squeeze: 0.9,
           ),
         ),
+        Expanded(child: Container()),
       ],
     );
   }
