@@ -72,7 +72,7 @@ const createUserInfo = async (req, res) => {
 
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
-      if (!contact) throw new HttpError("Contact is required", 400);
+      // if (!contact) throw new HttpError("Contact is required", 400);
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
       if (!interests) throw new HttpError("Interest is required", 400);

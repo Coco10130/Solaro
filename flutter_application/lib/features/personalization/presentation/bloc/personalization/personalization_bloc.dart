@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
 import 'package:flutter_application/features/shared/domain/entities/token_entity.dart';
 import 'package:meta/meta.dart';
@@ -11,10 +12,14 @@ part 'personalization_state.dart';
 
 class PersonalizationBloc
     extends Bloc<PersonalizationEvent, PersonalizationState> {
-  final PersonalizationUseCases? personalizationUseCases;
+  final PersonalizationUseCases personalizationUseCases;
 
-  PersonalizationBloc({required int totalPages, this.personalizationUseCases})
-    : super(PersonalizationState(currentPageIndex: 0, totalPages: totalPages)) {
+  PersonalizationBloc({
+    required int totalPages,
+    required this.personalizationUseCases,
+  }) : super(
+         PersonalizationState(currentPageIndex: 0, totalPages: totalPages),
+       ) {
     on<NextPageRequestedEvent>(_onNextPageRequested);
     on<PreviousPageRequestedEvent>(_onPreviousPageRequested);
     on<GoalToggledEvent>(_onGoalToggle);
@@ -27,21 +32,99 @@ class PersonalizationBloc
     on<SelectInterestEvent>(_selectInterestEvent);
     on<GoogleRegisterEvent>(_onGoogleRegister);
     on<ShowDataEvent>(_showDataEvent);
+    on<CreateAccountEvent>(_createAccountEvent);
+  }
+
+  Future<void> _createAccountEvent(
+    CreateAccountEvent event,
+    Emitter emit,
+  ) async {
+    // Start
+    emit(state.copyWith(status: PersonalizationStatus.loading, percent: 0.0));
+
+    try {
+      final request = CreateAccountRequestEntity.fromState(state);
+
+      // Show "in progress"
+      emit(state.copyWith(percent: 0.5));
+
+      final result = await personalizationUseCases.createAccount(request);
+
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            status: PersonalizationStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (_) => emit(
+          state.copyWith(status: PersonalizationStatus.success, percent: 1.0),
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: PersonalizationStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
+  }
+
+  Future<void> _onGoogleRegister(
+    GoogleRegisterEvent event,
+    Emitter<PersonalizationState> emit,
+  ) async {
+    emit(state.copyWith(status: PersonalizationStatus.loading));
+    try {
+      final result = await personalizationUseCases.googleRegister();
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            status: PersonalizationStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (token) => emit(
+          state.copyWith(status: PersonalizationStatus.success, token: token),
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: PersonalizationStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
   }
 
   Future<void> _showDataEvent(
     ShowDataEvent event,
     Emitter<PersonalizationState> emit,
   ) async {
-    log(
-      'Show data event: ${state.selectedGoals.toList().toString()}, '
-      '${state.dateOfBirth}, ${state.timeOfBirth}, '
-      '${state.placeOfBirth}, '
-      'Lat: ${state.longitude}, Lng: ${state.latitude}, '
-      '${state.username}, ${state.selectedGender}, '
-      '${state.selectedRelationshipStatus}, '
-      '${state.selectedInterest.toList().toString()}',
-    );
+    // log(
+    //   'Show data event: ${state.selectedGoals.toList().toString()}, '
+    //   '${state.dateOfBirth}, ${state.timeOfBirth}, '
+    //   '${state.placeOfBirth}, '
+    //   'Lat: ${state.longitude}, Lng: ${state.latitude}, '
+    //   '${state.username}, ${state.selectedGender}, '
+    //   '${state.selectedRelationshipStatus}, '
+    //   '${state.selectedInterest.toList().toString()}',
+    // );
+    final request = CreateAccountRequestEntity.fromState(state);
+    log('CreateAccountRequestEntity:');
+    log('Goals: ${request.goalsLists}');
+    log('Interests: ${request.interests}');
+    log('Birth Date: ${request.birthDate}');
+    log('Birth Time: ${request.birthTime}');
+    log('Timezone: ${request.timezone}');
+    log('Longitude: ${request.lon}');
+    log('Latitude: ${request.lat}');
+    log('Birth Place: ${request.birthPlace}');
+    log('Gender: ${request.gender}');
+    log('Contact: ${request.contact}');
+    log('Zodiac Sign: ${request.zodiacSign}');
   }
 
   void _onNextPageRequested(
@@ -137,44 +220,5 @@ class PersonalizationBloc
     }
 
     emit(state.copyWith(selectedInterest: updatedInterest));
-  }
-
-  Future<void> _onGoogleRegister(
-    GoogleRegisterEvent event,
-    Emitter<PersonalizationState> emit,
-  ) async {
-    if (personalizationUseCases == null) {
-      emit(
-        state.copyWith(
-          status: PersonalizationStatus.error,
-          errorMessage: 'PersonalizationUseCases not provided',
-        ),
-      );
-      return;
-    }
-
-    emit(state.copyWith(status: PersonalizationStatus.loading));
-
-    try {
-      final result = await personalizationUseCases!.googleRegister();
-      result.fold(
-        (failure) => emit(
-          state.copyWith(
-            status: PersonalizationStatus.error,
-            errorMessage: failure.message,
-          ),
-        ),
-        (token) => emit(
-          state.copyWith(status: PersonalizationStatus.success, token: token),
-        ),
-      );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          status: PersonalizationStatus.error,
-          errorMessage: e.toString(),
-        ),
-      );
-    }
   }
 }

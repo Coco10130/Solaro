@@ -1,21 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/custom_loading_indicator.dart';
-import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
-import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/create_account_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/date_of_birth_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/gender_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/interest_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/place_of_birth_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/relationship_status_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/time_of_birth_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/username_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/your_goals_confirmation_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/your_goals_page.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/your_goals_personalize_page.dart';
-import 'package:flutter_application/features/personalization/presentation/widget/page_header.dart';
 import 'package:flutter_application/core/ui/app_background.dart';
 import 'package:flutter_application/core/ui/primary_button.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
@@ -23,10 +8,14 @@ import 'package:flutter_application/core/ui/snackbar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../bloc/personalization/personalization_bloc.dart';
+import '../pages/pages.dart';
+import 'page_header.dart';
+
 class Layout extends StatelessWidget {
   const Layout({super.key});
 
-  static final List<Widget> pages = [
+  static const List<Widget> pages = [
     YourGoalsPage(),
     YourGoalsConfirmationPage(),
     YourGoalsPersonalizePage(),
@@ -40,7 +29,7 @@ class Layout extends StatelessWidget {
     CreateAccountPage(),
   ];
 
-  static final List<String> pageHeaders = [
+  static const List<String> pageHeaders = [
     'Your Goals',
     'Your Goals',
     'Birth Chart',
@@ -56,161 +45,137 @@ class Layout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => PersonalizationBloc(
-        totalPages: pages.length,
-        personalizationUseCases: getIt<PersonalizationUseCases>(),
-      ),
-      child: BlocConsumer<PersonalizationBloc, PersonalizationState>(
-        listener: (context, state) {
-          if (state.status == PersonalizationStatus.success) {
-            context.go('/home');
-          } else if (state.status == PersonalizationStatus.error) {
-            snackBar(
-              context,
-              state.errorMessage ?? 'Registration failed',
-              type: SnackbarType.error,
-            );
-          }
-        },
-        builder: (context, state) {
-          final isLoading = state.status == PersonalizationStatus.loading;
-          return PopScope(
-            canPop: state.isFirstPage,
-            onPopInvokedWithResult: (didPop, result) {
-              if (!didPop && !state.isFirstPage) {
-                context.read<PersonalizationBloc>().add(
-                  PreviousPageRequestedEvent(),
-                );
-              }
-            },
-            child: Scaffold(
-              body: Stack(
-                children: [
-                  AppBackground(
-                    type: AppBackgroundType.personalization,
-                    child: AbsorbPointer(
-                      absorbing: isLoading,
-                      child: body(context, state),
-                    ),
-                  ),
-                  if (isLoading)
-                    Positioned.fill(
-                      child: Container(
-                        alignment: Alignment.center,
-                        color: AppColors.background.withValues(alpha: 0.5),
-                        child: const CustomLoadingIndicator(),
-                      ),
-                    ),
-                ],
+    return BlocConsumer<PersonalizationBloc, PersonalizationState>(
+      listener: _handleStateChange,
+      builder: (context, state) {
+        return _buildScaffold(context, state);
+      },
+    );
+  }
+
+  void _handleStateChange(BuildContext context, PersonalizationState state) {
+    if (state.status == PersonalizationStatus.success) {
+      context.go('/creating-account');
+    } else if (state.status == PersonalizationStatus.error) {
+      snackBar(
+        context,
+        state.errorMessage ?? 'Registration failed',
+        type: SnackbarType.error,
+      );
+    }
+  }
+
+  Widget _buildScaffold(BuildContext context, PersonalizationState state) {
+    final isLoading = state.status == PersonalizationStatus.loading;
+
+    return PopScope(
+      canPop: state.isFirstPage,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && !state.isFirstPage) {
+          context.read<PersonalizationBloc>().add(PreviousPageRequestedEvent());
+        }
+      },
+      child: Scaffold(
+        body: Stack(
+          children: [
+            AppBackground(
+              type: AppBackgroundType.personalization,
+              child: AbsorbPointer(
+                absorbing: isLoading,
+                child: _buildBody(context, state),
               ),
             ),
-          );
-        },
+            if (isLoading) _buildLoadingOverlay(),
+          ],
+        ),
       ),
     );
   }
 
-  Widget body(BuildContext context, PersonalizationState state) {
-    final canProceed = _canProceed(state);
-    final isCreateAccountPage = state.currentPageIndex == pages.length - 1;
+  Widget _buildLoadingOverlay() {
+    return Positioned.fill(
+      child: Container(
+        alignment: Alignment.center,
+        color: AppColors.background.withValues(alpha: 0.5),
+        child: const CustomLoadingIndicator(),
+      ),
+    );
+  }
 
+  Widget _buildBody(BuildContext context, PersonalizationState state) {
     return Column(
       children: [
         PageHeader(
           header: pageHeaders[state.currentPageIndex],
           usePersonalizationNav: true,
         ),
-        SizedBox(height: 32),
+        const SizedBox(height: 32),
         ProgressBar(
           progress: state.progress,
           backgroundColor: AppColors.textPrimary,
         ),
-        SizedBox(height: 32),
+        const SizedBox(height: 32),
         Expanded(
           child: AnimatedSwitcher(
-            duration: Duration(milliseconds: 300),
+            duration: const Duration(milliseconds: 300),
             child: KeyedSubtree(
               key: ValueKey(state.currentPageIndex),
               child: pages[state.currentPageIndex],
             ),
           ),
         ),
-        if (!isCreateAccountPage)
-          PrimaryButton(
-            text: state.isLastPage ? 'FINISH' : 'NEXT',
-            onPressed: () {
-              if (state.isLastPage) {
-                context.push('/creating-account');
-              } else {
-                if (canProceed) {
-                  context.read<PersonalizationBloc>().add(
-                    NextPageRequestedEvent(),
-                  );
-                } else {
-                  _showValidationMessage(context, state.currentPageIndex);
-                }
-              }
-            },
-          ),
+        _buildActionButton(context, state),
       ],
     );
   }
 
-  bool _canProceed(PersonalizationState state) {
-    switch (state.currentPageIndex) {
-      case 0:
-        return state.selectedGoals.isNotEmpty;
-      case 3:
-        return state.dateOfBirth.isNotEmpty;
-      case 4:
-        return state.timeOfBirth.isNotEmpty;
-      case 5:
-        return state.placeOfBirth.isNotEmpty;
-      case 6:
-        return state.username.isNotEmpty;
-      case 7:
-        return state.selectedGender.isNotEmpty;
-      case 8:
-        return state.selectedRelationshipStatus.isNotEmpty;
-      case 9:
-        return state.selectedInterest.isNotEmpty;
-      default:
-        return true;
+  Widget _buildActionButton(BuildContext context, PersonalizationState state) {
+    return PrimaryButton(
+      text: state.isLastPage ? 'FINISH' : 'NEXT',
+      onPressed: () => _handleButtonPress(context, state),
+    );
+  }
+
+  void _handleButtonPress(BuildContext context, PersonalizationState state) {
+    if (state.isLastPage) {
+      context.read<PersonalizationBloc>().add(ShowDataEvent());
+      return;
+    }
+
+    if (_canProceed(state)) {
+      context.read<PersonalizationBloc>().add(NextPageRequestedEvent());
+    } else {
+      _showValidationMessage(context, state.currentPageIndex);
     }
   }
 
-  void _showValidationMessage(BuildContext context, int pageIndex) {
-    String message;
+  bool _canProceed(PersonalizationState state) {
+    return switch (state.currentPageIndex) {
+      0 => state.selectedGoals.isNotEmpty,
+      3 => state.dateOfBirth.isNotEmpty,
+      4 => state.timeOfBirth.isNotEmpty,
+      5 => state.placeOfBirth.isNotEmpty,
+      6 => state.username.isNotEmpty,
+      7 => state.selectedGender.isNotEmpty,
+      8 => state.selectedRelationshipStatus.isNotEmpty,
+      9 => state.selectedInterest.isNotEmpty,
+      _ => true,
+    };
+  }
 
-    switch (pageIndex) {
-      case 0:
-        message = 'Please select one goal to continue';
-        break;
-      case 3:
-        message = 'Please put your date of birth to continue';
-        break;
-      case 4:
-        message = 'Please put your time of birth to continue';
-        break;
-      case 5:
-        message = 'Please put your place of birth to continue';
-        break;
-      case 6:
-        message = 'Please put your username to continue';
-        break;
-      case 7:
-        message = 'Please select your gender to continue';
-        break;
-      case 8:
-        message = 'Please select your relationship status to continue';
-        break;
-      case 9:
-        message = 'Please select your most interest in life to continue';
-        break;
-      default:
-        message = 'Please complete this setup to continue';
-    }
+  void _showValidationMessage(BuildContext context, int pageIndex) {
+    final message = switch (pageIndex) {
+      0 => 'Please select one goal to continue',
+      3 => 'Please enter your date of birth to continue',
+      4 => 'Please enter your time of birth to continue',
+      5 => 'Please enter your place of birth to continue',
+      6 => 'Please enter your username to continue',
+      7 => 'Please select your gender to continue',
+      8 => 'Please select your relationship status to continue',
+      9 => 'Please select your interest to continue',
+      _ => 'Please complete this section to continue',
+    };
+
     snackBar(context, message, type: SnackbarType.error);
   }
 }

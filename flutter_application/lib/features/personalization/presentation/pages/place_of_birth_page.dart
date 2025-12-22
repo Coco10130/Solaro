@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
@@ -67,9 +65,6 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
           if (retrievePlacesState.status == RetrievePlacesStateStatus.success &&
               retrievePlacesState.mapboxPlacesEntity != null) {
             final retrievedPlace = retrievePlacesState.mapboxPlacesEntity!;
-            log(
-              '${retrievedPlace.longitude}, ${retrievedPlace.latitude}, in Place of birth page',
-            );
             context.read<PersonalizationBloc>().add(
               PlaceOfBirthEvent(
                 placeOfBirth: _searchPlacesController.text,

@@ -1,5 +1,6 @@
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
+import 'package:flutter_application/features/personalization/data/model/create_account_request_model.dart';
 import 'package:flutter_application/features/shared/data/model/token_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -30,5 +31,13 @@ class PersonalizationRemoteDatasource {
     );
 
     return TokenModel.fromJson(response.data);
+  }
+
+  Future<void> createAccount(CreateAccountRequestModel request) async {
+    await apiClient.post(
+      ApiConstants.createAccount,
+      auth: true,
+      data: request.toJson(),
+    );
   }
 }

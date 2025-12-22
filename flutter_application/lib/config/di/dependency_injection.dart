@@ -23,6 +23,7 @@ import 'package:flutter_application/features/personalization/domain/repositories
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/retrieve_place_usecases.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/search_places_usecases.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/retrievePlaces/retrieve_places_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -31,7 +32,17 @@ import 'package:google_sign_in/google_sign_in.dart';
 final getIt = GetIt.instance;
 
 Future<void> setup() async {
-  // ------------------ CORE ------------------ //
+  // Core dependencies
+  await _registerCore();
+
+  // Feature modules
+  _registerAuth();
+  _registerHome();
+  _registerPersonalization();
+}
+
+// ==================== CORE ==================== //
+Future<void> _registerCore() async {
   getIt.registerLazySingleton<Dio>(() => Dio());
   getIt.registerLazySingleton<SecureStorage>(() => SecureStorage());
   getIt.registerLazySingleton<ApiClient>(
@@ -45,39 +56,126 @@ Future<void> setup() async {
   });
 
   await getIt.allReady();
+}
 
-  // ------------------ AUTH ------------------ //
+// ==================== AUTH ==================== //
+void _registerAuth() {
+  // Data Sources
+  _registerAuthDataSources();
 
-  // ------------------ AUTH ------------------ //
+  // Repositories
+  _registerAuthRepositories();
+
+  // Use Cases
+  _registerAuthUseCases();
+
+  // BLoCs
+  _registerAuthBlocs();
+}
+
+void _registerAuthDataSources() {
   getIt.registerLazySingleton<AuthRemoteDatasource>(
     () => AuthRemoteDatasource(
       apiClient: getIt<ApiClient>(),
       googleSignIn: getIt<GoogleSignIn>(),
     ),
   );
+
   getIt.registerLazySingleton<AuthLocalDatasource>(
     () => AuthLocalDatasource(secureStorage: getIt<SecureStorage>()),
   );
+}
+
+void _registerAuthRepositories() {
   getIt.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(
       authRemoteDatasource: getIt<AuthRemoteDatasource>(),
       authLocalDatasource: getIt<AuthLocalDatasource>(),
     ),
   );
+}
+
+void _registerAuthUseCases() {
   getIt.registerLazySingleton<AuthLoginUseCases>(
     () => AuthLoginUseCases(authRepository: getIt<AuthRepository>()),
   );
+
   getIt.registerLazySingleton<AuthRegisterUseCases>(
     () => AuthRegisterUseCases(authRepository: getIt<AuthRepository>()),
   );
+}
+
+void _registerAuthBlocs() {
   getIt.registerFactory<AuthBloc>(
     () => AuthBloc(
       authLoginUseCases: getIt<AuthLoginUseCases>(),
       authRegisterUseCases: getIt<AuthRegisterUseCases>(),
     ),
   );
+}
 
-  // PERSONALIZATION
+// ==================== HOME ==================== //
+void _registerHome() {
+  // Data Sources
+  _registerHomeDataSources();
+
+  // Repositories
+  _registerHomeRepositories();
+
+  // Use Cases
+  _registerHomeUseCases();
+
+  // BLoCs
+  _registerHomeBlocs();
+}
+
+void _registerHomeDataSources() {
+  getIt.registerLazySingleton<HomeRemoteDatasource>(
+    () => HomeRemoteDatasource(apiClient: getIt<ApiClient>()),
+  );
+}
+
+void _registerHomeRepositories() {
+  getIt.registerLazySingleton<HomeRepository>(
+    () =>
+        HomeRepositoryImpl(homeRemoteDatasource: getIt<HomeRemoteDatasource>()),
+  );
+}
+
+void _registerHomeUseCases() {
+  getIt.registerLazySingleton<HomeUseCases>(
+    () => HomeUseCases(homeRepository: getIt<HomeRepository>()),
+  );
+}
+
+void _registerHomeBlocs() {
+  getIt.registerFactory<HomeBloc>(
+    () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
+  );
+}
+
+// ==================== PERSONALIZATION ==================== //
+void _registerPersonalization() {
+  // Data Sources
+  _registerPersonalizationDataSources();
+
+  // Repositories
+  _registerPersonalizationRepositories();
+
+  // Use Cases
+  _registerPersonalizationUseCases();
+
+  // BLoCs
+  _registerPersonalizationBlocs();
+}
+
+void _registerPersonalizationDataSources() {
+  // Places
+  getIt.registerLazySingleton<PlacesRemoteDatasource>(
+    () => PlacesRemoteDatasource(apiClient: getIt<ApiClient>()),
+  );
+
+  // Personalization
   getIt.registerLazySingleton<PersonalizationRemoteDatasource>(
     () => PersonalizationRemoteDatasource(
       apiClient: getIt<ApiClient>(),
@@ -88,77 +186,60 @@ Future<void> setup() async {
   getIt.registerLazySingleton<PersonalizationLocalDatasource>(
     () => PersonalizationLocalDatasource(secureStorage: getIt<SecureStorage>()),
   );
+}
 
+void _registerPersonalizationRepositories() {
+  // Places
+  getIt.registerLazySingleton<PlacesRepository>(
+    () => PlacesRepositoryImpl(
+      placesRemoteDatasource: getIt<PlacesRemoteDatasource>(),
+    ),
+  );
+
+  // Personalization
   getIt.registerLazySingleton<PersonalizationRepository>(
     () => PersonalizationRepositoryImpl(
       personalizationRemoteDatasource: getIt<PersonalizationRemoteDatasource>(),
       personalizationLocalDatasource: getIt<PersonalizationLocalDatasource>(),
     ),
   );
+}
 
+void _registerPersonalizationUseCases() {
+  // Places
+  getIt.registerLazySingleton<SearchPlacesUsecases>(
+    () => SearchPlacesUsecases(placesRepository: getIt<PlacesRepository>()),
+  );
+
+  getIt.registerLazySingleton<RetrievePlaceUsecases>(
+    () => RetrievePlaceUsecases(placesRepository: getIt<PlacesRepository>()),
+  );
+
+  // Personalization
   getIt.registerLazySingleton<PersonalizationUseCases>(
     () => PersonalizationUseCases(
       personalizationRepository: getIt<PersonalizationRepository>(),
     ),
   );
+}
 
-  // HOME
-  getIt.registerLazySingleton<HomeRemoteDatasource>(
-    () => HomeRemoteDatasource(apiClient: getIt<ApiClient>()),
-  );
-
-  getIt.registerLazySingleton<HomeRepository>(
-    () =>
-        HomeRepositoryImpl(homeRemoteDatasource: getIt<HomeRemoteDatasource>()),
-  );
-
-  getIt.registerLazySingleton<HomeUseCases>(
-    () => HomeUseCases(homeRepository: getIt<HomeRepository>()),
-  );
-
-  getIt.registerFactory<HomeBloc>(
-    () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
-  );
-
-  // ------------------ PERSONALIZATION ------------------ //
-
-  // -------- SEARCH PLACES -------- //
-  getIt.registerLazySingleton<PlacesRemoteDatasource>(
-    () => PlacesRemoteDatasource(apiClient: getIt<ApiClient>()),
-  );
-  getIt.registerLazySingleton<PlacesRepository>(
-    () => PlacesRepositoryImpl(
-      placesRemoteDatasource: getIt<PlacesRemoteDatasource>(),
-    ),
-  );
-  getIt.registerLazySingleton<SearchPlacesUsecases>(
-    () => SearchPlacesUsecases(placesRepository: getIt<PlacesRepository>()),
-  );
-  getIt.registerLazySingleton<RetrievePlaceUsecases>(
-    () => RetrievePlaceUsecases(placesRepository: getIt<PlacesRepository>()),
-  );
+void _registerPersonalizationBlocs() {
+  // Places BLoCs
   getIt.registerFactory<SearchPlacesBloc>(
     () => SearchPlacesBloc(searchPlacesUsecases: getIt<SearchPlacesUsecases>()),
   );
+
   getIt.registerFactory<RetrievePlacesBloc>(
     () => RetrievePlacesBloc(
       retrievePlaceUsecases: getIt<RetrievePlaceUsecases>(),
     ),
   );
 
-  // ------------------ HOME ------------------ //
-  // getIt.registerLazySingleton<HomeRemoteDatasource>(
-  //   () => HomeRemoteDatasource(apiClient: getIt<ApiClient>()),
-  // );
-
-  // getIt.registerLazySingleton<HomeRepository>(
-  //   () =>
-  //       HomeRepositoryImpl(homeRemoteDatasource: getIt<HomeRemoteDatasource>()),
-  // );
-  // getIt.registerLazySingleton<HomeUseCases>(
-  //   () => HomeUseCases(homeRepository: getIt<HomeRepository>()),
-  // );
-  // getIt.registerFactory<HomeBloc>(
-  //   () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
-  // );
+  // Personalization BLoC with parameter
+  getIt.registerFactoryParam<PersonalizationBloc, int, void>(
+    (totalPages, _) => PersonalizationBloc(
+      totalPages: totalPages,
+      personalizationUseCases: getIt<PersonalizationUseCases>(),
+    ),
+  );
 }
