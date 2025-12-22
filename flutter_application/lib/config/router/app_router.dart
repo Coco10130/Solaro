@@ -71,14 +71,14 @@ class AppRouter {
               child: const YourGoalsPage(),
             ),
           ),
-          // GoRoute(
-          //   path: '/creating-account',
-          //   name: 'creating-account',
-          //   pageBuilder: (context, state) => _buildPageWithFadeTransition(
-          //     key: state.pageKey,
-          //     child: const CreatingAccountPage(),
-          //   ),
-          // ),
+          GoRoute(
+            path: '/creating-account',
+            name: 'creating-account',
+            pageBuilder: (context, state) => _buildPageWithFadeTransition(
+              key: state.pageKey,
+              child: const CreatingAccountPage(),
+            ),
+          ),
         ],
       ),
       ShellRoute(

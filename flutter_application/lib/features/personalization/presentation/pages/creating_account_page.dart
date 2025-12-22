@@ -1,167 +1,166 @@
-// import 'package:flutter/material.dart';
-// import 'package:flutter_application/config/theme/app_colors.dart';
-// import 'package:flutter_application/config/theme/app_gradients.dart';
-// import 'package:flutter_application/core/ui/app_background.dart';
-// import 'package:flutter_application/core/ui/snackbar.dart';
-// import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
-// import 'package:flutter_bloc/flutter_bloc.dart';
-// import 'package:go_router/go_router.dart';
-// import 'package:percent_indicator/percent_indicator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/config/theme/app_gradients.dart';
+import 'package:flutter_application/core/ui/snackbar.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:percent_indicator/percent_indicator.dart';
 
-// class CreatingAccountPage extends StatefulWidget {
-//   const CreatingAccountPage({super.key});
+import '../../../../core/ui/background.dart';
 
-//   @override
-//   State<CreatingAccountPage> createState() => _CreatingAccountPageState();
-// }
+class CreatingAccountPage extends StatefulWidget {
+  const CreatingAccountPage({super.key});
 
-// class _CreatingAccountPageState extends State<CreatingAccountPage>
-//     with SingleTickerProviderStateMixin {
-//   late AnimationController _controller;
-//   late Animation<double> _animation;
+  @override
+  State<CreatingAccountPage> createState() => _CreatingAccountPageState();
+}
 
-//   @override
-//   void initState() {
-//     super.initState();
-//     _initializeAnimation();
-//     _triggerAccountCreation();
-//   }
+class _CreatingAccountPageState extends State<CreatingAccountPage>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
 
-//   void _initializeAnimation() {
-//     _controller = AnimationController(
-//       duration: const Duration(milliseconds: 500),
-//       vsync: this,
-//     );
+  @override
+  void initState() {
+    super.initState();
+    _initializeAnimation();
+    _triggerAccountCreation();
+  }
 
-//     _animation =
-//         Tween<double>(begin: 0.0, end: 0.0).animate(
-//           CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-//         )..addListener(() {
-//           setState(() {});
-//         });
-//   }
+  void _initializeAnimation() {
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
 
-//   void _triggerAccountCreation() {
-//     WidgetsBinding.instance.addPostFrameCallback((_) {
-//       if (mounted) {
-//         context.read<PersonalizationBloc>().add(CreateAccountEvent());
-//       }
-//     });
-//   }
+    _animation =
+        Tween<double>(begin: 0.0, end: 0.0).animate(
+          CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+        )..addListener(() {
+          setState(() {});
+        });
+  }
 
-//   void _updateProgress(double newProgress) {
-//     if (!mounted) return;
+  void _triggerAccountCreation() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<PersonalizationBloc>().add(CreateAccountEvent());
+      }
+    });
+  }
 
-//     _animation = Tween<double>(
-//       begin: _animation.value,
-//       end: newProgress,
-//     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+  void _updateProgress(double newProgress) {
+    if (!mounted) return;
 
-//     _controller.forward(from: 0.0);
-//   }
+    _animation = Tween<double>(
+      begin: _animation.value,
+      end: newProgress,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
-//   void _handleSuccess() {
-//     _updateProgress(1.0);
-//     Future.delayed(const Duration(milliseconds: 500), () {
-//       if (mounted) {
-//         context.go('/home');
-//       }
-//     });
-//   }
+    _controller.forward(from: 0.0);
+  }
 
-//   void _handleError(String errorMessage) {
-//     _controller.stop();
-//     snackBar(context, errorMessage, type: SnackbarType.error);
-//   }
+  void _handleSuccess() {
+    _updateProgress(1.0);
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (mounted) {
+        context.go('/home');
+      }
+    });
+  }
 
-//   @override
-//   void dispose() {
-//     _controller.dispose();
-//     super.dispose();
-//   }
+  void _handleError(String errorMessage) {
+    _controller.stop();
+    snackBar(context, errorMessage, type: SnackbarType.error);
+  }
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return BlocListener<PersonalizationBloc, PersonalizationState>(
-//       listener: _handleBlocStateChange,
-//       child: Scaffold(
-//         body: AppBackground(
-//           type: AppBackgroundType.personalization,
-//           child: _buildBody(),
-//         ),
-//       ),
-//     );
-//   }
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
-//   void _handleBlocStateChange(
-//     BuildContext context,
-//     PersonalizationState state,
-//   ) {
-//     switch (state.status) {
-//       case PersonalizationStatus.loading:
-//         _updateProgress(state.percent);
-//         break;
-//       case PersonalizationStatus.error:
-//         _handleError(state.errorMessage ?? "Creating account failed");
-//         break;
-//       case PersonalizationStatus.success:
-//         _handleSuccess();
-//         break;
-//       default:
-//         break;
-//     }
-//   }
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<PersonalizationBloc, PersonalizationState>(
+      listener: _handleBlocStateChange,
+      child: Background(
+        type: BackgroundType.personalization,
+        child:  _buildBody(),
+      )
+    );
+  }
 
-//   Widget _buildBody() {
-//     return Center(
-//       child: Column(
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         children: [
-//           _buildProgressIndicator(),
-//           const SizedBox(height: 32),
-//           _buildLoadingMessage(),
-//         ],
-//       ),
-//     );
-//   }
+  void _handleBlocStateChange(
+    BuildContext context,
+    PersonalizationState state,
+  ) {
+    switch (state.status) {
+      case PersonalizationStatus.loading:
+        _updateProgress(state.percent);
+        break;
+      case PersonalizationStatus.error:
+        _handleError(state.errorMessage ?? "Creating account failed");
+        break;
+      case PersonalizationStatus.success:
+        _handleSuccess();
+        break;
+      default:
+        break;
+    }
+  }
 
-//   Widget _buildProgressIndicator() {
-//     final percent = _animation.value;
-//     final displayPercent = (percent * 100).toInt();
+  Widget _buildBody() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _buildProgressIndicator(),
+          const SizedBox(height: 32),
+          _buildLoadingMessage(),
+        ],
+      ),
+    );
+  }
 
-//     return CircularPercentIndicator(
-//       percent: percent,
-//       radius: 100.0,
-//       lineWidth: 16.0,
-//       animation: false,
-//       linearGradient: AppGradients.primary,
-//       backgroundColor: Colors.grey.shade900,
-//       circularStrokeCap: CircularStrokeCap.round,
-//       center: Text(
-//         '$displayPercent%',
-//         style: TextStyle(
-//           color: AppColors.textPrimary,
-//           fontWeight: FontWeight.w600,
-//           fontSize: 24,
-//         ),
-//       ),
-//     );
-//   }
+  Widget _buildProgressIndicator() {
+    final percent = _animation.value;
+    final displayPercent = (percent * 100).toInt();
 
-//   Widget _buildLoadingMessage() {
-//     final loadingMessage = _getLoadingMessage(_animation.value);
+    return CircularPercentIndicator(
+      percent: percent,
+      radius: 100.0,
+      lineWidth: 16.0,
+      animation: false,
+      linearGradient: AppGradients.primary,
+      backgroundColor: Colors.grey.shade900,
+      circularStrokeCap: CircularStrokeCap.round,
+      center: Text(
+        '$displayPercent%',
+        style: TextStyle(
+          color: AppColors.textPrimary,
+          fontWeight: FontWeight.w600,
+          fontSize: 24,
+        ),
+      ),
+    );
+  }
 
-//     return Text(
-//       loadingMessage,
-//       style: TextStyle(fontSize: 18, color: AppColors.textPrimary),
-//     );
-//   }
+  Widget _buildLoadingMessage() {
+    final loadingMessage = _getLoadingMessage(_animation.value);
 
-//   String _getLoadingMessage(double progress) {
-//     if (progress < 0.3) return 'Preparing your data...';
-//     if (progress < 0.5) return 'Validating information...';
-//     if (progress < 0.7) return 'Creating your account...';
-//     if (progress < 0.9) return 'Setting up your profile...';
-//     return 'Almost there...';
-//   }
-// }
+    return Text(
+      loadingMessage,
+      style: TextStyle(fontSize: 18, color: AppColors.textPrimary),
+    );
+  }
+
+  String _getLoadingMessage(double progress) {
+    if (progress < 0.3) return 'Preparing your data...';
+    if (progress < 0.5) return 'Validating information...';
+    if (progress < 0.7) return 'Creating your account...';
+    if (progress < 0.9) return 'Setting up your profile...';
+    return 'Almost there...';
+  }
+}
