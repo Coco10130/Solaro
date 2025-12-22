@@ -5,6 +5,7 @@ const tokenDecode = require("../helpers/tokenDecoder");
 const withTransaction = require("../utils/withTransaction");
 const HttpError = require("../utils/httpError");
 const { DateTime } = require("luxon");
+const astroService = require("../services/astroService");
 
 const updateProfile = async (req, res) => {
   try {
@@ -45,8 +46,6 @@ const createUserInfo = async (req, res) => {
         lon,
         lat,
         gender,
-        contact,
-        zodiacSign,
       } = req.body;
 
       const user = await User.findById(userId);
@@ -72,13 +71,16 @@ const createUserInfo = async (req, res) => {
 
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
-      // if (!contact) throw new HttpError("Contact is required", 400);
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
       if (!interests) throw new HttpError("Interest is required", 400);
       if (!Array.isArray(goalsLists) || goalsLists.length === 0) {
         throw new HttpError("Goal/s is required", 400);
       }
+
+      const response = await astroService.getZodiacSign(birthDate);
+
+      console.log(response);
 
       const birth_place = {
         name: birthPlace,
@@ -98,8 +100,7 @@ const createUserInfo = async (req, res) => {
         birth_date: birthDateLocalISO,
         birth_place,
         gender,
-        contact,
-        zodiac_sign: zodiacSign,
+        zodiac_sign: response.zodiac_sign.toLowerCase(),
       };
 
       await Goals.create([newGoalsDetails], { session });

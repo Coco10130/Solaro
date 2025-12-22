@@ -1,11 +1,14 @@
 const UserDetails = require("../models/userDetails");
 const Goals = require("../models/goalsModel");
+const CosmicTips = require("../models/cosmicTipsModel");
 const astrologyService = require("../services/astroService");
 const geminiService = require("../services/geminiService");
 const HttpError = require("../utils/httpError");
 const tokenDecode = require("../helpers/tokenDecoder");
 const getTimezoneOffset = require("../helpers/getTimezoneOffset");
 const formatCosmicTips = require("../utils/formatCosmicTips");
+const groupInterests = require("../utils/interestGrouping");
+const { DateTime } = require("luxon");
 
 const getNatalSummary = async (req, res) => {
   try {
@@ -115,24 +118,56 @@ const getCosmicTips = async (req, res) => {
     const goals = await Goals.findOne({
       user_id: userId,
     });
-
     if (!goals) throw new HttpError("Goals not found", 404);
 
-    const cosmicData = await astrologyService.cosmicSignals(timezone);
+    const localDate = DateTime.now().setZone(timezone).toISODate();
+    if (!localDate) throw new HttpError("Invalid timezone", 400);
 
-    if (!cosmicData || typeof cosmicData !== "object") {
-      throw new HttpError("Cosmic data is required", 400);
+    const cached = await CosmicTips.findOne({
+      user_id: userId,
+      local_date: localDate,
+    }).lean();
+    if (cached?.tips?.length) {
+      return res
+        .status(200)
+        .json({ cached: true, local_date: localDate, data: cached.tips });
     }
 
-    const response = await geminiService.generateCosmicTips(
-      cosmicData,
-      goals.interests
+    const groupedInterest = groupInterests(goals.interests);
+
+    const geminiResponse = await geminiService.generateCosmicTips(
+      groupedInterest
     );
 
-    const formattedResponse = formatCosmicTips(response);
+    const tipsToSave = formatCosmicTips(geminiResponse);
 
-    return res.status(200).json({ data: formattedResponse });
+    const saved = await CosmicTips.findOneAndUpdate(
+      { user_id: userId, local_date: localDate },
+      { $set: { tips: tipsToSave } },
+      { upsert: true, new: true }
+    ).lean();
+
+    return res
+      .status(200)
+      .json({ cached: false, local_date: localDate, data: saved.tips });
   } catch (error) {
+    if (error?.code === 11000) {
+      const userToken = tokenDecode(req.headers.authorization);
+      const userId = userToken.id;
+      const { timezone } = req.body;
+      const localDate = DateTime.now().setZone(timezone).toISODate();
+
+      const cached = await CosmicTips.findOne({
+        user_id: userId,
+        local_date: localDate,
+      }).lean();
+      if (cached?.tips?.length) {
+        return res
+          .status(200)
+          .json({ cached: true, local_date: localDate, data: cached.tips });
+      }
+    }
+
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
     }

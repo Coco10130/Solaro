@@ -103,6 +103,19 @@ class AstrologyService {
 
     return response.data;
   }
+
+  async getZodiacSign(date) {
+    const normalizedDate = new Date(date);
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+
+    const response = await axios.get(`${ASTRO_URL}/zodiac-sign`, {
+      params: { year, month, day },
+    });
+
+    return response.data.user_sign;
+  }
 }
 
 module.exports = new AstrologyService();

@@ -1,10 +1,15 @@
 const express = require("express");
 const router = express.Router();
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
-const { searchLocation } = require("../controllers/locationController");
+const {
+  searchLocationOpenStreet,
+  searchLocationMapBox,
+} = require("../controllers/locationController");
 
 router.use(clientAuthMiddleware);
 
-router.get("/v1/search", searchLocation);
+router.get("/v2/search", searchLocationOpenStreet);
+
+router.get("/v1/search", searchLocationMapBox);
 
 module.exports = router;
