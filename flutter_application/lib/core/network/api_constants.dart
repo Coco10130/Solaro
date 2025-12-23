@@ -17,6 +17,10 @@ class ApiConstants {
   static const String dailyGuidanceEndpoint = 'astrology/v1/daily-guidance';
   static const String natalSummaryEndpoint = 'astrology/v1/natal-summary';
   static const String planetaryEndpoint = 'astrology/v1/planetary-hours';
+  static const String lunarInfoEndpoint = 'astrology/v1/lunar-events';
   static const String elementalInsightEndpoint =
       'astrology/v1/elemental-balance';
+
+  static const String cosmicInsightEndpoint =
+      "cosmic-insight/v1/daily/personalized";
 }

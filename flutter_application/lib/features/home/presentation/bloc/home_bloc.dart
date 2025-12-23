@@ -3,8 +3,10 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_application/core/helpers/user_timezone_helper.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/usecases/home_use_cases.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
@@ -22,6 +24,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<FetchPlanetaryHoursEvent>(_fetchPlanetaryHours);
     on<FetchElementalInsightEvent>(_fetchElementalInsight);
     on<FetchDailyGuidanceEvent>(_fetchDailyGuidance);
+    on<FetchCosmicInsightEvent>(_fetchCosmicInsight);
+    on<FetchLunarInfoEvent>(_fetchLunarInfo);
     on<LoadHomeUserEvent>(_getCachedUser);
   }
 
@@ -111,8 +115,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           ),
         ),
       );
-
-      log("Fetching ele,mental insight");
     } catch (e) {
       emit(
         state.copyWith(
@@ -131,8 +133,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     try {
       final userTimezone = getTimezoneOffsetHours();
       final result = await homeUseCases.fetchDailyGuidance(userTimezone);
-
-      log("Fetching daily guidance");
 
       result.fold(
         (failure) => emit(
@@ -158,12 +158,73 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     }
   }
 
+  Future<void> _fetchCosmicInsight(
+    FetchCosmicInsightEvent event,
+    Emitter emit,
+  ) async {
+    emit(state.copyWith(cosmicInsightStatus: HomeStatus.loading));
+    try {
+      log("FETCHING COSMIC INSIGHT");
+      final result = await homeUseCases.fetchCosmicInsight();
+
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            cosmicInsightStatus: HomeStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (cosmicInsight) => emit(
+          state.copyWith(
+            cosmicInsightStatus: HomeStatus.success,
+            cosmicInsight: cosmicInsight,
+          ),
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          cosmicInsightStatus: HomeStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
+  }
+
+  Future<void> _fetchLunarInfo(FetchLunarInfoEvent event, Emitter emit) async {
+    emit(state.copyWith(lunarInfoStatus: HomeStatus.loading));
+    try {
+      final userTimezone = getTimezoneOffsetHours();
+      final result = await homeUseCases.fetchLunarInfo(userTimezone);
+
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            lunarInfoStatus: HomeStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (lunarInfo) => emit(
+          state.copyWith(
+            lunarInfoStatus: HomeStatus.success,
+            lunarInfo: lunarInfo,
+          ),
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          lunarInfoStatus: HomeStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
+  }
+
   Future<void> _getCachedUser(
     LoadHomeUserEvent event,
     Emitter<HomeState> emit,
   ) async {
-    log("Loading cached user in HomeBloc");
-
     final user = await homeUseCases.getCachedUser();
 
     if (user != null) {

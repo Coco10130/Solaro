@@ -2,6 +2,11 @@ const axios = require("axios");
 const HttpError = require("../utils/httpError");
 const getUserLocalDate = require("../utils/userLocalDate");
 const { DateTime } = require("luxon");
+const {
+  getPlanetChakra,
+  getPlanetCrystal,
+  getPlanetMantra,
+} = require("../utils/planetaryUtil");
 
 // this is from sub-server (python) url
 const ASTRO_URL = process.env.ASTRO_URL;
@@ -117,20 +122,50 @@ class AstrologyService {
 
     return response.data.user_sign;
   }
-<<<<<<< HEAD
   async enhancedPlanetaryHours(date, lon, lat, tz) {
     return enhancedPlanetaryHours.call(this, date, lon, lat, tz);
+  }
+
+  async getDailyGuidance(date, timezone) {
+    const localDate = DateTime.fromISO(date, { zone: timezone });
+
+    const year = localDate.year;
+    const month = localDate.month;
+    const day = localDate.day;
+    const hour = localDate.hour;
+    const minute = localDate.minute;
+
+    const tz = localDate.offset / 60;
+
+    const response = await axios.get(`${ASTRO_URL}/daily-guidance`, {
+      params: { year, month, day, hour, minute, tz },
+    });
+
+    return response.data;
+  }
+
+  async getLunarEvents(date) {
+    const normalizedDate = new Date(date);
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+
+    const response = await axios.get(`${ASTRO_URL}/lunar-event`, {
+      params: { year, month, day },
+    });
+
+    return {
+      lunar_day: response.data.lunar_day,
+      next_event: response.data.next_event,
+    };
   }
 }
 
 async function enhancedPlanetaryHours(date, lon, lat, tz) {
-  // Get basic planetary hours
   const basicHours = await this.planetaryHours(date, lon, lat, tz);
 
-  // Import static data
   const planetaryHoursData = require("../data/planetaryHoursData");
 
-  // Enhance each hour
   const enhancedHours = basicHours.hours.map((hour) => {
     const staticData = planetaryHoursData[hour.planet] || {};
 
@@ -158,66 +193,6 @@ async function enhancedPlanetaryHours(date, lon, lat, tz) {
       version: "enhanced-1.0",
     },
   };
-}
-
-// Helper functions for the service
-function getPlanetChakra(planet) {
-  const chakraMap = {
-    Sun: "Solar Plexus",
-    Moon: "Sacral",
-    Mercury: "Throat",
-    Venus: "Heart",
-    Mars: "Root",
-    Jupiter: "Crown",
-    Saturn: "Root",
-  };
-  return chakraMap[planet] || "Third Eye";
-}
-
-function getPlanetCrystal(planet) {
-  const crystalMap = {
-    Sun: "Citrine",
-    Moon: "Moonstone",
-    Mercury: "Blue Lace Agate",
-    Venus: "Rose Quartz",
-    Mars: "Red Jasper",
-    Jupiter: "Amethyst",
-    Saturn: "Black Tourmaline",
-  };
-  return crystalMap[planet] || "Clear Quartz";
-}
-
-function getPlanetMantra(planet) {
-  const mantraMap = {
-    Sun: "Om Suryaya Namaha",
-    Moon: "Om Chandraya Namaha",
-    Mercury: "Om Budhaya Namaha",
-    Venus: "Om Shukraya Namaha",
-    Mars: "Om Mangalaya Namaha",
-    Jupiter: "Om Brihaspataye Namaha",
-    Saturn: "Om Shanaishcharaya Namaha",
-  };
-  return mantraMap[planet] || "Om";
-=======
-
-  async getDailyGuidance(date, timezone) {
-    const localDate = DateTime.fromISO(date, { zone: timezone });
-
-    const year = localDate.year;
-    const month = localDate.month;
-    const day = localDate.day;
-    const hour = localDate.hour;
-    const minute = localDate.minute;
-
-    const tz = localDate.offset / 60;
-
-    const response = await axios.get(`${ASTRO_URL}/daily-guidance`, {
-      params: { year, month, day, hour, minute, tz },
-    });
-
-    return response.data;
-  }
->>>>>>> emil
 }
 
 module.exports = new AstrologyService();

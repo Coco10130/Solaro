@@ -55,7 +55,7 @@ YOU MUST RETURN THIS EXACT JSON STRUCTURE AND NOTHING ELSE:
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
         ],
-        temperature: 0.8, // Slightly higher for more variety
+        temperature: 0.8,
         max_tokens: 300,
       });
 

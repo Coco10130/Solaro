@@ -156,6 +156,8 @@ void _registerHomeBlocs() {
       ..add(FetchNatalSummaryEvent())
       ..add(FetchDailyGuidanceEvent())
       ..add(FetchPlanetaryHoursEvent())
+      ..add(FetchLunarInfoEvent())
+      ..add(FetchCosmicInsightEvent())
       ..add(LoadHomeUserEvent())
       ..add(FetchElementalInsightEvent()),
   );

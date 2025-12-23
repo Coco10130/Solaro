@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/ui/background.dart';
+import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/presentation/widget/birth_chart_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -36,7 +37,7 @@ class HomePage extends StatelessWidget {
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),
                   _birthChartSection(state),
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                  _statusSection(),
+                  _statusSection(state),
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),
                   const SliverToBoxAdapter(
                     child: SectionTitle(title: 'Planetary Hours'),
@@ -89,16 +90,20 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  static SliverToBoxAdapter _statusSection() {
-    return const SliverToBoxAdapter(
+  static SliverToBoxAdapter _statusSection(HomeState state) {
+    final lunarInfo = state.lunarInfo ?? LunarInfoEntity.fallback();
+    final isLoading = state.lunarInfoStatus == HomeStatus.loading;
+    return SliverToBoxAdapter(
       child: Row(
         children: [
           Expanded(
             child: StatusCard(
               icon: Icons.calendar_today,
               title: 'Lunar Day',
-              heading: 'Day 7',
-              description: 'Perfect for decision making',
+              heading: isLoading ? "..." : "Day ${lunarInfo.lunarDay.day}",
+              description: isLoading
+                  ? "Loading..."
+                  : lunarInfo.lunarDay.description,
               type: StatusCardType.type1,
             ),
           ),
@@ -107,8 +112,10 @@ class HomePage extends StatelessWidget {
             child: StatusCard(
               icon: Icons.star,
               title: 'Next Event',
-              heading: 'Full Moon',
-              description: 'in 8 days • Gemini',
+              heading: isLoading ? "..." : lunarInfo.nextLunarEvent.name,
+              description: isLoading
+                  ? "Loading..."
+                  : "${lunarInfo.nextLunarEvent.daysUntilText} • ${lunarInfo.nextLunarEvent.moonSign}",
               type: StatusCardType.type2,
             ),
           ),

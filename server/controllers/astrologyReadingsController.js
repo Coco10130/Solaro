@@ -230,10 +230,33 @@ const getDailyGuidance = async (req, res) => {
   }
 };
 
+const getLunarEvents = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+    const { timezone } = req.body;
+
+    const localDate = DateTime.now().setZone(timezone).toISODate();
+
+    const rawLunarEvents = await astrologyService.getLunarEvents(localDate);
+
+    return res.status(200).json({
+      cached: false,
+      data: rawLunarEvents,
+    });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   getNatalSummary,
   getPlanetaryHours,
   getElementalBalance,
   getCosmicTips,
   getDailyGuidance,
+  getLunarEvents,
 };

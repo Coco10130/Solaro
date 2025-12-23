@@ -115,7 +115,7 @@ def _build_hour_response(hour_data, progress, is_current):
         "time": f"{format_time(hour_data['start'])} - {format_time(hour_data['end'])}",
         "is_day": hour_data["is_day"],
         "is_current": is_current,
-        "progress": round(progress, 4),
+        "percentage": round(progress, 4),
         "progress_percent": round(progress * 100, 1),
         "elapsed_minutes": time_details["elapsed_minutes"],
         "remaining_minutes": time_details["remaining_minutes"],

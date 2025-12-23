@@ -3,8 +3,10 @@ import 'package:flutter_application/core/error/exceptions.dart';
 import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_application/features/home/data/datasources/home_remote_datasource.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
@@ -78,6 +80,40 @@ class HomeRepositoryImpl extends HomeRepository {
   ) async {
     try {
       final model = await homeRemoteDatasource.fetchDailyGuidance(timezone);
+
+      return Right(model);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight() async {
+    try {
+      final model = await homeRemoteDatasource.fetchCosmicInsight();
+
+      return Right(model);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone) async {
+    try {
+      final model = await homeRemoteDatasource.fetchLunarInfo(timezone);
 
       return Right(model);
     } on UnauthorizedException catch (e) {

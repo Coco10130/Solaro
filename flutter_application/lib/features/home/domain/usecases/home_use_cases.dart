@@ -1,7 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
@@ -32,5 +34,13 @@ class HomeUseCases {
 
   Future<UserEntities?> getCachedUser() {
     return homeRepository.getCachedUser();
+  }
+
+  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight() {
+    return homeRepository.fetchCosmicInsight();
+  }
+
+  Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone) {
+    return homeRepository.fetchLunarInfo(timezone);
   }
 }
