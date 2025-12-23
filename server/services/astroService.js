@@ -1,6 +1,7 @@
 const axios = require("axios");
 const HttpError = require("../utils/httpError");
 const getUserLocalDate = require("../utils/userLocalDate");
+const { DateTime } = require("luxon");
 
 // this is from sub-server (python) url
 const ASTRO_URL = process.env.ASTRO_URL;
@@ -116,6 +117,7 @@ class AstrologyService {
 
     return response.data.user_sign;
   }
+<<<<<<< HEAD
   async enhancedPlanetaryHours(date, lon, lat, tz) {
     return enhancedPlanetaryHours.call(this, date, lon, lat, tz);
   }
@@ -196,6 +198,26 @@ function getPlanetMantra(planet) {
     Saturn: "Om Shanaishcharaya Namaha",
   };
   return mantraMap[planet] || "Om";
+=======
+
+  async getDailyGuidance(date, timezone) {
+    const localDate = DateTime.fromISO(date, { zone: timezone });
+
+    const year = localDate.year;
+    const month = localDate.month;
+    const day = localDate.day;
+    const hour = localDate.hour;
+    const minute = localDate.minute;
+
+    const tz = localDate.offset / 60;
+
+    const response = await axios.get(`${ASTRO_URL}/daily-guidance`, {
+      params: { year, month, day, hour, minute, tz },
+    });
+
+    return response.data;
+  }
+>>>>>>> emil
 }
 
 module.exports = new AstrologyService();

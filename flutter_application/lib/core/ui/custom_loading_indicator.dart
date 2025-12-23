@@ -1,8 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
+
+import '../../config/theme/app_colors.dart';
+import '../../config/theme/app_gradients.dart';
 
 class CustomLoadingIndicator extends StatelessWidget {
   const CustomLoadingIndicator({super.key});
@@ -17,7 +18,7 @@ class CustomLoadingIndicator extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             decoration: BoxDecoration(
-              gradient: AppGradients.borderGradient,
+              gradient: AppGradients.border,
               borderRadius: BorderRadius.circular(24),
             ),
             child: Container(
@@ -25,10 +26,11 @@ class CustomLoadingIndicator extends StatelessWidget {
               padding: const EdgeInsets.all(32),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
-                color: AppColors.container.withValues(alpha: .8),
+                color: AppColors.card.withValues(alpha: .8),
               ),
               child: const CircularProgressIndicator(
-                color: AppColors.textPrimary,
+                color: AppColors.primary,
+                strokeCap: StrokeCap.round,
               ),
             ),
           ),

@@ -39,7 +39,10 @@ class YourGoalsPage extends StatelessWidget {
       itemCount: goalsList.length,
       itemBuilder: (context, index) {
         final goal = goalsList[index];
-        return GoalsCard(emoji: goal.emoji, text: goal.text);
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: GoalsCard(emoji: goal.emoji, text: goal.text),
+        );
       },
     );
   }

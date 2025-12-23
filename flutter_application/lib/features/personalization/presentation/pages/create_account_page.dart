@@ -4,6 +4,8 @@ import 'package:flutter_application/core/ui/secondary_button.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../gen/assets.gen.dart';
+
 class CreateAccountPage extends StatelessWidget {
   const CreateAccountPage({super.key});
 
@@ -26,7 +28,7 @@ class CreateAccountPage extends StatelessWidget {
             children: [
               SecondaryButton(
                 text: 'Continue with Google',
-                icon: 'assets/icons/google.png',
+                icon: Assets.icons.google,
                 type: SecondaryButtonType.google,
                 onPressed: () {
                   context.read<PersonalizationBloc>().add(
@@ -37,7 +39,7 @@ class CreateAccountPage extends StatelessWidget {
               SizedBox(height: 14),
               SecondaryButton(
                 text: 'Continue with Apple',
-                icon: 'assets/icons/apple.png',
+                icon: Assets.icons.apple,
                 type: SecondaryButtonType.apple,
                 onPressed: () {},
               ),

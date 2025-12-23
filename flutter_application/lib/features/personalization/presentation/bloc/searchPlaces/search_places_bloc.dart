@@ -11,37 +11,58 @@ class SearchPlacesBloc extends Bloc<SearchPlacesEvent, SearchPlacesState> {
     on<ClearSearchEvent>(_clearSearchEvent);
   }
 
+  // Future<void> _searchEvent(SearchEvent event, Emitter emit) async {
+  //   emit(state.copyWith(status: SearchPlacesStateStatus.loading));
+  //   try {
+  //     final result = await searchPlacesUsecases.searchPlaces(
+  //       query: event.query,
+  //       sessionToken: event.sessionToken,
+  //       mapboxToken: event.mapboxToken,
+  //       limit: event.limit,
+  //     );
+  //     result.fold(
+  //       (failure) => emit(
+  //         state.copyWith(
+  //           status: SearchPlacesStateStatus.failed,
+  //           errorMessage: failure.message,
+  //         ),
+  //       ),
+  //       (mapboxPLacesEntity) => emit(
+  //         state.copyWith(
+  //           status: SearchPlacesStateStatus.success,
+  //           mapboxPlacesEntity: mapboxPLacesEntity,
+  //         ),
+  //       ),
+  //     );
+  //   } catch (e) {
+  //     emit(
+  //       state.copyWith(
+  //         status: SearchPlacesStateStatus.failed,
+  //         errorMessage: e.toString(),
+  //       ),
+  //     );
+  //   }
+  // }
+
   Future<void> _searchEvent(SearchEvent event, Emitter emit) async {
     emit(state.copyWith(status: SearchPlacesStateStatus.loading));
-    try {
-      final result = await searchPlacesUsecases.searchPlaces(
-        query: event.query,
-        sessionToken: event.sessionToken,
-        mapboxToken: event.mapboxToken,
-        limit: event.limit,
-      );
-      result.fold(
-        (failure) => emit(
-          state.copyWith(
-            status: SearchPlacesStateStatus.failed,
-            errorMessage: failure.message,
-          ),
-        ),
-        (mapboxPLacesEntity) => emit(
-          state.copyWith(
-            status: SearchPlacesStateStatus.success,
-            mapboxPlacesEntity: mapboxPLacesEntity,
-          ),
-        ),
-      );
-    } catch (e) {
-      emit(
+
+    final result = await searchPlacesUsecases.searchPlaces(query: event.query);
+
+    result.fold(
+      (failure) => emit(
         state.copyWith(
           status: SearchPlacesStateStatus.failed,
-          errorMessage: e.toString(),
+          errorMessage: failure.message,
         ),
-      );
-    }
+      ),
+      (places) => emit(
+        state.copyWith(
+          status: SearchPlacesStateStatus.success,
+          mapboxPlacesEntity: places,
+        ),
+      ),
+    );
   }
 
   void _clearSearchEvent(ClearSearchEvent event, Emitter emit) {

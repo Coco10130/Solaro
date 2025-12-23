@@ -46,10 +46,15 @@ const createUserInfo = async (req, res) => {
         lon,
         lat,
         gender,
-        zodiacSign,
       } = req.body;
 
       const user = await User.findById(userId);
+
+      const userDetails = await User.findOne({
+        user_id: userId,
+      });
+
+      if (userDetails) throw new HttpError("User details exists", 400);
 
       //! VALIDATIONS
       // find user
@@ -80,8 +85,6 @@ const createUserInfo = async (req, res) => {
       }
 
       const response = await astroService.getZodiacSign(birthDate);
-
-      console.log(response);
 
       const birth_place = {
         name: birthPlace,

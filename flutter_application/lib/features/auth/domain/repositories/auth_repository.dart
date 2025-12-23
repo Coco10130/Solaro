@@ -1,9 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
-import 'package:flutter_application/features/shared/domain/entities/token_entity.dart';
+import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
+import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
 abstract class AuthRepository {
-  Future<Either<Failure, TokenEntity>> googleLogin();
-  Future<Either<Failure, TokenEntity>> googleRegister();
-  Future<void> saveToken(TokenEntity token);
+  Future<Either<Failure, AuthResponseEntity>> googleLogin();
+  Future<Either<Failure, AuthResponseEntity>> googleRegister();
+  Future<void> saveToken(AuthResponseEntity token);
+  Future<UserEntities?> getCachedUser();
 }

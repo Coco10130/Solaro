@@ -101,3 +101,5 @@ class SelectInterestEvent extends PersonalizationEvent {
 class GoogleRegisterEvent extends PersonalizationEvent {}
 
 class ShowDataEvent extends PersonalizationEvent {}
+
+class CreateAccountEvent extends PersonalizationEvent {}

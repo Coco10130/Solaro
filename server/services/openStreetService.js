@@ -20,7 +20,7 @@ async function searchLocations(input) {
 
   return res.data.map((item) => ({
     place_name: item.display_name,
-    query: item.display_name.toLowerCase(),
+    name: item.display_name,
     lat: Number(item.lat),
     lon: Number(item.lon),
     place_type: item.type || item.class,

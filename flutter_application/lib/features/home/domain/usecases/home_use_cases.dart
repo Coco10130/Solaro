@@ -1,9 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
+import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
+import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
 class HomeUseCases {
   final HomeRepository homeRepository;
@@ -20,5 +22,15 @@ class HomeUseCases {
 
   Future<Either<Failure, ElementalInsightEntity>> fetchElementalInsight() {
     return homeRepository.fetchElementalInsight();
+  }
+
+  Future<Either<Failure, DailyGuidanceEntity>> fetchDailyGuidance(
+    int timezone,
+  ) {
+    return homeRepository.fetchDailyGuidance(timezone);
+  }
+
+  Future<UserEntities?> getCachedUser() {
+    return homeRepository.getCachedUser();
   }
 }
