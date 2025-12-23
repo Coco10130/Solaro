@@ -7,6 +7,7 @@ import 'package:flutter_application/features/auth/data/repositories/auth_reposit
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_application/features/auth/domain/usecases/auth_login_use_cases.dart';
 import 'package:flutter_application/features/auth/domain/usecases/auth_register_use_cases.dart';
+import 'package:flutter_application/features/auth/domain/usecases/logout_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:flutter_application/features/home/data/datasources/home_remote_datasource.dart';
 import 'package:flutter_application/features/home/data/repositories/home_repository_impl.dart';
@@ -103,6 +104,10 @@ void _registerAuthUseCases() {
   getIt.registerLazySingleton<AuthRegisterUseCases>(
     () => AuthRegisterUseCases(authRepository: getIt<AuthRepository>()),
   );
+
+   getIt.registerLazySingleton<LogoutUseCase>(
+    () => LogoutUseCase(authRepository: getIt<AuthRepository>()),
+  );
 }
 
 void _registerAuthBlocs() {
@@ -110,6 +115,7 @@ void _registerAuthBlocs() {
     () => AuthBloc(
       authLoginUseCases: getIt<AuthLoginUseCases>(),
       authRegisterUseCases: getIt<AuthRegisterUseCases>(),
+      logoutUseCase: getIt<LogoutUseCase>()
     ),
   );
 }

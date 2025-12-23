@@ -8,4 +8,5 @@ abstract class AuthRepository {
   Future<Either<Failure, AuthResponseEntity>> googleRegister();
   Future<void> saveToken(AuthResponseEntity token);
   Future<UserEntities?> getCachedUser();
+  Future<Either<Failure, void>> logout();
 }

@@ -84,4 +84,21 @@ class AuthRepositoryImpl implements AuthRepository {
       return null;
     }
   }
+
+  @override
+  Future<Either<Failure, void>> logout() async {
+    try {
+      await authRemoteDatasource.logout();
+      await authLocalDatasource.clear();
+      return Right(null);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      throw Left(CacheException('Failed to logout user'));
+    }
+  }
 }
