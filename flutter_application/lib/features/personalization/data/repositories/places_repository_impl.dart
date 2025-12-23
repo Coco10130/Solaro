@@ -13,21 +13,11 @@ class PlacesRepositoryImpl implements PlacesRepository {
   @override
   Future<Either<Failure, List<MapboxPlacesEntity>>> searchPlaces({
     required String query,
-    required String sessionToken,
-    required String mapboxToken,
-    String? country,
-    int? limit,
   }) async {
     try {
-      final places = await placesRemoteDatasource.searchPlaces(
-        query,
-        sessionToken,
-        mapboxToken,
-        country,
-        limit,
-      );
-      final entities = places.map((place) => place.toEntity()).toList();
-      return Right(entities);
+      final places = await placesRemoteDatasource.searchPlaces(query);
+
+      return Right(places.map((e) => e.toEntity()).toList());
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message));
     } on ServerException catch (e) {
@@ -37,25 +27,52 @@ class PlacesRepositoryImpl implements PlacesRepository {
     }
   }
 
-  @override
-  Future<Either<Failure, MapboxPlacesEntity>> retrievePlaces({
-    required String mapboxId,
-    required String sessionToken,
-    required String mapboxToken,
-  }) async {
-    try {
-      final places = await placesRemoteDatasource.retrievePlaces(
-        mapboxId,
-        mapboxToken,
-        sessionToken,
-      );
-      return Right(places.toEntity());
-    } on NetworkException catch (e) {
-      return Left(NetworkFailure(e.message));
-    } on ServerException catch (e) {
-      return Left(ServerFailure(e.message));
-    } catch (e) {
-      return Left(ServerFailure(e.toString()));
-    }
-  }
+  // @override
+  // Future<Either<Failure, List<MapboxPlacesEntity>>> searchPlaces({
+  //   required String query,
+  //   required String sessionToken,
+  //   required String mapboxToken,
+  //   String? country,
+  //   int? limit,
+  // }) async {
+  //   try {
+  //     final places = await placesRemoteDatasource.searchPlaces(
+  //       query,
+  //       sessionToken,
+  //       mapboxToken,
+  //       country,
+  //       limit,
+  //     );
+  //     final entities = places.map((place) => place.toEntity()).toList();
+  //     return Right(entities);
+  //   } on NetworkException catch (e) {
+  //     return Left(NetworkFailure(e.message));
+  //   } on ServerException catch (e) {
+  //     return Left(ServerFailure(e.message));
+  //   } catch (e) {
+  //     return Left(ServerFailure(e.toString()));
+  //   }
+  // }
+
+  // @override
+  // Future<Either<Failure, MapboxPlacesEntity>> retrievePlaces({
+  //   required String mapboxId,
+  //   required String sessionToken,
+  //   required String mapboxToken,
+  // }) async {
+  //   try {
+  //     final places = await placesRemoteDatasource.retrievePlaces(
+  //       mapboxId,
+  //       mapboxToken,
+  //       sessionToken,
+  //     );
+  //     return Right(places.toEntity());
+  //   } on NetworkException catch (e) {
+  //     return Left(NetworkFailure(e.message));
+  //   } on ServerException catch (e) {
+  //     return Left(ServerFailure(e.message));
+  //   } catch (e) {
+  //     return Left(ServerFailure(e.toString()));
+  //   }
+  // }
 }

@@ -137,8 +137,10 @@ void _registerHomeDataSources() {
 
 void _registerHomeRepositories() {
   getIt.registerLazySingleton<HomeRepository>(
-    () =>
-        HomeRepositoryImpl(homeRemoteDatasource: getIt<HomeRemoteDatasource>()),
+    () => HomeRepositoryImpl(
+      homeRemoteDatasource: getIt<HomeRemoteDatasource>(),
+      authRepository: getIt<AuthRepository>(),
+    ),
   );
 }
 
@@ -152,7 +154,11 @@ void _registerHomeBlocs() {
   getIt.registerFactory<HomeBloc>(
     () => HomeBloc(homeUseCases: getIt<HomeUseCases>())
       ..add(FetchNatalSummaryEvent())
+      ..add(FetchDailyGuidanceEvent())
       ..add(FetchPlanetaryHoursEvent())
+      ..add(FetchLunarInfoEvent())
+      ..add(FetchCosmicInsightEvent())
+      ..add(LoadHomeUserEvent())
       ..add(FetchElementalInsightEvent()),
   );
 }

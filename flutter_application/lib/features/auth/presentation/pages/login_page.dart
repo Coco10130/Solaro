@@ -31,7 +31,8 @@ class LoginPage extends StatelessWidget {
             children: [
               Background(
                 type: BackgroundType.personalization,
-                child: body(context, isLoading)),
+                child: body(context, isLoading),
+              ),
               if (isLoading)
                 Positioned(
                   top: 0,
@@ -142,7 +143,7 @@ class LoginPage extends StatelessWidget {
   void _authListener(BuildContext context, AuthState state) {
     switch (state.status) {
       case AuthStatus.success:
-        // context.go('/home');
+        context.go('/home');
         break;
       case AuthStatus.error:
         snackBar(

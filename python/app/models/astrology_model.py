@@ -90,6 +90,7 @@ def calculate_aspects(longs):
 def natal_summary(sun, moon, rising):
 
     return {
+        "sign": rising['sign'],
         "title": f"{rising['sign']} Rising",
         "subtitle": f"Sun in {sun['sign']} • Moon in {moon['sign']}",
         "element": rising["element"],

@@ -8,15 +8,15 @@ class RetrievePlaceUsecases {
 
   RetrievePlaceUsecases({required this.placesRepository});
 
-  Future<Either<Failure, MapboxPlacesEntity>> retrievePlaces({
-    required String mapboxId,
-    required String sessionToken,
-    required String mapboxToken,
-  }) {
-    return placesRepository.retrievePlaces(
-      mapboxId: mapboxId,
-      sessionToken: sessionToken,
-      mapboxToken: mapboxToken,
-    );
-  }
+  // Future<Either<Failure, MapboxPlacesEntity>> retrievePlaces({
+  //   required String mapboxId,
+  //   required String sessionToken,
+  //   required String mapboxToken,
+  // }) {
+  //   return placesRepository.retrievePlaces(
+  //     mapboxId: mapboxId,
+  //     sessionToken: sessionToken,
+  //     mapboxToken: mapboxToken,
+  //   );
+  // }
 }

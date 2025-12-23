@@ -7,11 +7,11 @@ if (!TIMEZONE_URL) throw new Error("Missing timezone url");
 if (!TIMEZONE_API_KEY) throw new Error("Missing timezone api key");
 
 class TimezoneService {
-  async getTimezone(lot, lat) {
+  async getTimezone(lon, lat) {
     const response = await axios.get(`${TIMEZONE_URL}`, {
       params: {
         lat: lat,
-        lng: lot,
+        lng: lon,
         key: TIMEZONE_API_KEY,
         format: "json",
         by: "position",

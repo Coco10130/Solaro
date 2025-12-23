@@ -1,6 +1,12 @@
 const axios = require("axios");
 const HttpError = require("../utils/httpError");
 const getUserLocalDate = require("../utils/userLocalDate");
+const { DateTime } = require("luxon");
+const {
+  getPlanetChakra,
+  getPlanetCrystal,
+  getPlanetMantra,
+} = require("../utils/planetaryUtil");
 
 // this is from sub-server (python) url
 const ASTRO_URL = process.env.ASTRO_URL;
@@ -116,6 +122,77 @@ class AstrologyService {
 
     return response.data.user_sign;
   }
+  async enhancedPlanetaryHours(date, lon, lat, tz) {
+    return enhancedPlanetaryHours.call(this, date, lon, lat, tz);
+  }
+
+  async getDailyGuidance(date, timezone) {
+    const localDate = DateTime.fromISO(date, { zone: timezone });
+
+    const year = localDate.year;
+    const month = localDate.month;
+    const day = localDate.day;
+    const hour = localDate.hour;
+    const minute = localDate.minute;
+
+    const tz = localDate.offset / 60;
+
+    const response = await axios.get(`${ASTRO_URL}/daily-guidance`, {
+      params: { year, month, day, hour, minute, tz },
+    });
+
+    return response.data;
+  }
+
+  async getLunarEvents(date) {
+    const normalizedDate = new Date(date);
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+
+    const response = await axios.get(`${ASTRO_URL}/lunar-event`, {
+      params: { year, month, day },
+    });
+
+    return {
+      lunar_day: response.data.lunar_day,
+      next_event: response.data.next_event,
+    };
+  }
+}
+
+async function enhancedPlanetaryHours(date, lon, lat, tz) {
+  const basicHours = await this.planetaryHours(date, lon, lat, tz);
+
+  const planetaryHoursData = require("../data/planetaryHoursData");
+
+  const enhancedHours = basicHours.hours.map((hour) => {
+    const staticData = planetaryHoursData[hour.planet] || {};
+
+    return {
+      ...hour,
+      ruling: staticData.ruling || {
+        title: "Planetary Influence",
+        description: "",
+      },
+      bestFor: staticData.bestFor || [],
+      avoid: staticData.avoid || [],
+      additionalInfo: {
+        chakra: getPlanetChakra(hour.planet),
+        crystal: getPlanetCrystal(hour.planet),
+        mantra: getPlanetMantra(hour.planet),
+      },
+    };
+  });
+
+  return {
+    hours: enhancedHours,
+    metadata: {
+      timezone: tz,
+      calculationTime: new Date().toISOString(),
+      version: "enhanced-1.0",
+    },
+  };
 }
 
 module.exports = new AstrologyService();

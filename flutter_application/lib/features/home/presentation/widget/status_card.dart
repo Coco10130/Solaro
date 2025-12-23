@@ -48,7 +48,8 @@ class StatusCard extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
+            const Spacer(),
             Text(
               heading,
               style: TextStyle(
@@ -60,15 +61,18 @@ class StatusCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            Text(
-              description,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: type == StatusCardType.type1
-                    ? AppColors.textSecondary
-                    : Color(0xFFFFF7D6),
-                fontSize: 12,
+            SizedBox(
+              width: double.infinity,
+              child: Text(
+                description,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: type == StatusCardType.type1
+                      ? AppColors.textSecondary
+                      : Color(0xFFFFF7D6),
+                  fontSize: 12,
+                ),
               ),
             ),
           ],

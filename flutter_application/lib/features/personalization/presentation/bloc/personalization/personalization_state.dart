@@ -17,7 +17,7 @@ class PersonalizationState extends Equatable {
   final String selectedGender;
   final String selectedRelationshipStatus;
   final PersonalizationStatus status;
-  final TokenEntity? token;
+  final AuthResponseEntity? authResponse;
   final String? errorMessage;
   final double percent;
 
@@ -25,7 +25,7 @@ class PersonalizationState extends Equatable {
     required this.currentPageIndex,
     required this.totalPages,
     this.status = PersonalizationStatus.initial,
-    this.token,
+    this.authResponse,
     this.errorMessage,
     Set<String> selectedGoals = const <String>{},
     this.dateOfBirth = '',
@@ -58,7 +58,7 @@ class PersonalizationState extends Equatable {
     String? selectedGender,
     String? selectedRelationshipStatus,
     PersonalizationStatus? status,
-    TokenEntity? token,
+    AuthResponseEntity? authResponse,
     String? errorMessage,
     Set<String>? selectedInterest,
     double? percent,
@@ -78,7 +78,7 @@ class PersonalizationState extends Equatable {
           selectedRelationshipStatus ?? this.selectedRelationshipStatus,
       selectedInterest: selectedInterest ?? this.selectedInterest,
       status: status ?? this.status,
-      token: token ?? this.token,
+      authResponse: authResponse ?? this.authResponse,
       errorMessage: errorMessage ?? this.errorMessage,
       percent: percent ?? this.percent,
     );
@@ -99,7 +99,7 @@ class PersonalizationState extends Equatable {
     selectedRelationshipStatus,
     selectedInterest,
     status,
-    token,
+    authResponse,
     errorMessage,
     percent,
   ];

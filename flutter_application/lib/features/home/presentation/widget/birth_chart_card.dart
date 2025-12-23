@@ -36,10 +36,12 @@ class BirthChartCard extends StatelessWidget {
                       Container(
                         height: 48,
                         width: 48,
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           gradient: AppGradients.primary,
                           shape: BoxShape.circle,
                         ),
+                        child: _getSignIcon(natalSummary?.sign),
                       ),
                       const SizedBox(width: 16),
                       Expanded(
@@ -70,9 +72,9 @@ class BirthChartCard extends StatelessWidget {
                         height: 24,
                         width: 24,
                         decoration: BoxDecoration(
-                          gradient: AppGradients.secondary,
                           shape: BoxShape.circle,
                         ),
+                        child: Image(image: Assets.images.moon.provider()),
                       ),
                     ],
                   ),
@@ -101,5 +103,18 @@ class BirthChartCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _getSignIcon(String? sign) {
+    switch (sign) {
+      case 'Cancer':
+        return Image(
+          image: Assets.icons.cancer.provider(),
+          color: Colors.white,
+        );
+
+      default:
+        return const Icon(Icons.help_outline, size: 24);
+    }
   }
 }

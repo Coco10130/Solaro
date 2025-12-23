@@ -11,8 +11,8 @@ class ProfilePage extends StatelessWidget {
     return Scaffold(
       body: Background(
         type: BackgroundType.main,
-        child: FutureBuilder<Map<String, String?>>(
-          future: storage.getData(),
+        child: FutureBuilder<Map<String, dynamic>?>(
+          future: storage.getAuthData(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());

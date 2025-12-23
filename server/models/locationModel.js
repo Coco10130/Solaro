@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 
 const LocationSchema = new mongoose.Schema(
   {
-    query: {
+    name: {
       type: String,
       required: true,
     },
@@ -14,11 +14,6 @@ const LocationSchema = new mongoose.Schema(
 
     lon: {
       type: Number,
-      required: true,
-    },
-
-    timezone: {
-      type: String,
       required: true,
     },
 
@@ -52,7 +47,7 @@ const LocationSchema = new mongoose.Schema(
   }
 );
 
-LocationSchema.index({ query: 1, lat: 1, lon: 1, source: 1 }, { unique: true });
+LocationSchema.index({ name: 1, lat: 1, lon: 1, source: 1 }, { unique: true });
 
 const Location = new mongoose.model("Location", LocationSchema);
 

@@ -1,7 +1,7 @@
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
 import 'package:flutter_application/features/personalization/data/model/create_account_request_model.dart';
-import 'package:flutter_application/features/shared/data/model/token_model.dart';
+import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class PersonalizationRemoteDatasource {
@@ -13,7 +13,7 @@ class PersonalizationRemoteDatasource {
     required this.googleSignIn,
   });
 
-  Future<TokenModel> googleRegister() async {
+  Future<AuthResponseModel> googleRegister() async {
     final GoogleSignInAccount account = await googleSignIn.authenticate(
       scopeHint: ['email', 'profile'],
     );
@@ -30,7 +30,7 @@ class PersonalizationRemoteDatasource {
       data: {'idToken': idToken},
     );
 
-    return TokenModel.fromJson(response.data);
+    return AuthResponseModel.fromJson(response.data);
   }
 
   Future<void> createAccount(CreateAccountRequestModel request) async {

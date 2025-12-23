@@ -1,9 +1,17 @@
+import 'dart:developer';
+
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
+import 'package:flutter_application/features/home/data/model/cosmic_insight_model.dart';
+import 'package:flutter_application/features/home/data/model/daily_guidance_model.dart';
 import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
+import 'package:flutter_application/features/home/data/model/lunar_info_model.dart';
 import 'package:flutter_application/features/home/data/model/natal_summary_data.dart';
 import 'package:flutter_application/features/home/data/model/planetary_hours_model.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 
@@ -36,6 +44,43 @@ class HomeRemoteDatasource {
     final data = response.data['data'];
 
     final model = ElementalInsightModel.fromJson(data);
+
+    return model.toEntity();
+  }
+
+  Future<DailyGuidanceEntity> fetchDailyGuidance(int timezone) async {
+    final response = await apiClient.post(
+      ApiConstants.dailyGuidanceEndpoint,
+      data: {'timezone': timezone},
+    );
+
+    final data = response.data['data'];
+
+    final model = DailyGuidanceModel.fromJson(data);
+
+    return model.toEntity();
+  }
+
+  Future<CosmicInsightEntity> fetchCosmicInsight() async {
+    final response = await apiClient.get(ApiConstants.cosmicInsightEndpoint);
+
+    final data = response.data['data'];
+    log('Cosmic Insight Data: $data');
+
+    final model = CosmicInsightModel.fromJson(data);
+
+    return model.toEntity();
+  }
+
+  Future<LunarInfoEntity> fetchLunarInfo(int timezone) async {
+    final response = await apiClient.post(
+      ApiConstants.lunarInfoEndpoint,
+      data: {'timezone': timezone},
+    );
+
+    final data = response.data['data'];
+
+    final model = LunarInfoModel.fromJson(data);
 
     return model.toEntity();
   }

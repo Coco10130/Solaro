@@ -1,4 +1,5 @@
 class NatalSummaryEntity {
+  final String sign;
   final String element;
   final String quality;
   final String rulingPlanet;
@@ -6,6 +7,7 @@ class NatalSummaryEntity {
   final String title;
 
   NatalSummaryEntity({
+    required this.sign,
     required this.element,
     required this.quality,
     required this.rulingPlanet,

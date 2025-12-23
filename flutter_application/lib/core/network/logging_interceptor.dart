@@ -12,11 +12,15 @@ class ApiInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final data = await secureStorage.getData();
-    final token = data['token'];
+    try {
+      final authData = await secureStorage.getAuthData();
+      final token = authData?['token'];
 
-    if (token != null && token.isNotEmpty) {
-      options.headers['Authorization'] = 'Bearer $token';
+      if (token != null && token.isNotEmpty) {
+        options.headers['Authorization'] = 'Bearer $token';
+      }
+    } catch (e) {
+      log('Interceptor token read failed: $e');
     }
 
     log('REQUEST[${options.method}] => PATH: ${options.path}');

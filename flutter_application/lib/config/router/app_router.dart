@@ -4,7 +4,6 @@ import 'package:flutter_application/features/home/presentation/pages/home_page.d
 import 'package:flutter_application/features/personalization/presentation/pages/pages.dart';
 import 'package:flutter_application/features/personalization/presentation/providers/personalization_flow_provider_.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/layout.dart';
-import 'package:flutter_application/features/void/presentation/pages/void_page.dart';
 import 'package:flutter_application/opening_page.dart';
 import 'package:flutter_application/core/ui/wrapper.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +12,7 @@ import '../../core/storage/secure_storage.dart';
 import '../../features/chat/presentation/pages/chat_page.dart';
 import '../../features/connect/presentation/pages/connect_page.dart';
 import '../../features/profile/presentation/profile_page.dart';
+import '../../features/void/presentation/pages/void_page.dart';
 
 class AppRouter {
   final SecureStorage _secureStorage;
@@ -47,33 +47,34 @@ class AppRouter {
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/welcome',
     redirect: (context, state) async {
-      final userData = await _secureStorage.getData();
-      final token = userData['token'];
-      final isAuthenticated = token != null && token.isNotEmpty;
+      final userData = await _secureStorage.getAuthData();
+      final token = userData?['token'] as String?;
+      final user = userData?['user'];
+      final isAuthenticated = token?.isNotEmpty == true && user != null;
 
-      final currentPath = state.matchedLocation;
-      final isOnWelcome = currentPath == '/welcome';
-      final isOnLogin = currentPath == '/login';
-      final isOnPersonalization =
-          currentPath.startsWith('/personalization') ||
-          currentPath == '/your-goals' ||
-          currentPath == '/creating-account';
+      final path = state.matchedLocation;
 
-      // If authenticated and on welcome/login, redirect to home
-      if (isAuthenticated && (isOnWelcome || isOnLogin)) {
-        return '/home';
+      // Public routes that don't require authentication
+      final publicRoutes = {'/welcome', '/login'};
+      final isPublicRoute =
+          publicRoutes.contains(path) ||
+          path.startsWith('/personalization') ||
+          path == '/your-goals' ||
+          path == '/creating-account';
+
+      // Not authenticated: only allow public routes
+      if (!isAuthenticated) {
+        return isPublicRoute ? null : '/welcome';
       }
 
-      // If not authenticated and trying to access protected routes
-      if (!isAuthenticated &&
-          !isOnWelcome &&
-          !isOnLogin &&
-          !isOnPersonalization) {
-        return '/welcome';
+      // Authenticated: redirect away from public auth routes
+      if (publicRoutes.contains(path)) {
+        return '/home';
       }
 
       return null;
     },
+
     routes: [
       GoRoute(
         path: '/welcome',

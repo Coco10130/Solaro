@@ -65,11 +65,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/apple.png
   AssetGenImage get apple => const AssetGenImage('assets/icons/apple.png');
 
+  /// File path: assets/icons/cancer.png
+  AssetGenImage get cancer => const AssetGenImage('assets/icons/cancer.png');
+
   /// File path: assets/icons/google.png
   AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [apple, google];
+  List<AssetGenImage> get values => [apple, cancer, google];
 }
 
 class $AssetsImagesGen {
@@ -83,8 +86,15 @@ class $AssetsImagesGen {
   AssetGenImage get birthChart =>
       const AssetGenImage('assets/images/birth_chart.png');
 
+  /// File path: assets/images/daily_cosmic_insights.png
+  AssetGenImage get dailyCosmicInsights =>
+      const AssetGenImage('assets/images/daily_cosmic_insights.png');
+
   /// File path: assets/images/image_1.png
   AssetGenImage get image1 => const AssetGenImage('assets/images/image_1.png');
+
+  /// File path: assets/images/moon.png
+  AssetGenImage get moon => const AssetGenImage('assets/images/moon.png');
 
   /// File path: assets/images/pisces.png
   AssetGenImage get pisces => const AssetGenImage('assets/images/pisces.png');
@@ -108,7 +118,9 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [
     background,
     birthChart,
+    dailyCosmicInsights,
     image1,
+    moon,
     pisces,
     scorpion,
     secondBackground,

@@ -21,7 +21,7 @@ class ElementalBalanceContainer extends StatelessWidget {
         final elements = insight.elements;
 
         return CardBackground(
-          child: Container(
+          child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [

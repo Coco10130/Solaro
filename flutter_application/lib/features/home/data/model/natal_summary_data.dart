@@ -1,6 +1,7 @@
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 
 class NatalSummaryModel {
+  final String sign;
   final String element;
   final String quality;
   final String ruling_planet;
@@ -8,6 +9,7 @@ class NatalSummaryModel {
   final String title;
 
   NatalSummaryModel({
+    required this.sign,
     required this.element,
     required this.quality,
     required this.ruling_planet,
@@ -17,6 +19,7 @@ class NatalSummaryModel {
 
   factory NatalSummaryModel.fromJson(Map<String, dynamic> json) {
     return NatalSummaryModel(
+      sign: json['sign'],
       element: json['element'],
       quality: json['quality'],
       ruling_planet: json['ruling_planet'],
@@ -27,6 +30,7 @@ class NatalSummaryModel {
 
   Map<String, dynamic> toJson() {
     return {
+      'sign': sign,
       'element': element,
       'quality': quality,
       'ruling_planet': ruling_planet,
@@ -37,6 +41,7 @@ class NatalSummaryModel {
 
   NatalSummaryEntity toEntity() {
     return NatalSummaryEntity(
+      sign: sign,
       element: element,
       quality: quality,
       rulingPlanet: ruling_planet,

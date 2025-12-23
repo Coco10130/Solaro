@@ -27,29 +27,23 @@ class UserListCard extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadiusGeometry.circular(500),
-                    child: friendsList.image != null
-                        ? Image.network(friendsList.image!)
-                        : Icon(
-                            Icons.person,
-                            color: Colors.grey.shade700,
-                            size: 16,
-                          ),
+                    child: Image.network(friendsList.userImage),
                   ),
                 ),
-                Positioned(
-                  bottom: 2,
-                  right: 2,
-                  child: Container(
-                    height: 10,
-                    width: 10,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: friendsList.status == true
-                          ? AppColors.success
-                          : null,
-                    ),
-                  ),
-                ),
+                // Positioned(
+                //   bottom: 2,
+                //   right: 2,
+                //   child: Container(
+                //     height: 10,
+                //     width: 10,
+                //     decoration: BoxDecoration(
+                //       shape: BoxShape.circle,
+                //       color: friendsList.status == true
+                //           ? AppColors.success
+                //           : null,
+                //     ),
+                //   ),
+                // ),
               ],
             ),
             const SizedBox(width: 16),
@@ -60,7 +54,7 @@ class UserListCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        friendsList.name,
+                        friendsList.userName,
                         style: TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 16,

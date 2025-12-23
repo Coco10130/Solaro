@@ -6,8 +6,10 @@ import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
-import 'package:flutter_application/features/shared/data/model/token_model.dart';
-import 'package:flutter_application/features/shared/domain/entities/token_entity.dart';
+import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
+import 'package:flutter_application/features/shared/data/model/user_data_model.dart';
+import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
+import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDatasource authRemoteDatasource;
@@ -19,7 +21,7 @@ class AuthRepositoryImpl implements AuthRepository {
   });
 
   @override
-  Future<Either<Failure, TokenEntity>> googleLogin() async {
+  Future<Either<Failure, AuthResponseEntity>> googleLogin() async {
     try {
       final model = await authRemoteDatasource.googleLogin();
       final entity = model.toEntity();
@@ -38,7 +40,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, TokenEntity>> googleRegister() async {
+  Future<Either<Failure, AuthResponseEntity>> googleRegister() async {
     try {
       final model = await authRemoteDatasource.googleRegister();
       final entity = model.toEntity();
@@ -57,11 +59,29 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<void> saveToken(TokenEntity token) async {
+  Future<void> saveToken(AuthResponseEntity authResponse) async {
     try {
-      await authLocalDatasource.saveData(TokenModel(token: token.token));
+      await authLocalDatasource.saveData(
+        AuthResponseModel(
+          token: authResponse.token,
+          user: UserDataModel.fromEntity(authResponse.user),
+        ),
+      );
     } catch (e) {
       throw CacheException('Failed to save token');
+    }
+  }
+
+  @override
+  Future<UserEntities?> getCachedUser() async {
+    try {
+      final authResponse = await authLocalDatasource.getData();
+      if (authResponse == null) return null;
+
+      return authResponse.toEntity().user;
+    } catch (e) {
+      log('Failed to get cached user: $e');
+      return null;
     }
   }
 }
