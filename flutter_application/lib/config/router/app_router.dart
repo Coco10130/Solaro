@@ -1,22 +1,34 @@
-// lib/config/routes/app_router.dart
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
-import 'package:flutter_application/features/chat/presentation/pages/chat_page.dart';
-import 'package:flutter_application/features/connect/presentation/pages/connect_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/pages.dart';
 import 'package:flutter_application/features/personalization/presentation/providers/personalization_flow_provider_.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/layout.dart';
-import 'package:flutter_application/features/profile/presentation/profile_page.dart';
-import 'package:flutter_application/features/void/presentation/void_page.dart';
+import 'package:flutter_application/features/void/presentation/pages/void_page.dart';
 import 'package:flutter_application/opening_page.dart';
 import 'package:flutter_application/core/ui/wrapper.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/storage/secure_storage.dart';
+import '../../features/chat/presentation/pages/chat_page.dart';
+import '../../features/connect/presentation/pages/connect_page.dart';
+import '../../features/profile/presentation/profile_page.dart';
+
 class AppRouter {
+  final SecureStorage _secureStorage;
+
+  AppRouter(this._secureStorage);
+
   static final _rootNavigatorKey = GlobalKey<NavigatorState>();
   static final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
+  GoRouter? _router;
+
+  GoRouter get router {
+    // Return existing instance if already created
+    _router ??= _createRouter();
+    return _router!;
+  }
 
   static CustomTransitionPage _buildPageWithFadeTransition({
     required LocalKey key,
@@ -31,9 +43,37 @@ class AppRouter {
     );
   }
 
-  static final GoRouter router = GoRouter(
+  GoRouter _createRouter() => GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/welcome',
+    redirect: (context, state) async {
+      final userData = await _secureStorage.getData();
+      final token = userData['token'];
+      final isAuthenticated = token != null && token.isNotEmpty;
+
+      final currentPath = state.matchedLocation;
+      final isOnWelcome = currentPath == '/welcome';
+      final isOnLogin = currentPath == '/login';
+      final isOnPersonalization =
+          currentPath.startsWith('/personalization') ||
+          currentPath == '/your-goals' ||
+          currentPath == '/creating-account';
+
+      // If authenticated and on welcome/login, redirect to home
+      if (isAuthenticated && (isOnWelcome || isOnLogin)) {
+        return '/home';
+      }
+
+      // If not authenticated and trying to access protected routes
+      if (!isAuthenticated &&
+          !isOnWelcome &&
+          !isOnLogin &&
+          !isOnPersonalization) {
+        return '/welcome';
+      }
+
+      return null;
+    },
     routes: [
       GoRoute(
         path: '/welcome',
@@ -97,28 +137,28 @@ class AppRouter {
             pageBuilder: (context, state) =>
                 NoTransitionPage(key: state.pageKey, child: const VoidPage()),
           ),
-          // GoRoute(
-          //   path: '/connect',
-          //   name: 'connect',
-          //   pageBuilder: (context, state) => NoTransitionPage(
-          //     key: state.pageKey,
-          //     child: const ConnectPage(),
-          //   ),
-          // ),
-          // GoRoute(
-          //   path: '/chat',
-          //   name: 'chat',
-          //   pageBuilder: (context, state) =>
-          //       NoTransitionPage(key: state.pageKey, child: const ChatPage()),
-          // ),
-          // GoRoute(
-          //   path: '/profile',
-          //   name: 'profile',
-          //   pageBuilder: (context, state) => NoTransitionPage(
-          //     key: state.pageKey,
-          //     child: const ProfilePage(),
-          //   ),
-          // ),
+          GoRoute(
+            path: '/connect',
+            name: 'connect',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const ConnectPage(),
+            ),
+          ),
+          GoRoute(
+            path: '/chat',
+            name: 'chat',
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const ChatPage()),
+          ),
+          GoRoute(
+            path: '/profile',
+            name: 'profile',
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const ProfilePage(),
+            ),
+          ),
         ],
       ),
     ],

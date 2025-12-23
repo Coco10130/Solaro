@@ -22,7 +22,6 @@ class CustomInputField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CardBackground(
-      radius: 24,
       child: TextFormField(
         controller: controller,
         onChanged: onChanged,
@@ -30,13 +29,13 @@ class CustomInputField extends StatelessWidget {
         style: TextStyle(color: AppColors.textPrimary, fontSize: 16),
         decoration: InputDecoration(
           hintText: hintText,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(500)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(500),
+            borderRadius: BorderRadius.circular(24),
             borderSide: const BorderSide(color: Colors.transparent),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(500),
+            borderRadius: BorderRadius.circular(24),
             borderSide: const BorderSide(color: Colors.transparent),
           ),
           prefixIcon: leftIcon,

@@ -8,11 +8,16 @@ class AnimatedCard extends StatefulWidget {
   final Widget Function(BuildContext context, double value) childBuilder;
   final bool isSelected;
   final double radius;
+  final bool useCardBackground;
+  final bool useBoxShadow;
+
   const AnimatedCard({
     super.key,
     required this.childBuilder,
     this.isSelected = false,
     this.radius = 24.0,
+    this.useCardBackground = true,
+    this.useBoxShadow = true,
   });
 
   @override
@@ -27,29 +32,35 @@ class _AnimatedCardState extends State<AnimatedCard> {
       tween: Tween<double>(begin: 0, end: widget.isSelected ? 1 : 0),
       duration: const Duration(milliseconds: 300),
       builder: (context, value, child) {
-        return CardBackground(
-          radius: widget.radius,
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(widget.radius),
-              gradient: LinearGradient(
-                colors: AppGradients.primary.colors
-                    .map((color) => Color.lerp(AppColors.card, color, value)!)
-                    .toList(),
-                begin: AppGradients.primary.begin,
-                end: AppGradients.primary.end,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.4 * value),
-                  blurRadius: 24 * value,
-                  spreadRadius: 2 * value,
-                ),
-              ],
+        Widget cardContent = Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(widget.radius),
+            gradient: LinearGradient(
+              colors: AppGradients.primary.colors
+                  .map((color) => Color.lerp(AppColors.card, color, value)!)
+                  .toList(),
+              begin: AppGradients.primary.begin,
+              end: AppGradients.primary.end,
             ),
-            child: widget.childBuilder(context, value),
+            boxShadow: [
+              widget.useBoxShadow
+                  ? BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.4 * value),
+                      blurRadius: 24 * value,
+                      spreadRadius: 2 * value,
+                    )
+                  : BoxShadow(),
+            ],
           ),
+          child: widget.childBuilder(context, value),
         );
+
+        // Conditionally wrap with CardBackground
+        if (widget.useCardBackground) {
+          return CardBackground(radius: widget.radius, child: cardContent);
+        } else {
+          return cardContent;
+        }
       },
     );
   }

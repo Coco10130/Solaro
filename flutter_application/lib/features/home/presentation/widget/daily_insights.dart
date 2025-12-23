@@ -53,7 +53,7 @@ class DailyInsights extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.black,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(

@@ -3,7 +3,14 @@ import 'package:flutter_application/config/theme/app_colors.dart';
 
 class SectionTitle extends StatelessWidget {
   final String title;
-  const SectionTitle({super.key, required this.title});
+  final bool showSeeAll;
+  final VoidCallback? onTap;
+  const SectionTitle({
+    super.key,
+    required this.title,
+    this.showSeeAll = false,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +27,14 @@ class SectionTitle extends StatelessWidget {
               fontSize: 16,
             ),
           ),
-          Text(
-            'See all',
-            style: TextStyle(fontSize: 12, color: AppColors.textMuted),
-          ),
+          if (showSeeAll)
+            GestureDetector(
+              onTap: onTap,
+              child: Text(
+                'See all',
+                style: TextStyle(fontSize: 12, color: AppColors.textMuted),
+              ),
+            ),
         ],
       ),
     );

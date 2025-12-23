@@ -1,20 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/background.dart';
-import 'package:flutter_application/features/home/presentation/widget/birth_chart_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/di/dependency_injection.dart';
-import '../../../../core/ui/section_title.dart';
-import '../../../shared/domain/entities/user_entities.dart';
-import '../../domain/entities/planetary_hours_entity.dart';
 import '../bloc/home_bloc.dart';
-import '../widget/daily_insights.dart';
-import '../widget/elemental_balance_container.dart';
-import '../widget/friends_card.dart';
 import '../widget/header.dart';
-import '../widget/planetary_hours_card.dart';
-import '../widget/status_card.dart';
-import '../widget/todays_guidance.dart';
+import 'elemental_balance_page.dart';
+import 'explore_page.dart';
+import 'planetary_hours_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -25,127 +19,66 @@ class HomePage extends StatelessWidget {
       type: BackgroundType.main,
       child: BlocProvider(
         create: (context) => getIt<HomeBloc>(),
-        child: BlocConsumer<HomeBloc, HomeState>(
-          listener: (context, state) {},
+        child: BlocBuilder<HomeBloc, HomeState>(
           builder: (context, state) {
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
-              child: CustomScrollView(
-                slivers: [
-                  _friendsSection(),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                  _birthChartSection(state),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                  _statusSection(),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                  const SliverToBoxAdapter(
-                    child: SectionTitle(title: 'Planetary Hours'),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 16)),
-                  _planetaryHoursSection(),
-                  const SliverToBoxAdapter(child: SizedBox(height: 8)),
-                  const SliverToBoxAdapter(child: DailyInsights()),
-
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                  const SliverToBoxAdapter(
-                    child: SectionTitle(title: 'Your Elemental Balance'),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 16)),
-                  const SliverToBoxAdapter(child: ElementalBalanceContainer()),
-
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                  const SliverToBoxAdapter(
-                    child: SectionTitle(title: "Today's Guidance"),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 16)),
-                  const SliverToBoxAdapter(child: TodaysGuidance()),
-                  const SliverToBoxAdapter(child: SizedBox(height: 18)),
-                ],
+            return DefaultTabController(
+              length: 3,
+              child: Builder(
+                builder: (context) {
+                  final tabController = DefaultTabController.of(context);
+                  return Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          top: 24,
+                          left: 16,
+                          right: 16,
+                        ),
+                        child: Header(),
+                      ),
+                      const SizedBox(height: 24),
+                      TabBar(
+                        indicator: UnderlineTabIndicator(
+                          borderSide: BorderSide(
+                            width: 2,
+                            color: AppColors.textSecondary,
+                          ),
+                          borderRadius: BorderRadius.circular(4),
+                          insets: EdgeInsets.zero,
+                        ),
+                        dividerHeight: 2,
+                        dividerColor: AppColors.surface,
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        labelStyle: TextStyle(fontFamily: 'Poppins'),
+                        labelColor: AppColors.textPrimary,
+                        unselectedLabelColor: AppColors.textSecondary,
+                        tabs: const [
+                          Tab(text: "Explore"),
+                          Tab(text: 'Planetary'),
+                          Tab(text: "Elements"),
+                        ],
+                      ),
+                      Expanded(
+                        child: TabBarView(
+                          physics: const BouncingScrollPhysics(),
+                          children: [
+                            ExplorePage(
+                              state: state,
+                              tabController: tabController,
+                            ),
+                            PlanetaryHoursPage(),
+                            ElementalBalancePage(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             );
           },
         ),
       ),
-    );
-  }
-
-  static SliverToBoxAdapter _friendsSection() {
-    return SliverToBoxAdapter(
-      child: Column(
-        children: [
-          const Header(),
-          const SizedBox(height: 24),
-          const SectionTitle(title: ''),
-          const SizedBox(height: 16),
-          FriendsCard(friendsList: userDataEntitiesList),
-        ],
-      ),
-    );
-  }
-
-  static SliverToBoxAdapter _birthChartSection(HomeState state) {
-    return SliverToBoxAdapter(
-      child: BirthChartCard(natalSummary: state.natalSummary),
-    );
-  }
-
-  static SliverToBoxAdapter _statusSection() {
-    return const SliverToBoxAdapter(
-      child: Row(
-        children: [
-          Expanded(
-            child: StatusCard(
-              icon: Icons.calendar_today,
-              title: 'Lunar Day',
-              heading: 'Day 7',
-              description: 'Perfect for decision making',
-              type: StatusCardType.type1,
-            ),
-          ),
-          SizedBox(width: 16),
-          Expanded(
-            child: StatusCard(
-              icon: Icons.star,
-              title: 'Next Event',
-              heading: 'Full Moon',
-              description: 'in 8 days • Gemini',
-              type: StatusCardType.type2,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  static SliverList _planetaryHoursSection() {
-    return SliverList(
-      delegate: SliverChildBuilderDelegate((context, index) {
-        return BlocBuilder<HomeBloc, HomeState>(
-          builder: (context, state) {
-            final hours = state.planetaryHours ?? [];
-
-            if (hours.isEmpty) {
-              return Padding(
-                padding: EdgeInsets.only(bottom: 16),
-                child: PlanetaryHoursCard(
-                  data: PlanetaryHoursEntity.fallback(),
-                ),
-              );
-            }
-
-            final visibleHours = hours.take(4).toList();
-
-            if (index >= visibleHours.length) {
-              return const SizedBox.shrink();
-            }
-
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: PlanetaryHoursCard(data: visibleHours[index]),
-            );
-          },
-        );
-      }, childCount: 4),
     );
   }
 }

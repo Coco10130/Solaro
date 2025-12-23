@@ -12,20 +12,33 @@ class Background extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    DecorationImage? backgroundImage;
+
+    switch (type) {
+      case BackgroundType.personalization:
+        backgroundImage = DecorationImage(
+          image: Assets.images.background.provider(),
+          fit: BoxFit.cover,
+        );
+        break;
+      case BackgroundType.secondary:
+        backgroundImage = DecorationImage(
+          image: Assets.images.secondBackground.provider(),
+          fit: BoxFit.cover,
+        );
+        break;
+      case BackgroundType.main:
+        backgroundImage = null;
+        break;
+    }
     return Scaffold(
       body: SafeArea(
-        // bottom: false,
         child: Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
-            image: type == BackgroundType.personalization
-                ? DecorationImage(
-                    image: Assets.images.background.provider(),
-                    fit: BoxFit.cover,
-                  )
-                : null,
             color: AppColors.background,
+            image: backgroundImage,
           ),
           child: child,
         ),

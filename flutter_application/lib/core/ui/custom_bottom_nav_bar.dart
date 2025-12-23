@@ -42,7 +42,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
               const SizedBox(width: 6),
               _buildNavItem(
                 icon: Icons.favorite_rounded,
-                label: 'Connect',
+                label: 'Link',
                 index: 2,
                 isSelected: widget.selectedIndex == 2,
               ),

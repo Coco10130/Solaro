@@ -35,7 +35,7 @@ class ElementalBalanceCard extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         ProgressBar(
-          height: 12,
+          height: 8,
           progress: progress,
           color: elementalBalanceData.color,
         ),

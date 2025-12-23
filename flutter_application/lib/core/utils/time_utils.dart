@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class TimeUtils {
   static String to24HourFormat({
     required int hour,
@@ -17,5 +19,24 @@ class TimeUtils {
 
     return '${convertedHour.toString().padLeft(2, '0')}:'
         '${minute.toString().padLeft(2, '0')}';
+  }
+
+  static String formatTimeRange(String time) {
+    if (time.isEmpty) return '';
+
+    final normalized = time.replaceAll(RegExp('[–—]'), '-');
+    final parts = normalized.split('-');
+
+    if (parts.length != 2) return time;
+
+    final start = DateFormat('h:mm a').tryParse(parts[0].trim());
+    final end = DateFormat('h:mm a').tryParse(parts[1].trim());
+
+    if (start == null || end == null) return time;
+
+    return '${DateFormat('h').format(start)}'
+        ' - '
+        '${DateFormat('h').format(end)} '
+        '${DateFormat('a').format(end)}';
   }
 }

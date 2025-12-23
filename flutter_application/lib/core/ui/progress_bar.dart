@@ -40,7 +40,7 @@ class ProgressBar extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Container(
                   width: containerWidth * value.clamp(0.0, 1.0),
-                  height: 6,
+                  height: height ?? 6,
                   decoration: BoxDecoration(
                     color: color,
                     gradient: color == null

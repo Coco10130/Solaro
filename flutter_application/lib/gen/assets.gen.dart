@@ -93,6 +93,10 @@ class $AssetsImagesGen {
   AssetGenImage get scorpion =>
       const AssetGenImage('assets/images/scorpion.png');
 
+  /// File path: assets/images/second_background.png
+  AssetGenImage get secondBackground =>
+      const AssetGenImage('assets/images/second_background.png');
+
   /// File path: assets/images/star_1.png
   AssetGenImage get star1 => const AssetGenImage('assets/images/star_1.png');
 
@@ -107,6 +111,7 @@ class $AssetsImagesGen {
     image1,
     pisces,
     scorpion,
+    secondBackground,
     star1,
     timeAndDate,
   ];

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/card_background.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
+import 'package:flutter_application/core/utils/time_utils.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
 
 class PlanetaryHoursCard extends StatelessWidget {
@@ -64,7 +65,7 @@ class PlanetaryHoursCard extends StatelessWidget {
             ),
           ),
           Text(
-            data.time,
+            TimeUtils.formatTimeRange(data.time),
             style: TextStyle(
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w500,
