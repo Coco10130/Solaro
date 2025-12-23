@@ -8,9 +8,12 @@ const clientAuthMiddleware = async (req, res, next) => {
     if (authorizationHeader) {
       const token = authorizationHeader.split(" ")[1];
 
-      const { _id } = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-      req.user = await User.findOne({ _id, role: "user" });
+      // Use decoded.id (not _id)
+      const userId = decoded.id;
+
+      req.user = await User.findOne({ _id: userId, role: "user" });
       next();
     } else {
       return res

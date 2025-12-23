@@ -116,6 +116,86 @@ class AstrologyService {
 
     return response.data.user_sign;
   }
+  async enhancedPlanetaryHours(date, lon, lat, tz) {
+    return enhancedPlanetaryHours.call(this, date, lon, lat, tz);
+  }
+}
+
+async function enhancedPlanetaryHours(date, lon, lat, tz) {
+  // Get basic planetary hours
+  const basicHours = await this.planetaryHours(date, lon, lat, tz);
+
+  // Import static data
+  const planetaryHoursData = require("../data/planetaryHoursData");
+
+  // Enhance each hour
+  const enhancedHours = basicHours.hours.map((hour) => {
+    const staticData = planetaryHoursData[hour.planet] || {};
+
+    return {
+      ...hour,
+      ruling: staticData.ruling || {
+        title: "Planetary Influence",
+        description: "",
+      },
+      bestFor: staticData.bestFor || [],
+      avoid: staticData.avoid || [],
+      additionalInfo: {
+        chakra: getPlanetChakra(hour.planet),
+        crystal: getPlanetCrystal(hour.planet),
+        mantra: getPlanetMantra(hour.planet),
+      },
+    };
+  });
+
+  return {
+    hours: enhancedHours,
+    metadata: {
+      timezone: tz,
+      calculationTime: new Date().toISOString(),
+      version: "enhanced-1.0",
+    },
+  };
+}
+
+// Helper functions for the service
+function getPlanetChakra(planet) {
+  const chakraMap = {
+    Sun: "Solar Plexus",
+    Moon: "Sacral",
+    Mercury: "Throat",
+    Venus: "Heart",
+    Mars: "Root",
+    Jupiter: "Crown",
+    Saturn: "Root",
+  };
+  return chakraMap[planet] || "Third Eye";
+}
+
+function getPlanetCrystal(planet) {
+  const crystalMap = {
+    Sun: "Citrine",
+    Moon: "Moonstone",
+    Mercury: "Blue Lace Agate",
+    Venus: "Rose Quartz",
+    Mars: "Red Jasper",
+    Jupiter: "Amethyst",
+    Saturn: "Black Tourmaline",
+  };
+  return crystalMap[planet] || "Clear Quartz";
+}
+
+function getPlanetMantra(planet) {
+  const mantraMap = {
+    Sun: "Om Suryaya Namaha",
+    Moon: "Om Chandraya Namaha",
+    Mercury: "Om Budhaya Namaha",
+    Venus: "Om Shukraya Namaha",
+    Mars: "Om Mangalaya Namaha",
+    Jupiter: "Om Brihaspataye Namaha",
+    Saturn: "Om Shanaishcharaya Namaha",
+  };
+  return mantraMap[planet] || "Om";
 }
 
 module.exports = new AstrologyService();
