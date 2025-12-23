@@ -1,19 +1,51 @@
 import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
 class UserDataModel {
-  final int id;
-  final String name;
-  final String? image;
-  final bool? status;
+  final String id;
+  final String user_name;
+  final String user_image;
+  final String email;
 
   UserDataModel({
     required this.id,
-    required this.name,
-    required this.image,
-    required this.status,
+    required this.user_name,
+    required this.user_image,
+    required this.email,
   });
 
+  factory UserDataModel.fromJson(Map<String, dynamic> json) {
+    return UserDataModel(
+      id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
+      user_name: json['user_name'] ?? '',
+      user_image: json['user_image'] ?? '',
+      email: json['email'] ?? '',
+    );
+  }
+
+  factory UserDataModel.fromEntity(UserEntities entity) {
+    return UserDataModel(
+      id: entity.id,
+      user_name: entity.userName,
+      user_image: entity.userImage,
+      email: entity.email,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'user_name': user_name,
+      'user_image': user_image,
+      'email': email,
+    };
+  }
+
   UserEntities toEntity() {
-    return UserEntities(id: id, name: name, image: image, status: status);
+    return UserEntities(
+      id: id,
+      userName: user_name,
+      userImage: user_image,
+      email: email,
+    );
   }
 }

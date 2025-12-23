@@ -1,32 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TodaysGuidance extends StatelessWidget {
   const TodaysGuidance({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: container(
-            Colors.greenAccent,
-            Icons.wb_sunny_outlined,
-            "Do's",
-          ),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: container(
-            Colors.redAccent,
-            Icons.mode_night_outlined,
-            "Don'ts",
-          ),
-        ),
-      ],
+    return BlocBuilder<HomeBloc, HomeState>(
+      buildWhen: (prev, curr) =>
+          prev.dailyGuidance != curr.dailyGuidance ||
+          prev.dailyGuidanceStatus != curr.dailyGuidanceStatus,
+      builder: (context, state) {
+        final dailyGuidance =
+            state.dailyGuidance ?? DailyGuidanceEntity.fallback();
+
+        return Row(
+          children: [
+            Expanded(
+              child: container(
+                Colors.greenAccent,
+                Icons.wb_sunny_outlined,
+                "Do's",
+                dailyGuidance.dos,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: container(
+                Colors.redAccent,
+                Icons.mode_night_outlined,
+                "Don'ts",
+                dailyGuidance.donts,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
-  Widget container(Color color, IconData icon, String title) {
+  Widget container(
+    Color color,
+    IconData icon,
+    String title,
+    List<String> items,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -51,16 +71,25 @@ class TodaysGuidance extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              Container(
-                height: 6,
-                width: 6,
-                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+
+          ...items.map(
+            (text) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  Container(
+                    height: 6,
+                    width: 6,
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(text, style: TextStyle(color: color), softWrap: true),
+                ],
               ),
-              const SizedBox(width: 12),
-              Text('Example 1', style: TextStyle(color: color)),
-            ],
+            ),
           ),
         ],
       ),

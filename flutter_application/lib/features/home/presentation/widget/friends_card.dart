@@ -32,13 +32,7 @@ class FriendsCard extends StatelessWidget {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadiusGeometry.circular(500),
-                        child: friend.image != null
-                            ? Image.network(friend.image!)
-                            : Icon(
-                                Icons.person,
-                                color: Colors.grey.shade700,
-                                size: 16,
-                              ),
+                        child: Image.network(friend.userImage),
                       ),
                     ),
                     Positioned(
@@ -49,9 +43,9 @@ class FriendsCard extends StatelessWidget {
                         width: 10,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: friend.status == true
-                              ? AppColors.success
-                              : null,
+                          // color: friend.status == true
+                          //     ? AppColors.success
+                          //     : null,
                         ),
                       ),
                     ),
@@ -59,7 +53,7 @@ class FriendsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  friend.name,
+                  friend.userName,
                   style: TextStyle(color: AppColors.textSecondary),
                 ),
               ],

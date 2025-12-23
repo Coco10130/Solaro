@@ -8,3 +8,7 @@ class FetchNatalSummaryEvent extends HomeEvent {}
 class FetchPlanetaryHoursEvent extends HomeEvent {}
 
 class FetchElementalInsightEvent extends HomeEvent {}
+
+class FetchDailyGuidanceEvent extends HomeEvent {}
+
+class LoadHomeUserEvent extends HomeEvent {}

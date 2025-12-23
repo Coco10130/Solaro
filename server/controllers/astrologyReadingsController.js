@@ -1,6 +1,7 @@
 const UserDetails = require("../models/userDetails");
 const Goals = require("../models/goalsModel");
 const CosmicTips = require("../models/cosmicTipsModel");
+const DailyGuidance = require("../models/dailyGuidanceModel");
 const astrologyService = require("../services/astroService");
 const geminiService = require("../services/geminiService");
 const HttpError = require("../utils/httpError");
@@ -175,9 +176,64 @@ const getCosmicTips = async (req, res) => {
   }
 };
 
+const getDailyGuidance = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+    const { timezone } = req.body;
+
+    const userGoals = await Goals.findOne({ user_id: userId }).lean();
+
+    if (!userGoals) throw new HttpError("User not found", 404);
+
+    const userInterests = userGoals.interests;
+
+    const localDate = DateTime.now().setZone(timezone).toISODate();
+
+    const cached = await DailyGuidance.findOne({
+      user_id: userId,
+      local_date: localDate,
+    }).lean();
+
+    if (cached) {
+      return res.status(200).json({
+        cached: true,
+        data: cached.guidance,
+      });
+    }
+
+    const rawDailyGuidance = await astrologyService.getDailyGuidance(
+      localDate,
+      timezone
+    );
+
+    const interpretedDailyGuidance = await geminiService.generateDailyGuidance(
+      userInterests,
+      rawDailyGuidance
+    );
+
+    await DailyGuidance.create({
+      user_id: userId,
+      local_date: localDate,
+      guidance: interpretedDailyGuidance.guidance,
+    });
+
+    return res.status(200).json({
+      cached: false,
+      data: interpretedDailyGuidance.guidance,
+    });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   getNatalSummary,
   getPlanetaryHours,
   getElementalBalance,
   getCosmicTips,
+  getDailyGuidance,
 };

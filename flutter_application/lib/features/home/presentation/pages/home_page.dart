@@ -58,7 +58,7 @@ class HomePage extends StatelessWidget {
                     child: SectionTitle(title: "Today's Guidance"),
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 16)),
-                  const SliverToBoxAdapter(child: TodaysGuidance()),
+                  SliverToBoxAdapter(child: TodaysGuidance()),
                   const SliverToBoxAdapter(child: SizedBox(height: 18)),
                 ],
               ),

@@ -1,16 +1,23 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/exceptions.dart';
 import 'package:flutter_application/core/error/failure.dart';
+import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_application/features/home/data/datasources/home_remote_datasource.dart';
+import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
 import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
 class HomeRepositoryImpl extends HomeRepository {
   final HomeRemoteDatasource homeRemoteDatasource;
+  final AuthRepository authRepository;
 
-  HomeRepositoryImpl({required this.homeRemoteDatasource});
+  HomeRepositoryImpl({
+    required this.homeRemoteDatasource,
+    required this.authRepository,
+  });
 
   @override
   Future<Either<Failure, NatalSummaryEntity>> getNatalSummary() async {
@@ -63,5 +70,29 @@ class HomeRepositoryImpl extends HomeRepository {
     } catch (e) {
       return Left(ServerFailure('Unexpected error: ${e.toString()}'));
     }
+  }
+
+  @override
+  Future<Either<Failure, DailyGuidanceEntity>> fetchDailyGuidance(
+    int timezone,
+  ) async {
+    try {
+      final model = await homeRemoteDatasource.fetchDailyGuidance(timezone);
+
+      return Right(model);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  @override
+  Future<UserEntities?> getCachedUser() {
+    return authRepository.getCachedUser();
   }
 }

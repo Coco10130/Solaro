@@ -5,6 +5,7 @@ const {
   getElementalBalance,
   getPlanetaryHours,
   getCosmicTips,
+  getDailyGuidance,
 } = require("../controllers/astrologyReadingsController");
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 
@@ -17,5 +18,7 @@ router.get("/v1/planetary-hours", getPlanetaryHours);
 router.get("/v1/elemental-balance", getElementalBalance);
 
 router.get("/v1/cosmic-tips", getCosmicTips);
+
+router.post("/v1/daily-guidance", getDailyGuidance);
 
 module.exports = router;

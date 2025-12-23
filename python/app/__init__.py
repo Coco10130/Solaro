@@ -21,6 +21,7 @@ def create_app():
     from app.routes.cosmic_signal_routes import cosmic_signal_bp
     from app.routes.planetary_hours_routes import planetary_hours_bp
     from app.routes.elemental_routes import elemental_bp
+    from app.routes.daily_guidance_route import daily_guidance_bp
 
 
     app.register_blueprint(health_bp)
@@ -30,5 +31,6 @@ def create_app():
     app.register_blueprint(cosmic_signal_bp)
     app.register_blueprint(planetary_hours_bp) 
     app.register_blueprint(elemental_bp) 
+    app.register_blueprint(daily_guidance_bp) 
 
     return app
