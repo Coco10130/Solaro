@@ -23,19 +23,24 @@ class PlanetaryHoursPage extends StatelessWidget {
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        
+
               aboutPlanetary(),
-        
+
               SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        
-              _currentPlanetaryHour(hours.first),
-        
+
+              _currentPlanetaryHour(
+                hours.firstWhere(
+                  (hour) => hour.isCurrent,
+                  orElse: () => PlanetaryHoursEntity.fallback(),
+                ),
+              ),
+
               SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        
+
               SliverToBoxAdapter(child: SectionTitle(title: "Today's Hour")),
               SliverToBoxAdapter(child: const SizedBox(height: 16)),
               _planetaryHoursSection(hours),
-        
+
               SliverToBoxAdapter(child: const SizedBox(height: 2)),
             ],
           ),

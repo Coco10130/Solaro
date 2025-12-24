@@ -64,6 +64,7 @@ const createUserInfo = async (req, res) => {
         birthTime,
         birthPlace,
         timezone,
+        userName,
         lon,
         lat,
         gender,
