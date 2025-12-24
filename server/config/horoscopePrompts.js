@@ -21,8 +21,17 @@ const prompts = {
     - Do NOT explain astrology
     - Write in second person ("you")
 
+    LENGTH ENFORCEMENT:
+    - You MUST write at least 3–4 full sentences
+    - Do NOT stop early
+    - Expand each idea with concrete guidance
+
+    DEPTH:
+    - Develop each theme with explanation or example
+    - Avoid summarizing in one sentence
+
     LENGTH:
-    - 45–80 words
+    - 60–95 words
 
     OUTPUT:
     - Plain text only

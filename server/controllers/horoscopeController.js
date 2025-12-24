@@ -1,6 +1,7 @@
 const UserDetails = require("../models/userDetails");
 const astrologyService = require("../services/astroService");
 const geminiService = require("../services/geminiService");
+const groqService = require("../services/groqService");
 const HttpError = require("../utils/httpError");
 const tokenDecode = require("../helpers/tokenDecoder");
 const getTimezoneOffset = require("../helpers/getTimezoneOffset");
@@ -47,7 +48,7 @@ const generateHoroscope = async (req, res) => {
       throw new HttpError("Astrological data is required", 400);
     }
 
-    const result = await geminiService.generateHoroscope(
+    const result = await groqService.generateHoroscope(
       normalizedSign,
       astroData
     );
