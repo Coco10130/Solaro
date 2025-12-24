@@ -8,6 +8,13 @@ from app.constants import (
     ELEMENT_COLORS,
     ELEMENT_TRAITS,
 )
+from app.helpers.balance_tips_helper import (
+    build_element_distribution,
+    get_weak_elements,
+    get_overexpressed_elements,
+    calculate_element_gap,
+    determine_balance_focus,
+)
 
 
 def get_elemental_balance(year, month, day, hour, minute, tz_offset, lat, lon):
@@ -135,4 +142,30 @@ def get_elemental_balance(year, month, day, hour, minute, tz_offset, lat, lon):
             for element in ["Fire", "Earth", "Air", "Water"]
         ],
         "planet_positions": planet_positions,
+    }
+
+
+def generate_balance_tips_signals(elemental_balance_data):
+    if not elemental_balance_data or "elements" not in elemental_balance_data:
+        raise ValueError("Invalid elemental balance payload")
+
+    distribution = build_element_distribution(
+        elemental_balance_data["elements"]
+    )
+
+    weak_elements = get_weak_elements(distribution)
+    overexpressed_elements = get_overexpressed_elements(distribution)
+    element_gap = calculate_element_gap(distribution)
+
+    return {
+        "dominant_element": elemental_balance_data.get("dominant_element"),
+        "weak_elements": weak_elements,
+        "overexpressed_elements": overexpressed_elements,
+        "balance_focus": determine_balance_focus(
+            weak_elements, overexpressed_elements
+        ),
+        "element_gap": element_gap,
+        "moon_sign": elemental_balance_data.get("moon_sign"),
+        "ascendant": elemental_balance_data.get("ascendant"),
+        "element_distribution": distribution,
     }

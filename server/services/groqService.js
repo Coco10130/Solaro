@@ -9,6 +9,7 @@ const dailyGuidancePrompts = require("../config/dailyGuidancePrompts");
 const normalizeDailyAstro = require("../utils/normalizeDailyAstro");
 const mapAstroToDailySignals = require("../utils/mapAstroToDailySignals");
 const cosmicPrompts = require("../config/cosmicTipsPrompts");
+const balanceTipsPrompts = require("../config/balanceTipsPrompts");
 
 class GroqService {
   constructor() {
@@ -142,6 +143,34 @@ class GroqService {
     return {
       guidance: formatted,
     };
+  }
+
+  async generateBalanceTips(balanceSignals) {
+    if (!balanceSignals) {
+      throw new HttpError("Missing balance signals", 400);
+    }
+
+    const userPrompt = balanceTipsPrompts.buildUserPrompt(balanceSignals);
+
+    try {
+      const response = await this.client.chat.completions.create({
+        model: this.model,
+        messages: [
+          { role: "system", content: balanceTipsPrompts.systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.7,
+        max_tokens: 250,
+      });
+
+      const rawText = response.choices[0]?.message?.content?.trim();
+      const parsed = parseGroqJSON(rawText);
+
+      return Array.isArray(parsed.tips) ? parsed.tips : [];
+    } catch (err) {
+      console.error("Groq Balance Tips Error:", err);
+      throw new HttpError("Failed to generate balance tips", 500);
+    }
   }
 }
 

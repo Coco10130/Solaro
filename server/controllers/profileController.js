@@ -84,7 +84,7 @@ const createUserInfo = async (req, res) => {
         throw new HttpError("Goal/s is required", 400);
       }
 
-      const response = await astroService.getZodiacSign(birthDate);
+      const response = await astroService.zodiacSign(birthDate);
 
       const birth_place = {
         name: birthPlace,
