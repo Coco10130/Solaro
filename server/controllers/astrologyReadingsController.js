@@ -3,7 +3,7 @@ const Goals = require("../models/goalsModel");
 const CosmicTips = require("../models/cosmicTipsModel");
 const DailyGuidance = require("../models/dailyGuidanceModel");
 const astrologyService = require("../services/astroService");
-const geminiService = require("../services/geminiService");
+const groqService = require("../services/groqService");
 const HttpError = require("../utils/httpError");
 const tokenDecode = require("../helpers/tokenDecoder");
 const getTimezoneOffset = require("../helpers/getTimezoneOffset");
@@ -136,7 +136,7 @@ const getCosmicTips = async (req, res) => {
 
     const groupedInterest = groupInterests(goals.interests);
 
-    const geminiResponse = await geminiService.generateCosmicTips(
+    const geminiResponse = await groqService.generateCosmicTips(
       groupedInterest
     );
 
@@ -207,7 +207,7 @@ const getDailyGuidance = async (req, res) => {
       timezone
     );
 
-    const interpretedDailyGuidance = await geminiService.generateDailyGuidance(
+    const interpretedDailyGuidance = await groqService.generateDailyGuidance(
       userInterests,
       rawDailyGuidance
     );

@@ -1,15 +1,11 @@
 const groqService = require("../services/groqService");
 const UserDetails = require("../models/userDetails");
 const Goals = require("../models/goalsModel");
+const tokenDecode = require("../helpers/tokenDecoder");
 
-// Uses ASTRO_URL from your .env
 const ASTRO_URL = process.env.ASTRO_URL || "http://127.0.0.1:5000/";
 
-/**
- * Fetch cosmic signals from Python backend
- */
 async function fetchCosmicSignals() {
-  // Remove trailing slash if present, then add the endpoint
   const baseUrl = ASTRO_URL.replace(/\/$/, "");
   const response = await fetch(`${baseUrl}/cosmic-signals`);
 
@@ -20,9 +16,6 @@ async function fetchCosmicSignals() {
   return response.json();
 }
 
-/**
- * Calculate sun sign from birth date
- */
 function getSunSignFromBirthDate(birthDate) {
   const date = new Date(birthDate);
   const month = date.getMonth() + 1;
@@ -59,10 +52,6 @@ function getSunSignFromBirthDate(birthDate) {
   return "Unknown";
 }
 
-/**
- * GET /api/cosmic-insight/v1/daily
- * Get daily cosmic insight (generic, based on current cosmic data)
- */
 const getDailyCosmicInsight = async (req, res) => {
   try {
     const cosmicSignals = await fetchCosmicSignals();
@@ -73,44 +62,26 @@ const getDailyCosmicInsight = async (req, res) => {
     );
 
     return res.status(200).json({
-      success: true,
       data: insight,
     });
   } catch (error) {
-    console.error("Error generating daily cosmic insight:", error);
     return res.status(500).json({
-      success: false,
-      errorMessage: "Failed to generate daily cosmic insight",
+      serverError: error.message,
     });
   }
 };
 
-/**
- * GET /api/cosmic-insight/v1/daily/personalized
- * Get personalized daily cosmic insight based on authenticated user's profile
- */
 const getPersonalizedDailyCosmicInsight = async (req, res) => {
   try {
-    console.log("=== DEBUG req.user ===");
-    console.log(req.user);
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
 
-    const user = req.user;
-
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        errorMessage: "User not found",
-      });
-    }
-
-    // Fetch user details and goals from separate collections
     const [userDetails, userGoals, cosmicSignals] = await Promise.all([
-      UserDetails.findOne({ user_id: user._id }),
-      Goals.findOne({ user_id: user._id }),
+      UserDetails.findOne({ user_id: userId }),
+      Goals.findOne({ user_id: userId }),
       fetchCosmicSignals(),
     ]);
 
-    // Build user profile for personalization
     const userProfile = {
       sunSign: userDetails?.zodiac_sign || null,
       gender: userDetails?.gender || null,
@@ -124,28 +95,19 @@ const getPersonalizedDailyCosmicInsight = async (req, res) => {
     );
 
     return res.status(200).json({
-      success: true,
       data: insight,
     });
   } catch (error) {
-    console.error("Error generating personalized cosmic insight:", error);
     return res.status(500).json({
-      success: false,
-      errorMessage: "Failed to generate personalized cosmic insight",
+      serverError: error.message,
     });
   }
 };
 
-/**
- * POST /api/cosmic-insight/v1/daily/custom
- * Generate insight with custom parameters (for testing)
- * Body: { cosmicSignals?, userProfile? }
- */
 const getCustomDailyCosmicInsight = async (req, res) => {
   try {
     const { cosmicSignals, userProfile } = req.body;
 
-    // If no cosmic signals provided, fetch current ones
     const signals = cosmicSignals || (await fetchCosmicSignals());
 
     const insight = await groqService.generateDailyCosmicInsight(
@@ -158,10 +120,8 @@ const getCustomDailyCosmicInsight = async (req, res) => {
       data: insight,
     });
   } catch (error) {
-    console.error("Error generating custom cosmic insight:", error);
     return res.status(500).json({
-      success: false,
-      errorMessage: "Failed to generate custom cosmic insight",
+      serverError: error.message,
     });
   }
 };

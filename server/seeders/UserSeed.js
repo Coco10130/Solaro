@@ -1,7 +1,7 @@
 // seeders/UserSeed
 
 const mongoose = require("mongoose");
-const User = require("../models/UserModel");
+const User = require("../models/userModel");
 const bcrypt = require("bcryptjs");
 require("dotenv").config();
 
