@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
+import 'package:flutter_application/features/home/presentation/pages/planetary_hours_info_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/pages.dart';
 import 'package:flutter_application/features/personalization/presentation/providers/personalization_flow_provider_.dart';
 import 'package:flutter_application/features/personalization/presentation/widget/layout.dart';
@@ -11,6 +14,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/storage/secure_storage.dart';
 import '../../features/chat/presentation/pages/chat_page.dart';
 import '../../features/connect/presentation/pages/connect_page.dart';
+import '../../features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import '../../features/profile/presentation/profile_page.dart';
 import '../../features/void/presentation/pages/void_page.dart';
 
@@ -161,6 +165,17 @@ class AppRouter {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/planetary-hours-info',
+        name: 'planetary-hours-info',
+        pageBuilder: (context, state) {
+          final String planet = state.extra as String;
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: PlanetaryHoursInfoPage(planet: planet),
+          );
+        },
       ),
     ],
   );

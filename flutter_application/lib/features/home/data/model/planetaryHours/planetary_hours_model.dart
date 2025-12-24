@@ -1,4 +1,4 @@
-import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 
 class PlanetaryHoursModel {
@@ -41,8 +41,8 @@ class PlanetaryHoursModel {
 
   PlanetaryHoursEntity toEntity() {
     return PlanetaryHoursEntity(
-      color1: hexToColor(color1),
-      color2: hexToColor(color2),
+      color1: ColorUtil.hexToColor(color1),
+      color2: ColorUtil.hexToColor(color2),
       percentage: percentage,
       isCurrent: is_current,
       planet: planet,

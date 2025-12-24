@@ -1,17 +1,18 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/home/presentation/widget/planetary_hours_list.dart';
 
 import '../../../../core/ui/section_title.dart';
 import '../../../shared/domain/entities/user_entities.dart';
 import '../../domain/entities/lunar_info_entity.dart';
-import '../../domain/entities/planetary_hours_entity.dart';
+import '../../domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import '../bloc/home_bloc.dart';
 import '../widget/birth_chart_card.dart';
 import '../widget/daily_insights.dart';
 import '../widget/elemental_balance_container.dart';
 import '../widget/friends_card.dart';
-import '../widget/planetary_hours_card.dart';
 import '../widget/status_card.dart';
 import '../widget/todays_guidance.dart';
 
@@ -80,9 +81,16 @@ class ExplorePage extends StatelessWidget {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
-          _planetaryHoursSection(hours),
+          PlanetaryHoursList(hours: hours, count: 1),
           const SliverToBoxAdapter(child: SizedBox(height: 8)),
-          const SliverToBoxAdapter(child: DailyInsights()),
+          SliverToBoxAdapter(
+            child: GestureDetector(
+              onTap: () {
+                log('hehe');
+              },
+              child: DailyInsights(state: state),
+            ),
+          ),
 
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
@@ -157,22 +165,6 @@ class ExplorePage extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  static SliverList _planetaryHoursSection(List<PlanetaryHoursEntity> hours) {
-    final visibleHours = hours.isNotEmpty
-        ? hours.take(1).toList()
-        : [PlanetaryHoursEntity.fallback()];
-
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (context, index) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: PlanetaryHoursCard(data: visibleHours[index]),
-        ),
-        childCount: visibleHours.length,
       ),
     );
   }

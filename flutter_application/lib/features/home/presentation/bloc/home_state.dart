@@ -10,6 +10,7 @@ class HomeState extends Equatable {
   final HomeStatus dailyGuidanceStatus;
   final HomeStatus cosmicInsightStatus;
   final HomeStatus lunarInfoStatus;
+  final HomeStatus planetaryHoursInfoStatus;
 
   final NatalSummaryEntity? natalSummary;
   final LunarInfoEntity? lunarInfo;
@@ -18,6 +19,7 @@ class HomeState extends Equatable {
   final ElementalInsightEntity? elementalInsight;
   final DailyGuidanceEntity? dailyGuidance;
   final CosmicInsightEntity? cosmicInsight;
+  final PlanetaryHoursInfoEntity? planetaryHoursInfo;
 
   final String? errorMessage;
 
@@ -28,6 +30,7 @@ class HomeState extends Equatable {
     required this.elementalStatus,
     required this.lunarInfoStatus,
     required this.dailyGuidanceStatus,
+    required this.planetaryHoursInfoStatus,
     this.natalSummary,
     this.planetaryHours,
     this.user,
@@ -36,6 +39,7 @@ class HomeState extends Equatable {
     this.elementalInsight,
     this.cosmicInsight,
     this.errorMessage,
+    this.planetaryHoursInfo,
   });
 
   factory HomeState.initial() => const HomeState._(
@@ -45,6 +49,7 @@ class HomeState extends Equatable {
     planetaryStatus: HomeStatus.initial,
     elementalStatus: HomeStatus.initial,
     dailyGuidanceStatus: HomeStatus.initial,
+    planetaryHoursInfoStatus: HomeStatus.initial,
   );
 
   HomeState copyWith({
@@ -55,6 +60,7 @@ class HomeState extends Equatable {
     HomeStatus? lunarInfoStatus,
     UserEntities? user,
     HomeStatus? elementalStatus,
+    HomeStatus? planetaryHoursInfoStatus,
     List<PlanetaryHoursEntity>? planetaryHours,
     NatalSummaryEntity? natalSummary,
     LunarInfoEntity? lunarInfo,
@@ -62,6 +68,7 @@ class HomeState extends Equatable {
     DailyGuidanceEntity? dailyGuidance,
     CosmicInsightEntity? cosmicInsight,
     String? errorMessage,
+    PlanetaryHoursInfoEntity? planetaryHoursInfo,
   }) {
     return HomeState._(
       natalStatus: natalStatus ?? this.natalStatus,
@@ -72,11 +79,14 @@ class HomeState extends Equatable {
       user: user ?? this.user,
       elementalStatus: elementalStatus ?? this.elementalStatus,
       lunarInfo: lunarInfo ?? this.lunarInfo,
+      planetaryHoursInfoStatus:
+          planetaryHoursInfoStatus ?? this.planetaryHoursInfoStatus,
       natalSummary: natalSummary ?? this.natalSummary,
       planetaryHours: planetaryHours ?? this.planetaryHours,
       elementalInsight: elementalInsight ?? this.elementalInsight,
       dailyGuidance: dailyGuidance ?? this.dailyGuidance,
       cosmicInsight: cosmicInsight ?? this.cosmicInsight,
+      planetaryHoursInfo: planetaryHoursInfo ?? this.planetaryHoursInfo,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
@@ -97,5 +107,7 @@ class HomeState extends Equatable {
     dailyGuidance,
     elementalInsight,
     errorMessage,
+    planetaryHoursInfoStatus,
+    planetaryHoursInfo,
   ];
 }

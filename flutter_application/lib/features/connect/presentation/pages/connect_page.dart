@@ -18,19 +18,17 @@ class ConnectPage extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 18),
         child: body(),
-      )
+      ),
     );
   }
 
   Widget body() {
     return Column(
       children: [
-        Header(title: 'Link'),
+        Header(title: 'Link', isNotification: true),
         const SizedBox(height: 24),
-        Expanded(child: Center(
-          
-        )),
-        Expanded(child: Container())
+        Expanded(child: Center()),
+        Expanded(child: Container()),
       ],
     );
   }

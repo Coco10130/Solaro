@@ -9,34 +9,57 @@ class Header extends StatelessWidget {
   final String title;
   final bool showBackButton;
   final bool isChat;
+  final bool isNotification;
+  final double? fontSize;
   const Header({
     super.key,
     this.title = '',
     this.showBackButton = false,
     this.isChat = false,
+    this.isNotification = false,
+    this.fontSize = 24,
   });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        if (showBackButton)
-          BackButtonWidget(
-            onTap: () {
-              context.pop();
-            },
-          ),
-        Text(
-          title,
-          style: TextStyle(
-            color: AppColors.textPrimary,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
+        showBackButton
+            ? Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: BackButtonWidget(
+                    onTap: () {
+                      context.pop();
+                    },
+                  ),
+                ),
+              )
+            : SizedBox.shrink(),
+        Expanded(
+          flex: 2,
+          child: Text(
+            title,
+            textAlign: showBackButton ? TextAlign.center : null,
+            style: TextStyle(
+              color: AppColors.textPrimary,
+              fontSize: fontSize,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
-        isChat ? chatButton() : notificationButton(),
+        Expanded(
+          flex: 1,
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: isChat
+                ? chatButton()
+                : isNotification
+                ? notificationButton()
+                : Container(),
+          ),
+        ),
       ],
     );
   }

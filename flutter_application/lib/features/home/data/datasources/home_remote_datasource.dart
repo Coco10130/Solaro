@@ -7,13 +7,15 @@ import 'package:flutter_application/features/home/data/model/daily_guidance_mode
 import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
 import 'package:flutter_application/features/home/data/model/lunar_info_model.dart';
 import 'package:flutter_application/features/home/data/model/natal_summary_data.dart';
-import 'package:flutter_application/features/home/data/model/planetary_hours_model.dart';
+import 'package:flutter_application/features/home/data/model/planetaryHours/planetary_hours_info_model.dart';
+import 'package:flutter_application/features/home/data/model/planetaryHours/planetary_hours_model.dart';
 import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
-import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_info_entity.dart';
 
 class HomeRemoteDatasource {
   final ApiClient apiClient;
@@ -82,6 +84,17 @@ class HomeRemoteDatasource {
 
     final model = LunarInfoModel.fromJson(data);
 
+    return model.toEntity();
+  }
+
+  Future<PlanetaryHoursInfoEntity> fetchPlanetaryHoursInfo(
+    String planet,
+  ) async {
+    final response = await apiClient.get(
+      ApiConstants.fetchPlanetaryHoursInfo(planet),
+    );
+    final data = response.data['data'];
+    final model = PlanetaryHoursInfoModel.fromJson(data);
     return model.toEntity();
   }
 }

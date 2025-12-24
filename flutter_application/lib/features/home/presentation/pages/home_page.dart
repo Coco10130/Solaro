@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/background.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/di/dependency_injection.dart';
@@ -18,78 +19,93 @@ class HomePage extends StatelessWidget {
     return Background(
       type: BackgroundType.main,
       child: BlocProvider(
-        create: (context) => getIt<HomeBloc>(),
+        create: (context) => getIt<HomeBloc>()
+          ..add(FetchNatalSummaryEvent())
+          ..add(FetchDailyGuidanceEvent())
+          ..add(FetchPlanetaryHoursEvent())
+          ..add(FetchLunarInfoEvent())
+          ..add(FetchCosmicInsightEvent())
+          ..add(LoadHomeUserEvent())
+          ..add(FetchElementalInsightEvent()),
         child: BlocBuilder<HomeBloc, HomeState>(
           buildWhen: (prev, curr) =>
               prev.elementalInsight != curr.elementalInsight ||
-              prev.elementalStatus != curr.elementalStatus,
+              prev.elementalStatus != curr.elementalStatus ||
+              prev.lunarInfo != curr.lunarInfo ||
+              prev.cosmicInsight != curr.cosmicInsight ||
+              prev.cosmicInsightStatus != curr.cosmicInsightStatus ||
+              prev.planetaryHours != curr.planetaryHours,
           builder: (context, state) {
             final hours = state.planetaryHours ?? [];
-            return DefaultTabController(
-              length: 3,
-              child: Builder(
-                builder: (context) {
-                  final tabController = DefaultTabController.of(context);
-                  return NestedScrollView(
-                    headerSliverBuilder: (context, innerBoxIsScrolled) {
-                      return [
-                        SliverToBoxAdapter(
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                              top: 24,
-                              left: 16,
-                              right: 16,
-                            ),
-                            child: Header(),
-                          ),
-                        ),
-                        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-                        SliverPersistentHeader(
-                          pinned: true,
-                          delegate: _StickyTabBarDelegate(
-                            TabBar(
-                              indicator: UnderlineTabIndicator(
-                                borderSide: BorderSide(
-                                  width: 2,
-                                  color: AppColors.textSecondary,
-                                ),
-                                borderRadius: BorderRadius.circular(4),
-                                insets: EdgeInsets.zero,
-                              ),
-                              dividerHeight: 2,
-                              dividerColor: AppColors.surface,
-                              indicatorSize: TabBarIndicatorSize.tab,
-                              labelStyle: TextStyle(fontFamily: 'Poppins'),
-                              labelColor: AppColors.textPrimary,
-                              unselectedLabelColor: AppColors.textSecondary,
-                              tabs: const [
-                                Tab(text: "Explore"),
-                                Tab(text: 'Planetary'),
-                                Tab(text: "Elements"),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ];
-                    },
-                    body: TabBarView(
-                      physics: const BouncingScrollPhysics(),
-                      children: [
-                        ExplorePage(
-                          state: state,
-                          tabController: tabController,
-                          hours: hours,
-                        ),
-                        PlanetaryHoursPage(hours: hours),
-                        ElementalBalancePage(state: state),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            );
+            return body(state, hours);
           },
         ),
+      ),
+    );
+  }
+
+  Widget body(HomeState state, List<PlanetaryHoursEntity> hours) {
+    return DefaultTabController(
+      length: 3,
+      child: Builder(
+        builder: (context) {
+          final tabController = DefaultTabController.of(context);
+          return NestedScrollView(
+            headerSliverBuilder: (context, innerBoxIsScrolled) {
+              return [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      top: 24,
+                      left: 16,
+                      right: 16,
+                    ),
+                    child: Header(),
+                  ),
+                ),
+                SliverToBoxAdapter(child: const SizedBox(height: 24)),
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: _StickyTabBarDelegate(
+                    TabBar(
+                      indicator: UnderlineTabIndicator(
+                        borderSide: BorderSide(
+                          width: 2,
+                          color: AppColors.textSecondary,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                        insets: EdgeInsets.zero,
+                      ),
+                      dividerHeight: 2,
+                      dividerColor: AppColors.surface,
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      labelStyle: TextStyle(fontFamily: 'Poppins'),
+                      labelColor: AppColors.textPrimary,
+                      unselectedLabelColor: AppColors.textSecondary,
+                      tabs: const [
+                        Tab(text: "Explore"),
+                        Tab(text: 'Planetary'),
+                        Tab(text: "Elements"),
+                      ],
+                    ),
+                  ),
+                ),
+              ];
+            },
+            body: TabBarView(
+              physics: const BouncingScrollPhysics(),
+              children: [
+                ExplorePage(
+                  state: state,
+                  tabController: tabController,
+                  hours: hours,
+                ),
+                PlanetaryHoursPage(hours: hours),
+                ElementalBalancePage(state: state),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

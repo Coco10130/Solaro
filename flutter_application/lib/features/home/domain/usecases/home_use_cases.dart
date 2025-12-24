@@ -5,7 +5,8 @@ import 'package:flutter_application/features/home/domain/entities/daily_guidance
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
-import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_info_entity.dart';
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
 import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
@@ -42,5 +43,11 @@ class HomeUseCases {
 
   Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone) {
     return homeRepository.fetchLunarInfo(timezone);
+  }
+
+  Future<Either<Failure, PlanetaryHoursInfoEntity>> fetchPlanetaryHoursInfo(
+    String planet,
+  ) {
+    return homeRepository.fetchPlanetaryHoursInfo(planet);
   }
 }

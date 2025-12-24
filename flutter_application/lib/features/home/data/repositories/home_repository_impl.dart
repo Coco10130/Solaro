@@ -8,8 +8,9 @@ import 'package:flutter_application/features/home/domain/entities/daily_guidance
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/natal_summary_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_info_entity.dart';
 import 'package:flutter_application/features/home/domain/repositories/home_repository.dart';
-import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 
 class HomeRepositoryImpl extends HomeRepository {
@@ -130,5 +131,21 @@ class HomeRepositoryImpl extends HomeRepository {
   @override
   Future<UserEntities?> getCachedUser() {
     return authRepository.getCachedUser();
+  }
+
+  @override
+  Future<Either<Failure, PlanetaryHoursInfoEntity>> fetchPlanetaryHoursInfo(String planet) async {
+   try {
+      final model = await homeRemoteDatasource.fetchPlanetaryHoursInfo(planet);
+      return Right(model);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    }
   }
 }

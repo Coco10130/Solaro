@@ -20,8 +20,6 @@ class PlaceOfBirthPage extends StatefulWidget {
 class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
   late final TextEditingController _searchPlacesController;
 
-  bool _placeSelected = false;
-
   @override
   void initState() {
     super.initState();
@@ -87,6 +85,7 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
           child: Text(
             "We will evaluate the position of stars and planets in your birthplace at the time you were born.",
             textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.textSecondary),
           ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),

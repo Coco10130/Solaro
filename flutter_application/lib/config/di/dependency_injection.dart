@@ -105,7 +105,7 @@ void _registerAuthUseCases() {
     () => AuthRegisterUseCases(authRepository: getIt<AuthRepository>()),
   );
 
-   getIt.registerLazySingleton<LogoutUseCase>(
+  getIt.registerLazySingleton<LogoutUseCase>(
     () => LogoutUseCase(authRepository: getIt<AuthRepository>()),
   );
 }
@@ -115,7 +115,7 @@ void _registerAuthBlocs() {
     () => AuthBloc(
       authLoginUseCases: getIt<AuthLoginUseCases>(),
       authRegisterUseCases: getIt<AuthRegisterUseCases>(),
-      logoutUseCase: getIt<LogoutUseCase>()
+      logoutUseCase: getIt<LogoutUseCase>(),
     ),
   );
 }
@@ -158,14 +158,7 @@ void _registerHomeUseCases() {
 
 void _registerHomeBlocs() {
   getIt.registerFactory<HomeBloc>(
-    () => HomeBloc(homeUseCases: getIt<HomeUseCases>())
-      ..add(FetchNatalSummaryEvent())
-      ..add(FetchDailyGuidanceEvent())
-      ..add(FetchPlanetaryHoursEvent())
-      ..add(FetchLunarInfoEvent())
-      ..add(FetchCosmicInsightEvent())
-      ..add(LoadHomeUserEvent())
-      ..add(FetchElementalInsightEvent()),
+    () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
   );
 }
 
