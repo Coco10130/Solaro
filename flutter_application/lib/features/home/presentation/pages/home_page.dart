@@ -20,58 +20,70 @@ class HomePage extends StatelessWidget {
       child: BlocProvider(
         create: (context) => getIt<HomeBloc>(),
         child: BlocBuilder<HomeBloc, HomeState>(
+          buildWhen: (prev, curr) =>
+              prev.elementalInsight != curr.elementalInsight ||
+              prev.elementalStatus != curr.elementalStatus,
           builder: (context, state) {
+            final hours = state.planetaryHours ?? [];
             return DefaultTabController(
               length: 3,
               child: Builder(
                 builder: (context) {
                   final tabController = DefaultTabController.of(context);
-                  return Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          top: 24,
-                          left: 16,
-                          right: 16,
-                        ),
-                        child: Header(),
-                      ),
-                      const SizedBox(height: 24),
-                      TabBar(
-                        indicator: UnderlineTabIndicator(
-                          borderSide: BorderSide(
-                            width: 2,
-                            color: AppColors.textSecondary,
-                          ),
-                          borderRadius: BorderRadius.circular(4),
-                          insets: EdgeInsets.zero,
-                        ),
-                        dividerHeight: 2,
-                        dividerColor: AppColors.surface,
-                        indicatorSize: TabBarIndicatorSize.tab,
-                        labelStyle: TextStyle(fontFamily: 'Poppins'),
-                        labelColor: AppColors.textPrimary,
-                        unselectedLabelColor: AppColors.textSecondary,
-                        tabs: const [
-                          Tab(text: "Explore"),
-                          Tab(text: 'Planetary'),
-                          Tab(text: "Elements"),
-                        ],
-                      ),
-                      Expanded(
-                        child: TabBarView(
-                          physics: const BouncingScrollPhysics(),
-                          children: [
-                            ExplorePage(
-                              state: state,
-                              tabController: tabController,
+                  return NestedScrollView(
+                    headerSliverBuilder: (context, innerBoxIsScrolled) {
+                      return [
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              top: 24,
+                              left: 16,
+                              right: 16,
                             ),
-                            PlanetaryHoursPage(),
-                            ElementalBalancePage(),
-                          ],
+                            child: Header(),
+                          ),
                         ),
-                      ),
-                    ],
+                        SliverToBoxAdapter(child: const SizedBox(height: 24)),
+                        SliverPersistentHeader(
+                          pinned: true,
+                          delegate: _StickyTabBarDelegate(
+                            TabBar(
+                              indicator: UnderlineTabIndicator(
+                                borderSide: BorderSide(
+                                  width: 2,
+                                  color: AppColors.textSecondary,
+                                ),
+                                borderRadius: BorderRadius.circular(4),
+                                insets: EdgeInsets.zero,
+                              ),
+                              dividerHeight: 2,
+                              dividerColor: AppColors.surface,
+                              indicatorSize: TabBarIndicatorSize.tab,
+                              labelStyle: TextStyle(fontFamily: 'Poppins'),
+                              labelColor: AppColors.textPrimary,
+                              unselectedLabelColor: AppColors.textSecondary,
+                              tabs: const [
+                                Tab(text: "Explore"),
+                                Tab(text: 'Planetary'),
+                                Tab(text: "Elements"),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ];
+                    },
+                    body: TabBarView(
+                      physics: const BouncingScrollPhysics(),
+                      children: [
+                        ExplorePage(
+                          state: state,
+                          tabController: tabController,
+                          hours: hours,
+                        ),
+                        PlanetaryHoursPage(hours: hours),
+                        ElementalBalancePage(state: state),
+                      ],
+                    ),
                   );
                 },
               ),
@@ -80,5 +92,31 @@ class HomePage extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _StickyTabBarDelegate extends SliverPersistentHeaderDelegate {
+  const _StickyTabBarDelegate(this.tabBar);
+
+  final TabBar tabBar;
+
+  @override
+  double get minExtent => tabBar.preferredSize.height;
+
+  @override
+  double get maxExtent => tabBar.preferredSize.height;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return Container(color: AppColors.background, child: tabBar);
+  }
+
+  @override
+  bool shouldRebuild(_StickyTabBarDelegate oldDelegate) {
+    return tabBar != oldDelegate.tabBar;
   }
 }

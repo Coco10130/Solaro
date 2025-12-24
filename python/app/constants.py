@@ -56,7 +56,7 @@ ELEMENT_COLORS = {
     "Fire": "#FF6B6B",
     "Earth": "#4CAF50",
     "Air": "#4A90D9",
-    "Water": "#4A90D9"
+    "Water": "#6366F1"
 }
 
 # Element traits

@@ -48,7 +48,7 @@ class TodaysGuidance extends StatelessWidget {
     List<String> items,
   ) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.only(top: 16, left: 16, right: 16, bottom: 4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: .1),
         borderRadius: BorderRadius.circular(24),
@@ -91,7 +91,7 @@ class TodaysGuidance extends StatelessWidget {
                       text,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: color),
+                      style: TextStyle(color: color, fontSize: 12),
                       softWrap: true,
                     ),
                   ),
