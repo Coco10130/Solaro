@@ -13,10 +13,33 @@ const updateProfile = async (req, res) => {
       const userToken = tokenDecode(req.headers.authorization);
       const userId = userToken.id;
 
-      const user = await User.findById(userId).session(session);
-      if (!user) {
-        return res.status(404).json({ errorMessage: "User not found." });
+      const { userName } = req.body;
+
+      if (!userName) {
+        throw new HttpError("Username is required", 400);
       }
+
+      // Optional: Check if username is already taken
+      const existingUser = await User.findOne({
+        user_name: userName,
+        _id: { $ne: userId },
+      }).session(session);
+
+      if (existingUser) {
+        throw new HttpError("Username is already taken", 400);
+      }
+
+      const user = await User.findByIdAndUpdate(
+        userId,
+        { user_name: userName },
+        { new: true, session }
+      ).select("-password");
+
+      if (!user) {
+        throw new HttpError("User not found", 404);
+      }
+
+      return { message: "Profile updated successfully", data: user };
     });
 
     return res.status(200).json(result);
@@ -24,11 +47,9 @@ const updateProfile = async (req, res) => {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
     }
-
     return res.status(500).json({ serverError: error.message });
   }
 };
-
 // Create user info
 const createUserInfo = async (req, res) => {
   try {
