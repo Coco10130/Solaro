@@ -55,7 +55,8 @@ class Layout extends StatelessWidget {
 
   void _handleStateChange(BuildContext context, PersonalizationState state) {
     if (state.status == PersonalizationStatus.success) {
-      context.go('/creating-account');
+      // check 
+      // context.go('/creating-account');
     } else if (state.status == PersonalizationStatus.error) {
       snackBar(
         context,

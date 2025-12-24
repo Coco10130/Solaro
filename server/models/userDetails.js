@@ -38,7 +38,12 @@ const UserDetailsSchema = new mongoose.Schema(
 
     gender: {
       type: String,
-      enum: ["male", "female", "prefer not to say"],
+      enum: ["male", "female", "prefer not to say", "transgender"],
+      required: true,
+    },
+
+    relationship_status: {
+      type: String,
       required: true,
     },
 

@@ -93,7 +93,6 @@ const googleAndroidLogin = async (req, res) => {
 
     const token = signToken(user);
 
-
     return res.json({
       token,
       user,
@@ -161,6 +160,7 @@ const googleAndroidRegister = async (req, res) => {
 
     return res.json({
       token,
+      user: newUser,
     });
   } catch (error) {
     console.error("Google Android Login Error:", error);

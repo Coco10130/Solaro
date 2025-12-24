@@ -137,6 +137,7 @@ const createUserInfo = async (req, res) => {
 
     return res.status(201).json(result);
   } catch (error) {
+    console.log(error.message);
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
     }

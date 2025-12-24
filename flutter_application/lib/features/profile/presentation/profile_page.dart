@@ -28,7 +28,7 @@ class ProfilePage extends StatelessWidget {
               type: SnackbarType.error,
             );
           } else if (state.status == AuthStatus.success) {
-            context.go('/login');
+            context.go('/welcome');
           }
         },
         builder: (context, state) {

@@ -6,6 +6,7 @@ const UserSchema = new mongoose.Schema(
       type: String,
       alias: "fullName",
     },
+
     user_name: {
       type: String,
       alias: "userName",
