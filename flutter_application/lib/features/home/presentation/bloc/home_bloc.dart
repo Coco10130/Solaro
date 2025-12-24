@@ -99,7 +99,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(state.copyWith(elementalStatus: HomeStatus.loading));
     try {
-      final result = await homeUseCases.fetchElementalInsight();
+      final userTimezone = getTimezoneOffsetHours();
+      final result = await homeUseCases.fetchElementalInsight(userTimezone);
 
       result.fold(
         (failure) => emit(

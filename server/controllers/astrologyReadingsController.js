@@ -2,6 +2,8 @@ const UserDetails = require("../models/userDetails");
 const Goals = require("../models/goalsModel");
 const CosmicTips = require("../models/cosmicTipsModel");
 const DailyGuidance = require("../models/dailyGuidanceModel");
+const ElementalTips = require("../models/elementalTipsModel");
+
 const astrologyService = require("../services/astroService");
 const groqService = require("../services/groqService");
 const HttpError = require("../utils/httpError");
@@ -73,12 +75,22 @@ const getElementalBalance = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
+    const { timezone } = req.body;
+
+    if (!timezone) throw new HttpError("Timezone is required", 400);
 
     const userDetail = await UserDetails.findOne({ user_id: userId });
 
     if (!userDetail) throw new HttpError("User not found", 404);
 
     const userBirthPlace = userDetail.birth_place;
+
+    const localDate = DateTime.now().setZone(timezone).toISODate();
+
+    const cachedTips = await ElementalTips.findOne({
+      user_id: userId,
+      local_date: localDate,
+    });
 
     const elementalBalance = await astrologyService.elementalBalance(
       userDetail.birth_date,
@@ -87,10 +99,36 @@ const getElementalBalance = async (req, res) => {
       getTimezoneOffset(userBirthPlace.timezone)
     );
 
+    let tips;
+
+    if (cachedTips) {
+      tips = cachedTips.tips;
+    } else {
+      const elementalTips = await astrologyService.elementalTips(
+        userDetail.birth_date,
+        userBirthPlace.lon,
+        userBirthPlace.lat,
+        getTimezoneOffset(userBirthPlace.timezone)
+      );
+
+      const elementalTipsResponse = await groqService.generateBalanceTips(
+        elementalTips
+      );
+
+      await ElementalTips.create({
+        user_id: userId,
+        local_date: localDate,
+        tips: elementalTipsResponse,
+      });
+
+      tips = elementalTipsResponse;
+    }
+
     const response = {
       ascendant: elementalBalance.ascendant,
       insight: elementalBalance.insight,
       elements: elementalBalance.elements,
+      tips,
     };
 
     return res.status(200).json({ data: response });
@@ -202,7 +240,7 @@ const getDailyGuidance = async (req, res) => {
       });
     }
 
-    const rawDailyGuidance = await astrologyService.getDailyGuidance(
+    const rawDailyGuidance = await astrologyService.dailyGuidance(
       localDate,
       timezone
     );
@@ -238,7 +276,7 @@ const getLunarEvents = async (req, res) => {
 
     const localDate = DateTime.now().setZone(timezone).toISODate();
 
-    const rawLunarEvents = await astrologyService.getLunarEvents(localDate);
+    const rawLunarEvents = await astrologyService.lunarEvents(localDate);
 
     return res.status(200).json({
       cached: false,

@@ -152,7 +152,7 @@ const googleAndroidRegister = async (req, res) => {
     const newUser = await User.create({
       auth_provider: "google",
       provider_user_id: sub,
-      user_name: name,
+      full_name: name,
       email,
       user_image: cloudinaryUrl,
     });
