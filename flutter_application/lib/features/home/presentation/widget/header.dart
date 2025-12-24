@@ -10,7 +10,7 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final today = DateFormat('EEEE, MMMM d, yyyy').format(DateTime.now());
+    final today = DateFormat('EEE, MMMM d, yyyy').format(DateTime.now());
 
     return BlocBuilder<HomeBloc, HomeState>(
       buildWhen: (prev, curr) => prev.user != curr.user,

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/ui/section_title.dart';
 import '../../../shared/domain/entities/user_entities.dart';
@@ -19,10 +18,12 @@ import '../widget/todays_guidance.dart';
 class ExplorePage extends StatelessWidget {
   final HomeState state;
   final TabController tabController;
+  final List<PlanetaryHoursEntity> hours;
   const ExplorePage({
     super.key,
     required this.state,
     required this.tabController,
+    required this.hours,
   });
 
   Future<void> animateThroughTabs(
@@ -71,7 +72,7 @@ class ExplorePage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: SectionTitle(
-              title: 'Planetary Hours',
+              title: 'Planetary Hour',
               showSeeAll: true,
               onTap: () {
                 animateThroughTabs(tabController, 1);
@@ -79,7 +80,7 @@ class ExplorePage extends StatelessWidget {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
-          _planetaryHoursSection(),
+          _planetaryHoursSection(hours),
           const SliverToBoxAdapter(child: SizedBox(height: 8)),
           const SliverToBoxAdapter(child: DailyInsights()),
 
@@ -94,7 +95,7 @@ class ExplorePage extends StatelessWidget {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
-          const SliverToBoxAdapter(child: ElementalBalanceContainer()),
+          SliverToBoxAdapter(child: ElementalBalanceContainer(state: state)),
 
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           const SliverToBoxAdapter(
@@ -160,35 +161,19 @@ class ExplorePage extends StatelessWidget {
     );
   }
 
-  static SliverList _planetaryHoursSection() {
+  static SliverList _planetaryHoursSection(List<PlanetaryHoursEntity> hours) {
+    final visibleHours = hours.isNotEmpty
+        ? hours.take(1).toList()
+        : [PlanetaryHoursEntity.fallback()];
+
     return SliverList(
-      delegate: SliverChildBuilderDelegate((context, index) {
-        return BlocBuilder<HomeBloc, HomeState>(
-          builder: (context, state) {
-            final hours = state.planetaryHours ?? [];
-
-            if (hours.isEmpty) {
-              return Padding(
-                padding: EdgeInsets.only(bottom: 16),
-                child: PlanetaryHoursCard(
-                  data: PlanetaryHoursEntity.fallback(),
-                ),
-              );
-            }
-
-            final visibleHours = hours.take(4).toList();
-
-            if (index >= visibleHours.length) {
-              return const SizedBox.shrink();
-            }
-
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: PlanetaryHoursCard(data: visibleHours[index]),
-            );
-          },
-        );
-      }, childCount: 4),
+      delegate: SliverChildBuilderDelegate(
+        (context, index) => Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: PlanetaryHoursCard(data: visibleHours[index]),
+        ),
+        childCount: visibleHours.length,
+      ),
     );
   }
 }
