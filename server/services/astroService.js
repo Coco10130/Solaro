@@ -87,11 +87,11 @@ class AstrologyService {
       throw new HttpError("Invalid birth_date format", 400);
     }
 
-    const year = normalizedDate.getUTCFullYear();
-    const month = normalizedDate.getUTCMonth() + 1;
-    const day = normalizedDate.getUTCDate();
-    const hour = normalizedDate.getUTCHours();
-    const minute = normalizedDate.getUTCMinutes();
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+    const hour = normalizedDate.getHours();
+    const minute = normalizedDate.getMinutes();
 
     const response = await axios.get(`${ASTRO_URL}/elemental-balance`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
@@ -110,7 +110,7 @@ class AstrologyService {
     return response.data;
   }
 
-  async getZodiacSign(date) {
+  async zodiacSign(date) {
     const normalizedDate = new Date(date);
     const year = normalizedDate.getFullYear();
     const month = normalizedDate.getMonth() + 1;
@@ -126,7 +126,7 @@ class AstrologyService {
     return enhancedPlanetaryHours.call(this, date, lon, lat, tz);
   }
 
-  async getDailyGuidance(date, timezone) {
+  async dailyGuidance(date, timezone) {
     const localDate = DateTime.fromISO(date, { zone: timezone });
 
     const year = localDate.year;
@@ -144,7 +144,7 @@ class AstrologyService {
     return response.data;
   }
 
-  async getLunarEvents(date) {
+  async lunarEvents(date) {
     const normalizedDate = new Date(date);
     const year = normalizedDate.getFullYear();
     const month = normalizedDate.getMonth() + 1;
@@ -158,6 +158,26 @@ class AstrologyService {
       lunar_day: response.data.lunar_day,
       next_event: response.data.next_event,
     };
+  }
+
+  async elementalTips(date, lon, lat, tz) {
+    const normalizedDate = new Date(date);
+
+    if (isNaN(normalizedDate.getTime())) {
+      throw new HttpError("Invalid birth_date format", 400);
+    }
+
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+    const hour = normalizedDate.getHours();
+    const minute = normalizedDate.getMinutes();
+
+    const response = await axios.get(`${ASTRO_URL}/balance-tips`, {
+      params: { year, month, day, lon, lat, tz, minute, hour },
+    });
+
+    return response.data;
   }
 }
 

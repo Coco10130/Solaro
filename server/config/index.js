@@ -16,10 +16,21 @@ const config = {
       topK: 40,
     },
   },
+
+  groq: {
+    apiKey: process.env.GROQ_API_KEY,
+    model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+    generationConfig: {
+      temperature: 0.8,
+      maxTokens: 300,
+    },
+  },
 };
 
-// Validate required environment variables
-const requiredEnvVars = ["GEMINI_API_KEY"];
+/**
+ * Validate required environment variables
+ */
+const requiredEnvVars = ["GEMINI_API_KEY", "GROQ_API_KEY"];
 
 for (const envVar of requiredEnvVars) {
   if (!process.env[envVar]) {

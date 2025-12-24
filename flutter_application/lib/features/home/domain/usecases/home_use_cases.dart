@@ -22,8 +22,10 @@ class HomeUseCases {
     return homeRepository.fetchPlanetaryHours();
   }
 
-  Future<Either<Failure, ElementalInsightEntity>> fetchElementalInsight() {
-    return homeRepository.fetchElementalInsight();
+  Future<Either<Failure, ElementalInsightEntity>> fetchElementalInsight(
+    int timezone,
+  ) {
+    return homeRepository.fetchElementalInsight(timezone);
   }
 
   Future<Either<Failure, DailyGuidanceEntity>> fetchDailyGuidance(
