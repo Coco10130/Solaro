@@ -1,6 +1,5 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/pages/not_found_page.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/planetary_hours_info_page.dart';
@@ -14,7 +13,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/storage/secure_storage.dart';
 import '../../features/chat/presentation/pages/chat_page.dart';
 import '../../features/connect/presentation/pages/connect_page.dart';
-import '../../features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import '../../features/profile/presentation/profile_page.dart';
 import '../../features/void/presentation/pages/void_page.dart';
 
@@ -178,5 +176,11 @@ class AppRouter {
         },
       ),
     ],
+    errorPageBuilder: (context, state) {
+      return _buildPageWithFadeTransition(
+        key: state.pageKey,
+        child: NotFoundPage(),
+      );
+    },
   );
 }

@@ -15,7 +15,7 @@ class ApiClient {
       receiveTimeout: const Duration(seconds: 30),
     );
 
-    _dio.interceptors.add(ApiInterceptor(secureStorage: secureStorage));
+    // _dio.interceptors.add(ApiInterceptor(secureStorage: secureStorage));
 
     _dio.interceptors.add(
       LogInterceptor(requestBody: true, responseBody: true),

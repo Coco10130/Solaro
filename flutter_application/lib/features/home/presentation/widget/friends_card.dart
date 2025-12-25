@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
+
+import '../../../auth/domain/entities/user_entities.dart';
 
 class FriendsCard extends StatelessWidget {
   final List<UserEntities> friendsList;

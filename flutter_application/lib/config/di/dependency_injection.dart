@@ -22,10 +22,8 @@ import 'package:flutter_application/features/personalization/data/repositories/p
 import 'package:flutter_application/features/personalization/domain/repositories/personalization_repository.dart';
 import 'package:flutter_application/features/personalization/domain/repositories/places_repository.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
-import 'package:flutter_application/features/personalization/domain/usecases/retrieve_place_usecases.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/search_places_usecases.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
-import 'package:flutter_application/features/personalization/presentation/bloc/retrievePlaces/retrieve_places_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -219,10 +217,6 @@ void _registerPersonalizationUseCases() {
     () => SearchPlacesUsecases(placesRepository: getIt<PlacesRepository>()),
   );
 
-  getIt.registerLazySingleton<RetrievePlaceUsecases>(
-    () => RetrievePlaceUsecases(placesRepository: getIt<PlacesRepository>()),
-  );
-
   // Personalization
   getIt.registerLazySingleton<PersonalizationUseCases>(
     () => PersonalizationUseCases(
@@ -235,12 +229,6 @@ void _registerPersonalizationBlocs() {
   // Places BLoCs
   getIt.registerFactory<SearchPlacesBloc>(
     () => SearchPlacesBloc(searchPlacesUsecases: getIt<SearchPlacesUsecases>()),
-  );
-
-  getIt.registerFactory<RetrievePlacesBloc>(
-    () => RetrievePlacesBloc(
-      retrievePlaceUsecases: getIt<RetrievePlaceUsecases>(),
-    ),
   );
 
   // Personalization BLoC with parameter

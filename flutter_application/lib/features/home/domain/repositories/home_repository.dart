@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
-import '../../../shared/domain/entities/user_entities.dart';
+import '../../../auth/domain/entities/user_entities.dart';
 import '../entities/cosmic_insight_entity.dart';
 import '../entities/daily_guidance_entity.dart';
 import '../entities/elemental_insight_entity.dart';

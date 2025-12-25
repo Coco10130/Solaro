@@ -5,7 +5,7 @@ import 'package:flutter_application/features/home/presentation/widget/cosmic_tip
 import 'package:flutter_application/features/home/presentation/widget/planetary_hours_list.dart';
 
 import '../../../../core/ui/section_title.dart';
-import '../../../shared/domain/entities/user_entities.dart';
+import '../../../auth/domain/entities/user_entities.dart';
 import '../../domain/entities/lunar_info_entity.dart';
 import '../../domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import '../bloc/home_bloc.dart';

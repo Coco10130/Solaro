@@ -1,7 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
-import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
+
+import '../entities/auth_response_entity.dart';
+import '../entities/user_entities.dart';
 
 abstract class AuthRepository {
   Future<Either<Failure, AuthResponseEntity>> googleLogin();

@@ -6,10 +6,10 @@ import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
-import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
-import 'package:flutter_application/features/shared/data/model/user_data_model.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
-import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
+import '../../domain/entities/auth_response_entity.dart';
+import '../../domain/entities/user_entities.dart';
+import '../model/auth_response_model.dart';
+import '../model/user_data_model.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDatasource authRemoteDatasource;

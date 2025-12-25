@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
+
+import '../../domain/entities/auth_response_entity.dart';
 
 enum AuthStatus { initial, loading, success, error }
 
@@ -18,7 +19,7 @@ class AuthState extends Equatable {
 
   AuthState copyWith({
     AuthStatus? status,
-    AuthResponseEntity? token,
+    AuthResponseEntity? authResponse,
     String? errorMessage,
   }) {
     return AuthState._(

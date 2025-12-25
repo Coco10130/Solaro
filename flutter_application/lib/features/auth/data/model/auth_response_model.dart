@@ -1,5 +1,5 @@
-import 'package:flutter_application/features/shared/data/model/user_data_model.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
+import 'package:flutter_application/features/auth/data/model/user_data_model.dart';
+import 'package:flutter_application/features/auth/domain/entities/auth_response_entity.dart';
 
 class AuthResponseModel {
   final String token;

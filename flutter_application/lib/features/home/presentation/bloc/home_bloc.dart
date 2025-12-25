@@ -11,8 +11,9 @@ import 'package:flutter_application/features/home/domain/entities/natal_summary_
 import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_info_entity.dart';
 import 'package:flutter_application/features/home/domain/usecases/home_use_cases.dart';
 import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
-import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 import 'package:meta/meta.dart';
+
+import '../../../auth/domain/entities/user_entities.dart';
 
 part 'home_event.dart';
 part 'home_state.dart';

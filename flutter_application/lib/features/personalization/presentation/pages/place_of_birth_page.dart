@@ -3,12 +3,13 @@ import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
 import 'package:flutter_application/core/ui/custom_input_field.dart';
-import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_event.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../domain/entities/places_entity.dart';
 
 class PlaceOfBirthPage extends StatefulWidget {
   const PlaceOfBirthPage({super.key});
@@ -136,16 +137,16 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
           ),
           sliver: SliverList(
             delegate: SliverChildBuilderDelegate((context, index) {
-              final place = searchState.mapboxPlacesEntity![index];
+              final place = searchState.placesEntity![index];
               return searchedPlacesCard(context, place);
-            }, childCount: searchState.mapboxPlacesEntity!.length),
+            }, childCount: searchState.placesEntity!.length),
           ),
         ),
       ),
     );
   }
 
-  Widget searchedPlacesCard(BuildContext context, MapboxPlacesEntity place) {
+  Widget searchedPlacesCard(BuildContext context, PlacesEntity place) {
     final fullAddress = '${place.name}, ${place.address}';
 
     return Container(

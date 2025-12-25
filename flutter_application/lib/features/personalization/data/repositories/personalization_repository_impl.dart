@@ -6,9 +6,10 @@ import 'package:flutter_application/features/personalization/data/datasources/pe
 import 'package:flutter_application/features/personalization/data/model/create_account_request_model.dart';
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/domain/repositories/personalization_repository.dart';
-import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
-import 'package:flutter_application/features/shared/data/model/user_data_model.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
+
+import '../../../auth/data/model/auth_response_model.dart';
+import '../../../auth/data/model/user_data_model.dart';
+import '../../../auth/domain/entities/auth_response_entity.dart';
 
 class PersonalizationRepositoryImpl implements PersonalizationRepository {
   final PersonalizationRemoteDatasource personalizationRemoteDatasource;

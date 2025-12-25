@@ -78,6 +78,13 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// File path: assets/images/404.png
+  AssetGenImage get a404 => const AssetGenImage('assets/images/404.png');
+
+  /// File path: assets/images/404_image.png
+  AssetGenImage get a404Image =>
+      const AssetGenImage('assets/images/404_image.png');
+
   /// File path: assets/images/background.png
   AssetGenImage get background =>
       const AssetGenImage('assets/images/background.png');
@@ -116,6 +123,8 @@ class $AssetsImagesGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    a404,
+    a404Image,
     background,
     birthChart,
     dailyCosmicInsights,

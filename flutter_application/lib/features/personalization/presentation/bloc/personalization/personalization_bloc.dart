@@ -4,8 +4,9 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
 import 'package:meta/meta.dart';
+
+import '../../../../auth/domain/entities/auth_response_entity.dart';
 
 part 'personalization_event.dart';
 part 'personalization_state.dart';
