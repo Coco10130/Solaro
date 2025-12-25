@@ -4,7 +4,6 @@ import 'package:flutter_application/core/ui/card_background.dart';
 import 'package:flutter_application/core/utils/text_utils.dart';
 import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../gen/assets.gen.dart';
 

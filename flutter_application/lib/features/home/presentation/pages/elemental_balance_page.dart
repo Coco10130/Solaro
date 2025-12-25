@@ -39,10 +39,7 @@ class ElementalBalancePage extends StatelessWidget {
 
           const SliverToBoxAdapter(child: SizedBox(height: 8)),
 
-          SliverToBoxAdapter(
-            child: SectionTitle(title: "Elemental Interactions"),
-          ),
-          SliverToBoxAdapter(child: const SizedBox(height: 16)),
+          elementalInteractions(),
 
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
 
@@ -158,6 +155,71 @@ class ElementalBalancePage extends StatelessWidget {
           ),
         );
       }, childCount: elements.length),
+    );
+  }
+
+  Widget elementalInteractions() {
+    final List<String> data = [
+      'Fire + Air: Inspiration and ideas',
+      'Earth + Water: Growth and nurture',
+    ];
+    return SliverToBoxAdapter(
+      child: Column(
+        children: [
+          SectionTitle(title: "Elemental Interactions"),
+          const SizedBox(height: 16),
+          IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: elementalInteractionsCard(
+                    'Elemental Interactions',
+                    data,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: elementalInteractionsCard(
+                    'Challenging Elements',
+                    data,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget elementalInteractionsCard(String heading, List<String> data) {
+    return CardBackground(
+      stroke: false,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              heading,
+              style: TextStyle(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            const SizedBox(height: 16),
+            ...data.map((text) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  text,
+                  style: TextStyle(color: AppColors.textSecondary),
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
     );
   }
 

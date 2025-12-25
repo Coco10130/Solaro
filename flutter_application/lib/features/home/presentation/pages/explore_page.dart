@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/home/presentation/widget/cosmic_tips.dart';
 import 'package:flutter_application/features/home/presentation/widget/planetary_hours_list.dart';
 
 import '../../../../core/ui/section_title.dart';
@@ -71,6 +71,8 @@ class ExplorePage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           _statusSection(state),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          SliverToBoxAdapter(child: CosmicTips()),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: SectionTitle(
               title: 'Planetary Hour',
@@ -83,15 +85,13 @@ class ExplorePage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
           PlanetaryHoursList(hours: hours, count: 1),
           const SliverToBoxAdapter(child: SizedBox(height: 8)),
-          SliverToBoxAdapter(
-            child: GestureDetector(
-              onTap: () {
-                log('hehe');
-              },
-              child: DailyInsights(state: state),
-            ),
+          SliverToBoxAdapter(child: DailyInsights(state: state)),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          const SliverToBoxAdapter(
+            child: SectionTitle(title: "Today's Guidance"),
           ),
-
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          const SliverToBoxAdapter(child: TodaysGuidance()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: SectionTitle(
@@ -104,13 +104,6 @@ class ExplorePage extends StatelessWidget {
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
           SliverToBoxAdapter(child: ElementalBalanceContainer(state: state)),
-
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          const SliverToBoxAdapter(
-            child: SectionTitle(title: "Today's Guidance"),
-          ),
-          const SliverToBoxAdapter(child: SizedBox(height: 16)),
-          const SliverToBoxAdapter(child: TodaysGuidance()),
           const SliverToBoxAdapter(child: SizedBox(height: 18)),
         ],
       ),
@@ -139,32 +132,34 @@ class ExplorePage extends StatelessWidget {
     final lunarInfo = state.lunarInfo ?? LunarInfoEntity.fallback();
     final isLoading = state.lunarInfoStatus == HomeStatus.loading;
     return SliverToBoxAdapter(
-      child: Row(
-        children: [
-          Expanded(
-            child: StatusCard(
-              icon: Icons.calendar_today,
-              title: 'Lunar Day',
-              heading: isLoading ? "..." : "Day ${lunarInfo.lunarDay.day}",
-              description: isLoading
-                  ? "Loading..."
-                  : lunarInfo.lunarDay.description,
-              type: StatusCardType.type1,
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            Expanded(
+              child: StatusCard(
+                icon: Icons.calendar_today,
+                title: 'Lunar Day',
+                heading: isLoading ? "..." : "Day ${lunarInfo.lunarDay.day}",
+                description: isLoading
+                    ? "Loading..."
+                    : lunarInfo.lunarDay.description,
+                type: StatusCardType.type1,
+              ),
             ),
-          ),
-          SizedBox(width: 16),
-          Expanded(
-            child: StatusCard(
-              icon: Icons.star,
-              title: 'Next Event',
-              heading: isLoading ? "..." : lunarInfo.nextLunarEvent.name,
-              description: isLoading
-                  ? "Loading..."
-                  : "${lunarInfo.nextLunarEvent.daysUntilText} • ${lunarInfo.nextLunarEvent.moonSign}",
-              type: StatusCardType.type2,
+            SizedBox(width: 16),
+            Expanded(
+              child: StatusCard(
+                icon: Icons.star,
+                title: 'Next Event',
+                heading: isLoading ? "..." : lunarInfo.nextLunarEvent.name,
+                description: isLoading
+                    ? "Loading..."
+                    : "${lunarInfo.nextLunarEvent.daysUntilText} • ${lunarInfo.nextLunarEvent.moonSign}",
+                type: StatusCardType.type2,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

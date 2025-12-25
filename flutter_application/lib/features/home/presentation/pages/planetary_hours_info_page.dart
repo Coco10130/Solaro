@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/background.dart';
+import 'package:flutter_application/core/ui/card_background.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_info_entity.dart';
@@ -97,49 +98,42 @@ class PlanetaryHoursInfoPage extends StatelessWidget {
     );
   }
 
-  Widget _cardContainer(Widget child) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: child,
-    );
-  }
-
   Widget _planetCard(PlanetaryHoursInfoEntity info) {
     final percent = info.currentHourDataEntity.progressPercent / 100;
 
-    return _cardContainer(
-      Column(
-        children: [
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                _planetIcon(info),
-                const SizedBox(width: 16),
-                Expanded(child: _planetInfo(info)),
-                Text(
-                  '${(percent * 100).round()}%',
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w500,
+    return CardBackground(
+      stroke: false,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  _planetIcon(info),
+                  const SizedBox(width: 16),
+                  Expanded(child: _planetInfo(info)),
+                  Text(
+                    '${(percent * 100).round()}%',
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
-          ProgressBar(
-            progress: percent,
-            gradient: ColorUtil.gradient(
-              info.currentHourDataEntity.color1,
-              info.currentHourDataEntity.color2,
+            const SizedBox(height: 16),
+            ProgressBar(
+              progress: percent,
+              gradient: ColorUtil.gradient(
+                info.currentHourDataEntity.color1,
+                info.currentHourDataEntity.color2,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -190,39 +184,43 @@ class PlanetaryHoursInfoPage extends StatelessWidget {
   }
 
   Widget _ruling(RulingEntity ruling, Color color) {
-    return _cardContainer(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.auto_awesome, color: AppColors.primary),
-              const SizedBox(width: 16),
-              Text(
-                'Ruling',
-                style: TextStyle(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
+    return CardBackground(
+      stroke: false,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.auto_awesome, color: AppColors.primary),
+                const SizedBox(width: 16),
+                Text(
+                  'Ruling',
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(
-            ruling.title,
-            style: TextStyle(
-              color: color,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
+              ],
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            ruling.description,
-            style: TextStyle(color: AppColors.textSecondary),
-          ),
-        ],
+            const SizedBox(height: 16),
+            Text(
+              ruling.title,
+              style: TextStyle(
+                color: color,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              ruling.description,
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -231,54 +229,58 @@ class PlanetaryHoursInfoPage extends StatelessWidget {
     final items = type == PlanetInfoType.pros ? info.bestFor : info.avoid;
 
     if (items.isEmpty) return const SizedBox.shrink();
-    return _cardContainer(
-      Column(
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.circle,
-                size: 8,
-                color: type == PlanetInfoType.pros
-                    ? AppColors.success
-                    : AppColors.error,
-              ),
-              const SizedBox(width: 16),
-              Text(
-                type == PlanetInfoType.pros ? 'Best For' : 'Avoid',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                  color: AppColors.textPrimary,
+    return CardBackground(
+      stroke: false,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.circle,
+                  size: 8,
+                  color: type == PlanetInfoType.pros
+                      ? AppColors.success
+                      : AppColors.error,
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  type == PlanetInfoType.pros ? 'Best For' : 'Avoid',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            ...items.map(
+              (item) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.circle,
+                      size: 8,
+                      color: type == PlanetInfoType.pros
+                          ? AppColors.success
+                          : AppColors.error,
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        item,
+                        style: TextStyle(color: AppColors.textSecondary),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          ...items.map(
-            (item) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.circle,
-                    size: 8,
-                    color: type == PlanetInfoType.pros
-                        ? AppColors.success
-                        : AppColors.error,
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      item,
-                      style: TextStyle(color: AppColors.textSecondary),
-                    ),
-                  ),
-                ],
-              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

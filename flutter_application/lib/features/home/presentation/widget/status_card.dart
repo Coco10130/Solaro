@@ -23,7 +23,6 @@ class StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return CardBackground(
       child: Container(
-        height: 120,
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,6 +47,7 @@ class StatusCard extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 16),
             const Spacer(),
             Text(
               heading,
