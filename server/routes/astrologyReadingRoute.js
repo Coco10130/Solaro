@@ -18,7 +18,7 @@ router.get("/v1/planetary-hours", getPlanetaryHours);
 
 router.post("/v1/elemental-balance", getElementalBalance);
 
-router.get("/v1/cosmic-tips", getCosmicTips);
+router.post("/v1/cosmic-tips", getCosmicTips);
 
 router.post("/v1/daily-guidance", getDailyGuidance);
 

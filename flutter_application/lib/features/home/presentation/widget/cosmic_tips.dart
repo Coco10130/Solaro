@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/card_background.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class CosmicTips extends StatelessWidget {
-  const CosmicTips({super.key});
+  final HomeState state;
+  const CosmicTips({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
+    final tips = state.cosmicTips ?? [];
     return CardBackground(
       child: Container(
         padding: const EdgeInsets.all(16),
@@ -32,18 +35,16 @@ class CosmicTips extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            cosmicTipsForTodayData(
-              Icons.favorite_border_rounded,
-              AppColors.success,
-              'Love & Relationships',
-              'Venus align favorably. Express your feelings openly to deepen connections.',
-            ),
-            const SizedBox(height: 16),
-            cosmicTipsForTodayData(
-              Icons.home_work_outlined,
-              Colors.blue,
-              'Career & Finance',
-              'Mercury supports communication. Great day for negotiations and presentations.',
+            ...tips.map(
+              (tip) => Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: cosmicTipsForTodayData(
+                  FontAwesomeIcons.solidLightbulb,
+                  Color(0xFFFFC107),
+                  tip.title,
+                  tip.tip,
+                ),
+              ),
             ),
           ],
         ),

@@ -13,6 +13,16 @@ class UserEntities {
     required this.email,
   });
 
+  factory UserEntities.fromJson(Map<String, dynamic> json) {
+    return UserEntities(
+      id: json['_id'],
+      userName: json['user_name'],
+      userImage: json['user_image'],
+      fullName: json['full_name'],
+      email: json['email'],
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -21,6 +31,16 @@ class UserEntities {
       'full_name': fullName,
       'email': email,
     };
+  }
+
+  UserEntities toEntity() {
+    return UserEntities(
+      id: id,
+      userName: userName,
+      fullName: fullName,
+      userImage: userImage,
+      email: email,
+    );
   }
 }
 

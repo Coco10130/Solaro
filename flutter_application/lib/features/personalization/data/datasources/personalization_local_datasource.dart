@@ -12,12 +12,8 @@ class PersonalizationLocalDatasource {
   Future<void> saveData(AuthResponseModel authResponse) async {
     log('LOCAL_DS: Saving auth data');
     log('LOCAL_DS: Token: ${authResponse.token.substring(0, 20)}...');
-    log('LOCAL_DS: User: ${authResponse.user.toJson()}');
 
-    await secureStorage.saveAuthData(
-      token: authResponse.token,
-      userJson: authResponse.user.toJson(),
-    );
+    await secureStorage.saveAuthData(token: authResponse.token);
 
     log('LOCAL_DS: Save completed');
   }

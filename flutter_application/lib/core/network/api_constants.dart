@@ -11,6 +11,7 @@ class ApiConstants {
   static const String googleAuthRegister = 'auth/v1/google/android/register';
 
   static const String createAccount = 'profile/v1/user/info';
+  static const String getProfile = 'profile/v1/user';
 
   static const String searchLocationEndpoint = 'location/v1/search';
 

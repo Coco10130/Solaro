@@ -4,12 +4,4 @@ class CosmicTipsEntity {
   final String tip;
 
   CosmicTipsEntity({required this.key, required this.title, required this.tip});
-
-  factory CosmicTipsEntity.fallback() {
-    return CosmicTipsEntity(
-      key: 'loading',
-      title: 'Loading...',
-      tip: 'Loading cosmic tips...',
-    );
-  }
 }

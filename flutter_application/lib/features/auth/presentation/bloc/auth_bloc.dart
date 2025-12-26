@@ -33,8 +33,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             errorMessage: failure.message,
           ),
         ),
-        (token) =>
-            emit(state.copyWith(status: AuthStatus.success, authResponse: token)),
+        (token) => emit(
+          state.copyWith(status: AuthStatus.success, authResponse: token),
+        ),
       );
     } catch (e) {
       emit(
@@ -57,8 +58,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             errorMessage: failure.message,
           ),
         ),
-        (token) =>
-            emit(state.copyWith(status: AuthStatus.success, authResponse: token)),
+        (token) => emit(
+          state.copyWith(status: AuthStatus.success, authResponse: token),
+        ),
       );
     } catch (e) {
       emit(

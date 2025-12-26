@@ -71,7 +71,7 @@ class ExplorePage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           _statusSection(state),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: CosmicTips()),
+          SliverToBoxAdapter(child: CosmicTips(state: state)),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: SectionTitle(

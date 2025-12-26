@@ -10,7 +10,6 @@ import 'package:flutter_application/features/personalization/domain/entities/cre
 import 'package:flutter_application/features/personalization/domain/repositories/personalization_repository.dart';
 
 import '../../../auth/data/model/auth_response_model.dart';
-import '../../../auth/data/model/user_data_model.dart';
 import '../../../auth/domain/entities/auth_response_entity.dart';
 
 class PersonalizationRepositoryImpl implements PersonalizationRepository {
@@ -48,10 +47,7 @@ class PersonalizationRepositoryImpl implements PersonalizationRepository {
   @override
   Future<void> saveToken(AuthResponseEntity authResponse) async {
     await personalizationLocalDatasource.saveData(
-      AuthResponseModel(
-        token: authResponse.token,
-        user: UserDataModel.fromEntity(authResponse.user),
-      ),
+      AuthResponseModel(token: authResponse.token),
     );
   }
 

@@ -131,10 +131,10 @@ class HomeRepositoryImpl extends HomeRepository {
     }
   }
 
-  @override
-  Future<UserEntities?> getCachedUser() {
-    return authRepository.getCachedUser();
-  }
+  // @override
+  // Future<UserEntities?> getCachedUser() {
+  //   return authRepository.getCachedUser();
+  // }
 
   @override
   Future<Either<Failure, PlanetaryHoursInfoEntity>> fetchPlanetaryHoursInfo(
@@ -160,6 +160,23 @@ class HomeRepositoryImpl extends HomeRepository {
   ) async {
     try {
       final model = await homeRemoteDatasource.fetchCosmicTips(timezone);
+
+      return Right(model);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserEntities>> getUserProfile() async {
+    try {
+      final model = await homeRemoteDatasource.getUserProfile();
 
       return Right(model);
     } on UnauthorizedException catch (e) {

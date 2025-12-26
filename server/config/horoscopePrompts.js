@@ -16,6 +16,7 @@ const prompts = {
     - Do NOT address the user as their sign (e.g., no "Libra," "as a Scorpio," etc.)
     - Do NOT predict guaranteed events or outcomes
     - Do NOT use fear-based or absolute language
+     - Use standard double quotes only (")
     - Do NOT give medical, legal, or financial advice
     - Do NOT mention planets, aspects, degrees, calculations, or astrology theory
     - Do NOT explain astrology

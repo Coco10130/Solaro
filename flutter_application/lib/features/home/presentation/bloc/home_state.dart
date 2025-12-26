@@ -12,6 +12,7 @@ class HomeState extends Equatable {
   final HomeStatus lunarInfoStatus;
   final HomeStatus planetaryHoursInfoStatus;
   final HomeStatus cosmicTipsStatus;
+  final HomeStatus userStatus;
 
   final NatalSummaryEntity? natalSummary;
   final LunarInfoEntity? lunarInfo;
@@ -27,6 +28,7 @@ class HomeState extends Equatable {
 
   const HomeState._({
     required this.natalStatus,
+    required this.userStatus,
     required this.cosmicInsightStatus,
     required this.planetaryStatus,
     required this.elementalStatus,
@@ -48,6 +50,7 @@ class HomeState extends Equatable {
 
   factory HomeState.initial() => const HomeState._(
     natalStatus: HomeStatus.initial,
+    userStatus: HomeStatus.initial,
     cosmicInsightStatus: HomeStatus.initial,
     lunarInfoStatus: HomeStatus.initial,
     cosmicTipsStatus: HomeStatus.initial,
@@ -59,6 +62,7 @@ class HomeState extends Equatable {
 
   HomeState copyWith({
     HomeStatus? natalStatus,
+    HomeStatus? userStatus,
     HomeStatus? cosmicInsightStatus,
     HomeStatus? dailyGuidanceStatus,
     HomeStatus? planetaryStatus,
@@ -78,6 +82,7 @@ class HomeState extends Equatable {
     PlanetaryHoursInfoEntity? planetaryHoursInfo,
   }) {
     return HomeState._(
+      userStatus: userStatus ?? this.userStatus,
       natalStatus: natalStatus ?? this.natalStatus,
       lunarInfoStatus: lunarInfoStatus ?? this.lunarInfoStatus,
       cosmicInsightStatus: cosmicInsightStatus ?? this.cosmicInsightStatus,
@@ -102,6 +107,7 @@ class HomeState extends Equatable {
 
   @override
   List<Object?> get props => [
+    userStatus,
     natalStatus,
     cosmicInsightStatus,
     lunarInfo,
