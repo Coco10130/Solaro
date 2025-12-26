@@ -15,7 +15,7 @@ class Header extends StatelessWidget {
     return BlocBuilder<HomeBloc, HomeState>(
       buildWhen: (prev, curr) => prev.user != curr.user,
       builder: (context, state) {
-        final userName = state.user?.userName ?? 'Guest';
+        final userName = state.user?.fullName ?? 'Guest';
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,

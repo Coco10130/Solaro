@@ -43,7 +43,7 @@ class ElementalBalancePage extends StatelessWidget {
 
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
 
-          tipsForBalance(),
+          tipsForBalance(state),
 
           const SliverToBoxAdapter(child: SizedBox(height: 18)),
         ],
@@ -159,10 +159,17 @@ class ElementalBalancePage extends StatelessWidget {
   }
 
   Widget elementalInteractions() {
-    final List<String> data = [
-      'Fire + Air: Inspiration and ideas',
-      'Earth + Water: Growth and nurture',
+    final List<ElementalInteraction> data = const [
+      ElementalInteraction(
+        combination: 'Fire + Air',
+        meaning: 'Inspiration and ideas',
+      ),
+      ElementalInteraction(
+        combination: 'Earth + Water',
+        meaning: 'Growth and nurture',
+      ),
     ];
+
     return SliverToBoxAdapter(
       child: Column(
         children: [
@@ -192,7 +199,10 @@ class ElementalBalancePage extends StatelessWidget {
     );
   }
 
-  Widget elementalInteractionsCard(String heading, List<String> data) {
+  Widget elementalInteractionsCard(
+    String heading,
+    List<ElementalInteraction> interactions,
+  ) {
     return CardBackground(
       stroke: false,
       child: Container(
@@ -203,17 +213,24 @@ class ElementalBalancePage extends StatelessWidget {
             Text(
               heading,
               style: TextStyle(
+                fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
-                fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 16),
-            ...data.map((text) {
+            const SizedBox(height: 10),
+            ...interactions.map((e) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Text(
-                  text,
-                  style: TextStyle(color: AppColors.textSecondary),
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${e.combination}: ${e.meaning}',
+                        style: const TextStyle(color: AppColors.textSecondary),
+                      ),
+                    ),
+                  ],
                 ),
               );
             }),
@@ -223,13 +240,12 @@ class ElementalBalancePage extends StatelessWidget {
     );
   }
 
-  Widget tipsForBalance() {
-    final List<String> tipsForBalance = [
-      'Strengthen weaker elements through activities aligned with their energy',
-      'Be mindful not to over-express dominant elements',
-      'Seek relationships with people who complement your elemental makeup',
-      'Use meditation and mindfulness to balance your energies',
-    ];
+  Widget tipsForBalance(HomeState state) {
+    final tips = state.elementalInsight?.tips;
+
+    if (tips == null || tips.isEmpty) {
+      return const SliverToBoxAdapter(child: SizedBox.shrink());
+    }
     return SliverToBoxAdapter(
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
@@ -249,38 +265,51 @@ class ElementalBalancePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            ...tipsForBalance.map((tips) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(width: 6),
-                    Container(
-                      height: 4,
-                      width: 4,
-                      margin: const EdgeInsets.only(top: 8),
-                      decoration: BoxDecoration(
-                        color: AppColors.textPrimary.withValues(alpha: 0.8),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        tips,
-                        style: TextStyle(
-                          color: AppColors.textPrimary.withValues(alpha: 0.8),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }),
+            ...tips.map(_tipItem),
           ],
         ),
       ),
     );
   }
+
+  Widget _tipItem(String tip) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(width: 6),
+          Container(
+            height: 4,
+            width: 4,
+            margin: const EdgeInsets.only(top: 8),
+            decoration: BoxDecoration(
+              color: AppColors.textPrimary.withValues(alpha: 0.8),
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              tip,
+              style: TextStyle(
+                color: AppColors.textPrimary.withValues(alpha: 0.8),
+                height: 1.4,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ElementalInteraction {
+  final String combination;
+  final String meaning;
+
+  const ElementalInteraction({
+    required this.combination,
+    required this.meaning,
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/background.dart';
@@ -28,14 +30,28 @@ class HomePage extends StatelessWidget {
           ..add(FetchCosmicInsightEvent())
           ..add(LoadHomeUserEvent())
           ..add(FetchElementalInsightEvent()),
-        child: BlocBuilder<HomeBloc, HomeState>(
+        child: BlocConsumer<HomeBloc, HomeState>(
+          listener: (context, state) {
+            if (state.dailyGuidanceStatus == HomeStatus.loading) {
+              log("DAILY GUIDANCE: Loading");
+            }
+            if (state.dailyGuidanceStatus == HomeStatus.success) {
+              log("DAILY GUIDANCE: Success");
+              log("DAILY GUIDANCE DATA: ${state.dailyGuidance}");
+            }
+            if (state.dailyGuidanceStatus == HomeStatus.error) {
+              log("DAILY GUIDANCE: Failed");
+              log("DAILY GUIDANCE: Failed: ${state.errorMessage}");
+            }
+          },
           buildWhen: (prev, curr) =>
               prev.elementalInsight != curr.elementalInsight ||
               prev.elementalStatus != curr.elementalStatus ||
               prev.lunarInfo != curr.lunarInfo ||
               prev.cosmicInsight != curr.cosmicInsight ||
               prev.cosmicInsightStatus != curr.cosmicInsightStatus ||
-              prev.planetaryHours != curr.planetaryHours,
+              prev.planetaryHours != curr.planetaryHours ||
+              prev.dailyGuidance != curr.dailyGuidance,
           builder: (context, state) {
             final hours = state.planetaryHours ?? [];
             return body(state, hours);

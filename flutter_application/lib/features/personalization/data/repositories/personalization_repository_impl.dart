@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/exceptions.dart';
 import 'package:flutter_application/core/error/failure.dart';
