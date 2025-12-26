@@ -17,7 +17,7 @@ abstract class HomeRepository {
   Future<Either<Failure, ElementalInsightEntity>> fetchElementalInsight(
     int timezone,
   );
-  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight();
+  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight(int timezone);
   Future<Either<Failure, DailyGuidanceEntity>> fetchDailyGuidance(int timezone);
   Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone);
   Future<Either<Failure, List<CosmicTipsEntity>>> fetchCosmicTips(int timezone);

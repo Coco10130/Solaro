@@ -98,9 +98,11 @@ class HomeRepositoryImpl extends HomeRepository {
   }
 
   @override
-  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight() async {
+  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight(
+    int timezone,
+  ) async {
     try {
-      final model = await homeRemoteDatasource.fetchCosmicInsight();
+      final model = await homeRemoteDatasource.fetchCosmicInsight(timezone);
 
       return Right(model);
     } on UnauthorizedException catch (e) {

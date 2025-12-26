@@ -41,8 +41,10 @@ class HomeUseCases {
   //   return homeRepository.getCachedUser();
   // }
 
-  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight() {
-    return homeRepository.fetchCosmicInsight();
+  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight(
+    int timezone,
+  ) {
+    return homeRepository.fetchCosmicInsight(timezone);
   }
 
   Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone) {

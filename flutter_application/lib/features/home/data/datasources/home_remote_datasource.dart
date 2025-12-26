@@ -74,9 +74,10 @@ class HomeRemoteDatasource {
     return model.toEntity();
   }
 
-  Future<CosmicInsightEntity> fetchCosmicInsight() async {
-    final response = await apiClient.get(
+  Future<CosmicInsightEntity> fetchCosmicInsight(int timezone) async {
+    final response = await apiClient.post(
       ApiConstants.cosmicInsightEndpoint,
+      data: {'timezone': timezone},
       auth: true,
     );
 

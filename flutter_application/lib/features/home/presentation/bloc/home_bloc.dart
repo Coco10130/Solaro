@@ -197,7 +197,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(state.copyWith(cosmicInsightStatus: HomeStatus.loading));
     try {
-      final result = await homeUseCases.fetchCosmicInsight();
+      final userTimezone = TimeUtils.getTimezoneOffsetHours();
+      final result = await homeUseCases.fetchCosmicInsight(userTimezone);
 
       result.fold(
         (failure) => emit(
