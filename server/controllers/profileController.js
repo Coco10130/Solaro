@@ -166,7 +166,7 @@ const getUserData = async (req, res) => {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
-    const user = await User.findById(userId).lean();
+    const user = await User.findById(userId).select("-password").lean();
 
     return res.status(200).json({ data: user });
   } catch (error) {

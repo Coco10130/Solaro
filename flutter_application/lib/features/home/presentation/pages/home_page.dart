@@ -22,13 +22,14 @@ class HomePage extends StatelessWidget {
       type: BackgroundType.main,
       child: BlocProvider(
         create: (context) => getIt<HomeBloc>()
+          ..add(FetchUserEvent())
           ..add(FetchNatalSummaryEvent())
           ..add(FetchDailyGuidanceEvent())
           ..add(FetchCosmicTipsEvent())
           ..add(FetchPlanetaryHoursEvent())
           ..add(FetchLunarInfoEvent())
           ..add(FetchCosmicInsightEvent())
-          ..add(LoadHomeUserEvent())
+          // ..add(LoadHomeUserEvent())
           ..add(FetchElementalInsightEvent()),
         child: BlocConsumer<HomeBloc, HomeState>(
           listener: (context, state) {
@@ -44,13 +45,16 @@ class HomePage extends StatelessWidget {
             }
           },
           buildWhen: (prev, curr) =>
+              prev.user != curr.user ||
               prev.elementalInsight != curr.elementalInsight ||
               prev.elementalStatus != curr.elementalStatus ||
               prev.lunarInfo != curr.lunarInfo ||
               prev.cosmicInsight != curr.cosmicInsight ||
               prev.cosmicInsightStatus != curr.cosmicInsightStatus ||
               prev.planetaryHours != curr.planetaryHours ||
-              prev.dailyGuidance != curr.dailyGuidance,
+              prev.dailyGuidance != curr.dailyGuidance ||
+              prev.cosmicTipsStatus != curr.cosmicTipsStatus ||
+              prev.cosmicTips != curr.cosmicTips,
           builder: (context, state) {
             final hours = state.planetaryHours ?? [];
             return body(state, hours);
@@ -76,7 +80,7 @@ class HomePage extends StatelessWidget {
                       left: 16,
                       right: 16,
                     ),
-                    child: Header(),
+                    child: Header(state: state),
                   ),
                 ),
                 SliverToBoxAdapter(child: const SizedBox(height: 24)),

@@ -95,7 +95,6 @@ const googleAndroidLogin = async (req, res) => {
 
     return res.json({
       token,
-      user,
     });
   } catch (error) {
     console.error("Google Android Login Error (controller):", error);
@@ -148,7 +147,7 @@ const googleAndroidRegister = async (req, res) => {
       cloudinaryUrl = uploadResult.url;
     }
 
-    const newUser = await User.create({
+    await User.create({
       auth_provider: "google",
       provider_user_id: sub,
       full_name: name,
@@ -160,7 +159,6 @@ const googleAndroidRegister = async (req, res) => {
 
     return res.json({
       token,
-      user: newUser,
     });
   } catch (error) {
     console.error("Google Android Login Error:", error);

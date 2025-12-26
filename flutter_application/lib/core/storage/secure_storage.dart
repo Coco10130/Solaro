@@ -1,4 +1,4 @@
-import 'dart:convert';
+import 'dart:developer';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureStorage {
@@ -20,23 +20,22 @@ class SecureStorage {
     await _secureStorage.delete(key: '$_prefix$key');
   }
 
-  Future<void> saveAuthData({
-    required String token,
-    required Map<String, dynamic> userJson,
-  }) async {
+  Future<void> saveAuthData({required String token}) async {
+    log('SECURE_STORAGE: saveAuthData starting');
     await saveField('token', token);
-    await saveField('user', jsonEncode(userJson));
+    log('SECURE_STORAGE: saveAuthData completed');
   }
 
   Future<Map<String, dynamic>?> getAuthData() async {
     final token = await getField('token');
-    final userJson = await getField('user');
 
-    if (token == null || userJson == null) {
+    if (token == null) {
+      log('SECURE_STORAGE: getAuthData returning null');
       return null;
     }
 
-    return {'token': token, 'user': jsonDecode(userJson)};
+    log('SECURE_STORAGE: getAuthData returning data');
+    return {'token': token};
   }
 
   Future<String?> getToken() async {
@@ -44,6 +43,6 @@ class SecureStorage {
   }
 
   Future<void> deleteAuthData() async {
-    await Future.wait([deleteField('token'), deleteField('user')]);
+    await Future.wait([deleteField('token')]);
   }
 }

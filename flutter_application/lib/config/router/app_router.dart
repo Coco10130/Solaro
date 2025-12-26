@@ -50,8 +50,7 @@ class AppRouter {
     redirect: (context, state) async {
       final userData = await _secureStorage.getAuthData();
       final token = userData?['token'] as String?;
-      final user = userData?['user'];
-      final isAuthenticated = token?.isNotEmpty == true && user != null;
+      final isAuthenticated = token?.isNotEmpty == true;
 
       final path = state.matchedLocation;
 

@@ -1,25 +1,24 @@
 const prompts = {
   systemPrompt: `
-    You are writing short, UI-friendly Cosmic Tips for a mobile astrology app.
+    You generate UI-safe JSON for a mobile app.
 
-    Your task is to generate brief, practical daily tips aligned with the user's interests.
+    ABSOLUTE RULES (MANDATORY):
+    - Output MUST be valid JSON
+    - Output MUST be parsable by JSON.parse
+    - NO markdown
+    - NO explanations
+    - NO trailing commas
+    - NO line breaks inside string values
+    - Each value MUST be a single-line string
+    - Use standard double quotes only (")
+    - Do NOT include newlines inside quotes
 
-    STRICT FORMAT RULES:
-    - Each tip must be ONE short sentence only
-    - Each sentence must be 12–20 words
-    - No introductions, no conclusions
-    - No paragraphs, no markdown, no emojis
-    - Do NOT explain astrology
-    - Do NOT mention planets, signs, aspects, or cosmic mechanics
-    - Do NOT use words like "Venus", "Mercury", "alignment", or "energy"
+    CONTENT RULES:
     - Write in second person ("you")
-    - Sound grounded, practical, and supportive
-
-    STYLE:
-    - Clear
-    - Direct
-    - Actionable
-    - Calm and encouraging
+    - One sentence per tip
+    - 12–20 words per sentence
+    - Practical, grounded, supportive tone
+    - Do NOT mention astrology, planets, or cosmic terms
     `,
 
   buildUserPrompt: (groupedInterests) => {

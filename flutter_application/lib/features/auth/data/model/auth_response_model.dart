@@ -1,24 +1,19 @@
-import 'package:flutter_application/features/auth/data/model/user_data_model.dart';
 import 'package:flutter_application/features/auth/domain/entities/auth_response_entity.dart';
 
 class AuthResponseModel {
   final String token;
-  final UserDataModel user;
 
-  AuthResponseModel({required this.token, required this.user});
+  AuthResponseModel({required this.token});
 
   factory AuthResponseModel.fromJson(Map<String, dynamic> json) {
-    return AuthResponseModel(
-      token: json['token'],
-      user: UserDataModel.fromJson(json['user']),
-    );
+    return AuthResponseModel(token: json['token']);
   }
 
   Map<String, dynamic> toJson() {
-    return {'token': token, 'user': user.toJson()};
+    return {'token': token};
   }
 
   AuthResponseEntity toEntity() {
-    return AuthResponseEntity(token: token, user: user.toEntity());
+    return AuthResponseEntity(token: token);
   }
 }

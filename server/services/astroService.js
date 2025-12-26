@@ -1,6 +1,6 @@
 const axios = require("axios");
 const HttpError = require("../utils/httpError");
-const getUserLocalDate = require("../utils/userLocalDate");
+const getUserLocalDate = require("../helpers/getUserLocalDate");
 const { DateTime } = require("luxon");
 const {
   getPlanetChakra,

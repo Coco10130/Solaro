@@ -146,6 +146,8 @@ const getCosmicTips = async (req, res) => {
     const userId = userToken.id;
     const { timezone } = req.body;
 
+    console.log("Timezone received:", timezone);
+
     if (!timezone) throw new HttpError("Timezone is required", 400);
 
     const userDetails = await UserDetails.findOne({
@@ -290,6 +292,40 @@ const getLunarEvents = async (req, res) => {
   }
 };
 
+const getPersonalizedDailyCosmicInsight = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+    const { timezone } = req.body;
+
+    const [userDetails, userGoals, cosmicSignals] = await Promise.all([
+      UserDetails.findOne({ user_id: userId }),
+      Goals.findOne({ user_id: userId }),
+      astrologyService.cosmicSignals(timezone),
+    ]);
+
+    const userProfile = {
+      sunSign: userDetails?.zodiac_sign || null,
+      gender: userDetails?.gender || null,
+      interests: userGoals?.interests || [],
+      goalsLists: userGoals?.goals_lists || [],
+    };
+
+    const insight = await groqService.generateDailyCosmicInsight(
+      cosmicSignals,
+      userProfile
+    );
+
+    return res.status(200).json({
+      data: insight,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      serverError: error.message,
+    });
+  }
+};
+
 module.exports = {
   getNatalSummary,
   getPlanetaryHours,
@@ -297,4 +333,5 @@ module.exports = {
   getCosmicTips,
   getDailyGuidance,
   getLunarEvents,
+  getPersonalizedDailyCosmicInsight,
 };
