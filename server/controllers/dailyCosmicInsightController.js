@@ -1,5 +1,6 @@
 const groqService = require("../services/groqService");
 const UserDetails = require("../models/userDetails");
+const astroService = require("../services/astroService");
 const Goals = require("../models/goalsModel");
 const tokenDecode = require("../helpers/tokenDecoder");
 
@@ -71,39 +72,6 @@ const getDailyCosmicInsight = async (req, res) => {
   }
 };
 
-const getPersonalizedDailyCosmicInsight = async (req, res) => {
-  try {
-    const userToken = tokenDecode(req.headers.authorization);
-    const userId = userToken.id;
-
-    const [userDetails, userGoals, cosmicSignals] = await Promise.all([
-      UserDetails.findOne({ user_id: userId }),
-      Goals.findOne({ user_id: userId }),
-      fetchCosmicSignals(),
-    ]);
-
-    const userProfile = {
-      sunSign: userDetails?.zodiac_sign || null,
-      gender: userDetails?.gender || null,
-      interests: userGoals?.interests || [],
-      goalsLists: userGoals?.goals_lists || [],
-    };
-
-    const insight = await groqService.generateDailyCosmicInsight(
-      cosmicSignals,
-      userProfile
-    );
-
-    return res.status(200).json({
-      data: insight,
-    });
-  } catch (error) {
-    return res.status(500).json({
-      serverError: error.message,
-    });
-  }
-};
-
 const getCustomDailyCosmicInsight = async (req, res) => {
   try {
     const { cosmicSignals, userProfile } = req.body;
@@ -128,6 +96,6 @@ const getCustomDailyCosmicInsight = async (req, res) => {
 
 module.exports = {
   getDailyCosmicInsight,
-  getPersonalizedDailyCosmicInsight,
+  // getPersonalizedDailyCosmicInsight,
   getCustomDailyCosmicInsight,
 };
