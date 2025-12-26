@@ -146,8 +146,6 @@ const getCosmicTips = async (req, res) => {
     const userId = userToken.id;
     const { timezone } = req.body;
 
-    console.log("Timezone received:", timezone);
-
     if (!timezone) throw new HttpError("Timezone is required", 400);
 
     const userDetails = await UserDetails.findOne({

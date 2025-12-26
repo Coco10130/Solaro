@@ -10,6 +10,7 @@ require("./lib/googlePassportConfig");
 require("./lib/applePassportConfig");
 
 const authRoute = require("./routes/authRoute");
+const compatibilityRoute = require("./routes/compatibilityRoute");
 const profileRoute = require("./routes/profileRoute");
 const horoscopeRoute = require("./routes/horoscopeRoute");
 const locationRoute = require("./routes/locationRoute");
@@ -41,6 +42,7 @@ app.use(passport.session());
 app.use(cors(corsOptions));
 
 app.use("/api/auth", authRoute);
+app.use("/api/compatibility", compatibilityRoute);
 app.use("/api/profile", profileRoute);
 app.use("/api/horoscope", horoscopeRoute);
 app.use("/api/location", locationRoute);

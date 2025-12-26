@@ -31,6 +31,7 @@ def create_app():
     from app.routes.elemental_routes import elemental_bp
     from app.routes.daily_guidance_route import daily_guidance_bp
     from app.routes.lunar_event_route import lunar_event_bp
+    from app.routes.compatibility_route import compatibility_calculation_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(daily_bp)
@@ -41,5 +42,6 @@ def create_app():
     app.register_blueprint(elemental_bp)
     app.register_blueprint(daily_guidance_bp)
     app.register_blueprint(lunar_event_bp)
+    app.register_blueprint(compatibility_calculation_bp)
 
     return app

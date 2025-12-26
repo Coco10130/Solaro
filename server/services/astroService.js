@@ -7,6 +7,7 @@ const {
   getPlanetCrystal,
   getPlanetMantra,
 } = require("../utils/planetaryUtil");
+const parseBirthData = require("../helpers/parseBirthData");
 
 // this is from sub-server (python) url
 const ASTRO_URL = process.env.ASTRO_URL;
@@ -176,6 +177,26 @@ class AstrologyService {
     const response = await axios.get(`${ASTRO_URL}/balance-tips`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
     });
+
+    return response.data;
+  }
+
+  async compatibilityCalculations(personA, personB) {
+    const payload = {
+      personA: parseBirthData(personA),
+      personB: parseBirthData(personB),
+    };
+
+    const response = await axios.post(
+      `${ASTRO_URL}/compatibility-calculation`,
+      payload,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        timeout: 15_000,
+      }
+    );
 
     return response.data;
   }
