@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_tips_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
@@ -52,5 +53,11 @@ class HomeUseCases {
     String planet,
   ) {
     return homeRepository.fetchPlanetaryHoursInfo(planet);
+  }
+
+  Future<Either<Failure, List<CosmicTipsEntity>>> fetchCosmicTips(
+    int timezone,
+  ) {
+    return homeRepository.fetchCosmicTips(timezone);
   }
 }

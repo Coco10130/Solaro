@@ -22,6 +22,7 @@ class HomePage extends StatelessWidget {
         create: (context) => getIt<HomeBloc>()
           ..add(FetchNatalSummaryEvent())
           ..add(FetchDailyGuidanceEvent())
+          ..add(FetchCosmicTipsEvent())
           ..add(FetchPlanetaryHoursEvent())
           ..add(FetchLunarInfoEvent())
           ..add(FetchCosmicInsightEvent())

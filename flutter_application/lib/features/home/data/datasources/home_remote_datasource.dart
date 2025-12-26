@@ -7,9 +7,11 @@ import 'package:flutter_application/features/home/data/model/daily_guidance_mode
 import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
 import 'package:flutter_application/features/home/data/model/lunar_info_model.dart';
 import 'package:flutter_application/features/home/data/model/natal_summary_data.dart';
+import 'package:flutter_application/features/home/data/model/cosmic_tips_model.dart';
 import 'package:flutter_application/features/home/data/model/planetaryHours/planetary_hours_info_model.dart';
 import 'package:flutter_application/features/home/data/model/planetaryHours/planetary_hours_model.dart';
 import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_tips_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
@@ -49,8 +51,8 @@ class HomeRemoteDatasource {
   Future<ElementalInsightEntity> fetchElementalInsight(int timezone) async {
     final response = await apiClient.post(
       ApiConstants.elementalInsightEndpoint,
-      data: {'timezone': timezone},
       auth: true,
+      data: {'timezone': timezone},
     );
 
     final data = response.data['data'];
@@ -112,5 +114,17 @@ class HomeRemoteDatasource {
     final data = response.data['data'];
     final model = PlanetaryHoursInfoModel.fromJson(data);
     return model.toEntity();
+  }
+
+  Future<List<CosmicTipsEntity>> fetchCosmicTips(int timezone) async {
+    final response = await apiClient.post(
+      ApiConstants.cosmicTipsEndpoint,
+      data: {'timezone': timezone},
+      auth: true,
+    );
+
+    final List data = response.data['data'];
+
+    return data.map((e) => CosmicTipsModel.fromJson(e).toEntity()).toList();
   }
 }
