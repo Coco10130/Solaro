@@ -48,7 +48,7 @@ class CreateAccountRequestModel extends CreateAccountRequestEntity{
       'gender': gender,
       'contact': contact,
       'zodiacSign': zodiacSign,
-      'relationship_status': relationshipStatus,
+      'relationshipStatus': relationshipStatus,
     };
   }
 }

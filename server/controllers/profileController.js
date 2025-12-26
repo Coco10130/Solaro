@@ -68,21 +68,21 @@ const createUserInfo = async (req, res) => {
         lon,
         lat,
         gender,
+        relationshipStatus,
       } = req.body;
 
       const user = await User.findById(userId);
 
-      const userDetails = await User.findOne({
+      const userDetails = await UserDetails.findOne({
+        // Fix: should be UserDetails, not User
         user_id: userId,
       });
 
       if (userDetails) throw new HttpError("User details exists", 400);
 
       //! VALIDATIONS
-      // find user
       if (!user) throw new HttpError("User not found", 404);
 
-      // Combine birthDate and birthTime
       const birthDateTimeLocal = DateTime.fromISO(`${birthDate}T${birthTime}`, {
         zone: timezone,
       });
@@ -91,7 +91,6 @@ const createUserInfo = async (req, res) => {
         throw new HttpError("Invalid birth date or time.", 400);
       }
 
-      // Store LOCAL datetime as ISO (NO UTC conversion)
       const birthDateLocalISO = birthDateTimeLocal.toISO({
         suppressMilliseconds: true,
         includeOffset: false,
@@ -99,6 +98,8 @@ const createUserInfo = async (req, res) => {
 
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
+      if (!relationshipStatus)
+        throw new HttpError("Relationship status is required", 400); // Add validation
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
       if (!interests) throw new HttpError("Interest is required", 400);
@@ -126,6 +127,7 @@ const createUserInfo = async (req, res) => {
         birth_date: birthDateLocalISO,
         birth_place,
         gender,
+        relationshipStatus, // Add this
         zodiac_sign: response.zodiac_sign.toLowerCase(),
       };
 

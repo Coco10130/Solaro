@@ -26,15 +26,7 @@ class PersonalizationRepositoryImpl implements PersonalizationRepository {
   Future<Either<Failure, AuthResponseEntity>> googleRegister() async {
     try {
       final model = await personalizationRemoteDatasource.googleRegister();
-      log('SAVING TOKEN: ${model.token}');
       await personalizationLocalDatasource.saveData(model);
-      final verify = await personalizationLocalDatasource.getData();
-      log('TOKEN VERIFIED AFTER SAVE: ${verify?.token}');
-
-      if (verify?.token == null) {
-        return Left(CacheFailure('Failed to save authentication token'));
-      }
-
       return Right(model.toEntity());
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));

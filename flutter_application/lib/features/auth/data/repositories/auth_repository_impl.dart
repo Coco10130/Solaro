@@ -34,7 +34,6 @@ class AuthRepositoryImpl implements AuthRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
-      log('Error on AuthRepoImpl Catch: ${e.toString()}');
       return Left(ServerFailure('Unexpected error: ${e.toString()}'));
     }
   }

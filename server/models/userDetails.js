@@ -45,6 +45,7 @@ const UserDetailsSchema = new mongoose.Schema(
     relationship_status: {
       type: String,
       required: true,
+      alias: "relationshipStatus",
     },
 
     birth_place: {
