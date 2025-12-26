@@ -7,6 +7,7 @@ const {
   getCosmicTips,
   getLunarEvents,
   getDailyGuidance,
+  getPersonalizedDailyCosmicInsight,
 } = require("../controllers/astrologyReadingsController");
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 
@@ -23,5 +24,10 @@ router.post("/v1/cosmic-tips", getCosmicTips);
 router.post("/v1/daily-guidance", getDailyGuidance);
 
 router.post("/v1/lunar-events", getLunarEvents);
+
+router.post(
+  "/v1/cosmic-insight/personalized",
+  getPersonalizedDailyCosmicInsight
+);
 
 module.exports = router;

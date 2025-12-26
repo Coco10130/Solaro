@@ -24,3 +24,5 @@ class FetchPlanetaryHoursInfoEvent extends HomeEvent {
 }
 
 class FetchCosmicTipsEvent extends HomeEvent {}
+
+class FetchUserEvent extends HomeEvent {}

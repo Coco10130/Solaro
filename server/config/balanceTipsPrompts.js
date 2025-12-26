@@ -11,6 +11,7 @@ STRICT FORMAT RULES:
 - No introductions, no conclusions
 - No paragraphs, no markdown, no emojis
 - Do NOT explain astrology
+ - Use standard double quotes only (")
 - Do NOT mention planets, signs, elements, percentages, or calculations
 - Do NOT use words like "energy", "alignment", "cosmic", or "astrology"
 - Write in second person ("you")

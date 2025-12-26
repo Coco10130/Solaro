@@ -13,6 +13,7 @@ const dailyGuidancePrompts = {
     - No punctuation at the end
     - No introductions, no explanations
     - No paragraphs, no markdown, no emojis
+     - Use standard double quotes only (")
     - Do NOT explain astrology
     - Do NOT mention planets, signs, aspects, or cosmic mechanics
     - Do NOT use words like "Venus", "Mercury", "alignment", or "energy"

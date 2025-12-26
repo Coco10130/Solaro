@@ -23,15 +23,42 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final HomeUseCases homeUseCases;
 
   HomeBloc({required this.homeUseCases}) : super(HomeState.initial()) {
+    on<FetchUserEvent>(_fetchUserProfile);
     on<FetchNatalSummaryEvent>(_fetchNatalSummary);
     on<FetchPlanetaryHoursEvent>(_fetchPlanetaryHours);
     on<FetchElementalInsightEvent>(_fetchElementalInsight);
     on<FetchDailyGuidanceEvent>(_fetchDailyGuidance);
     on<FetchCosmicInsightEvent>(_fetchCosmicInsight);
     on<FetchLunarInfoEvent>(_fetchLunarInfo);
-    on<LoadHomeUserEvent>(_getCachedUser);
+    // on<LoadHomeUserEvent>(_getCachedUser);
     on<FetchCosmicTipsEvent>(_fetchCosmicTips);
     on<FetchPlanetaryHoursInfoEvent>(_fetchPlanetaryHoursInfoEvent);
+  }
+
+  Future<void> _fetchUserProfile(FetchUserEvent event, Emitter emit) async {
+    emit(state.copyWith(userStatus: HomeStatus.loading));
+    try {
+      final result = await homeUseCases.getUserProfile();
+
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            userStatus: HomeStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (userProfile) => emit(
+          state.copyWith(userStatus: HomeStatus.success, user: userProfile),
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          userStatus: HomeStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
   }
 
   Future<void> _fetchNatalSummary(
@@ -170,7 +197,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(state.copyWith(cosmicInsightStatus: HomeStatus.loading));
     try {
-      final result = await homeUseCases.fetchCosmicInsight();
+      final userTimezone = TimeUtils.getTimezoneOffsetHours();
+      final result = await homeUseCases.fetchCosmicInsight(userTimezone);
 
       result.fold(
         (failure) => emit(
@@ -232,7 +260,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   ) async {
     emit(state.copyWith(planetaryHoursInfoStatus: HomeStatus.loading));
     try {
-      log("FETCHING PLANET INFO");
       final result = await homeUseCases.fetchPlanetaryHoursInfo(event.planet);
 
       result.fold(
@@ -263,6 +290,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     FetchCosmicTipsEvent event,
     Emitter emit,
   ) async {
+    log("FETCHING COSMIC TIPS");
     emit(state.copyWith(cosmicTipsStatus: HomeStatus.loading));
     try {
       final userTimezone = TimeUtils.getTimezoneOffsetHours();
@@ -292,17 +320,17 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     }
   }
 
-  Future<void> _getCachedUser(
-    LoadHomeUserEvent event,
-    Emitter<HomeState> emit,
-  ) async {
-    final user = await homeUseCases.getCachedUser();
+  // Future<void> _getCachedUser(
+  //   LoadHomeUserEvent event,
+  //   Emitter<HomeState> emit,
+  // ) async {
+  //   final user = await homeUseCases.getCachedUser();
 
-    if (user != null) {
-      log("User found: ${user.userName}");
-      emit(state.copyWith(user: user));
-    } else {
-      log("User not found");
-    }
-  }
+  //   if (user != null) {
+  //     log("User found: ${user.userName}");
+  //     emit(state.copyWith(user: user));
+  //   } else {
+  //     log("User not found");
+  //   }
+  // }
 }

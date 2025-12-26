@@ -26,9 +26,6 @@ class PersonalizationUseCases {
   }
 
   Future<void> saveAuthToken(AuthResponseEntity authResponse) async {
-    await secureStorage.saveAuthData(
-      token: authResponse.token,
-      userJson: authResponse.user.toJson(),
-    );
+    await secureStorage.saveAuthData(token: authResponse.token);
   }
 }

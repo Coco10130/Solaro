@@ -10,7 +10,6 @@ class AuthLocalDatasource {
   Future<void> saveData(AuthResponseModel authResponse) async {
     await secureStorage.saveAuthData(
       token: authResponse.token,
-      userJson: authResponse.user.toJson(),
     );
   }
 

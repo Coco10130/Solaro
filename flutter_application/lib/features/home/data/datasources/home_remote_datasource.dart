@@ -1,5 +1,6 @@
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
+import 'package:flutter_application/features/auth/domain/entities/user_entities.dart';
 import 'package:flutter_application/features/home/data/model/cosmic_insight_model.dart';
 import 'package:flutter_application/features/home/data/model/daily_guidance_model.dart';
 import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
@@ -73,9 +74,10 @@ class HomeRemoteDatasource {
     return model.toEntity();
   }
 
-  Future<CosmicInsightEntity> fetchCosmicInsight() async {
-    final response = await apiClient.get(
+  Future<CosmicInsightEntity> fetchCosmicInsight(int timezone) async {
+    final response = await apiClient.post(
       ApiConstants.cosmicInsightEndpoint,
+      data: {'timezone': timezone},
       auth: true,
     );
 
@@ -120,5 +122,15 @@ class HomeRemoteDatasource {
     );
     final List data = response.data['data'];
     return data.map((e) => CosmicTipsModel.fromJson(e)).toList();
+  }
+
+  Future<UserEntities> getUserProfile() async {
+    final response = await apiClient.get(ApiConstants.getProfile, auth: true);
+
+    final json = response.data['data'];
+
+    final model = UserEntities.fromJson(json);
+
+    return model.toEntity();
   }
 }

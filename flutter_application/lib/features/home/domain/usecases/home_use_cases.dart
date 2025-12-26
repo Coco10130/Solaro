@@ -37,12 +37,14 @@ class HomeUseCases {
     return homeRepository.fetchDailyGuidance(timezone);
   }
 
-  Future<UserEntities?> getCachedUser() {
-    return homeRepository.getCachedUser();
-  }
+  // Future<UserEntities?> getCachedUser() {
+  //   return homeRepository.getCachedUser();
+  // }
 
-  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight() {
-    return homeRepository.fetchCosmicInsight();
+  Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight(
+    int timezone,
+  ) {
+    return homeRepository.fetchCosmicInsight(timezone);
   }
 
   Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone) {
@@ -59,5 +61,9 @@ class HomeUseCases {
     int timezone,
   ) {
     return homeRepository.fetchCosmicTips(timezone);
+  }
+
+  Future<Either<Failure, UserEntities>> getUserProfile() {
+    return homeRepository.getUserProfile();
   }
 }
