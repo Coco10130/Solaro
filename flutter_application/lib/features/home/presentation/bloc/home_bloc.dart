@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_application/core/utils/time_utils.dart';
 import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_tips_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
@@ -29,6 +30,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<FetchCosmicInsightEvent>(_fetchCosmicInsight);
     on<FetchLunarInfoEvent>(_fetchLunarInfo);
     on<LoadHomeUserEvent>(_getCachedUser);
+    on<FetchCosmicTipsEvent>(_fetchCosmicTips);
     on<FetchPlanetaryHoursInfoEvent>(_fetchPlanetaryHoursInfoEvent);
   }
 
@@ -251,6 +253,39 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(
         state.copyWith(
           planetaryHoursInfoStatus: HomeStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
+    }
+  }
+
+  Future<void> _fetchCosmicTips(
+    FetchCosmicTipsEvent event,
+    Emitter emit,
+  ) async {
+    emit(state.copyWith(cosmicTipsStatus: HomeStatus.loading));
+    try {
+      final userTimezone = TimeUtils.getTimezoneOffsetHours();
+      final result = await homeUseCases.fetchCosmicTips(userTimezone);
+
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            cosmicTipsStatus: HomeStatus.error,
+            errorMessage: failure.message,
+          ),
+        ),
+        (cosmicTips) => emit(
+          state.copyWith(
+            cosmicTipsStatus: HomeStatus.success,
+            cosmicTips: cosmicTips,
+          ),
+        ),
+      );
+    } catch (e) {
+      emit(
+        state.copyWith(
+          cosmicTipsStatus: HomeStatus.error,
           errorMessage: e.toString(),
         ),
       );

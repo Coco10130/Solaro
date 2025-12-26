@@ -4,6 +4,7 @@ import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_application/features/home/data/datasources/home_remote_datasource.dart';
 import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_tips_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
@@ -136,9 +137,30 @@ class HomeRepositoryImpl extends HomeRepository {
   }
 
   @override
-  Future<Either<Failure, PlanetaryHoursInfoEntity>> fetchPlanetaryHoursInfo(String planet) async {
-   try {
+  Future<Either<Failure, PlanetaryHoursInfoEntity>> fetchPlanetaryHoursInfo(
+    String planet,
+  ) async {
+    try {
       final model = await homeRemoteDatasource.fetchPlanetaryHoursInfo(planet);
+      return Right(model);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('Unexpected error: ${e.toString()}'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<CosmicTipsEntity>>> fetchCosmicTips(
+    int timezone,
+  ) async {
+    try {
+      final model = await homeRemoteDatasource.fetchCosmicTips(timezone);
+
       return Right(model);
     } on UnauthorizedException catch (e) {
       return Left(UnauthorizedFailure(e.message));

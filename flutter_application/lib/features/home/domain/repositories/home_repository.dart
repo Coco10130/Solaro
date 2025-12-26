@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_tips_entity.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../auth/domain/entities/user_entities.dart';
@@ -19,6 +20,7 @@ abstract class HomeRepository {
   Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight();
   Future<Either<Failure, DailyGuidanceEntity>> fetchDailyGuidance(int timezone);
   Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone);
+  Future<Either<Failure, List<CosmicTipsEntity>>> fetchCosmicTips(int timezone);
   Future<UserEntities?> getCachedUser();
   Future<Either<Failure, PlanetaryHoursInfoEntity>> fetchPlanetaryHoursInfo(
     String planet,

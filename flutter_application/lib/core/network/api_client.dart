@@ -1,6 +1,7 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
-import 'package:flutter_application/core/network/logging_interceptor.dart';
 import 'package:flutter_application/core/storage/secure_storage.dart';
 import 'package:flutter_application/core/utils/dio_error_handler_utils.dart';
 

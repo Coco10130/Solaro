@@ -50,6 +50,7 @@ const updateProfile = async (req, res) => {
     return res.status(500).json({ serverError: error.message });
   }
 };
+
 // Create user info
 const createUserInfo = async (req, res) => {
   try {
@@ -70,6 +71,8 @@ const createUserInfo = async (req, res) => {
         lat,
         gender,
       } = req.body;
+
+      console.log(req.body);
 
       const user = await User.findById(userId);
 
@@ -159,19 +162,14 @@ const createUserInfo = async (req, res) => {
   }
 };
 
-const getProfile = async (req, res) => {
+const getUserData = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
-    const userDetails = await UserDetails.findOne({ user_id: userId }).populate(
-      {
-        path: "user_id",
-        select: "-password",
-      }
-    );
+    const user = await User.findById(userId).lean();
 
-    return res.status(200).json({ data: userDetails });
+    return res.status(200).json({ data: user });
   } catch (error) {
     return res.status(500).json({ serverError: error.message });
   }
@@ -180,5 +178,5 @@ const getProfile = async (req, res) => {
 module.exports = {
   updateProfile,
   createUserInfo,
-  getProfile,
+  getUserData,
 };

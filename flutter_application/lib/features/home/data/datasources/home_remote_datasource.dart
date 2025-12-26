@@ -7,9 +7,11 @@ import 'package:flutter_application/features/home/data/model/daily_guidance_mode
 import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
 import 'package:flutter_application/features/home/data/model/lunar_info_model.dart';
 import 'package:flutter_application/features/home/data/model/natal_summary_data.dart';
+import 'package:flutter_application/features/home/data/model/cosmic_tips_model.dart';
 import 'package:flutter_application/features/home/data/model/planetaryHours/planetary_hours_info_model.dart';
 import 'package:flutter_application/features/home/data/model/planetaryHours/planetary_hours_model.dart';
 import 'package:flutter_application/features/home/domain/entities/cosmic_insight_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/cosmic_tips_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/daily_guidance_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entities/lunar_info_entity.dart';
@@ -23,7 +25,10 @@ class HomeRemoteDatasource {
   HomeRemoteDatasource({required this.apiClient});
 
   Future<NatalSummaryEntity> getNatalSummary() async {
-    final response = await apiClient.get(ApiConstants.natalSummaryEndpoint);
+    final response = await apiClient.get(
+      ApiConstants.natalSummaryEndpoint,
+      auth: true,
+    );
 
     final json = response.data['data'];
 
@@ -33,7 +38,10 @@ class HomeRemoteDatasource {
   }
 
   Future<List<PlanetaryHoursEntity>> fetchPlanetaryHours() async {
-    final response = await apiClient.get(ApiConstants.planetaryEndpoint);
+    final response = await apiClient.get(
+      ApiConstants.planetaryEndpoint,
+      auth: true,
+    );
 
     final List data = response.data["data"];
 
@@ -43,6 +51,7 @@ class HomeRemoteDatasource {
   Future<ElementalInsightEntity> fetchElementalInsight(int timezone) async {
     final response = await apiClient.post(
       ApiConstants.elementalInsightEndpoint,
+      auth: true,
       data: {'timezone': timezone},
     );
 
@@ -57,6 +66,7 @@ class HomeRemoteDatasource {
     final response = await apiClient.post(
       ApiConstants.dailyGuidanceEndpoint,
       data: {'timezone': timezone},
+      auth: true,
     );
 
     final data = response.data['data'];
@@ -67,7 +77,10 @@ class HomeRemoteDatasource {
   }
 
   Future<CosmicInsightEntity> fetchCosmicInsight() async {
-    final response = await apiClient.get(ApiConstants.cosmicInsightEndpoint);
+    final response = await apiClient.get(
+      ApiConstants.cosmicInsightEndpoint,
+      auth: true,
+    );
 
     final data = response.data['data'];
     log('Cosmic Insight Data: $data');
@@ -81,6 +94,7 @@ class HomeRemoteDatasource {
     final response = await apiClient.post(
       ApiConstants.lunarInfoEndpoint,
       data: {'timezone': timezone},
+      auth: true,
     );
 
     final data = response.data['data'];
@@ -95,9 +109,22 @@ class HomeRemoteDatasource {
   ) async {
     final response = await apiClient.get(
       ApiConstants.fetchPlanetaryHoursInfo(planet),
+      auth: true,
     );
     final data = response.data['data'];
     final model = PlanetaryHoursInfoModel.fromJson(data);
     return model.toEntity();
+  }
+
+  Future<List<CosmicTipsEntity>> fetchCosmicTips(int timezone) async {
+    final response = await apiClient.post(
+      ApiConstants.cosmicTipsEndpoint,
+      data: {'timezone': timezone},
+      auth: true,
+    );
+
+    final List data = response.data['data'];
+
+    return data.map((e) => CosmicTipsModel.fromJson(e).toEntity()).toList();
   }
 }

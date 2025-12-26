@@ -22,3 +22,5 @@ class FetchPlanetaryHoursInfoEvent extends HomeEvent {
 
   FetchPlanetaryHoursInfoEvent({required this.planet});
 }
+
+class FetchCosmicTipsEvent extends HomeEvent {}
