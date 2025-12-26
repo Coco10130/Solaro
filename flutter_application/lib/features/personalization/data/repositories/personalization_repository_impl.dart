@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/exceptions.dart';
 import 'package:flutter_application/core/error/failure.dart';
@@ -24,9 +26,16 @@ class PersonalizationRepositoryImpl implements PersonalizationRepository {
   Future<Either<Failure, AuthResponseEntity>> googleRegister() async {
     try {
       final model = await personalizationRemoteDatasource.googleRegister();
-      final entity = model.toEntity();
+      log('SAVING TOKEN: ${model.token}');
       await personalizationLocalDatasource.saveData(model);
-      return Right(entity);
+      final verify = await personalizationLocalDatasource.getData();
+      log('TOKEN VERIFIED AFTER SAVE: ${verify?.token}');
+
+      if (verify?.token == null) {
+        return Left(CacheFailure('Failed to save authentication token'));
+      }
+
+      return Right(model.toEntity());
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } on CacheException catch (e) {

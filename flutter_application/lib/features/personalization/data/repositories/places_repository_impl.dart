@@ -17,12 +17,13 @@ class PlacesRepositoryImpl implements PlacesRepository {
   }) async {
     try {
       final places = await placesRemoteDatasource.searchPlaces(query);
-
       return Right(places);
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message));
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
+    } on NotFoundException catch (e) {
+      return Left(NotFoundFailure(e.message));
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }

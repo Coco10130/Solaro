@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter_application/features/personalization/data/model/places_model.dart';
+import 'package:flutter_application/features/personalization/domain/entities/places_entity.dart';
 
 enum SearchPlacesStateStatus { initial, loading, success, failed }
 
 class SearchPlacesState extends Equatable {
   final SearchPlacesStateStatus status;
-  final List<PlacesModel>? placesEntity;
+  final List<PlacesEntity>? placesEntity;
   final String? errorMessage;
 
   const SearchPlacesState._({
@@ -19,7 +19,7 @@ class SearchPlacesState extends Equatable {
 
   SearchPlacesState copyWith({
     SearchPlacesStateStatus? status,
-    List<PlacesModel>? placesEntity,
+    List<PlacesEntity>? placesEntity,
     String? errorMessage,
   }) {
     return SearchPlacesState._(

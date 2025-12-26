@@ -3,9 +3,9 @@ import 'package:flutter_application/core/presentation/pages/not_found_page.dart'
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/planetary_hours_info_page.dart';
+import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/pages.dart';
-import 'package:flutter_application/features/personalization/presentation/providers/personalization_flow_provider_.dart';
-import 'package:flutter_application/features/personalization/presentation/widget/layout.dart';
+import 'package:flutter_application/features/personalization/presentation/widget/personalization_layout.dart';
 import 'package:flutter_application/opening_page.dart';
 import 'package:flutter_application/core/ui/wrapper.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +27,6 @@ class AppRouter {
   GoRouter? _router;
 
   GoRouter get router {
-    // Return existing instance if already created
     _router ??= _createRouter();
     return _router!;
   }
@@ -56,7 +55,6 @@ class AppRouter {
 
       final path = state.matchedLocation;
 
-      // Public routes that don't require authentication
       final publicRoutes = {'/welcome', '/login'};
       final isPublicRoute =
           publicRoutes.contains(path) ||
@@ -64,12 +62,10 @@ class AppRouter {
           path == '/your-goals' ||
           path == '/creating-account';
 
-      // Not authenticated: only allow public routes
       if (!isAuthenticated) {
         return isPublicRoute ? null : '/welcome';
       }
 
-      // Authenticated: redirect away from public auth routes
       if (publicRoutes.contains(path)) {
         return '/home';
       }
@@ -94,35 +90,32 @@ class AppRouter {
           child: const LoginPage(),
         ),
       ),
-      ShellRoute(
-        builder: (context, state, child) =>
-            PersonalizationFlowProvider(totalPages: 11, child: child),
-        routes: [
-          GoRoute(
-            path: '/personalization',
-            name: 'personalization',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const Layout(),
-            ),
-          ),
-          GoRoute(
-            path: '/your-goals',
-            name: 'your-goals',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const YourGoalsPage(),
-            ),
-          ),
-          GoRoute(
-            path: '/creating-account',
-            name: 'creating-account',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const CreatingAccountPage(),
-            ),
-          ),
-        ],
+      GoRoute(
+        path: '/personalization',
+        name: 'personalization',
+        pageBuilder: (context, state) => _buildPageWithFadeTransition(
+          key: state.pageKey,
+          child: const PersonalizationLayout(),
+        ),
+      ),
+      GoRoute(
+        path: '/your-goals',
+        name: 'your-goals',
+        pageBuilder: (context, state) => _buildPageWithFadeTransition(
+          key: state.pageKey,
+          child: const YourGoalsPage(),
+        ),
+      ),
+      GoRoute(
+        path: '/creating-account',
+        name: 'creating-account',
+        pageBuilder: (context, state) {
+          final data = state.extra as CreateAccountRequestEntity;
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: CreatingAccountPage(data: data),
+          );
+        },
       ),
       ShellRoute(
         navigatorKey: _shellNavigatorKey,

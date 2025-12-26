@@ -66,6 +66,7 @@ class CreateAccountRequestModel {
       'gender': gender,
       'contact': contact,
       'zodiacSign': zodiacSign,
+      'relationship_status': relationshipStatus,
     };
   }
 
