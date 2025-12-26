@@ -39,9 +39,8 @@ class HomePage extends StatelessWidget {
               log("DAILY GUIDANCE: Success");
               log("DAILY GUIDANCE DATA: ${state.dailyGuidance}");
             }
-            if (state.dailyGuidanceStatus == HomeStatus.error) {
-              log("DAILY GUIDANCE: Failed");
-              log("DAILY GUIDANCE: Failed: ${state.errorMessage}");
+            if (state.cosmicTipsStatus == HomeStatus.error) {
+              log("COSMIC TIPS: Failed: ${state.errorMessage}");
             }
           },
           buildWhen: (prev, curr) =>

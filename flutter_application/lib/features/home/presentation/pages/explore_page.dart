@@ -5,14 +5,12 @@ import 'package:flutter_application/features/home/presentation/widget/cosmic_tip
 import 'package:flutter_application/features/home/presentation/widget/planetary_hours_list.dart';
 
 import '../../../../core/ui/section_title.dart';
-import '../../../auth/domain/entities/user_entities.dart';
 import '../../domain/entities/lunar_info_entity.dart';
 import '../../domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import '../bloc/home_bloc.dart';
 import '../widget/birth_chart_card.dart';
 import '../widget/daily_insights.dart';
 import '../widget/elemental_balance_container.dart';
-import '../widget/friends_card.dart';
 import '../widget/status_card.dart';
 import '../widget/todays_guidance.dart';
 
@@ -71,7 +69,7 @@ class ExplorePage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           _statusSection(state),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: CosmicTips()),
+          SliverToBoxAdapter(child: CosmicTips(state: state)),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: SectionTitle(
@@ -105,18 +103,6 @@ class ExplorePage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
           SliverToBoxAdapter(child: ElementalBalanceContainer(state: state)),
           const SliverToBoxAdapter(child: SizedBox(height: 18)),
-        ],
-      ),
-    );
-  }
-
-  static SliverToBoxAdapter _friendsSection() {
-    return SliverToBoxAdapter(
-      child: Column(
-        children: [
-          const SectionTitle(title: '', showSeeAll: true),
-          const SizedBox(height: 16),
-          FriendsCard(friendsList: userDataEntitiesList),
         ],
       ),
     );

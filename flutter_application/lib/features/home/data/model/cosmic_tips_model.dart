@@ -1,11 +1,11 @@
 import 'package:flutter_application/features/home/domain/entities/cosmic_tips_entity.dart';
 
-class CosmicTipsModel {
-  final String key;
-  final String title;
-  final String tip;
-
-  CosmicTipsModel({required this.key, required this.title, required this.tip});
+class CosmicTipsModel extends CosmicTipsEntity {
+  CosmicTipsModel({
+    required super.key,
+    required super.title,
+    required super.tip,
+  });
 
   factory CosmicTipsModel.fromJson(Map<String, dynamic> json) {
     return CosmicTipsModel(
@@ -17,9 +17,5 @@ class CosmicTipsModel {
 
   Map<String, dynamic> toJson() {
     return {'key': key, 'title': title, 'tip': tip};
-  }
-
-  CosmicTipsEntity toEntity() {
-    return CosmicTipsEntity(key: key, title: title, tip: tip);
   }
 }

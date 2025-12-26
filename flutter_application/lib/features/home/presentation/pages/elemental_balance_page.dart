@@ -19,147 +19,134 @@ class ElementalBalancePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final insight = state.elementalInsight ?? ElementalInsightEntity.fallback();
-    return Container(
-      padding: const EdgeInsets.only(left: 16, right: 16),
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: CustomScrollView(
         slivers: [
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-
-          aboutElemental(),
-
+          _aboutElemental(),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-
-          elementalProfile(insight),
-
+          _elementalProfile(insight),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-
-          SliverToBoxAdapter(child: SectionTitle(title: "Your Elements")),
-          SliverToBoxAdapter(child: const SizedBox(height: 16)),
-          elements(insight.elements),
-
+          const SliverToBoxAdapter(child: SectionTitle(title: "Your Elements")),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          _elements(insight.elements),
           const SliverToBoxAdapter(child: SizedBox(height: 8)),
-
-          elementalInteractions(),
-
+          _elementalInteractions(),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-
-          tipsForBalance(state),
-
+          _tipsForBalance(state),
           const SliverToBoxAdapter(child: SizedBox(height: 18)),
         ],
       ),
     );
   }
 
-  Widget aboutElemental() {
-    return SliverToBoxAdapter(
-      child: AboutCard(
-        icon: Icons.info,
-        heading: 'What is Elemental Balance?',
-        description:
-            'In astrology, your birth chart contains planets distributed across the four classical elements. The balance of these elements reveals your fundamental nature, strengths, and areas for growth. Each element represents different energies and approaches to life.',
-        color: Color(0xFF4DD4D4),
-      ),
-    );
-  }
+  // -------------------- WIDGETS --------------------
 
-  Widget elementalProfile(ElementalInsightEntity insight) {
-    return SliverToBoxAdapter(
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          gradient: AppGradients.primary,
+  Widget _aboutElemental() => SliverToBoxAdapter(
+    child: AboutCard(
+      icon: Icons.info,
+      heading: 'What is Elemental Balance?',
+      description:
+          'In astrology, your birth chart contains planets distributed across the four classical elements. The balance of these elements reveals your fundamental nature, strengths, and areas for growth. Each element represents different energies and approaches to life.',
+      color: const Color(0xFF4DD4D4),
+    ),
+  );
+
+  Widget _elementalProfile(ElementalInsightEntity insight) =>
+      SliverToBoxAdapter(
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: AppGradients.primary,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Your Elemental Profile',
+                style: TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                insight.insight,
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            ],
+          ),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Your Elemental Profile',
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+      );
 
-            Text(
-              insight.insight,
-              style: TextStyle(
-                color: AppColors.textPrimary.withValues(alpha: .7),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget elements(List<ElementalBalanceEntity> elements) {
-    return SliverList(
-      delegate: SliverChildBuilderDelegate((context, index) {
-        final element = elements[index];
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: CardBackground(
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: element.color,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          IconUtils.iconElements(element.element),
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Text(
-                              element.element,
-                              style: TextStyle(
-                                color: AppColors.textPrimary,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            const Spacer(),
-                            Text(
-                              '${element.percent}%',
-                              style: TextStyle(
-                                color: AppColors.textSecondary,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  ProgressBar(
-                    progress: element.percent / 100,
-                    color: element.color,
-                  ),
-                ],
-              ),
+  Widget _elements(List<ElementalBalanceEntity> elements) => SliverList(
+    delegate: SliverChildBuilderDelegate((context, index) {
+      final element = elements[index];
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: CardBackground(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    _elementIcon(element),
+                    const SizedBox(width: 16),
+                    _elementLabel(element),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                ProgressBar(
+                  progress: element.percent / 100,
+                  color: element.color,
+                ),
+              ],
             ),
           ),
-        );
-      }, childCount: elements.length),
-    );
-  }
+        ),
+      );
+    }, childCount: elements.length),
+  );
 
-  Widget elementalInteractions() {
-    final List<ElementalInteraction> data = const [
+  Widget _elementIcon(ElementalBalanceEntity element) => Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: element.color,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Icon(
+      IconUtils.iconElements(element.element),
+      color: AppColors.textPrimary,
+    ),
+  );
+
+  Widget _elementLabel(ElementalBalanceEntity element) => Expanded(
+    child: Row(
+      children: [
+        Text(
+          element.element,
+          style: TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const Spacer(),
+        Text(
+          '${element.percent}%',
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+        ),
+      ],
+    ),
+  );
+
+  Widget _elementalInteractions() {
+    final List<ElementalInteraction> positiveInteractions = const [
       ElementalInteraction(
         combination: 'Fire + Air',
         meaning: 'Inspiration and ideas',
@@ -170,25 +157,36 @@ class ElementalBalancePage extends StatelessWidget {
       ),
     ];
 
+    final List<ElementalInteraction> challengingInteractions = const [
+      ElementalInteraction(
+        combination: 'Fire + Water',
+        meaning: 'Steam and conflict',
+      ),
+      ElementalInteraction(
+        combination: 'Earth + Air',
+        meaning: 'Grounding vs freedom',
+      ),
+    ];
+
     return SliverToBoxAdapter(
       child: Column(
         children: [
-          SectionTitle(title: "Elemental Interactions"),
+          const SectionTitle(title: "Elemental Interactions"),
           const SizedBox(height: 16),
           IntrinsicHeight(
             child: Row(
               children: [
                 Expanded(
-                  child: elementalInteractionsCard(
+                  child: _elementalInteractionsCard(
                     'Elemental Interactions',
-                    data,
+                    positiveInteractions,
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: elementalInteractionsCard(
+                  child: _elementalInteractionsCard(
                     'Challenging Elements',
-                    data,
+                    challengingInteractions,
                   ),
                 ),
               ],
@@ -199,53 +197,47 @@ class ElementalBalancePage extends StatelessWidget {
     );
   }
 
-  Widget elementalInteractionsCard(
+  Widget _elementalInteractionsCard(
     String heading,
     List<ElementalInteraction> interactions,
-  ) {
-    return CardBackground(
-      stroke: false,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              heading,
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+  ) => CardBackground(
+    stroke: false,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            heading,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          ...interactions.map(
+            (e) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(
+                '${e.combination}: ${e.meaning}',
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 12,
+                ),
               ),
             ),
-            const SizedBox(height: 10),
-            ...interactions.map((e) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '${e.combination}: ${e.meaning}',
-                        style: const TextStyle(color: AppColors.textSecondary),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 
-  Widget tipsForBalance(HomeState state) {
+  Widget _tipsForBalance(HomeState state) {
     final tips = state.elementalInsight?.tips;
-
     if (tips == null || tips.isEmpty) {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
     }
+
     return SliverToBoxAdapter(
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
@@ -272,36 +264,34 @@ class ElementalBalancePage extends StatelessWidget {
     );
   }
 
-  Widget _tipItem(String tip) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(width: 6),
-          Container(
-            height: 4,
-            width: 4,
-            margin: const EdgeInsets.only(top: 8),
-            decoration: BoxDecoration(
-              color: AppColors.textPrimary.withValues(alpha: 0.8),
-              shape: BoxShape.circle,
+  Widget _tipItem(String tip) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(width: 6),
+        Container(
+          height: 4,
+          width: 4,
+          margin: const EdgeInsets.only(top: 8),
+          decoration: BoxDecoration(
+            color: AppColors.textPrimary.withValues(alpha: .8),
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            tip,
+            style: TextStyle(
+              color: AppColors.textPrimary.withValues(alpha: .8),
+              height: 1.4,
             ),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              tip,
-              style: TextStyle(
-                color: AppColors.textPrimary.withValues(alpha: 0.8),
-                height: 1.4,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+        ),
+      ],
+    ),
+  );
 }
 
 class ElementalInteraction {
