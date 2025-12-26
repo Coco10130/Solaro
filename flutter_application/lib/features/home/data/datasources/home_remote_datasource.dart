@@ -23,7 +23,10 @@ class HomeRemoteDatasource {
   HomeRemoteDatasource({required this.apiClient});
 
   Future<NatalSummaryEntity> getNatalSummary() async {
-    final response = await apiClient.get(ApiConstants.natalSummaryEndpoint);
+    final response = await apiClient.get(
+      ApiConstants.natalSummaryEndpoint,
+      auth: true,
+    );
 
     final json = response.data['data'];
 
@@ -33,7 +36,10 @@ class HomeRemoteDatasource {
   }
 
   Future<List<PlanetaryHoursEntity>> fetchPlanetaryHours() async {
-    final response = await apiClient.get(ApiConstants.planetaryEndpoint);
+    final response = await apiClient.get(
+      ApiConstants.planetaryEndpoint,
+      auth: true,
+    );
 
     final List data = response.data["data"];
 
@@ -44,6 +50,7 @@ class HomeRemoteDatasource {
     final response = await apiClient.post(
       ApiConstants.elementalInsightEndpoint,
       data: {'timezone': timezone},
+      auth: true,
     );
 
     final data = response.data['data'];
@@ -57,6 +64,7 @@ class HomeRemoteDatasource {
     final response = await apiClient.post(
       ApiConstants.dailyGuidanceEndpoint,
       data: {'timezone': timezone},
+      auth: true,
     );
 
     final data = response.data['data'];
@@ -67,7 +75,10 @@ class HomeRemoteDatasource {
   }
 
   Future<CosmicInsightEntity> fetchCosmicInsight() async {
-    final response = await apiClient.get(ApiConstants.cosmicInsightEndpoint);
+    final response = await apiClient.get(
+      ApiConstants.cosmicInsightEndpoint,
+      auth: true,
+    );
 
     final data = response.data['data'];
     log('Cosmic Insight Data: $data');
@@ -81,6 +92,7 @@ class HomeRemoteDatasource {
     final response = await apiClient.post(
       ApiConstants.lunarInfoEndpoint,
       data: {'timezone': timezone},
+      auth: true,
     );
 
     final data = response.data['data'];
@@ -95,6 +107,7 @@ class HomeRemoteDatasource {
   ) async {
     final response = await apiClient.get(
       ApiConstants.fetchPlanetaryHoursInfo(planet),
+      auth: true,
     );
     final data = response.data['data'];
     final model = PlanetaryHoursInfoModel.fromJson(data);

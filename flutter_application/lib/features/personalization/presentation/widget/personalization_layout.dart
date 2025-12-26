@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';

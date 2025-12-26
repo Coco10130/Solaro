@@ -1,5 +1,6 @@
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 
+<<<<<<< HEAD
 class CreateAccountRequestModel {
   final List<String> goalsLists;
   final List<String> interests;
@@ -29,6 +30,22 @@ class CreateAccountRequestModel {
     required this.gender,
     required this.contact,
     required this.zodiacSign,
+=======
+class CreateAccountRequestModel extends CreateAccountRequestEntity{
+  CreateAccountRequestModel({
+    required super.goalsLists,
+    required super.interests,
+    required super.birthDate,
+    required super.birthTime,
+    required super.timezone,
+    required super.lon,
+    required super.lat,
+    required super.birthPlace,
+    required super.gender,
+    required super.contact,
+    required super.zodiacSign,
+    required super.relationshipStatus,
+>>>>>>> 63b949d426c05323df28712926e1d5066ec6b008
   });
 
   factory CreateAccountRequestModel.fromEntity(
@@ -48,6 +65,7 @@ class CreateAccountRequestModel {
       gender: entity.gender,
       contact: entity.contact,
       zodiacSign: entity.zodiacSign,
+      relationshipStatus: entity.relationshipStatus,
     );
   }
 
@@ -66,8 +84,10 @@ class CreateAccountRequestModel {
       'gender': gender,
       'contact': contact,
       'zodiacSign': zodiacSign,
+      'relationship_status': relationshipStatus,
     };
   }
+<<<<<<< HEAD
 
   CreateAccountRequestEntity toEntity() {
     return CreateAccountRequestEntity(
@@ -86,4 +106,6 @@ class CreateAccountRequestModel {
       zodiacSign: zodiacSign,
     );
   }
+=======
+>>>>>>> 63b949d426c05323df28712926e1d5066ec6b008
 }

@@ -14,6 +14,7 @@ class CreateAccountRequestEntity {
   final String userName;
   final String contact;
   final String zodiacSign;
+  final String relationshipStatus;
 
   CreateAccountRequestEntity({
     required this.goalsLists,
@@ -29,6 +30,7 @@ class CreateAccountRequestEntity {
     required this.gender,
     required this.contact,
     required this.zodiacSign,
+    required this.relationshipStatus,
   });
 
   factory CreateAccountRequestEntity.fromState(PersonalizationState state) {
@@ -44,8 +46,14 @@ class CreateAccountRequestEntity {
       relationshipStatus: state.selectedRelationshipStatus.toLowerCase(),
       birthPlace: state.placeOfBirth.toLowerCase(),
       gender: state.selectedGender.toLowerCase(),
+<<<<<<< HEAD
       contact: '',
       zodiacSign: '',
+=======
+      contact: '', // add .toLowerCase() if needed
+      zodiacSign: '', // add .toLowerCase() if needed
+      relationshipStatus: state.selectedRelationshipStatus.toLowerCase(),
+>>>>>>> 63b949d426c05323df28712926e1d5066ec6b008
     );
   }
 }

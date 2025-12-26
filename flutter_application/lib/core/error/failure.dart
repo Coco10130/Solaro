@@ -25,3 +25,7 @@ class CacheFailure extends Failure {
 class UnknownFailure extends Failure {
   const UnknownFailure(super.message);
 }
+
+class NotFoundFailure extends Failure {
+  NotFoundFailure(super.message);
+}

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
+import 'package:flutter_application/core/ui/primary_button.dart';
 import 'package:flutter_application/core/ui/snackbar.dart';
+import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +13,8 @@ import 'package:percent_indicator/percent_indicator.dart';
 import '../../../../core/ui/background.dart';
 
 class CreatingAccountPage extends StatefulWidget {
-  const CreatingAccountPage({super.key});
+  final CreateAccountRequestEntity data;
+  const CreatingAccountPage({super.key, required this.data});
 
   @override
   State<CreatingAccountPage> createState() => _CreatingAccountPageState();
@@ -25,7 +29,6 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
   void initState() {
     super.initState();
     _initializeAnimation();
-    _triggerAccountCreation();
   }
 
   void _initializeAnimation() {
@@ -40,14 +43,6 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
         )..addListener(() {
           setState(() {});
         });
-  }
-
-  void _triggerAccountCreation() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        context.read<PersonalizationBloc>().add(CreateAccountEvent());
-      }
-    });
   }
 
   void _updateProgress(double newProgress) {
@@ -83,12 +78,17 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<PersonalizationBloc, PersonalizationState>(
-      listener: _handleBlocStateChange,
-      child: Background(
-        type: BackgroundType.personalization,
-        child:  _buildBody(),
-      )
+    return BlocProvider(
+      create: (context) =>
+          getIt<PersonalizationBloc>()
+            ..add(CreateAccountEvent(data: widget.data)),
+      child: BlocListener<PersonalizationBloc, PersonalizationState>(
+        listener: _handleBlocStateChange,
+        child: Background(
+          type: BackgroundType.personalization,
+          child: _buildBody(),
+        ),
+      ),
     );
   }
 
@@ -112,14 +112,17 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
   }
 
   Widget _buildBody() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _buildProgressIndicator(),
-          const SizedBox(height: 32),
-          _buildLoadingMessage(),
-        ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _buildProgressIndicator(),
+            const SizedBox(height: 32),
+            _buildLoadingMessage(),
+          ],
+        ),
       ),
     );
   }
@@ -150,9 +153,33 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
   Widget _buildLoadingMessage() {
     final loadingMessage = _getLoadingMessage(_animation.value);
 
-    return Text(
-      loadingMessage,
-      style: TextStyle(fontSize: 18, color: AppColors.textPrimary),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          loadingMessage,
+          style: TextStyle(
+            fontSize: 18,
+            color: AppColors.textPrimary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          "We're just finishing up creating your account. Please wait a moment.",
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppColors.textSecondary),
+        ),
+        const SizedBox(height: 80),
+        PrimaryButton(
+          text: 'Ulit',
+          onPressed: () {
+            context.read<PersonalizationBloc>().add(
+              CreateAccountEvent(data: widget.data),
+            );
+          },
+        ),
+      ],
     );
   }
 

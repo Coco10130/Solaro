@@ -11,11 +11,15 @@ class DioErrorHandler {
 
     if (error.type == DioExceptionType.badResponse) {
       final statusCode = error.response?.statusCode;
-      final message =
-          error.response?.data['errorMessage'] ?? 'Server error occurred';
+      final data = error.response?.data;
+      final message = data?['errorMessage'] ?? 'Server error occurred';
 
       if (statusCode == 401 || statusCode == 403) {
         return UnauthorizedException(message);
+      }
+
+      if (statusCode == 404) {
+        return NotFoundException(message);
       }
 
       return ServerException(message);
