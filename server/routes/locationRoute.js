@@ -6,8 +6,6 @@ const {
   searchLocationMapBox,
 } = require("../controllers/locationController");
 
-router.use(clientAuthMiddleware);
-
 router.get("/v2/search", searchLocationOpenStreet);
 
 router.get("/v1/search", searchLocationMapBox);

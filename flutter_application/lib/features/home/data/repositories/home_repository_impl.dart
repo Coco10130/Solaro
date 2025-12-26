@@ -59,10 +59,11 @@ class HomeRepositoryImpl extends HomeRepository {
   }
 
   @override
-  Future<Either<Failure, ElementalInsightEntity>>
-  fetchElementalInsight() async {
+  Future<Either<Failure, ElementalInsightEntity>> fetchElementalInsight(
+    int timezone,
+  ) async {
     try {
-      final model = await homeRemoteDatasource.fetchElementalInsight();
+      final model = await homeRemoteDatasource.fetchElementalInsight(timezone);
 
       return Right(model);
     } on UnauthorizedException catch (e) {

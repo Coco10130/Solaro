@@ -40,8 +40,11 @@ class HomeRemoteDatasource {
     return data.map((e) => PlanetaryHoursModel.fromJson(e).toEntity()).toList();
   }
 
-  Future<ElementalInsightEntity> fetchElementalInsight() async {
-    final response = await apiClient.get(ApiConstants.elementalInsightEndpoint);
+  Future<ElementalInsightEntity> fetchElementalInsight(int timezone) async {
+    final response = await apiClient.post(
+      ApiConstants.elementalInsightEndpoint,
+      data: {'timezone': timezone},
+    );
 
     final data = response.data['data'];
 

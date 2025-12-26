@@ -13,7 +13,9 @@ import '../entities/planetaryEntities/planetary_hours_info_entity.dart';
 abstract class HomeRepository {
   Future<Either<Failure, NatalSummaryEntity>> getNatalSummary();
   Future<Either<Failure, List<PlanetaryHoursEntity>>> fetchPlanetaryHours();
-  Future<Either<Failure, ElementalInsightEntity>> fetchElementalInsight();
+  Future<Either<Failure, ElementalInsightEntity>> fetchElementalInsight(
+    int timezone,
+  );
   Future<Either<Failure, CosmicInsightEntity>> fetchCosmicInsight();
   Future<Either<Failure, DailyGuidanceEntity>> fetchDailyGuidance(int timezone);
   Future<Either<Failure, LunarInfoEntity>> fetchLunarInfo(int timezone);
