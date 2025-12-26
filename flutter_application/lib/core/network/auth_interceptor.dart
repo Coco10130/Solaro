@@ -12,7 +12,18 @@ class AuthInterceptor extends Interceptor {
     RequestInterceptorHandler handler,
   ) async {
     if (options.extra['auth'] == true) {
-      options.headers.addAll(await apiHeaders.getApiHeaders());
+      final headers = await apiHeaders.getApiHeaders();
+      if (headers == null) {
+        return handler.reject(
+          DioException(
+            requestOptions: options,
+            type: DioExceptionType.cancel,
+            error: 'No authentication token found',
+          ),
+        );
+      }
+
+      options.headers.addAll(headers);
     }
     super.onRequest(options, handler);
   }

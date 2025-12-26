@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
@@ -20,6 +22,7 @@ class PlaceOfBirthPage extends StatefulWidget {
 
 class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
   late final TextEditingController _searchPlacesController;
+  bool _isUpdatingProgrammatically = false;
 
   @override
   void initState() {
@@ -67,12 +70,16 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
         _searchPlacesController.text.isNotEmpty) {
       content = searchPlaces(context, searchState);
     } else if (searchState.status == SearchPlacesStateStatus.failed) {
+      log('SEARCH: ${searchState.errorMessage}');
       content = SliverFillRemaining(
         hasScrollBody: false,
         child: Center(
           child: Text(
             searchState.errorMessage ?? 'Something went wrong',
-            style: const TextStyle(fontSize: 16),
+            style: const TextStyle(
+              fontSize: 16,
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
       );
@@ -95,7 +102,9 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
             listenWhen: (prev, curr) => prev.placeOfBirth != curr.placeOfBirth,
             listener: (context, state) {
               if (_searchPlacesController.text != state.placeOfBirth) {
+                _isUpdatingProgrammatically = true; // Set flag
                 _searchPlacesController.text = state.placeOfBirth;
+                _isUpdatingProgrammatically = false;
               }
             },
             builder: (context, personalizationState) {
@@ -103,6 +112,7 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
                 controller: _searchPlacesController,
                 hintText: 'Birth place',
                 onChanged: (value) {
+                  if (_isUpdatingProgrammatically) return;
                   if (value.isEmpty) {
                     context.read<SearchPlacesBloc>().add(ClearSearchEvent());
                   } else {
@@ -151,7 +161,7 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
 
     return Container(
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.black, width: 1)),
+        border: Border(bottom: BorderSide(color: AppColors.surface, width: 1)),
       ),
       child: ListTile(
         title: Text(
@@ -159,13 +169,11 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
-            color: Colors.amber,
+            color: AppColors.textPrimary,
           ),
         ),
         subtitle: Text(place.address),
         onTap: () {
-          // _searchPlacesController.text = fullAddress;
-
           context.read<PersonalizationBloc>().add(
             PlaceOfBirthEvent(
               placeOfBirth: fullAddress,

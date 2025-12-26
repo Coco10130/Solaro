@@ -44,9 +44,7 @@ Future<void> setup() async {
 Future<void> _registerCore() async {
   getIt.registerLazySingleton<Dio>(() => Dio());
   getIt.registerLazySingleton<SecureStorage>(() => SecureStorage());
-  getIt.registerLazySingleton<ApiClient>(
-    () => ApiClient(getIt<Dio>(), getIt<SecureStorage>()),
-  );
+  getIt.registerLazySingleton<ApiClient>(() => ApiClient(getIt<Dio>()));
 
   getIt.registerSingletonAsync<GoogleSignIn>(() async {
     final googleSignIn = GoogleSignIn.instance;
@@ -232,9 +230,8 @@ void _registerPersonalizationBlocs() {
   );
 
   // Personalization BLoC with parameter
-  getIt.registerFactoryParam<PersonalizationBloc, int, void>(
-    (totalPages, _) => PersonalizationBloc(
-      totalPages: totalPages,
+  getIt.registerFactory<PersonalizationBloc>(
+    () => PersonalizationBloc(
       personalizationUseCases: getIt<PersonalizationUseCases>(),
     ),
   );

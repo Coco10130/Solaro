@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
+import 'package:flutter_application/features/personalization/presentation/widget/personalization_layout.dart';
 import 'package:meta/meta.dart';
 
 import '../../../../auth/domain/entities/auth_response_entity.dart';
@@ -15,12 +16,8 @@ class PersonalizationBloc
     extends Bloc<PersonalizationEvent, PersonalizationState> {
   final PersonalizationUseCases personalizationUseCases;
 
-  PersonalizationBloc({
-    required int totalPages,
-    required this.personalizationUseCases,
-  }) : super(
-         PersonalizationState(currentPageIndex: 0, totalPages: totalPages),
-       ) {
+  PersonalizationBloc({required this.personalizationUseCases})
+    : super(PersonalizationState(currentPageIndex: 0)) {
     on<NextPageRequestedEvent>(_onNextPageRequested);
     on<PreviousPageRequestedEvent>(_onPreviousPageRequested);
     on<GoalToggledEvent>(_onGoalToggle);
@@ -44,12 +41,10 @@ class PersonalizationBloc
     emit(state.copyWith(status: PersonalizationStatus.loading, percent: 0.0));
 
     try {
-      final request = CreateAccountRequestEntity.fromState(state);
-
       // Show "in progress"
       emit(state.copyWith(percent: 0.5));
 
-      final result = await personalizationUseCases.createAccount(request);
+      final result = await personalizationUseCases.createAccount(event.data);
 
       result.fold(
         (failure) => emit(

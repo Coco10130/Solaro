@@ -102,4 +102,8 @@ class GoogleRegisterEvent extends PersonalizationEvent {}
 
 class ShowDataEvent extends PersonalizationEvent {}
 
-class CreateAccountEvent extends PersonalizationEvent {}
+class CreateAccountEvent extends PersonalizationEvent {
+  final CreateAccountRequestEntity data;
+
+  const CreateAccountEvent({required this.data});
+}

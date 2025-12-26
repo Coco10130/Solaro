@@ -1,30 +1,19 @@
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 
-class CreateAccountRequestModel {
-  final List<String> goalsLists;
-  final List<String> interests;
-  final String birthDate;
-  final String birthTime;
-  final String timezone;
-  final double lon;
-  final double lat;
-  final String birthPlace;
-  final String gender;
-  final String contact;
-  final String zodiacSign;
-
+class CreateAccountRequestModel extends CreateAccountRequestEntity{
   CreateAccountRequestModel({
-    required this.goalsLists,
-    required this.interests,
-    required this.birthDate,
-    required this.birthTime,
-    required this.timezone,
-    required this.lon,
-    required this.lat,
-    required this.birthPlace,
-    required this.gender,
-    required this.contact,
-    required this.zodiacSign,
+    required super.goalsLists,
+    required super.interests,
+    required super.birthDate,
+    required super.birthTime,
+    required super.timezone,
+    required super.lon,
+    required super.lat,
+    required super.birthPlace,
+    required super.gender,
+    required super.contact,
+    required super.zodiacSign,
+    required super.relationshipStatus,
   });
 
   factory CreateAccountRequestModel.fromEntity(
@@ -42,6 +31,7 @@ class CreateAccountRequestModel {
       gender: entity.gender,
       contact: entity.contact,
       zodiacSign: entity.zodiacSign,
+      relationshipStatus: entity.relationshipStatus,
     );
   }
 
@@ -58,22 +48,7 @@ class CreateAccountRequestModel {
       'gender': gender,
       'contact': contact,
       'zodiacSign': zodiacSign,
+      'relationship_status': relationshipStatus,
     };
-  }
-
-  CreateAccountRequestEntity toEntity() {
-    return CreateAccountRequestEntity(
-      goalsLists: goalsLists,
-      interests: interests,
-      birthDate: birthDate,
-      birthTime: birthTime,
-      timezone: timezone,
-      lon: lon,
-      lat: lat,
-      birthPlace: birthPlace,
-      gender: gender,
-      contact: contact,
-      zodiacSign: zodiacSign,
-    );
   }
 }
