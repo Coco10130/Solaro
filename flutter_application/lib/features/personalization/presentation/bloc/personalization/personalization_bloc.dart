@@ -79,19 +79,23 @@ class PersonalizationBloc
     emit(state.copyWith(status: PersonalizationStatus.loading));
     try {
       final result = await personalizationUseCases.googleRegister();
-      result.fold(
-        (failure) => emit(
+      await result.fold(
+        (failure) async => emit(
           state.copyWith(
             status: PersonalizationStatus.error,
             errorMessage: failure.message,
           ),
         ),
-        (authResponse) => emit(
-          state.copyWith(
-            status: PersonalizationStatus.success,
-            authResponse: authResponse,
-          ),
-        ),
+        (authResponse) async {
+          await personalizationUseCases.saveAuthToken(authResponse);
+
+          emit(
+            state.copyWith(
+              status: PersonalizationStatus.success,
+              authResponse: authResponse,
+            ),
+          );
+        },
       );
     } catch (e) {
       emit(
@@ -107,15 +111,6 @@ class PersonalizationBloc
     ShowDataEvent event,
     Emitter<PersonalizationState> emit,
   ) async {
-    // log(
-    //   'Show data event: ${state.selectedGoals.toList().toString()}, '
-    //   '${state.dateOfBirth}, ${state.timeOfBirth}, '
-    //   '${state.placeOfBirth}, '
-    //   'Lat: ${state.longitude}, Lng: ${state.latitude}, '
-    //   '${state.username}, ${state.selectedGender}, '
-    //   '${state.selectedRelationshipStatus}, '
-    //   '${state.selectedInterest.toList().toString()}',
-    // );
     final request = CreateAccountRequestEntity.fromState(state);
     log('CreateAccountRequestEntity:');
     log('Goals: ${request.goalsLists}');
@@ -187,6 +182,7 @@ class PersonalizationBloc
         placeOfBirth: event.placeOfBirth,
         longitude: event.longitude,
         latitude: event.latitude,
+        timezone: event.timezone,
       ),
     );
   }

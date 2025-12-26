@@ -10,6 +10,7 @@ class PersonalizationState extends Equatable {
   final Set<String> selectedInterest;
   final String dateOfBirth;
   final String timeOfBirth;
+  final String timezone;
   final String placeOfBirth;
   final double? longitude;
   final double? latitude;
@@ -32,6 +33,7 @@ class PersonalizationState extends Equatable {
     this.timeOfBirth = '',
     this.placeOfBirth = '',
     this.longitude,
+    this.timezone = '',
     this.latitude,
     this.username = '',
     this.selectedGender = '',
@@ -55,6 +57,7 @@ class PersonalizationState extends Equatable {
     double? longitude,
     double? latitude,
     String? username,
+    String? timezone,
     String? selectedGender,
     String? selectedRelationshipStatus,
     PersonalizationStatus? status,
@@ -72,6 +75,7 @@ class PersonalizationState extends Equatable {
       placeOfBirth: placeOfBirth ?? this.placeOfBirth,
       longitude: longitude ?? this.longitude,
       latitude: latitude ?? this.latitude,
+      timezone: timezone ?? this.timezone,
       username: username ?? this.username,
       selectedGender: selectedGender ?? this.selectedGender,
       selectedRelationshipStatus:
@@ -92,6 +96,7 @@ class PersonalizationState extends Equatable {
     dateOfBirth,
     timeOfBirth,
     placeOfBirth,
+    timezone,
     longitude,
     latitude,
     username,
