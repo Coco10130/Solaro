@@ -5,12 +5,14 @@ class MapboxPlacesModel {
   final String place_name;
   final double latitude;
   final double longitude;
+  final String timezone;
 
   MapboxPlacesModel({
     required this.name,
     required this.place_name,
     required this.latitude,
     required this.longitude,
+    required this.timezone,
   });
 
   factory MapboxPlacesModel.fromJson(Map<String, dynamic> json) {
@@ -19,6 +21,7 @@ class MapboxPlacesModel {
       place_name: json['place_name'],
       longitude: (json['lon'] as num).toDouble(),
       latitude: (json['lat'] as num).toDouble(),
+      timezone: json['timezone'] ?? '',
     );
   }
 
@@ -28,6 +31,7 @@ class MapboxPlacesModel {
       'place_name': place_name,
       'longitude': longitude,
       'latitude': latitude,
+      'timezone': timezone,
     };
   }
 
@@ -37,6 +41,7 @@ class MapboxPlacesModel {
       address: place_name,
       latitude: latitude,
       longitude: longitude,
+      timezone: timezone,
     );
   }
 }

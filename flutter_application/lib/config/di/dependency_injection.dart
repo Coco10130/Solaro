@@ -105,7 +105,7 @@ void _registerAuthUseCases() {
     () => AuthRegisterUseCases(authRepository: getIt<AuthRepository>()),
   );
 
-   getIt.registerLazySingleton<LogoutUseCase>(
+  getIt.registerLazySingleton<LogoutUseCase>(
     () => LogoutUseCase(authRepository: getIt<AuthRepository>()),
   );
 }
@@ -115,7 +115,7 @@ void _registerAuthBlocs() {
     () => AuthBloc(
       authLoginUseCases: getIt<AuthLoginUseCases>(),
       authRegisterUseCases: getIt<AuthRegisterUseCases>(),
-      logoutUseCase: getIt<LogoutUseCase>()
+      logoutUseCase: getIt<LogoutUseCase>(),
     ),
   );
 }
@@ -234,6 +234,7 @@ void _registerPersonalizationUseCases() {
   getIt.registerLazySingleton<PersonalizationUseCases>(
     () => PersonalizationUseCases(
       personalizationRepository: getIt<PersonalizationRepository>(),
+      secureStorage: getIt<SecureStorage>(),
     ),
   );
 }

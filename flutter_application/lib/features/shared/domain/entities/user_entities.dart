@@ -4,7 +4,6 @@ class UserEntities {
   final String fullName;
   final String userImage;
   final String email;
-  // final bool status;
 
   UserEntities({
     required this.id,
@@ -12,8 +11,17 @@ class UserEntities {
     required this.fullName,
     required this.userImage,
     required this.email,
-    // required this.status,
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'user_name': userName,
+      'user_image': userImage,
+      'full_name': fullName,
+      'email': email,
+    };
+  }
 }
 
 final List<UserEntities> userDataEntitiesList = [

@@ -65,6 +65,7 @@ const createUserInfo = async (req, res) => {
         birthPlace,
         timezone,
         userName,
+        relationshipStatus,
         lon,
         lat,
         gender,
@@ -78,7 +79,6 @@ const createUserInfo = async (req, res) => {
 
       if (userDetails) throw new HttpError("User details exists", 400);
 
-      //! VALIDATIONS
       // find user
       if (!user) throw new HttpError("User not found", 404);
 
@@ -99,12 +99,20 @@ const createUserInfo = async (req, res) => {
 
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
+      if (!relationshipStatus)
+        throw new HttpError("Relationship status is required", 400);
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
+      if (!userName) throw new HttpError("Username is required", 400);
       if (!interests) throw new HttpError("Interest is required", 400);
       if (!Array.isArray(goalsLists) || goalsLists.length === 0) {
         throw new HttpError("Goal/s is required", 400);
       }
+
+      // Optional: Check if username is already taken, uncomment this if needed
+      // const existingUserName = await User.findOne({ userName });
+
+      // if (existingUserName) throw new HttpError("Username already taken", 400);
 
       const response = await astroService.zodiacSign(birthDate);
 
@@ -126,9 +134,15 @@ const createUserInfo = async (req, res) => {
         birth_date: birthDateLocalISO,
         birth_place,
         gender,
+        relationship_status: relationshipStatus.toLowerCase(),
         zodiac_sign: response.zodiac_sign.toLowerCase(),
       };
 
+      await User.findByIdAndUpdate(
+        userId,
+        { user_name: userName },
+        { session }
+      );
       await Goals.create([newGoalsDetails], { session });
       await UserDetails.create([newUserDetails], { session });
 
