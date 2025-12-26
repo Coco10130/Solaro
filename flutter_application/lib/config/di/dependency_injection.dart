@@ -219,6 +219,7 @@ void _registerPersonalizationUseCases() {
   getIt.registerLazySingleton<PersonalizationUseCases>(
     () => PersonalizationUseCases(
       personalizationRepository: getIt<PersonalizationRepository>(),
+      secureStorage: getIt<SecureStorage>(),
     ),
   );
 }

@@ -179,6 +179,7 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
               placeOfBirth: fullAddress,
               longitude: place.longitude,
               latitude: place.latitude,
+              timezone: place.timezone,
             ),
           );
 

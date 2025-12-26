@@ -49,13 +49,15 @@ class TimeOfBirthEvent extends PersonalizationEvent {
 
 class PlaceOfBirthEvent extends PersonalizationEvent {
   final String placeOfBirth;
-  final double? longitude;
-  final double? latitude;
+  final double longitude;
+  final double latitude;
+  final String timezone;
 
   const PlaceOfBirthEvent({
     required this.placeOfBirth,
-    this.latitude,
-    this.longitude,
+    required this.latitude,
+    required this.longitude,
+    required this.timezone,
   });
 
   @override

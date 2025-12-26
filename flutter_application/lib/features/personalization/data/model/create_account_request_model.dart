@@ -1,19 +1,34 @@
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 
-class CreateAccountRequestModel extends CreateAccountRequestEntity{
+class CreateAccountRequestModel {
+  final List<String> goalsLists;
+  final List<String> interests;
+  final String birthDate;
+  final String birthTime;
+  final String timezone;
+  final double lon;
+  final double lat;
+  final String birthPlace;
+  final String gender;
+  final String userName;
+  final String contact;
+  final String relationshipStatus;
+  final String zodiacSign;
+
   CreateAccountRequestModel({
-    required super.goalsLists,
-    required super.interests,
-    required super.birthDate,
-    required super.birthTime,
-    required super.timezone,
-    required super.lon,
-    required super.lat,
-    required super.birthPlace,
-    required super.gender,
-    required super.contact,
-    required super.zodiacSign,
-    required super.relationshipStatus,
+    required this.goalsLists,
+    required this.interests,
+    required this.relationshipStatus,
+    required this.birthDate,
+    required this.birthTime,
+    required this.timezone,
+    required this.userName,
+    required this.lon,
+    required this.lat,
+    required this.birthPlace,
+    required this.gender,
+    required this.contact,
+    required this.zodiacSign,
   });
 
   factory CreateAccountRequestModel.fromEntity(
@@ -22,8 +37,10 @@ class CreateAccountRequestModel extends CreateAccountRequestEntity{
     return CreateAccountRequestModel(
       goalsLists: entity.goalsLists,
       interests: entity.interests,
+      userName: entity.userName,
       birthDate: entity.birthDate,
       birthTime: entity.birthTime,
+      relationshipStatus: entity.relationshipStatus,
       timezone: entity.timezone,
       lon: entity.lon,
       lat: entity.lat,
@@ -31,7 +48,6 @@ class CreateAccountRequestModel extends CreateAccountRequestEntity{
       gender: entity.gender,
       contact: entity.contact,
       zodiacSign: entity.zodiacSign,
-      relationshipStatus: entity.relationshipStatus,
     );
   }
 
@@ -41,14 +57,33 @@ class CreateAccountRequestModel extends CreateAccountRequestEntity{
       'interests': interests,
       'birthDate': birthDate,
       'birthTime': birthTime,
+      'relationshipStatus': relationshipStatus,
       'timezone': timezone,
+      'userName': userName,
       'lon': lon,
       'lat': lat,
       'birthPlace': birthPlace,
       'gender': gender,
       'contact': contact,
       'zodiacSign': zodiacSign,
-      'relationshipStatus': relationshipStatus,
     };
+  }
+
+  CreateAccountRequestEntity toEntity() {
+    return CreateAccountRequestEntity(
+      goalsLists: goalsLists,
+      interests: interests,
+      birthDate: birthDate,
+      relationshipStatus: relationshipStatus,
+      birthTime: birthTime,
+      timezone: timezone,
+      userName: userName,
+      lon: lon,
+      lat: lat,
+      birthPlace: birthPlace,
+      gender: gender,
+      contact: contact,
+      zodiacSign: zodiacSign,
+    );
   }
 }

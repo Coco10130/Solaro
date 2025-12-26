@@ -4,6 +4,7 @@ class PlacesModel extends PlacesEntity {
   const PlacesModel({
     required super.name,
     required super.address,
+    required super.timezone,
     required super.latitude,
     required super.longitude,
   });
@@ -12,6 +13,7 @@ class PlacesModel extends PlacesEntity {
     return PlacesModel(
       name: json['name']?.toString() ?? '',
       address: json['place_name']?.toString() ?? '',
+      timezone: json['timezone']?.toString() ?? '',
       latitude: (json['lat'] as num?)?.toDouble() ?? 0.0,
       longitude: (json['lon'] as num?)?.toDouble() ?? 0.0,
     );
