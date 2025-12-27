@@ -134,7 +134,7 @@ class _CreatingAccountPageState extends State<CreatingAccountPage>
     return CircularPercentIndicator(
       percent: percent,
       radius: 100.0,
-      lineWidth: 16.0,
+      lineWidth: 24.0,
       animation: false,
       linearGradient: AppGradients.primary,
       backgroundColor: Colors.grey.shade900,

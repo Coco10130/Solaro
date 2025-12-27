@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/pages/not_found_page.dart';
 import 'package:flutter_application/features/auth/presentation/pages/login_page.dart';
+import 'package:flutter_application/features/connect/presentation/pages/check_compatibility_loading_page.dart';
+import 'package:flutter_application/features/connect/presentation/pages/compatibility_result_page.dart';
+import 'package:flutter_application/features/connect/presentation/widgets/connect_layout.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/planetary_hours_info_page.dart';
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
@@ -164,6 +167,36 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: PlanetaryHoursInfoPage(planet: planet),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'connect-layout',
+        path: '/connect-layout',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: ConnectLayout(),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'check-compatibility-loading',
+        path: '/check-compatibility-loading',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: CheckCompatibilityLoadingPage(),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'compatibility-result',
+        path: '/compatibility-result',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: CompatibilityResultPage(),
           );
         },
       ),
