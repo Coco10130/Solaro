@@ -36,4 +36,22 @@ class AppColors {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
+
+  static const loveGradient = LinearGradient(
+    colors: [Color(0xFFFB7185), Color(0xFFDB2777)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const selfGradient = LinearGradient(
+    colors: [Color(0xFFFBBF24), Color(0xFFEA580C)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const socialGradient = LinearGradient(
+    colors: [Color(0xFFA78BFA), Color(0xFF7C3AED)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
 }

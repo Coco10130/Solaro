@@ -12,7 +12,12 @@ class DioErrorHandler {
     if (error.type == DioExceptionType.badResponse) {
       final statusCode = error.response?.statusCode;
       final data = error.response?.data;
-      final message = data?['errorMessage'] ?? 'Server error occurred';
+      String message;
+      if (data is Map<String, dynamic>) {
+        message = data['errorMessage'] ?? 'Server error occurred';
+      } else {
+        message = 'Resource not found';
+      }
 
       if (statusCode == 401 || statusCode == 403) {
         return UnauthorizedException(message);

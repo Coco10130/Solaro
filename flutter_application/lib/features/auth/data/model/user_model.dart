@@ -1,5 +1,5 @@
 // ignore_for_file: non_constant_identifier_names
-
+import 'package:flutter_application/features/auth/data/model/user_details_model.dart';
 import 'package:flutter_application/features/auth/domain/entity/user_entity.dart';
 
 class UserModel extends UserEntity {
@@ -9,12 +9,14 @@ class UserModel extends UserEntity {
     String? user_image,
     String? full_name,
     String? email,
+    UserDetailsModel? user_details,
   }) : super(
          userId: id,
          userName: user_name,
          userImage: user_image,
          fullName: full_name,
          userEmail: email,
+         userDetails: user_details,
        );
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -24,16 +26,7 @@ class UserModel extends UserEntity {
       user_image: json['user_image'],
       full_name: json['full_name'],
       email: json['email'],
-    );
-  }
-
-  factory UserModel.fromEntity(UserEntity entity) {
-    return UserModel(
-      id: entity.userId,
-      user_name: entity.userName,
-      user_image: entity.userImage,
-      full_name: entity.fullName,
-      email: entity.userEmail,
+      user_details: json['user_details'],
     );
   }
 }

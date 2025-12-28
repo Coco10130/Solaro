@@ -166,9 +166,21 @@ const getUserData = async (req, res) => {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
+    // Fetch the user
     const user = await User.findById(userId).select("-password").lean();
+    if (!user) {
+      return res.status(404).json({ errorMessage: "User not found" });
+    }
 
-    return res.status(200).json({ data: user });
+    // Fetch userDetails
+    const userDetails = await UserDetails.findOne({ user_id: user._id }).lean();
+
+    return res.status(200).json({
+      data: {
+        ...user,
+        user_details: userDetails || null,
+      },
+    });
   } catch (error) {
     return res.status(500).json({ serverError: error.message });
   }

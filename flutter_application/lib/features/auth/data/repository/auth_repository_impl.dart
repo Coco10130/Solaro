@@ -26,6 +26,8 @@ class AuthRepositoryImpl implements AuthRepository {
       return Right(authSession);
     } on UnauthorizedException catch (e) {
       return Left(UnauthorizedFailure(e.message));
+    } on NotFoundException catch (e) {
+      return Left(NotFoundFailure(e.message));
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message));
     } on ServerException catch (e) {
@@ -50,7 +52,9 @@ class AuthRepositoryImpl implements AuthRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } on GoogleSignInException catch (e) {
-      return Left(ServerFailure(e.description ?? 'Google sign-in failed'));
+      return Left(
+        ServerFailure(e.description ?? 'Google sign-in logout failed'),
+      );
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }

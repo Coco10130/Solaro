@@ -4,43 +4,32 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/home/presentation/widgets/home_header.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../config/di/dependency_injection.dart';
 import '../../../../config/theme/app_colors.dart';
 import '../../../../core/presentation/ui/background.dart';
 import '../../../auth/presentation/bloc/get_current_user_data/get_current_user_data_bloc.dart';
-import '../../../auth/presentation/bloc/get_current_user_data/get_current_user_data_event.dart';
 import '../../../auth/presentation/bloc/get_current_user_data/get_current_user_data_state.dart';
 import '../widgets/sticky_tab_bar_delegate.dart';
 import 'elemental_balance_page.dart';
 import 'explore_page.dart';
 import 'planetary_hours_page.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          getIt<GetCurrentUserDataBloc>()..add(GetCurrentUserEvent()),
-      child: BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
-        listener: (context, state) {
-          if (state.status == GetCurrentUserDataStateStatus.failure) {
-            log('Error fetching user data: ${state.errorMessage}');
-          }
-        },
-        builder: (context, state) {
-          return Background(
-            type: BackgroundType.main,
-            child: _buildBody(context, state),
-          );
-        },
-      ),
+    return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
+      listener: (context, state) {
+        if (state.status == GetCurrentUserDataStateStatus.failure) {
+          log('Error fetching user data: ${state.errorMessage}');
+        }
+      },
+      builder: (context, state) {
+        return Background(
+          type: BackgroundType.main,
+          child: _buildBody(context, state),
+        );
+      },
     );
   }
 

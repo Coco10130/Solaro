@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../config/theme/app_colors.dart';
@@ -24,23 +25,16 @@ class HomeHeader extends StatelessWidget {
             children: [
               Text(
                 'Hi, $userName! ✨',
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
-                  fontSize: 24,
+                style: AppTextStyles.heading3.copyWith(
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              Text(
-                today,
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
+              const SizedBox(height: 4),
+              Text(today, style: AppTextStyles.bodyMedium),
             ],
           ),
         ),
+        const SizedBox(width: 16),
         CardBackground(
           radius: 300,
           child: const Padding(
