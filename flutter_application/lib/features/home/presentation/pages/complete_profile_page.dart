@@ -8,9 +8,7 @@ class CompleteProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Background(
       type: BackgroundType.main,
-      child: Container(
-        child: Center(child: Text('wala pang data yong auth user')),
-      ),
+      child: Center(child: Text('wala pang data yong auth user')),
     );
   }
 }

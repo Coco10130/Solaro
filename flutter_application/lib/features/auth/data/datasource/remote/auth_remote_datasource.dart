@@ -35,4 +35,8 @@ class AuthRemoteDatasource {
     final model = UserModel.fromJson(json);
     return model;
   }
+
+  Future<void> logout() async {
+    await googleSignIn.signOut();
+  }
 }

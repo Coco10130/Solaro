@@ -1,17 +1,20 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
+import 'package:flutter_application/features/auth/domain/usecase/logout_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecase/register_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_event.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final RegisterUseCase registerUseCase;
+  final LogoutUseCase logoutUseCase;
 
-  AuthBloc({required this.registerUseCase})
+  AuthBloc({required this.registerUseCase, required this.logoutUseCase})
     : super(AuthState(status: AuthStateStatus.initial)) {
     on<ShowDataEvent>(_showData);
     on<RegisterEvent>(_registerEvent);
+    on<LogoutEvent>(_logoutEvent);
   }
 
   Future<void> _registerEvent(
@@ -32,6 +35,21 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           state.copyWith(status: AuthStateStatus.authenticated, token: token),
         );
       },
+    );
+  }
+
+  Future<void> _logoutEvent(LogoutEvent event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(status: AuthStateStatus.loading));
+    final result = await logoutUseCase.call();
+    await Future.delayed(const Duration(milliseconds: 900));
+    result.fold(
+      (failure) => emit(
+        state.copyWith(
+          status: AuthStateStatus.error,
+          errorMessage: failure.message,
+        ),
+      ),
+      (_) => emit(state.copyWith(status: AuthStateStatus.unauthenticated)),
     );
   }
 

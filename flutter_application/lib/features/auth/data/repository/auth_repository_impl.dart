@@ -38,23 +38,44 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, void>> logout() {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<Either<Failure, UserModel>> getCurrentUserData() async {
+  Future<Either<Failure, void>> logout() async {
     try {
-      final userData = await authRemoteDatasource.getCurrentUserData();
-      return Right(userData);
+      await authRemoteDatasource.logout();
+      await authLocalDatasource.clearCachedUser();
+      return Right(null);
     } on UnauthorizedException catch (e) {
       return Left(UnauthorizedFailure(e.message));
     } on NetworkException catch (e) {
       return Left(NetworkFailure(e.message));
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
+    } on GoogleSignInException catch (e) {
+      return Left(ServerFailure(e.description ?? 'Google sign-in failed'));
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }
+  }
+
+  @override
+  Future<Either<Failure, UserModel>> getCurrentUserData() async {
+    try {
+      final userData = await authRemoteDatasource.getCurrentUserData();
+      await authLocalDatasource.cacheCurrentUserData(userData);
+      return Right(userData);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return _getCachedOrFail(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return _getCachedOrFail(ServerFailure(e.message));
+    } catch (e) {
+      return _getCachedOrFail(ServerFailure(e.toString()));
+    }
+  }
+
+  Future<Either<Failure, UserModel>> _getCachedOrFail(Failure failure) async {
+    final cachedUser = await authLocalDatasource.getCachedCurrentUserData();
+    if (cachedUser != null) return Right(cachedUser);
+    return Left(failure);
   }
 }

@@ -1,3 +1,5 @@
+import 'package:flutter_application/features/profile/presentation/pages/profile_page.dart';
+
 import '../../core/storage/secure_storage.dart';
 import 'router_imports.dart';
 
@@ -77,6 +79,14 @@ class AppRouter {
             pageBuilder: (context, state) => _buildPageWithFadeTransition(
               key: state.pageKey,
               child: const HomePage(),
+            ),
+          ),
+          GoRoute(
+            name: 'profile',
+            path: '/profile',
+            pageBuilder: (context, state) => _buildPageWithFadeTransition(
+              key: state.pageKey,
+              child: const ProfilePage(),
             ),
           ),
         ],

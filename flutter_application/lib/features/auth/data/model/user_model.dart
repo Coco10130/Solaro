@@ -26,4 +26,14 @@ class UserModel extends UserEntity {
       email: json['email'],
     );
   }
+
+  factory UserModel.fromEntity(UserEntity entity) {
+    return UserModel(
+      id: entity.userId,
+      user_name: entity.userName,
+      user_image: entity.userImage,
+      full_name: entity.fullName,
+      email: entity.userEmail,
+    );
+  }
 }

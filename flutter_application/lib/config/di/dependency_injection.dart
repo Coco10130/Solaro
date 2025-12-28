@@ -1,12 +1,19 @@
 import 'package:flutter_application/features/auth/domain/usecase/get_current_user_data_use_case.dart';
+import 'package:flutter_application/features/auth/domain/usecase/logout_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/get_current_user_data/get_current_user_data_bloc.dart';
+import 'package:objectbox/objectbox.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart' as p;
 
+import '../../features/auth/data/model/user_object_box.dart';
+import '../../objectbox.g.dart';
 import 'di_imports.dart';
 
 final getIt = GetIt.instance;
 
 Future<void> setup() async {
   await _registerCore();
+  await _registerObjectBox();
 
   _auth();
 }
@@ -18,6 +25,15 @@ Future<void> _registerCore() async {
   getIt.registerLazySingleton<ApiClient>(() => ApiClient(getIt<Dio>()));
 
   await getIt.allReady();
+}
+
+// ==================== OBJECTBOX ==================== //
+Future<void> _registerObjectBox() async {
+  final dir = await getApplicationDocumentsDirectory();
+  final store = await openStore(directory: p.join(dir.path, 'objectbox'));
+
+  getIt.registerSingleton<Store>(store);
+  getIt.registerSingleton<Box<UserObjectBox>>(store.box<UserObjectBox>());
 }
 
 // ==================== AUTH ==================== //
@@ -50,7 +66,10 @@ void _authDataSources() {
   );
 
   getIt.registerLazySingleton<AuthLocalDatasource>(
-    () => AuthLocalDatasource(secureStorage: getIt<SecureStorage>()),
+    () => AuthLocalDatasource(
+      secureStorage: getIt<SecureStorage>(),
+      userBox: getIt(),
+    ),
   );
 }
 
@@ -71,11 +90,18 @@ void _authUseCases() {
   getIt.registerLazySingleton<GetCurrentUserDataUseCase>(
     () => GetCurrentUserDataUseCase(getIt<AuthRepository>()),
   );
+
+  getIt.registerLazySingleton<LogoutUseCase>(
+    () => LogoutUseCase(getIt<AuthRepository>()),
+  );
 }
 
 void _authBlocs() {
   getIt.registerFactory<AuthBloc>(
-    () => AuthBloc(registerUseCase: getIt<RegisterUseCase>()),
+    () => AuthBloc(
+      registerUseCase: getIt<RegisterUseCase>(),
+      logoutUseCase: getIt<LogoutUseCase>(),
+    ),
   );
 
   getIt.registerFactory<GetCurrentUserDataBloc>(
