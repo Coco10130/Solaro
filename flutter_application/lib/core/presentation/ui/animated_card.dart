@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/presentation/ui/card_background.dart';
-
-import '../../../config/theme/app_colors.dart';
-import '../../../config/theme/app_gradients.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
+import 'card_background.dart';
 
 class AnimatedCard extends StatefulWidget {
   final Widget Function(BuildContext context, double value) childBuilder;
@@ -36,11 +34,11 @@ class _AnimatedCardState extends State<AnimatedCard> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(widget.radius),
             gradient: LinearGradient(
-              colors: AppGradients.primary.colors
+              colors: AppColors.primaryGradient.colors
                   .map((color) => Color.lerp(AppColors.card, color, value)!)
                   .toList(),
-              begin: AppGradients.primary.begin,
-              end: AppGradients.primary.end,
+              begin: AppColors.primaryGradient.begin,
+              end: AppColors.primaryGradient.end,
             ),
             boxShadow: [
               widget.useBoxShadow
@@ -57,7 +55,11 @@ class _AnimatedCardState extends State<AnimatedCard> {
 
         // Conditionally wrap with CardBackground
         if (widget.useCardBackground) {
-          return CardBackground(radius: widget.radius, child: cardContent);
+          return CardBackground(
+            radius: widget.radius,
+            stroke: widget.isSelected ? false : true,
+            child: cardContent,
+          );
         } else {
           return cardContent;
         }

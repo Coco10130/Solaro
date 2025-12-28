@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
-import 'package:flutter_application/core/presentation/ui/custom_ink_well.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
+
+import 'ink_well.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -13,22 +14,14 @@ class PrimaryButton extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: AppGradients.primary,
+        gradient: AppColors.primaryGradient,
         borderRadius: BorderRadius.circular(60),
       ),
       child: CustomInkWell(
         onTap: onPressed,
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 16),
-          child: Center(
-            child: Text(
-              text,
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+          child: Center(child: Text(text, style: AppTextStyles.labelSemiBold)),
         ),
       ),
     );

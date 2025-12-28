@@ -7,13 +7,15 @@ class ApiHeaders {
 
   Future<Map<String, dynamic>?> getApiHeaders() async {
 
-    final token = await secureStorage.getToken();
+    final authData = await secureStorage.getTokenData();
+    final accessToken = authData?.accessToken;
 
-    if (token == null || token.isEmpty) {
+    if (accessToken == null || accessToken.isEmpty) {
       return null;
     }
+    
     return {
-      'Authorization': 'Bearer $token',
+      'Authorization': 'Bearer $accessToken',
       'Accept': 'application/json',
       'Content-Type': 'application/json',
     };

@@ -5,7 +5,7 @@ import 'package:flutter_application/core/network/api_headers.dart';
 import 'package:flutter_application/core/network/auth_interceptor.dart';
 import 'package:flutter_application/core/storage/secure_storage.dart';
 
-import 'dio_error_handler.dart';
+import '../error/dio_error_handler.dart';
 
 class ApiClient {
   final Dio _dio;

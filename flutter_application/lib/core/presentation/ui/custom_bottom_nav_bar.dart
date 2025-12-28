@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class CustomBottomNavBar extends StatefulWidget {
   final int selectedIndex;
@@ -27,35 +28,35 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
           child: Row(
             children: [
               _buildNavItem(
-                icon: Icons.home_rounded,
+                icon: PhosphorIcons.house(PhosphorIconsStyle.fill),
                 label: 'Home',
                 index: 0,
                 isSelected: widget.selectedIndex == 0,
               ),
               const SizedBox(width: 6),
               _buildNavItem(
-                icon: Icons.forum_rounded,
+                icon: PhosphorIcons.moonStars(PhosphorIconsStyle.fill),
                 label: 'Void',
                 index: 1,
                 isSelected: widget.selectedIndex == 1,
               ),
               const SizedBox(width: 6),
               _buildNavItem(
-                icon: Icons.favorite_rounded,
+                icon: PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
                 label: 'Link',
                 index: 2,
                 isSelected: widget.selectedIndex == 2,
               ),
               const SizedBox(width: 6),
               _buildNavItem(
-                icon: Icons.chat_bubble_rounded,
+                icon: PhosphorIcons.chatTeardropText(PhosphorIconsStyle.fill),
                 label: 'Chat',
                 index: 3,
                 isSelected: widget.selectedIndex == 3,
               ),
               const SizedBox(width: 6),
               _buildNavItem(
-                icon: Icons.person_rounded,
+                icon: PhosphorIcons.user(PhosphorIconsStyle.fill),
                 label: 'Profile',
                 index: 4,
                 isSelected: widget.selectedIndex == 4,
@@ -95,7 +96,7 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      gradient: isSelected ? AppGradients.primary : null,
+                      gradient: isSelected ? AppColors.primaryGradient : null,
                       borderRadius: BorderRadius.circular(500),
                     ),
                     child: Icon(
@@ -114,9 +115,8 @@ class _CustomBottomNavBarState extends State<CustomBottomNavBar> {
                               label,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
+                              style: AppTextStyles.bodyMediumSemiBold.copyWith(
                                 color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           )

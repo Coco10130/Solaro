@@ -1,75 +1,75 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/background.dart';
-import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/presentation/widgets/home_header.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/di/dependency_injection.dart';
-import '../bloc/home_bloc.dart';
-import '../widget/header.dart';
+import '../../../../config/theme/app_colors.dart';
+import '../../../../core/presentation/ui/background.dart';
+import '../../../auth/presentation/bloc/get_current_user_data/get_current_user_data_bloc.dart';
+import '../../../auth/presentation/bloc/get_current_user_data/get_current_user_data_event.dart';
+import '../../../auth/presentation/bloc/get_current_user_data/get_current_user_data_state.dart';
+import '../widgets/sticky_tab_bar_delegate.dart';
 import 'elemental_balance_page.dart';
 import 'explore_page.dart';
 import 'planetary_hours_page.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
   Widget build(BuildContext context) {
-    return Background(
-      type: BackgroundType.main,
-      child: BlocProvider(
-        create: (context) => getIt<HomeBloc>()
-          ..add(FetchUserEvent())
-          ..add(FetchNatalSummaryEvent())
-          ..add(FetchDailyGuidanceEvent())
-          ..add(FetchCosmicTipsEvent())
-          ..add(FetchPlanetaryHoursEvent())
-          ..add(FetchLunarInfoEvent())
-          ..add(FetchCosmicInsightEvent())
-          // ..add(LoadHomeUserEvent())
-          ..add(FetchElementalInsightEvent()),
-        child: BlocConsumer<HomeBloc, HomeState>(
-          listener: (context, state) {
-            if (state.dailyGuidanceStatus == HomeStatus.loading) {
-              log("DAILY GUIDANCE: Loading");
-            }
-            if (state.dailyGuidanceStatus == HomeStatus.success) {
-              log("DAILY GUIDANCE: Success");
-              log("DAILY GUIDANCE DATA: ${state.dailyGuidance}");
-            }
-            if (state.cosmicTipsStatus == HomeStatus.error) {
-              log("COSMIC TIPS: Failed: ${state.errorMessage}");
-            }
-          },
-          buildWhen: (prev, curr) =>
-              prev.user != curr.user ||
-              prev.elementalInsight != curr.elementalInsight ||
-              prev.elementalStatus != curr.elementalStatus ||
-              prev.lunarInfo != curr.lunarInfo ||
-              prev.cosmicInsight != curr.cosmicInsight ||
-              prev.cosmicInsightStatus != curr.cosmicInsightStatus ||
-              prev.planetaryHours != curr.planetaryHours ||
-              prev.dailyGuidance != curr.dailyGuidance ||
-              prev.cosmicTipsStatus != curr.cosmicTipsStatus ||
-              prev.cosmicTips != curr.cosmicTips,
-          builder: (context, state) {
-            final hours = state.planetaryHours ?? [];
-            return body(state, hours);
-          },
-        ),
+    return BlocProvider(
+      create: (context) =>
+          getIt<GetCurrentUserDataBloc>()..add(GetCurrentUserEvent()),
+      child: BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
+        listener: (context, state) {
+          if (state.status == GetCurrentUserDataStateStatus.failure) {
+            log('Error fetching user data: ${state.errorMessage}');
+          }
+        },
+        builder: (context, state) {
+          return Background(
+            type: BackgroundType.main,
+            child: _buildBody(context, state),
+          );
+        },
       ),
     );
   }
 
-  Widget body(HomeState state, List<PlanetaryHoursEntity> hours) {
+  Widget _buildBody(BuildContext context, GetCurrentUserDataState state) {
+    switch (state.status) {
+      case GetCurrentUserDataStateStatus.loading:
+        return _buildContentLoading();
+      case GetCurrentUserDataStateStatus.failure:
+        return _buildContentError();
+      case GetCurrentUserDataStateStatus.success:
+        return _buildContentSuccess(state);
+      default:
+        return const SizedBox.shrink();
+    }
+  }
+
+  Widget _buildContentLoading() {
+    return const Center(child: CircularProgressIndicator());
+  }
+
+  Widget _buildContentError() {
+    return const Center(child: Text('An error occurred'));
+  }
+
+  Widget _buildContentSuccess(GetCurrentUserDataState state) {
     return DefaultTabController(
       length: 3,
       child: Builder(
         builder: (context) {
-          final tabController = DefaultTabController.of(context);
           return NestedScrollView(
             headerSliverBuilder: (context, innerBoxIsScrolled) {
               return [
@@ -80,13 +80,13 @@ class HomePage extends StatelessWidget {
                       left: 16,
                       right: 16,
                     ),
-                    child: Header(state: state),
+                    child: HomeHeader(state: state),
                   ),
                 ),
                 SliverToBoxAdapter(child: const SizedBox(height: 24)),
                 SliverPersistentHeader(
                   pinned: true,
-                  delegate: _StickyTabBarDelegate(
+                  delegate: StickyTabBarDelegate(
                     TabBar(
                       indicator: UnderlineTabIndicator(
                         borderSide: BorderSide(
@@ -112,47 +112,17 @@ class HomePage extends StatelessWidget {
                 ),
               ];
             },
-            body: TabBarView(
-              physics: const BouncingScrollPhysics(),
+            body: const TabBarView(
+              physics: BouncingScrollPhysics(),
               children: [
-                ExplorePage(
-                  state: state,
-                  tabController: tabController,
-                  hours: hours,
-                ),
-                PlanetaryHoursPage(hours: hours),
-                ElementalBalancePage(state: state),
+                ExplorePage(),
+                PlanetaryHoursPage(),
+                ElementalBalancePage(),
               ],
             ),
           );
         },
       ),
     );
-  }
-}
-
-class _StickyTabBarDelegate extends SliverPersistentHeaderDelegate {
-  const _StickyTabBarDelegate(this.tabBar);
-
-  final TabBar tabBar;
-
-  @override
-  double get minExtent => tabBar.preferredSize.height;
-
-  @override
-  double get maxExtent => tabBar.preferredSize.height;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(color: AppColors.background, child: tabBar);
-  }
-
-  @override
-  bool shouldRebuild(_StickyTabBarDelegate oldDelegate) {
-    return tabBar != oldDelegate.tabBar;
   }
 }

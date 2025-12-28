@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
 
 enum SnackbarType { success, error }
 
@@ -33,14 +34,9 @@ void snackBar(
         ),
         child: Row(
           children: [
-            Icon(icon, color: Color(0xFFEEEEEE), size: 20),
+            Icon(icon, color: AppColors.textPrimary, size: 20),
             const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                message,
-                style: TextStyle(fontSize: 14, color: AppColors.textPrimary),
-              ),
-            ),
+            Expanded(child: Text(message, style: AppTextStyles.bodyLarge)),
           ],
         ),
       ),

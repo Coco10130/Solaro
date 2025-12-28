@@ -1,4 +1,4 @@
-import 'dart:developer';
+import 'package:flutter_application/features/auth/domain/entity/auth_session_entity.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureStorage {
@@ -20,22 +20,15 @@ class SecureStorage {
     await _secureStorage.delete(key: '$_prefix$key');
   }
 
-  Future<void> saveAuthData({required String token}) async {
-    log('SECURE_STORAGE: saveAuthData starting');
-    await saveField('token', token);
-    log('SECURE_STORAGE: saveAuthData completed');
+  // ==================== TOKEN ==================== //
+
+  Future<void> saveTokenData(AuthSessionEntity authSession) async {
+    await saveField('accessToken', authSession.accessToken ?? '');
   }
 
-  Future<Map<String, dynamic>?> getAuthData() async {
-    final token = await getField('token');
-
-    if (token == null) {
-      log('SECURE_STORAGE: getAuthData returning null');
-      return null;
-    }
-
-    log('SECURE_STORAGE: getAuthData returning data');
-    return {'token': token};
+  Future<AuthSessionEntity?> getTokenData() async {
+    final accessToken = await getField('accessToken');
+    return AuthSessionEntity(accessToken: accessToken);
   }
 
   Future<String?> getToken() async {
@@ -43,6 +36,6 @@ class SecureStorage {
   }
 
   Future<void> deleteAuthData() async {
-    await Future.wait([deleteField('token')]);
+    await Future.wait([deleteField('accessToken')]);
   }
 }

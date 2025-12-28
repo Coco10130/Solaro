@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  AppColors._();
-
   static const Color primary = Color(0xFF7F5AD4);
   static const Color background = Color(0xFF0A0A0F);
   static const Color card = Color(0xFF1A1A24);
@@ -14,4 +12,28 @@ class AppColors {
 
   static const Color success = Color(0xFF3AC42F);
   static const Color error = Color(0xFFFF6062);
+
+  static const primaryGradient = LinearGradient(
+    colors: [
+      Color(0xFF3026B4),
+      Color(0xFF7F5AD4),
+      Color(0xFFB159D1),
+      Color(0xFFDB7CF2),
+    ],
+    stops: [0.0, 0.5, 0.75, 1.0],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
+
+  static const secondaryGradient = LinearGradient(
+    colors: [Color(0xFFB4E4E5), Color(0xFF6359F0)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
+
+  static const borderGradient = LinearGradient(
+    colors: [Color(0x40E7E5FC), Color(0x00000000)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
 }

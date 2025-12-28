@@ -6,9 +6,9 @@ import '../../../gen/assets.gen.dart';
 enum BackgroundType { personalization, main, secondary }
 
 class Background extends StatelessWidget {
-  final Widget child;
   final BackgroundType type;
-  const Background({super.key, required this.child, required this.type});
+  final Widget child;
+  const Background({super.key, required this.type, required this.child});
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
+
+import '../../../config/theme/app_colors.dart';
 
 class ProgressBar extends StatelessWidget {
   final double progress;
@@ -44,7 +44,7 @@ class ProgressBar extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: color,
                     gradient: color == null
-                        ? (gradient ?? AppGradients.primary)
+                        ? (gradient ?? AppColors.primaryGradient)
                         : null,
                     borderRadius: BorderRadius.circular(60),
                   ),

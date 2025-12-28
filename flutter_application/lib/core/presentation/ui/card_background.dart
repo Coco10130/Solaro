@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
+import 'package:gradient_borders/gradient_borders.dart';
 
 class CardBackground extends StatelessWidget {
   final Widget child;
@@ -16,18 +16,14 @@ class CardBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: stroke ? const EdgeInsets.all(1) : null,
       decoration: BoxDecoration(
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(radius),
-        gradient: stroke ? AppGradients.border : null,
+        border: stroke
+            ? GradientBoxBorder(gradient: AppColors.borderGradient)
+            : null,
       ),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          borderRadius: BorderRadius.circular(radius),
-        ),
-        child: child,
-      ),
+      child: child,
     );
   }
 }

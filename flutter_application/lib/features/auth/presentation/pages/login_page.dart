@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/background.dart';
-import 'package:flutter_application/core/ui/custom_loading_indicator.dart';
-import 'package:flutter_application/core/ui/header.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/dependency_injection.dart';
-import '../../../../core/ui/secondary_button.dart';
-import '../../../../core/ui/snackbar.dart';
+import '../../../../config/theme/app_colors.dart';
+import '../../../../core/presentation/ui/background.dart';
+import '../../../../core/presentation/ui/custom_loading_indicator.dart';
+import '../../../../core/presentation/ui/header.dart';
+import '../../../../core/presentation/ui/snackbar.dart';
 import '../../../../gen/assets.gen.dart';
-import '../bloc/auth_bloc.dart';
-import '../bloc/auth_event.dart';
-import '../bloc/auth_state.dart';
+import '../bloc/auth/auth_bloc.dart';
+import '../bloc/auth/auth_state.dart';
+import '../widgets/secondary_button.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -26,7 +26,7 @@ class LoginPage extends StatelessWidget {
           _authListener(context, state);
         },
         builder: (context, state) {
-          final isLoading = state.status == AuthStatus.loading;
+          final isLoading = state.status == AuthStateStatus.loading;
           return Stack(
             children: [
               Background(
@@ -107,7 +107,7 @@ class LoginPage extends StatelessWidget {
           type: SecondaryButtonType.google,
           onPressed: () {
             // context.go('/home');
-            context.read<AuthBloc>().add(AuthGoogleLoginEvent());
+            context.read<AuthBloc>().add(RegisterEvent());
           },
         ),
         SizedBox(height: 14),
@@ -142,10 +142,10 @@ class LoginPage extends StatelessWidget {
 
   void _authListener(BuildContext context, AuthState state) {
     switch (state.status) {
-      case AuthStatus.success:
+      case AuthStateStatus.authenticated:
         context.go('/home');
         break;
-      case AuthStatus.error:
+      case AuthStateStatus.error:
         snackBar(
           context,
           state.errorMessage ?? 'Error',
