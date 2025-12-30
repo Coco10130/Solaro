@@ -124,6 +124,7 @@ class CompleteProfilePage extends StatelessWidget {
               style: AppTextStyles.bodyMedium,
             ),
             const SizedBox(height: 24),
+            const Spacer(),
             ...features.map((feature) {
               return _featureCard(
                 feature.id,
@@ -132,6 +133,7 @@ class CompleteProfilePage extends StatelessWidget {
                 feature.subheading,
               );
             }),
+            const Spacer(),
           ],
         ),
       ),
@@ -149,14 +151,14 @@ class CompleteProfilePage extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(12),
               gradient: id == 1
                   ? AppColors.socialGradient
                   : id == 2

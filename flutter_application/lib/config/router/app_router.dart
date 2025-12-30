@@ -1,6 +1,6 @@
-import 'package:flutter_application/features/profile/presentation/pages/profile_page.dart';
+import 'package:flutter_application/features/personalization/domain/entity/personalization_entity.dart';
+import 'package:flutter_application/features/personalization/presentation/pages/creating_user_info_page.dart';
 
-import '../../core/storage/secure_storage.dart';
 import 'router_imports.dart';
 
 class AppRouter {
@@ -64,7 +64,7 @@ class AppRouter {
       GoRoute(
         name: 'personalization',
         path: '/personalization',
-        pageBuilder: (context, state) => _buildPageWithFadeTransition(
+        pageBuilder: (context, state) => _buildPageWithSlideTransition(
           key: state.pageKey,
           child: const PersonalizationLayout(),
         ),
@@ -90,6 +90,17 @@ class AppRouter {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        name: 'create-user-info',
+        path: '/create-user-info',
+        pageBuilder: (context, state) {
+          final request = state as PersonalizationEntity;
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: CreatingUserInfoPage(request: request),
+          );
+        },
       ),
     ];
   }

@@ -4,8 +4,8 @@ import 'package:flutter_application/config/theme/app_text_styles.dart';
 import '../../domain/entity/goals_entity.dart';
 import '../widgets/goals_card.dart';
 
-class YourGoalsPage extends StatelessWidget {
-  const YourGoalsPage({super.key});
+class GoalsPage extends StatelessWidget {
+  const GoalsPage({super.key});
 
   @override
   Widget build(BuildContext context) {

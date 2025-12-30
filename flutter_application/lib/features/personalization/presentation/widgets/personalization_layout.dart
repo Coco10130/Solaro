@@ -1,25 +1,35 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/register_account_page.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../config/theme/app_colors.dart';
-import '../../../../core/presentation/ui/background.dart';
-import '../../../../core/presentation/ui/custom_loading_indicator.dart';
-import '../../../../core/presentation/ui/primary_button.dart';
-import '../../../../core/presentation/ui/progress_bar.dart';
-import '../../../../core/presentation/ui/snackbar.dart';
-import '../bloc/navigation/navigation_bloc.dart';
-import '../bloc/navigation/navigation_event.dart';
-import '../bloc/navigation/navigation_state.dart';
-import '../pages/your_goals_page.dart';
-import 'personalization_header.dart';
+import 'package:flutter_application/features/personalization/domain/entity/personalization_entity.dart';
+import 'package:flutter_application/features/personalization/presentation/widgets/personalization_imports.dart';
+import 'package:go_router/go_router.dart';
 
 class PersonalizationLayout extends StatelessWidget {
   const PersonalizationLayout({super.key});
 
-  static const List<Widget> pages = [YourGoalsPage(), RegisterAccountPage()];
+  static const List<Widget> pages = [
+    GoalsPage(),
+    GoalConfirmationPage(),
+    BirthChartPage(),
+    DateOfBirthPage(),
+    TimeOfBirthPage(),
+    PlaceOfBirthPage(),
+    UsernamePage(),
+    GenderPage(),
+    RelationshipStatusPage(),
+    InterestPage(),
+  ];
 
-  static const List<String> title = ['Your Goals', 'Create Account'];
+  static const List<String> title = [
+    'Your Goals',
+    'Your Goals',
+    'Birth Chart',
+    'Date of Birth',
+    'Time of Birth',
+    'Place of Birth',
+    'Username',
+    'Gender',
+    'Relationship Status',
+    'Interest',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +45,7 @@ class PersonalizationLayout extends StatelessWidget {
   }
 
   Widget _buildScaffold(BuildContext context, NavigationState state) {
-    final isLoading = state.stateStatus == NavigationStateStatus.loading;
+    final isLoading = state.status == NavigationStateStatus.loading;
 
     return PopScope(
       canPop: state.isFirstPage,
@@ -100,7 +110,8 @@ class PersonalizationLayout extends StatelessWidget {
 
   void _handleButtonPress(BuildContext context, NavigationState state) {
     if (state.isLastPage) {
-      snackBar(context, 'Nice', type: SnackbarType.success);
+      final request = PersonalizationEntity.fromState(state);
+      context.push('/create-user-info', extra: request);
     }
     if (_canProceed(state)) {
       context.read<NavigationBloc>().add(NextPageRequestedEvent());
@@ -111,14 +122,14 @@ class PersonalizationLayout extends StatelessWidget {
 
   bool _canProceed(NavigationState state) {
     return switch (state.currentPageIndex) {
-      // 0 => state.selectedGoals.isNotEmpty,
-      // 3 => state.dateOfBirth.isNotEmpty,
-      // 4 => state.timeOfBirth.isNotEmpty,
-      // 5 => state.placeOfBirth.isNotEmpty,
-      // 6 => state.username.isNotEmpty,
-      // 7 => state.selectedGender.isNotEmpty,
-      // 8 => state.selectedRelationshipStatus.isNotEmpty,
-      // 9 => state.selectedInterest.isNotEmpty,
+      0 => state.goals.isNotEmpty,
+      3 => state.dateOfBirth.isNotEmpty,
+      4 => state.timeOfBirth.isNotEmpty,
+      5 => state.placeOfBirth.isNotEmpty,
+      6 => state.username.isNotEmpty,
+      7 => state.gender.isNotEmpty,
+      8 => state.relationshipStatus.isNotEmpty,
+      9 => state.interests.isNotEmpty,
       _ => true,
     };
   }
