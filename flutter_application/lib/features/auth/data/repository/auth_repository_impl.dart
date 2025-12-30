@@ -63,6 +63,10 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Failure, UserModel>> getCurrentUserData() async {
     try {
+      // final cachedUser = await authLocalDatasource.getCachedCurrentUserData();
+      // if (cachedUser != null) {
+      //   return Right(cachedUser);
+      // }
       final userData = await authRemoteDatasource.getCurrentUserData();
       await authLocalDatasource.cacheCurrentUserData(userData);
       return Right(userData);

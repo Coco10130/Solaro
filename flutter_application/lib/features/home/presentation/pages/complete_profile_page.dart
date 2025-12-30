@@ -17,33 +17,45 @@ class CompleteProfilePage extends StatelessWidget {
       type: BackgroundType.secondary,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text('Welcome back!', style: AppTextStyles.heading3SemiBold),
-            const SizedBox(height: 24),
-            _avatar(),
-            const SizedBox(height: 24),
-            Text(
-              state.user?.fullName ?? 'Guest',
-              style: AppTextStyles.bodyLargeSemiBold,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              state.user?.userEmail ?? 'Email Guest',
-              style: AppTextStyles.bodyMedium,
-            ),
-            const SizedBox(height: 24),
-            Expanded(child: _container()),
-            const SizedBox(height: 24),
-            PrimaryButton(
-              text: 'Begin Personalization',
-              onPressed: () {
-                context.push('/personalization');
-              },
-            ),
-          ],
+        child: Builder(
+          builder: (context) {
+            if (state.status == GetCurrentUserDataStateStatus.loading) {
+              return Center(child: CircularProgressIndicator.adaptive());
+            } else if (state.status == GetCurrentUserDataStateStatus.failure) {
+              return Center(child: Text(state.errorMessage ?? "Error"));
+            } else if (state.status == GetCurrentUserDataStateStatus.success) {
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text('Welcome back!', style: AppTextStyles.heading3SemiBold),
+                  const SizedBox(height: 24),
+                  _avatar(),
+                  const SizedBox(height: 24),
+                  Text(
+                    state.user?.fullName ?? 'Guest',
+                    style: AppTextStyles.bodyLargeSemiBold,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    state.user?.userEmail ?? 'Email Guest',
+                    style: AppTextStyles.bodyMedium,
+                  ),
+                  const SizedBox(height: 24),
+                  Expanded(child: _container()),
+                  const SizedBox(height: 24),
+                  PrimaryButton(
+                    text: 'Begin Personalization',
+                    onPressed: () {
+                      context.push('/personalization');
+                    },
+                  ),
+                ],
+              );
+            } else {
+              return SizedBox.shrink();
+            }
+          },
         ),
       ),
     );

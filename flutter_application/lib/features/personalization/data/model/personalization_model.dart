@@ -54,6 +54,7 @@ class PersonalizationModel extends PersonalizationEntity {
       'lat': lat,
       'birthPlace': placeOfBirth,
       'gender': gender,
+      'timezone': timezone,
     };
   }
 

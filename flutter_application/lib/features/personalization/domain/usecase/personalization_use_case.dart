@@ -11,7 +11,9 @@ class PersonalizationUseCase extends UseCase<void, PersonalizationEntity> {
   PersonalizationUseCase(this._personalizationRepository);
 
   @override
-  Future<Either<Failure, void>> call({required params}) async {
+  Future<Either<Failure, void>> call({
+    required PersonalizationEntity params,
+  }) async {
     return await _personalizationRepository.createUserProfile(params);
   }
 }

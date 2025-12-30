@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_application/core/storage/secure_storage.dart';
 
 class ApiHeaders {
@@ -6,14 +8,13 @@ class ApiHeaders {
   ApiHeaders({required this.secureStorage});
 
   Future<Map<String, dynamic>?> getApiHeaders() async {
-
     final authData = await secureStorage.getTokenData();
     final accessToken = authData?.accessToken;
 
     if (accessToken == null || accessToken.isEmpty) {
       return null;
     }
-    
+
     return {
       'Authorization': 'Bearer $accessToken',
       'Accept': 'application/json',

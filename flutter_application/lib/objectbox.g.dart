@@ -22,7 +22,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 6130909492980424565),
     name: 'UserObjectBox',
-    lastPropertyId: const obx_int.IdUid(6, 9201027568004679054),
+    lastPropertyId: const obx_int.IdUid(15, 5527261934570148937),
     flags: 0,
     properties: <obx_int.ModelProperty>[
       obx_int.ModelProperty(
@@ -59,6 +59,60 @@ final _entities = <obx_int.ModelEntity>[
       obx_int.ModelProperty(
         id: const obx_int.IdUid(6, 9201027568004679054),
         name: 'email',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(7, 9035790916728690529),
+        name: 'birthDate',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(8, 7852772200367443521),
+        name: 'gender',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(9, 2291441952704569968),
+        name: 'relationshipStatus',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(10, 6195199852789080274),
+        name: 'contactNumber',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(11, 5341234439114742521),
+        name: 'zodiacSign',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(12, 6434452317654943853),
+        name: 'birthPlaceName',
+        type: 9,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(13, 4542079727404656848),
+        name: 'birthPlaceLatitude',
+        type: 8,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(14, 3761863935164200255),
+        name: 'birthPlaceLongitude',
+        type: 8,
+        flags: 0,
+      ),
+      obx_int.ModelProperty(
+        id: const obx_int.IdUid(15, 5527261934570148937),
+        name: 'birthPlaceTimezone',
         type: 9,
         flags: 0,
       ),
@@ -149,13 +203,43 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final emailOffset = object.email == null
             ? null
             : fbb.writeString(object.email!);
-        fbb.startTable(7);
+        final birthDateOffset = object.birthDate == null
+            ? null
+            : fbb.writeString(object.birthDate!);
+        final genderOffset = object.gender == null
+            ? null
+            : fbb.writeString(object.gender!);
+        final relationshipStatusOffset = object.relationshipStatus == null
+            ? null
+            : fbb.writeString(object.relationshipStatus!);
+        final contactNumberOffset = object.contactNumber == null
+            ? null
+            : fbb.writeString(object.contactNumber!);
+        final zodiacSignOffset = object.zodiacSign == null
+            ? null
+            : fbb.writeString(object.zodiacSign!);
+        final birthPlaceNameOffset = object.birthPlaceName == null
+            ? null
+            : fbb.writeString(object.birthPlaceName!);
+        final birthPlaceTimezoneOffset = object.birthPlaceTimezone == null
+            ? null
+            : fbb.writeString(object.birthPlaceTimezone!);
+        fbb.startTable(16);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, userIdOffset);
         fbb.addOffset(2, userNameOffset);
         fbb.addOffset(3, userImageOffset);
         fbb.addOffset(4, fullNameOffset);
         fbb.addOffset(5, emailOffset);
+        fbb.addOffset(6, birthDateOffset);
+        fbb.addOffset(7, genderOffset);
+        fbb.addOffset(8, relationshipStatusOffset);
+        fbb.addOffset(9, contactNumberOffset);
+        fbb.addOffset(10, zodiacSignOffset);
+        fbb.addOffset(11, birthPlaceNameOffset);
+        fbb.addFloat64(12, object.birthPlaceLatitude);
+        fbb.addFloat64(13, object.birthPlaceLongitude);
+        fbb.addOffset(14, birthPlaceTimezoneOffset);
         fbb.finish(fbb.endTable());
         return object.id;
       },
@@ -177,12 +261,46 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final emailParam = const fb.StringReader(
           asciiOptimization: true,
         ).vTableGetNullable(buffer, rootOffset, 14);
+        final birthDateParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 16);
+        final genderParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 18);
+        final relationshipStatusParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 20);
+        final contactNumberParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 22);
+        final zodiacSignParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 24);
+        final birthPlaceNameParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 26);
+        final birthPlaceLatitudeParam = const fb.Float64Reader()
+            .vTableGetNullable(buffer, rootOffset, 28);
+        final birthPlaceLongitudeParam = const fb.Float64Reader()
+            .vTableGetNullable(buffer, rootOffset, 30);
+        final birthPlaceTimezoneParam = const fb.StringReader(
+          asciiOptimization: true,
+        ).vTableGetNullable(buffer, rootOffset, 32);
         final object = UserObjectBox(
           userId: userIdParam,
           userName: userNameParam,
           userImage: userImageParam,
           fullName: fullNameParam,
           email: emailParam,
+          birthDate: birthDateParam,
+          gender: genderParam,
+          relationshipStatus: relationshipStatusParam,
+          contactNumber: contactNumberParam,
+          zodiacSign: zodiacSignParam,
+          birthPlaceName: birthPlaceNameParam,
+          birthPlaceLatitude: birthPlaceLatitudeParam,
+          birthPlaceLongitude: birthPlaceLongitudeParam,
+          birthPlaceTimezone: birthPlaceTimezoneParam,
         )..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
 
         return object;
@@ -223,5 +341,50 @@ class UserObjectBox_ {
   /// See [UserObjectBox.email].
   static final email = obx.QueryStringProperty<UserObjectBox>(
     _entities[0].properties[5],
+  );
+
+  /// See [UserObjectBox.birthDate].
+  static final birthDate = obx.QueryStringProperty<UserObjectBox>(
+    _entities[0].properties[6],
+  );
+
+  /// See [UserObjectBox.gender].
+  static final gender = obx.QueryStringProperty<UserObjectBox>(
+    _entities[0].properties[7],
+  );
+
+  /// See [UserObjectBox.relationshipStatus].
+  static final relationshipStatus = obx.QueryStringProperty<UserObjectBox>(
+    _entities[0].properties[8],
+  );
+
+  /// See [UserObjectBox.contactNumber].
+  static final contactNumber = obx.QueryStringProperty<UserObjectBox>(
+    _entities[0].properties[9],
+  );
+
+  /// See [UserObjectBox.zodiacSign].
+  static final zodiacSign = obx.QueryStringProperty<UserObjectBox>(
+    _entities[0].properties[10],
+  );
+
+  /// See [UserObjectBox.birthPlaceName].
+  static final birthPlaceName = obx.QueryStringProperty<UserObjectBox>(
+    _entities[0].properties[11],
+  );
+
+  /// See [UserObjectBox.birthPlaceLatitude].
+  static final birthPlaceLatitude = obx.QueryDoubleProperty<UserObjectBox>(
+    _entities[0].properties[12],
+  );
+
+  /// See [UserObjectBox.birthPlaceLongitude].
+  static final birthPlaceLongitude = obx.QueryDoubleProperty<UserObjectBox>(
+    _entities[0].properties[13],
+  );
+
+  /// See [UserObjectBox.birthPlaceTimezone].
+  static final birthPlaceTimezone = obx.QueryStringProperty<UserObjectBox>(
+    _entities[0].properties[14],
   );
 }

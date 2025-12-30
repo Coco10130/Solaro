@@ -14,7 +14,7 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final today = DateFormat('EEE, MMMM d, yyyy').format(DateTime.now());
-    final userName = state.user?.fullName ?? 'User';
+    final userName = state.user?.userName ?? state.user?.fullName ?? "Guest";
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,

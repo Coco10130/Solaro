@@ -33,6 +33,7 @@ class Background extends StatelessWidget {
     }
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,

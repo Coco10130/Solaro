@@ -1,7 +1,6 @@
 import 'package:flutter_application/features/auth/data/model/user_model.dart';
 import 'package:objectbox/objectbox.dart';
 
-import '../../domain/entity/user_entity.dart';
 import 'birth_place_model.dart';
 import 'user_details_model.dart';
 

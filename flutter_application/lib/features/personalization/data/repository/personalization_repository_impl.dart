@@ -19,9 +19,9 @@ class PersonalizationRepositoryImpl implements PersonalizationRepository {
     PersonalizationEntity request,
   ) async {
     try {
-      final model = PersonalizationModel.fromEntity(request);
-      final response = personalizationRemoteDatasource.createUserProfile(model);
-      return Right(response);
+      final model =  PersonalizationModel.fromEntity(request);
+      await personalizationRemoteDatasource.createUserProfile(model);
+      return const Right(null);
     } on UnauthorizedException catch (e) {
       return Left(UnauthorizedFailure(e.message));
     } on NotFoundException catch (e) {

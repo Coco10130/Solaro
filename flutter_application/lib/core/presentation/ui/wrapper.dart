@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home/home_bloc.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home/home_event.dart';
 import 'package:flutter_application/features/home/presentation/pages/complete_profile_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +22,8 @@ class Wrapper extends StatefulWidget {
 }
 
 class _WrapperState extends State<Wrapper> {
+  bool _isNavBarVisible = true;
+
   int _calculateSelectedIndex(BuildContext context) {
     final String location = GoRouterState.of(context).uri.path;
     if (location.startsWith('/home')) return 0;
@@ -49,11 +54,41 @@ class _WrapperState extends State<Wrapper> {
     }
   }
 
+  bool _handleScrollNotification(ScrollNotification notification) {
+    // NestedScrollView has multiple scroll depths:
+    // depth 0 = outer NestedScrollView (header collapse)
+    // depth 1 = inner TabBarView content
+
+    if (notification.metrics.maxScrollExtent <= 0) {
+      return false;
+    }
+
+    if (notification is UserScrollNotification) {
+      if (notification.direction == ScrollDirection.forward) {
+        if (!_isNavBarVisible) {
+          setState(() => _isNavBarVisible = true);
+        }
+      } else if (notification.direction == ScrollDirection.reverse) {
+        if (_isNavBarVisible) {
+          setState(() => _isNavBarVisible = false);
+        }
+      }
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          getIt<GetCurrentUserDataBloc>()..add(GetCurrentUserEvent()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              getIt<GetCurrentUserDataBloc>()..add(GetCurrentUserEvent()),
+        ),
+        BlocProvider(
+          create: (context) => getIt<HomeBloc>()..add(FetchNatalSummaryEvent()),
+        ),
+      ],
       child: BlocBuilder<GetCurrentUserDataBloc, GetCurrentUserDataState>(
         builder: (context, state) {
           return _buildScaffold(context, state);
@@ -65,16 +100,25 @@ class _WrapperState extends State<Wrapper> {
   Widget _buildScaffold(BuildContext context, GetCurrentUserDataState state) {
     final selectedIndex = _calculateSelectedIndex(context);
     final userDetails = state.user?.userDetails;
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: userDetails != null
-          ? widget.child
+          ? NotificationListener<ScrollNotification>(
+              onNotification: _handleScrollNotification,
+              child: widget.child,
+            )
           : CompleteProfilePage(state: state),
       extendBody: true,
       bottomNavigationBar: userDetails != null
-          ? CustomBottomNavBar(
-              selectedIndex: selectedIndex,
-              onTabChange: _onItemTapped,
+          ? AnimatedSlide(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              offset: _isNavBarVisible ? Offset.zero : const Offset(0, 1),
+              child: CustomBottomNavBar(
+                selectedIndex: selectedIndex,
+                onTabChange: _onItemTapped,
+              ),
             )
           : null,
     );

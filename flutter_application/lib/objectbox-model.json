@@ -5,7 +5,7 @@
   "entities": [
     {
       "id": "1:6130909492980424565",
-      "lastPropertyId": "6:9201027568004679054",
+      "lastPropertyId": "15:5527261934570148937",
       "name": "UserObjectBox",
       "properties": [
         {
@@ -39,6 +39,51 @@
         {
           "id": "6:9201027568004679054",
           "name": "email",
+          "type": 9
+        },
+        {
+          "id": "7:9035790916728690529",
+          "name": "birthDate",
+          "type": 9
+        },
+        {
+          "id": "8:7852772200367443521",
+          "name": "gender",
+          "type": 9
+        },
+        {
+          "id": "9:2291441952704569968",
+          "name": "relationshipStatus",
+          "type": 9
+        },
+        {
+          "id": "10:6195199852789080274",
+          "name": "contactNumber",
+          "type": 9
+        },
+        {
+          "id": "11:5341234439114742521",
+          "name": "zodiacSign",
+          "type": 9
+        },
+        {
+          "id": "12:6434452317654943853",
+          "name": "birthPlaceName",
+          "type": 9
+        },
+        {
+          "id": "13:4542079727404656848",
+          "name": "birthPlaceLatitude",
+          "type": 8
+        },
+        {
+          "id": "14:3761863935164200255",
+          "name": "birthPlaceLongitude",
+          "type": 8
+        },
+        {
+          "id": "15:5527261934570148937",
+          "name": "birthPlaceTimezone",
           "type": 9
         }
       ],

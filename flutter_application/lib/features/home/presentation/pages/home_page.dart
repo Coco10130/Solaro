@@ -1,6 +1,8 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home/home_bloc.dart';
+import 'package:flutter_application/features/home/presentation/bloc/home/home_state.dart';
 import 'package:flutter_application/features/home/presentation/widgets/home_header.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,29 +20,41 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
-      listener: (context, state) {
-        if (state.status == GetCurrentUserDataStateStatus.failure) {
-          log('Error fetching user data: ${state.errorMessage}');
-        }
-      },
-      builder: (context, state) {
-        return Background(
-          type: BackgroundType.main,
-          child: _buildBody(context, state),
+    return BlocConsumer<HomeBloc, HomeState>(
+      listener: (context, homeState) {},
+      builder: (context, homeState) {
+        return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
+          listener: (context, getCurrentUserDataState) {
+            if (getCurrentUserDataState.status ==
+                GetCurrentUserDataStateStatus.failure) {
+              log(
+                'Error fetching user data: ${getCurrentUserDataState.errorMessage}',
+              );
+            }
+          },
+          builder: (context, getCurrentUserDataState) {
+            return Background(
+              type: BackgroundType.main,
+              child: _buildBody(context, getCurrentUserDataState, homeState),
+            );
+          },
         );
       },
     );
   }
 
-  Widget _buildBody(BuildContext context, GetCurrentUserDataState state) {
-    switch (state.status) {
+  Widget _buildBody(
+    BuildContext context,
+    GetCurrentUserDataState getCurrentUserDataState,
+    HomeState homeState,
+  ) {
+    switch (getCurrentUserDataState.status) {
       case GetCurrentUserDataStateStatus.loading:
         return _buildContentLoading();
       case GetCurrentUserDataStateStatus.failure:
         return _buildContentError();
       case GetCurrentUserDataStateStatus.success:
-        return _buildContentSuccess(state);
+        return _buildContentSuccess(getCurrentUserDataState, homeState);
       default:
         return const SizedBox.shrink();
     }
@@ -54,7 +68,10 @@ class HomePage extends StatelessWidget {
     return const Center(child: Text('An error occurred'));
   }
 
-  Widget _buildContentSuccess(GetCurrentUserDataState state) {
+  Widget _buildContentSuccess(
+    GetCurrentUserDataState getCurrentUserDataState,
+    HomeState homeState,
+  ) {
     return DefaultTabController(
       length: 3,
       child: Builder(
@@ -69,7 +86,7 @@ class HomePage extends StatelessWidget {
                       left: 16,
                       right: 16,
                     ),
-                    child: HomeHeader(state: state),
+                    child: HomeHeader(state: getCurrentUserDataState),
                   ),
                 ),
                 SliverToBoxAdapter(child: const SizedBox(height: 24)),
@@ -101,10 +118,10 @@ class HomePage extends StatelessWidget {
                 ),
               ];
             },
-            body: const TabBarView(
+            body: TabBarView(
               physics: BouncingScrollPhysics(),
               children: [
-                ExplorePage(),
+                ExplorePage(state: homeState),
                 PlanetaryHoursPage(),
                 ElementalBalancePage(),
               ],

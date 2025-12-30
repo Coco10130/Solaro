@@ -1,4 +1,6 @@
 import 'package:flutter_application/config/di/auth/auth.dart';
+import 'package:flutter_application/config/di/home/home.dart';
+import 'package:flutter_application/config/di/personalization/personalization.dart';
 import 'package:flutter_application/config/di/personalization/place.dart';
 import 'package:path/path.dart' as p;
 
@@ -12,6 +14,8 @@ Future<void> setup() async {
 
   auth();
   place();
+  personalization();
+  home();
 }
 
 // ==================== CORE ==================== //

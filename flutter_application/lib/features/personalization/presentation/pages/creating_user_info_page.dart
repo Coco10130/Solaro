@@ -1,8 +1,13 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/presentation/ui/background.dart';
+import 'dart:developer';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/ui/custom_circle_indicator.dart';
 import 'package:flutter_application/features/personalization/domain/entity/personalization_entity.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_event.dart';
+import 'package:flutter_application/features/personalization/presentation/widgets/personalization_imports.dart';
+import 'package:go_router/go_router.dart';
+
+import '../bloc/personalization/personalization_state.dart';
 
 class CreatingUserInfoPage extends StatefulWidget {
   final PersonalizationEntity request;
@@ -13,50 +18,54 @@ class CreatingUserInfoPage extends StatefulWidget {
 }
 
 class _CreatingUserInfoPageState extends State<CreatingUserInfoPage> {
-  double _progress = 0.0;
-
   @override
-  void initState() {
-    super.initState();
-    _startProgressSimulation();
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) =>
+          getIt<PersonalizationBloc>()
+            ..add(CreateUserInfoEvent(request: widget.request)),
+      child: BlocConsumer<PersonalizationBloc, PersonalizationState>(
+        listener: (context, state) {
+          _buildListener(state);
+        },
+        builder: (context, state) {
+          return Background(
+            type: BackgroundType.secondary,
+            child: _buildBody(state.progress),
+          );
+        },
+      ),
+    );
   }
 
-  void _startProgressSimulation() {
-    final steps = [
-      (Duration(milliseconds: 500), 0.2), // 20% after 500ms
-      (Duration(milliseconds: 1000), 0.4), // 40% after 1s total
-      (Duration(milliseconds: 1500), 0.6), // 60% after 1.5s total
-      (Duration(milliseconds: 2000), 0.8), // 80% after 2s total
-      (Duration(milliseconds: 2500), 0.95), // 95% after 2.5s total
-      (Duration(milliseconds: 3000), 1.0), // 100% after 3s total
-    ];
-
-    for (var step in steps) {
-      Future.delayed(step.$1, () {
+  void _buildListener(PersonalizationState state) {
+    if (state.status == PersonalizationStateStatus.failed) {
+      log('ERROR IN CREATING USER INFO: ${state.errorMessage}');
+      snackBar(
+        context,
+        state.errorMessage ?? "Error",
+        type: SnackbarType.error,
+      );
+    } else if (state.status == PersonalizationStateStatus.success) {
+      log('SUCCESS IN CREATING USER INFO');
+      Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted) {
-          setState(() {
-            _progress = step.$2;
-          });
+          context.go('/home');
         }
       });
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Background(type: BackgroundType.secondary, child: _buildBody());
-  }
-
-  Widget _buildBody() {
+  Widget _buildBody(double progress) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CustomCircleProgressIndicator(percent: _progress),
+            CustomCircleProgressIndicator(percent: progress),
             const SizedBox(height: 32),
-            _buildLoadingMessage(),
+            _buildLoadingMessage(progress),
             const SizedBox(height: 32),
           ],
         ),
@@ -64,8 +73,8 @@ class _CreatingUserInfoPageState extends State<CreatingUserInfoPage> {
     );
   }
 
-  Widget _buildLoadingMessage() {
-    final loadingMessage = _getLoadingMessage(_progress);
+  Widget _buildLoadingMessage(double progress) {
+    final loadingMessage = _getLoadingMessage(progress);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,

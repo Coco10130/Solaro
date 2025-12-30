@@ -12,6 +12,7 @@ class PersonalizationEntity extends Equatable {
   final String? gender;
   final String? relationshipStatus;
   final List<String>? interest;
+  final String timezone;
 
   const PersonalizationEntity({
     this.goals,
@@ -24,6 +25,7 @@ class PersonalizationEntity extends Equatable {
     this.gender,
     this.relationshipStatus,
     this.interest,
+    this.timezone = 'Asia/Manila',
   });
 
   factory PersonalizationEntity.fromState(NavigationState state) {
@@ -53,5 +55,6 @@ class PersonalizationEntity extends Equatable {
     gender,
     relationshipStatus,
     interest,
+    timezone,
   ];
 }

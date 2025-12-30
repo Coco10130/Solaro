@@ -76,10 +76,12 @@ class AppRouter {
           GoRoute(
             name: 'home',
             path: '/home',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const HomePage(),
-            ),
+            pageBuilder: (context, state) {
+              return _buildPageWithFadeTransition(
+                key: state.pageKey,
+                child: const HomePage(),
+              );
+            },
           ),
           GoRoute(
             name: 'profile',
@@ -95,7 +97,7 @@ class AppRouter {
         name: 'create-user-info',
         path: '/create-user-info',
         pageBuilder: (context, state) {
-          final request = state as PersonalizationEntity;
+          final request = state.extra as PersonalizationEntity;
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: CreatingUserInfoPage(request: request),

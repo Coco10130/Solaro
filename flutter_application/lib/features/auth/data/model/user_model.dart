@@ -20,13 +20,16 @@ class UserModel extends UserEntity {
        );
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
+    final userDetails = json['user_details'] != null
+        ? UserDetailsModel.fromJson(json['user_details'])
+        : null;
     return UserModel(
       id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
       user_name: json['user_name'],
       user_image: json['user_image'],
       full_name: json['full_name'],
       email: json['email'],
-      user_details: json['user_details'],
+      user_details: userDetails,
     );
   }
 }
