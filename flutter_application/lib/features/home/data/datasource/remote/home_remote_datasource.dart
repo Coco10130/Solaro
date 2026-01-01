@@ -6,6 +6,7 @@ import 'package:flutter_application/features/home/data/model/daily_guidance_mode
 import 'package:flutter_application/features/home/data/model/daily_status_model.dart';
 import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
 import 'package:flutter_application/features/home/data/model/natal_summary_model.dart';
+import 'package:flutter_application/features/home/data/model/planetary_hours_info_model.dart';
 import 'package:flutter_application/features/home/data/model/planetary_hours_model.dart';
 
 class HomeRemoteDatasource {
@@ -83,6 +84,16 @@ class HomeRemoteDatasource {
     );
     final data = response.data['data'];
     final model = DailyGuidanceModel.fromJson(data);
+    return model;
+  }
+
+  Future<PlanetaryHoursInfoModel> getPlanetaryHoursInfo(String planet) async {
+    final response = await apiClient.get(
+      ApiConstants.fetchPlanetaryHoursInfo(planet),
+      auth: true,
+    );
+    final data = response.data['data'];
+    final model = PlanetaryHoursInfoModel.fromJson(data);
     return model;
   }
 }

@@ -5,6 +5,7 @@ import 'package:flutter_application/features/home/domain/usecases/daily_guidance
 import 'package:flutter_application/features/home/domain/usecases/daily_status_use_case.dart';
 import 'package:flutter_application/features/home/domain/usecases/elemental_insight_use_case.dart';
 import 'package:flutter_application/features/home/domain/usecases/natal_summary_use_case.dart';
+import 'package:flutter_application/features/home/domain/usecases/planetary_hours_info_use_case.dart';
 import 'package:flutter_application/features/home/domain/usecases/planetary_hours_use_case.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home/home_event.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home/home_state.dart';
@@ -18,6 +19,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final DailyCosmicInsightUseCase dailyCosmicInsightUseCase;
   final ElementalInsightUseCase elementalInsightUseCase;
   final DailyGuidanceUseCase dailyGuidanceUseCase;
+  final PlanetaryHoursInfoUseCase planetaryHoursInfoUseCase;
 
   HomeBloc({
     required this.natalSummaryUseCase,
@@ -27,6 +29,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     required this.dailyCosmicInsightUseCase,
     required this.elementalInsightUseCase,
     required this.dailyGuidanceUseCase,
+    required this.planetaryHoursInfoUseCase,
   }) : super(const HomeState()) {
     on<FetchNatalSummaryEvent>(_fetchNatalSummary);
     on<FetchDailyStatusEvent>(_fetchDailyStatus);
@@ -35,6 +38,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<FetchDailyComicInsightsEvent>(_fetchDailyComicInsights);
     on<FetchElementalInsightEvent>(_fetchElementalInsight);
     on<FetchDailyGuidanceEvent>(_fetchDailyGuidance);
+    on<FetchPlanetaryHoursInfoEvent>(_fetchPlanetaryHoursInfoEvent);
   }
 
   Future<void> _fetchNatalSummary(
@@ -195,6 +199,28 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         state.copyWith(
           dailyGuidanceStatus: HomeStateStatus.success,
           dailyGuidanceEntity: data,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _fetchPlanetaryHoursInfoEvent(
+    FetchPlanetaryHoursInfoEvent event,
+    Emitter<HomeState> emit,
+  ) async {
+    emit(state.copyWith(planetaryHoursInfoStatus: HomeStateStatus.loading));
+    final response = await planetaryHoursInfoUseCase.call(params: event.planet);
+    response.fold(
+      (failure) => emit(
+        state.copyWith(
+          planetaryHoursInfoStatus: HomeStateStatus.failed,
+          errorMessage: failure.message,
+        ),
+      ),
+      (data) => emit(
+        state.copyWith(
+          planetaryHoursInfoStatus: HomeStateStatus.success,
+          planetaryHoursInfoEntity: data,
         ),
       ),
     );

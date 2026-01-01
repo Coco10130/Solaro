@@ -8,6 +8,7 @@ import 'package:flutter_application/features/home/data/model/daily_guidance_mode
 import 'package:flutter_application/features/home/data/model/daily_status_model.dart';
 import 'package:flutter_application/features/home/data/model/elemental_insight_model.dart';
 import 'package:flutter_application/features/home/data/model/natal_summary_model.dart';
+import 'package:flutter_application/features/home/data/model/planetary_hours_info_model.dart';
 import 'package:flutter_application/features/home/data/model/planetary_hours_model.dart';
 import 'package:flutter_application/features/home/domain/repository/home_repository.dart';
 
@@ -59,5 +60,14 @@ class HomeRepositoryImpl implements HomeRepository {
     int timezone,
   ) async {
     return repoRequest(() => homeRemoteDatasource.getDailyGuidance(timezone));
+  }
+
+  @override
+  Future<Either<Failure, PlanetaryHoursInfoModel>> fetchPlanetaryHoursInfo(
+    String planet,
+  ) async {
+    return repoRequest(
+      () => homeRemoteDatasource.getPlanetaryHoursInfo(planet),
+    );
   }
 }

@@ -8,6 +8,7 @@ import 'package:flutter_application/features/home/domain/usecases/daily_guidance
 import 'package:flutter_application/features/home/domain/usecases/daily_status_use_case.dart';
 import 'package:flutter_application/features/home/domain/usecases/elemental_insight_use_case.dart';
 import 'package:flutter_application/features/home/domain/usecases/natal_summary_use_case.dart';
+import 'package:flutter_application/features/home/domain/usecases/planetary_hours_info_use_case.dart';
 import 'package:flutter_application/features/home/domain/usecases/planetary_hours_use_case.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home/home_bloc.dart';
 
@@ -52,6 +53,9 @@ void _homeUseCase() {
   getIt.registerLazySingleton<DailyGuidanceUseCase>(
     () => DailyGuidanceUseCase(getIt()),
   );
+  getIt.registerLazySingleton<PlanetaryHoursInfoUseCase>(
+    () => PlanetaryHoursInfoUseCase(getIt()),
+  );
 }
 
 void _homeBloc() {
@@ -64,6 +68,7 @@ void _homeBloc() {
       dailyCosmicInsightUseCase: getIt(),
       elementalInsightUseCase: getIt(),
       dailyGuidanceUseCase: getIt(),
+      planetaryHoursInfoUseCase: getIt(),
     ),
   );
 }

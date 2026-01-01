@@ -13,3 +13,9 @@ class FetchDailyComicInsightsEvent extends HomeEvent {}
 class FetchElementalInsightEvent extends HomeEvent {}
 
 class FetchDailyGuidanceEvent extends HomeEvent {}
+
+class FetchPlanetaryHoursInfoEvent extends HomeEvent {
+  final String planet;
+
+  FetchPlanetaryHoursInfoEvent({required this.planet});
+}

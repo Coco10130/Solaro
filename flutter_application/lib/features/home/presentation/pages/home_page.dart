@@ -115,8 +115,8 @@ class HomePage extends StatelessWidget {
               physics: BouncingScrollPhysics(),
               children: [
                 ExplorePage(state: homeState),
-                PlanetaryHoursPage(),
-                ElementalBalancePage(),
+                PlanetaryHoursPage(hours: homeState.planetaryHoursEntity),
+                ElementalBalancePage(insight: homeState.elementalInsightEntity),
               ],
             ),
           );

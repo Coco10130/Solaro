@@ -13,22 +13,25 @@ class PlanetaryHoursCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CardBackground(
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            _planetIcon(),
-            const SizedBox(width: 16),
-            _planetInfo(),
-            ProgressBar(
-              progress: data.percentage,
-              width: 120,
-              gradient: ColorUtil.gradient(data.color1, data.color2),
-            ),
-            const SizedBox(width: 16),
-            _percentageText(),
-          ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: CardBackground(
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              _planetIcon(),
+              const SizedBox(width: 16),
+              _planetInfo(),
+              ProgressBar(
+                progress: data.percentage,
+                width: 120,
+                gradient: ColorUtil.gradient(data.color1, data.color2),
+              ),
+              const SizedBox(width: 16),
+              _percentageText(),
+            ],
+          ),
         ),
       ),
     );

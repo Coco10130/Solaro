@@ -6,6 +6,7 @@ import 'package:flutter_application/features/home/domain/entity/daily_status_ent
 import 'package:flutter_application/features/home/domain/entity/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entity/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/entity/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entity/planetary_hours_info_entity.dart';
 
 enum HomeStateStatus { initial, loading, success, failed }
 
@@ -17,6 +18,7 @@ class HomeState extends Equatable {
   final HomeStateStatus dailyCosmicInsightStatus;
   final HomeStateStatus elementalInsightStatus;
   final HomeStateStatus dailyGuidanceStatus;
+  final HomeStateStatus planetaryHoursInfoStatus;
 
   final String? errorMessage;
 
@@ -27,6 +29,7 @@ class HomeState extends Equatable {
   final DailyCosmicInsightEntity? dailyCosmicInsightEntity;
   final ElementalInsightEntity? elementalInsightEntity;
   final DailyGuidanceEntity? dailyGuidanceEntity;
+  final PlanetaryHoursInfoEntity? planetaryHoursInfoEntity;
 
   const HomeState({
     this.natalSummaryStatus = HomeStateStatus.initial,
@@ -36,6 +39,7 @@ class HomeState extends Equatable {
     this.dailyCosmicInsightStatus = HomeStateStatus.initial,
     this.elementalInsightStatus = HomeStateStatus.initial,
     this.dailyGuidanceStatus = HomeStateStatus.initial,
+    this.planetaryHoursInfoStatus = HomeStateStatus.initial,
     this.errorMessage,
     this.natalSummaryEntity,
     this.dailyStatusEntity,
@@ -44,6 +48,7 @@ class HomeState extends Equatable {
     this.dailyCosmicInsightEntity,
     this.elementalInsightEntity,
     this.dailyGuidanceEntity,
+    this.planetaryHoursInfoEntity,
   });
 
   // Helper getter to check if essential data is loaded
@@ -53,7 +58,8 @@ class HomeState extends Equatable {
       cosmicTipsStatus == HomeStateStatus.success &&
       dailyCosmicInsightStatus == HomeStateStatus.success &&
       elementalInsightStatus == HomeStateStatus.success &&
-      dailyGuidanceStatus == HomeStateStatus.success;
+      dailyGuidanceStatus == HomeStateStatus.success &&
+      planetaryHoursInfoStatus == HomeStateStatus.success;
 
   // Helper getter to check if any request is still loading
   bool get isLoading =>
@@ -62,7 +68,8 @@ class HomeState extends Equatable {
       cosmicTipsStatus == HomeStateStatus.loading ||
       dailyCosmicInsightStatus == HomeStateStatus.loading ||
       elementalInsightStatus == HomeStateStatus.loading ||
-      dailyGuidanceStatus == HomeStateStatus.loading;
+      dailyGuidanceStatus == HomeStateStatus.loading ||
+      planetaryHoursInfoStatus == HomeStateStatus.loading;
 
   HomeState copyWith({
     HomeStateStatus? natalSummaryStatus,
@@ -72,6 +79,7 @@ class HomeState extends Equatable {
     HomeStateStatus? dailyCosmicInsightStatus,
     HomeStateStatus? elementalInsightStatus,
     HomeStateStatus? dailyGuidanceStatus,
+    HomeStateStatus? planetaryHoursInfoStatus,
     String? errorMessage,
     NatalSummaryEntity? natalSummaryEntity,
     LunarInfoEntity? dailyStatusEntity,
@@ -80,6 +88,7 @@ class HomeState extends Equatable {
     DailyCosmicInsightEntity? dailyCosmicInsightEntity,
     ElementalInsightEntity? elementalInsightEntity,
     DailyGuidanceEntity? dailyGuidanceEntity,
+    PlanetaryHoursInfoEntity? planetaryHoursInfoEntity,
   }) {
     return HomeState(
       natalSummaryStatus: natalSummaryStatus ?? this.natalSummaryStatus,
@@ -91,6 +100,8 @@ class HomeState extends Equatable {
       elementalInsightStatus:
           elementalInsightStatus ?? this.elementalInsightStatus,
       dailyGuidanceStatus: dailyGuidanceStatus ?? this.dailyGuidanceStatus,
+      planetaryHoursInfoStatus:
+          planetaryHoursInfoStatus ?? this.planetaryHoursInfoStatus,
       errorMessage: errorMessage ?? this.errorMessage,
       natalSummaryEntity: natalSummaryEntity ?? this.natalSummaryEntity,
       dailyStatusEntity: dailyStatusEntity ?? this.dailyStatusEntity,
@@ -101,6 +112,8 @@ class HomeState extends Equatable {
       elementalInsightEntity:
           elementalInsightEntity ?? this.elementalInsightEntity,
       dailyGuidanceEntity: dailyGuidanceEntity ?? this.dailyGuidanceEntity,
+      planetaryHoursInfoEntity:
+          planetaryHoursInfoEntity ?? this.planetaryHoursInfoEntity,
     );
   }
 
@@ -113,6 +126,7 @@ class HomeState extends Equatable {
     dailyCosmicInsightStatus,
     elementalInsightStatus,
     dailyGuidanceStatus,
+    planetaryHoursInfoStatus,
     errorMessage,
     natalSummaryEntity,
     dailyStatusEntity,
@@ -121,5 +135,6 @@ class HomeState extends Equatable {
     dailyCosmicInsightEntity,
     elementalInsightEntity,
     dailyGuidanceEntity,
+    planetaryHoursInfoEntity,
   ];
 }

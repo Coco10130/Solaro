@@ -1,3 +1,4 @@
+import 'package:flutter_application/features/home/presentation/pages/planetary_hours_info_page.dart';
 import 'package:flutter_application/features/personalization/domain/entity/personalization_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/creating_user_info_page.dart';
 
@@ -101,6 +102,17 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: CreatingUserInfoPage(request: request),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'planetary-hours-info',
+        path: '/planetary-hours-info',
+        pageBuilder: (context, state) {
+          final String planet = state.extra as String;
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: PlanetaryHoursInfoPage(planet: planet),
           );
         },
       ),

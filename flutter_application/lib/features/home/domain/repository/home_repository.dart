@@ -7,6 +7,7 @@ import 'package:flutter_application/features/home/domain/entity/daily_status_ent
 import 'package:flutter_application/features/home/domain/entity/elemental_insight_entity.dart';
 import 'package:flutter_application/features/home/domain/entity/natal_summary_entity.dart';
 import 'package:flutter_application/features/home/domain/entity/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entity/planetary_hours_info_entity.dart';
 
 abstract class HomeRepository {
   Future<Either<Failure, NatalSummaryEntity>> getNatalSummary();
@@ -20,4 +21,7 @@ abstract class HomeRepository {
     int timezone,
   );
   Future<Either<Failure, DailyGuidanceEntity>> fetchDailyGuidance(int timezone);
+  Future<Either<Failure, PlanetaryHoursInfoEntity>> fetchPlanetaryHoursInfo(
+    String planet,
+  );
 }
