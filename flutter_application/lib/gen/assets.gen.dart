@@ -71,8 +71,11 @@ class $AssetsIconsGen {
   /// File path: assets/icons/google.png
   AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
 
+  /// File path: assets/icons/leo.png
+  AssetGenImage get leo => const AssetGenImage('assets/icons/leo.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [apple, cancer, google];
+  List<AssetGenImage> get values => [apple, cancer, google, leo];
 }
 
 class $AssetsImagesGen {

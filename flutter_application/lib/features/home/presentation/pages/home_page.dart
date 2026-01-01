@@ -1,6 +1,8 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/pages/error_screen.dart';
+import 'package:flutter_application/core/presentation/pages/loading_screen.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home/home_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home/home_state.dart';
 import 'package:flutter_application/features/home/presentation/widgets/home_header.dart';
@@ -21,7 +23,11 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<HomeBloc, HomeState>(
-      listener: (context, homeState) {},
+      listener: (context, homeState) {
+        if (homeState.dailyStatusStatus == HomeStateStatus.failed) {
+          log('Error fetching data home page: ${homeState.errorMessage}');
+        }
+      },
       builder: (context, homeState) {
         return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
           listener: (context, getCurrentUserDataState) {
@@ -61,11 +67,11 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _buildContentLoading() {
-    return const Center(child: CircularProgressIndicator());
+    return LoadingScreen();
   }
 
   Widget _buildContentError() {
-    return const Center(child: Text('An error occurred'));
+    return ErrorScreen(errorMessage: "Something went wrong");
   }
 
   Widget _buildContentSuccess(

@@ -20,7 +20,7 @@ class CardBackground extends StatelessWidget {
         color: AppColors.card,
         borderRadius: BorderRadius.circular(radius),
         border: stroke
-            ? GradientBoxBorder(gradient: AppColors.borderGradient)
+            ? GradientBoxBorder(gradient: AppColors.borderGradient, width: 0.5)
             : null,
       ),
       child: child,

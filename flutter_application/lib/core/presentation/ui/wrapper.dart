@@ -86,7 +86,10 @@ class _WrapperState extends State<Wrapper> {
               getIt<GetCurrentUserDataBloc>()..add(GetCurrentUserEvent()),
         ),
         BlocProvider(
-          create: (context) => getIt<HomeBloc>()..add(FetchNatalSummaryEvent()),
+          create: (context) => getIt<HomeBloc>()
+            ..add(FetchNatalSummaryEvent())
+            ..add(FetchDailyStatusEvent())
+            ..add(FetchCosmicTipsEvent()),
         ),
       ],
       child: BlocBuilder<GetCurrentUserDataBloc, GetCurrentUserDataState>(

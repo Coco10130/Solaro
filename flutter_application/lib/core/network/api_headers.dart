@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter_application/core/storage/secure_storage.dart';
 
 class ApiHeaders {

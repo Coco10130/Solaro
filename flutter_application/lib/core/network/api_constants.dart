@@ -21,7 +21,7 @@ class ApiConstants {
   static String fetchPlanetaryHoursInfo(String planet) =>
       'v1/enhanced-planetary-data/$planet';
 
-  static const String lunarInfoEndpoint = 'astrology/v1/lunar-events';
+  static const String dailyStatus = 'astrology/v1/lunar-events';
 
   static const String elementalInsightEndpoint =
       'astrology/v1/elemental-balance';

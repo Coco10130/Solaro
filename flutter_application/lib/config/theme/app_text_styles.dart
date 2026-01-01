@@ -68,6 +68,12 @@ class AppTextStyles {
     color: AppColors.textPrimary,
   );
 
+  static const TextStyle bodyLargeMedium = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
   static const TextStyle bodyLargeSemiBold = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w600,

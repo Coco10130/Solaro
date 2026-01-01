@@ -102,6 +102,7 @@ class NatalSummaryCard extends StatelessWidget {
           title,
           style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
         ),
+        const SizedBox(height: 4),
         Text(
           info,
           style: TextStyle(
@@ -120,9 +121,11 @@ class NatalSummaryCard extends StatelessWidget {
           image: Assets.icons.cancer.provider(),
           color: Colors.white,
         );
+      case 'Leo':
+        return Image(image: Assets.icons.leo.provider(), color: Colors.white);
 
       default:
-        return const Icon(Icons.help_outline, size: 24);
+        return const Icon(Icons.help_outline, size: 24, color: Colors.white);
     }
   }
 }

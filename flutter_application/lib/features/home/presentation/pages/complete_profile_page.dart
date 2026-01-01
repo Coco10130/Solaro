@@ -1,8 +1,10 @@
 import 'package:flutter_application/config/router/router_imports.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/presentation/pages/error_screen.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/core/presentation/ui/card_background.dart';
+import 'package:flutter_application/core/presentation/pages/loading_screen.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/get_current_user_data/get_current_user_data_state.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -20,9 +22,9 @@ class CompleteProfilePage extends StatelessWidget {
         child: Builder(
           builder: (context) {
             if (state.status == GetCurrentUserDataStateStatus.loading) {
-              return Center(child: CircularProgressIndicator.adaptive());
+              return LoadingScreen();
             } else if (state.status == GetCurrentUserDataStateStatus.failure) {
-              return Center(child: Text(state.errorMessage ?? "Error"));
+              return ErrorScreen(errorMessage: state.errorMessage ?? "Error");
             } else if (state.status == GetCurrentUserDataStateStatus.success) {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.center,
