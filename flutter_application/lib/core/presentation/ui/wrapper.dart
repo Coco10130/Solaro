@@ -59,6 +59,9 @@ class _WrapperState extends State<Wrapper> {
     // depth 0 = outer NestedScrollView (header collapse)
     // depth 1 = inner TabBarView content
 
+    if (notification.metrics.axis != Axis.vertical) {
+      return false;
+    }
     if (notification.metrics.maxScrollExtent <= 0) {
       return false;
     }
@@ -89,7 +92,11 @@ class _WrapperState extends State<Wrapper> {
           create: (context) => getIt<HomeBloc>()
             ..add(FetchNatalSummaryEvent())
             ..add(FetchDailyStatusEvent())
-            ..add(FetchCosmicTipsEvent()),
+            ..add(FetchCosmicTipsEvent())
+            ..add(FetchPlanetaryHoursEvent())
+            ..add(FetchDailyComicInsightsEvent())
+            ..add(FetchElementalInsightEvent())
+            ..add(FetchDailyGuidanceEvent()),
         ),
       ],
       child: BlocBuilder<GetCurrentUserDataBloc, GetCurrentUserDataState>(

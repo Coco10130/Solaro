@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/pages/error_screen.dart';
 import 'package:flutter_application/core/presentation/pages/loading_screen.dart';
@@ -23,21 +21,10 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<HomeBloc, HomeState>(
-      listener: (context, homeState) {
-        if (homeState.dailyStatusStatus == HomeStateStatus.failed) {
-          log('Error fetching data home page: ${homeState.errorMessage}');
-        }
-      },
+      listener: (context, homeState) {},
       builder: (context, homeState) {
         return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
-          listener: (context, getCurrentUserDataState) {
-            if (getCurrentUserDataState.status ==
-                GetCurrentUserDataStateStatus.failure) {
-              log(
-                'Error fetching user data: ${getCurrentUserDataState.errorMessage}',
-              );
-            }
-          },
+          listener: (context, getCurrentUserDataState) {},
           builder: (context, getCurrentUserDataState) {
             return Background(
               type: BackgroundType.main,
