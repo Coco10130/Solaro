@@ -14,6 +14,7 @@ class ProfileHeader extends StatelessWidget {
       child: Column(
         children: [
           Header(title: 'Profile'),
+          const SizedBox(height: 24),
           _profile(),
           const SizedBox(height: 24),
           Text(

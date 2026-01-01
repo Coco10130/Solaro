@@ -43,4 +43,9 @@ class TimeUtils {
   static int getTimezoneOffsetHours() {
     return DateTime.now().timeZoneOffset.inHours;
   }
+
+  static String formatDateLong(String date) {
+    final dt = DateTime.parse(date);
+    return DateFormat('MMMM dd, yyyy').format(dt);
+  }
 }

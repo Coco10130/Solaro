@@ -11,6 +11,7 @@ class Header extends StatelessWidget {
   final bool showBackButton;
   final bool isChat;
   final bool isNotification;
+  final bool isSettings;
   final double? fontSize;
   const Header({
     super.key,
@@ -19,6 +20,7 @@ class Header extends StatelessWidget {
     this.isChat = false,
     this.isNotification = false,
     this.fontSize = 24,
+    this.isSettings = false,
   });
 
   @override
@@ -58,7 +60,9 @@ class Header extends StatelessWidget {
                 ? chatButton()
                 : isNotification
                 ? notificationButton()
-                : settingsButton(),
+                : isSettings
+                ? settingsButton()
+                : Container(),
           ),
         ),
       ],

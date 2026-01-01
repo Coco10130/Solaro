@@ -55,7 +55,14 @@ class PlanetaryHoursInfoPage extends StatelessWidget {
             type: BackgroundType.main,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-              child: body,
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  context.read<HomeBloc>().add(
+                    FetchPlanetaryHoursInfoEvent(planet: planet),
+                  );
+                },
+                child: body,
+              ),
             ),
           );
         },
