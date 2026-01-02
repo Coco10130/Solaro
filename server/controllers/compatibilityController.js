@@ -84,7 +84,21 @@ const saveCompatibilityResult = async (req, res) => {
   }
 };
 
+const getSavedCompatibility = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const savedMatches = await SavedMatch.find({ user_id: userId }).lean();
+
+    return res.status(200).json({ data: savedMatches });
+  } catch (error) {
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   manualCompatibilityCheck,
   saveCompatibilityResult,
+  getSavedCompatibility,
 };
