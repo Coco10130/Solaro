@@ -44,6 +44,17 @@ const UserDetailsSchema = new mongoose.Schema(
 
     relationship_status: {
       type: String,
+      enum: [
+        "single",
+        "in a relationship",
+        "cohabitants",
+        "complicated",
+        "married",
+        "separated",
+        "engaged",
+        "divorced",
+        "widowed",
+      ],
       required: true,
     },
 

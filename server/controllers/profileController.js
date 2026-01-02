@@ -7,39 +7,225 @@ const HttpError = require("../utils/httpError");
 const { DateTime } = require("luxon");
 const astroService = require("../services/astroService");
 
+// Update user profile (flexible partial updates)
 const updateProfile = async (req, res) => {
   try {
     const result = await withTransaction(async (session) => {
       const userToken = tokenDecode(req.headers.authorization);
       const userId = userToken.id;
 
-      const { userName } = req.body;
+      const {
+        // User model fields
+        userName,
+        // UserDetails model fields
+        birthDate,
+        birthTime,
+        birthPlace,
+        timezone,
+        lon,
+        lat,
+        gender,
+        relationshipStatus,
+      } = req.body;
 
-      if (!userName) {
-        throw new HttpError("Username is required", 400);
-      }
-
-      // Optional: Check if username is already taken
-      const existingUser = await User.findOne({
-        user_name: userName,
-        _id: { $ne: userId },
-      }).session(session);
-
-      if (existingUser) {
-        throw new HttpError("Username is already taken", 400);
-      }
-
-      const user = await User.findByIdAndUpdate(
-        userId,
-        { user_name: userName },
-        { new: true, session }
-      ).select("-password");
-
+      // Check if user exists
+      const user = await User.findById(userId).session(session);
       if (!user) {
         throw new HttpError("User not found", 404);
       }
 
-      return { message: "Profile updated successfully", data: user };
+      // Check if user details exist
+      const userDetails = await UserDetails.findOne({ user_id: userId }).session(session);
+      if (!userDetails) {
+        throw new HttpError("User details not found. Please complete onboarding first.", 404);
+      }
+
+      // Build update objects (only include fields that are provided)
+      const userUpdate = {};
+      const userDetailsUpdate = {};
+
+      // ============ USER MODEL UPDATES ============
+
+      // Username validation and update
+      if (userName !== undefined) {
+        if (!userName) {
+          throw new HttpError("Username cannot be empty", 400);
+        }
+
+        // Validation: Minimum and maximum length
+        if (userName.length < 3) {
+          throw new HttpError("Username must be at least 3 characters", 400);
+        }
+
+        if (userName.length > 20) {
+          throw new HttpError("Username must not exceed 20 characters", 400);
+        }
+
+        // Validation: Only allow letters, numbers, underscores, and dots
+        const usernameRegex = /^[a-zA-Z0-9_.]+$/;
+        if (!usernameRegex.test(userName)) {
+          throw new HttpError(
+            "Username can only contain letters, numbers, underscores, and dots",
+            400
+          );
+        }
+
+        // Validation: Cannot start or end with underscore or dot
+        if (/^[_.]|[_.]$/.test(userName)) {
+          throw new HttpError(
+            "Username cannot start or end with underscore or dot",
+            400
+          );
+        }
+
+        // Validation: No consecutive underscores or dots
+        if (/[_.]{2,}/.test(userName)) {
+          throw new HttpError(
+            "Username cannot have consecutive underscores or dots",
+            400
+          );
+        }
+
+        // Check if username is already taken
+        const existingUser = await User.findOne({
+          user_name: userName.toLowerCase(),
+          _id: { $ne: userId },
+        }).session(session);
+
+        if (existingUser) {
+          throw new HttpError("Username is already taken", 400);
+        }
+
+        userUpdate.user_name = userName.toLowerCase();
+      }
+
+      // ============ USER DETAILS MODEL UPDATES ============
+
+      // Gender update
+      if (gender !== undefined) {
+        const validGenders = ["male", "female", "prefer not to say", "transgender"];
+        if (!validGenders.includes(gender.toLowerCase())) {
+          throw new HttpError(
+            `Invalid gender. Must be one of: ${validGenders.join(", ")}`,
+            400
+          );
+        }
+        userDetailsUpdate.gender = gender.toLowerCase();
+      }
+
+      // Relationship status update
+      if (relationshipStatus !== undefined) {
+        const validStatuses = [
+          "single",
+          "in a relationship",
+          "cohabitants",
+          "complicated",
+          "married",
+          "separated",
+          "engaged",
+          "divorced",
+          "widowed",
+        ];
+        if (!validStatuses.includes(relationshipStatus.toLowerCase())) {
+          throw new HttpError(
+            `Invalid relationship status. Must be one of: ${validStatuses.join(", ")}`,
+            400
+          );
+        }
+        userDetailsUpdate.relationship_status = relationshipStatus.toLowerCase();
+      }
+
+      // Birth date/time update (requires birthDate, birthTime, and timezone together)
+      if (birthDate !== undefined || birthTime !== undefined) {
+        // If updating birth date/time, require all three fields
+        if (!birthDate || !birthTime || !timezone) {
+          throw new HttpError(
+            "Birth date, birth time, and timezone are all required when updating birth date/time",
+            400
+          );
+        }
+
+        const birthDateTimeLocal = DateTime.fromISO(`${birthDate}T${birthTime}`, {
+          zone: timezone,
+        });
+
+        if (!birthDateTimeLocal.isValid) {
+          throw new HttpError("Invalid birth date or time", 400);
+        }
+
+        const birthDateLocalISO = birthDateTimeLocal.toISO({
+          suppressMilliseconds: true,
+          includeOffset: false,
+        });
+
+        // Get updated zodiac sign
+        const response = await astroService.zodiacSign(birthDate);
+
+        userDetailsUpdate.birth_date = birthDateLocalISO;
+        userDetailsUpdate.zodiac_sign = response.zodiac_sign.toLowerCase();
+
+        // Update timezone in birth_place if it exists
+        if (userDetails.birth_place) {
+          userDetailsUpdate.birth_place = {
+            ...userDetails.birth_place.toObject(),
+            timezone,
+          };
+        }
+      }
+
+      // Birth place update (requires birthPlace, lon, lat, and timezone together)
+      if (birthPlace !== undefined || lon !== undefined || lat !== undefined) {
+        // If updating birth place, require all fields
+        if (!birthPlace || lon === undefined || lat === undefined || !timezone) {
+          throw new HttpError(
+            "Birth place, longitude, latitude, and timezone are all required when updating birth place",
+            400
+          );
+        }
+
+        userDetailsUpdate.birth_place = {
+          name: birthPlace,
+          lon,
+          lat,
+          timezone,
+        };
+      }
+
+      // Check if there's anything to update
+      const hasUserUpdates = Object.keys(userUpdate).length > 0;
+      const hasUserDetailsUpdates = Object.keys(userDetailsUpdate).length > 0;
+
+      if (!hasUserUpdates && !hasUserDetailsUpdates) {
+        throw new HttpError("No valid fields provided for update", 400);
+      }
+
+      // Perform updates
+      let updatedUser = user;
+      let updatedUserDetails = userDetails;
+
+      if (hasUserUpdates) {
+        updatedUser = await User.findByIdAndUpdate(
+          userId,
+          userUpdate,
+          { new: true, session }
+        ).select("-password");
+      }
+
+      if (hasUserDetailsUpdates) {
+        updatedUserDetails = await UserDetails.findOneAndUpdate(
+          { user_id: userId },
+          userDetailsUpdate,
+          { new: true, session }
+        );
+      }
+
+      return {
+        message: "Profile updated successfully",
+        data: {
+          user: updatedUser,
+          userDetails: updatedUserDetails,
+        },
+      };
     });
 
     return res.status(200).json(result);
@@ -50,7 +236,8 @@ const updateProfile = async (req, res) => {
     return res.status(500).json({ serverError: error.message });
   }
 };
-// Create user info
+
+// Create user info (onboarding)
 const createUserInfo = async (req, res) => {
   try {
     const result = await withTransaction(async (session) => {
@@ -64,22 +251,21 @@ const createUserInfo = async (req, res) => {
         birthTime,
         birthPlace,
         timezone,
-        userName,
         lon,
         lat,
         gender,
+        relationshipStatus,
       } = req.body;
 
       const user = await User.findById(userId);
 
-      const userDetails = await User.findOne({
+      const userDetails = await UserDetails.findOne({
         user_id: userId,
       });
 
-      if (userDetails) throw new HttpError("User details exists", 400);
+      if (userDetails) throw new HttpError("User details already exists", 400);
 
-      //! VALIDATIONS
-      // find user
+      // Validations
       if (!user) throw new HttpError("User not found", 404);
 
       // Combine birthDate and birthTime
@@ -99,6 +285,7 @@ const createUserInfo = async (req, res) => {
 
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
+      if (!relationshipStatus) throw new HttpError("Relationship status is required", 400);
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
       if (!interests) throw new HttpError("Interest is required", 400);
@@ -126,6 +313,7 @@ const createUserInfo = async (req, res) => {
         birth_date: birthDateLocalISO,
         birth_place,
         gender,
+        relationship_status: relationshipStatus,
         zodiac_sign: response.zodiac_sign.toLowerCase(),
       };
 
@@ -145,17 +333,16 @@ const createUserInfo = async (req, res) => {
   }
 };
 
+// Get user profile
 const getProfile = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
-    const userDetails = await UserDetails.findOne({ user_id: userId }).populate(
-      {
-        path: "user_id",
-        select: "-password",
-      }
-    );
+    const userDetails = await UserDetails.findOne({ user_id: userId }).populate({
+      path: "user_id",
+      select: "-password",
+    });
 
     return res.status(200).json({ data: userDetails });
   } catch (error) {
