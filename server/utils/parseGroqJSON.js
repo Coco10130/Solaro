@@ -1,25 +1,30 @@
-module.exports = function parseGroqJSON(text) {
+const HttpError = require("./httpError");
+
+function parseGroqJSON(text) {
   if (!text) {
-    throw new Error("Empty Groq response");
+    throw new HttpError("Empty Groq response", 400);
   }
 
-  // Remove markdown fences
   let cleaned = text
     .replace(/```json/gi, "")
     .replace(/```/g, "")
     .trim();
 
-  const match = cleaned.match(/\{[\s\S]*\}/);
+  if (cleaned === "{}") {
+    return {};
+  }
+
+  const match = cleaned.match(/^\{[\s\S]*\}$/);
 
   if (!match) {
-    console.error("No JSON object found:", cleaned);
-    throw new Error("No JSON object found in Groq output");
+    throw new HttpError("No valid JSON object found in Groq output", 400);
   }
 
   try {
     return JSON.parse(match[0]);
   } catch (err) {
-    console.error("Groq JSON parse failed:", match[0]);
-    throw new Error("Failed to parse Groq JSON output");
+    throw new HttpError("Failed to parse Groq JSON output", 400);
   }
-};
+}
+
+module.exports = parseGroqJSON;

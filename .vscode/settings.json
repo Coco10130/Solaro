@@ -7,6 +7,7 @@
     "Chandraya",
     "cupertino",
     "donts",
+    "dotenv",
     "ephe",
     "genai",
     "GROQ",
@@ -21,7 +22,7 @@
     "Solaro",
     "Suryaya",
     "swisseph",
-    "usecase",
+    "synastry",
     "usecases"
   ],
   "java.configuration.updateBuildConfiguration": "interactive"

@@ -10,6 +10,7 @@ const normalizeDailyAstro = require("../utils/normalizeDailyAstro");
 const mapAstroToDailySignals = require("../utils/mapAstroToDailySignals");
 const cosmicPrompts = require("../config/cosmicTipsPrompts");
 const balanceTipsPrompts = require("../config/balanceTipsPrompts");
+const cosmicInterpretationPrompt = require("../config/compatibilityInterpretationPrompt");
 
 class GroqService {
   constructor() {
@@ -159,7 +160,7 @@ class GroqService {
           { role: "system", content: balanceTipsPrompts.systemPrompt },
           { role: "user", content: userPrompt },
         ],
-        temperature: 0.7,
+        temperature: 0.8,
         max_tokens: 250,
       });
 
@@ -171,6 +172,25 @@ class GroqService {
       console.error("Groq Balance Tips Error:", err);
       throw new HttpError("Failed to generate balance tips", 500);
     }
+  }
+
+  async interpretCompatibilityCalculation(astroData) {
+    const userPrompt = cosmicInterpretationPrompt.buildUserPrompt(astroData);
+
+    const response = await this.client.chat.completions.create({
+      model: this.model,
+      messages: [
+        { role: "system", content: cosmicInterpretationPrompt.systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+      temperature: 0.4,
+      max_tokens: 700,
+    });
+
+    const rawText = response.choices[0]?.message?.content?.trim();
+
+    const parsed = parseGroqJSON(rawText);
+    return parsed;
   }
 }
 

@@ -72,8 +72,6 @@ const createUserInfo = async (req, res) => {
         relationshipStatus,
       } = req.body;
 
-      console.log(req.body);
-
       const user = await User.findById(userId);
 
       const userDetails = await UserDetails.findOne({
