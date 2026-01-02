@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const bodyParser = require("body-parser");
@@ -5,7 +6,8 @@ const cookieParser = require("cookie-parser");
 const session = require("express-session");
 const passport = require("passport");
 const mongoose = require("mongoose");
-require("dotenv").config();
+const { multerErrorHandler } = require("./middlewares/multerMiddleware");
+const { connectRedis } = require("./lib/redis");
 require("./lib/googlePassportConfig");
 require("./lib/applePassportConfig");
 
@@ -56,12 +58,16 @@ app.get("/", (req, res) => {
   res.send("Solaro server is running");
 });
 
+app.use(multerErrorHandler);
+
 const port = process.env.PORT || 8080;
 
 mongoose
   .connect(process.env.MONGODB_URI)
-  .then(() => {
+  .then(async () => {
     console.log("Connected to MongoDB");
+
+    await connectRedis();
 
     server.listen(port, () => {
       console.log(`Server is running on port ${port}`);

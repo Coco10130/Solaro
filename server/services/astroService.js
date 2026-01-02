@@ -11,6 +11,7 @@ const parseBirthData = require("../helpers/parseBirthData");
 
 // this is from sub-server (python) url
 const ASTRO_URL = process.env.ASTRO_URL;
+const API_KEY = process.env.ASTRO_API_KEY;
 
 if (!ASTRO_URL) throw new HttpError("Missing astro url", 404);
 
@@ -23,6 +24,9 @@ class AstrologyService {
     const response = await axios.get(`${ASTRO_URL}/daily-astrology`, {
       params: { year, month, day, tz },
       timeout: 5000,
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -36,6 +40,9 @@ class AstrologyService {
     const response = await axios.get(`${ASTRO_URL}/zodiac-sign`, {
       params: { year, month, day, tz },
       timeout: 5000,
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -56,6 +63,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/natal-summary`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -76,6 +86,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/planetary-hours`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -96,6 +109,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/elemental-balance`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -106,6 +122,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/cosmic-signals`, {
       params: { year, month, day },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -119,6 +138,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/zodiac-sign`, {
       params: { year, month, day },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data.user_sign;
@@ -140,6 +162,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/daily-guidance`, {
       params: { year, month, day, hour, minute, tz },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -153,6 +178,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/lunar-event`, {
       params: { year, month, day },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return {
@@ -176,6 +204,9 @@ class AstrologyService {
 
     const response = await axios.get(`${ASTRO_URL}/balance-tips`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
     });
 
     return response.data;
@@ -193,6 +224,7 @@ class AstrologyService {
       {
         headers: {
           "Content-Type": "application/json",
+          "X-API-Key": API_KEY,
         },
         timeout: 15_000,
       }
