@@ -54,4 +54,10 @@ class AppColors {
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
+
+   static const workGradient = LinearGradient(
+    colors: [Color(0xFF22D3EE), Color(0xFF2563EB)],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+  );
 }

@@ -1,0 +1,78 @@
+import 'package:bloc/bloc.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_event.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
+
+class ConnectNavigationBloc
+    extends Bloc<ConnectNavigationEvent, ConnectNavigationState> {
+  ConnectNavigationBloc() : super(ConnectNavigationState.initial()) {
+    on<NextPageRequestedEvent>(_onNextPageRequested);
+    on<PreviousPageRequestedEvent>(_onPreviousPageRequested);
+    on<PictureEvent>(_pictureEvent);
+    on<NameEvent>(_nameEvent);
+    on<DateOfBirthEvent>(_dateOfBirthEvent);
+    on<TimeOfBirthEvent>(_timeOfBirthEvent);
+    on<PlaceOfBirthEvent>(_placeOfBirthEvent);
+    // on<StartPersonBPhaseEvent>(_startPersonBPhaseEvent);
+  }
+
+  void _onNextPageRequested(
+    NextPageRequestedEvent event,
+    Emitter<ConnectNavigationState> emit,
+  ) {
+    if (!state.isLastPage) {
+      emit(state.copyWith(currentPageIndex: state.currentPageIndex + 1));
+    }
+  }
+
+  void _onPreviousPageRequested(
+    PreviousPageRequestedEvent event,
+    Emitter<ConnectNavigationState> emit,
+  ) {
+    if (!state.isFirstPage) {
+      emit(state.copyWith(currentPageIndex: state.currentPageIndex - 1));
+    }
+  }
+
+  void _pictureEvent(PictureEvent event, Emitter<ConnectNavigationState> emit) {
+    final updatedPerson = state.personA.copyWith(picture: event.picture);
+    emit(state.copyWith(personA: updatedPerson));
+  }
+
+  void _nameEvent(NameEvent event, Emitter<ConnectNavigationState> emit) {
+    final updatedPerson = state.personA.copyWith(name: event.name);
+    emit(state.copyWith(personA: updatedPerson));
+  }
+
+  void _dateOfBirthEvent(
+    DateOfBirthEvent event,
+    Emitter<ConnectNavigationState> emit,
+  ) {
+    final updatedPerson = state.personA.copyWith(
+      dateOfBirth: event.dateOfBirth,
+    );
+    emit(state.copyWith(personA: updatedPerson));
+  }
+
+  void _timeOfBirthEvent(
+    TimeOfBirthEvent event,
+    Emitter<ConnectNavigationState> emit,
+  ) {
+    final updatedPerson = state.personA.copyWith(
+      timeOfBirth: event.timeOfBirth,
+    );
+    emit(state.copyWith(personA: updatedPerson));
+  }
+
+  void _placeOfBirthEvent(
+    PlaceOfBirthEvent event,
+    Emitter<ConnectNavigationState> emit,
+  ) {
+    final updatedPerson = state.personA.copyWith(
+      place: event.place,
+      latitude: event.latitude,
+      longitude: event.longitude,
+      timezone: event.timezone,
+    );
+    emit(state.copyWith(personA: updatedPerson));
+  }
+}

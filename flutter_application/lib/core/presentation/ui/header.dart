@@ -34,7 +34,11 @@ class Header extends StatelessWidget {
                   alignment: Alignment.centerLeft,
                   child: BackButtonWidget(
                     onTap: () {
-                      context.pop();
+                      if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go('/home');
+                      }
                     },
                   ),
                 ),

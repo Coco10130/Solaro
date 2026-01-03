@@ -1,7 +1,3 @@
-import 'package:flutter_application/features/home/presentation/pages/planetary_hours_info_page.dart';
-import 'package:flutter_application/features/personalization/domain/entity/personalization_entity.dart';
-import 'package:flutter_application/features/personalization/presentation/pages/creating_user_info_page.dart';
-
 import 'router_imports.dart';
 
 class AppRouter {
@@ -85,6 +81,22 @@ class AppRouter {
             },
           ),
           GoRoute(
+            name: 'void',
+            path: '/void',
+            pageBuilder: (context, state) => _buildPageWithFadeTransition(
+              key: state.pageKey,
+              child: const VoidPage(),
+            ),
+          ),
+          GoRoute(
+            name: 'connect',
+            path: '/connect',
+            pageBuilder: (context, state) => _buildPageWithFadeTransition(
+              key: state.pageKey,
+              child: const ConnectPage(),
+            ),
+          ),
+          GoRoute(
             name: 'profile',
             path: '/profile',
             pageBuilder: (context, state) => _buildPageWithFadeTransition(
@@ -113,6 +125,36 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: PlanetaryHoursInfoPage(planet: planet),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'connect-layout',
+        path: '/connect-layout',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: ConnectLayout(),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'check-compatibility-loading',
+        path: '/check-compatibility-loading',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: CheckCompatibilityLoadingPage(),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'compatibility-result',
+        path: '/compatibility-result',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: CompatibilityResultPage(),
           );
         },
       ),

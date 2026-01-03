@@ -82,7 +82,7 @@ class HomePage extends StatelessWidget {
                     child: HomeHeader(state: getCurrentUserDataState),
                   ),
                 ),
-                SliverToBoxAdapter(child: const SizedBox(height: 24)),
+                SliverToBoxAdapter(child: const SizedBox(height: 16)),
                 SliverPersistentHeader(
                   pinned: true,
                   delegate: StickyTabBarDelegate(

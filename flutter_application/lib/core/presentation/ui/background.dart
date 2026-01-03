@@ -8,7 +8,13 @@ enum BackgroundType { personalization, main, secondary }
 class Background extends StatelessWidget {
   final BackgroundType type;
   final Widget child;
-  const Background({super.key, required this.type, required this.child});
+  final bool bottomSafeArea;
+  const Background({
+    super.key,
+    required this.type,
+    required this.child,
+    this.bottomSafeArea = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +39,7 @@ class Background extends StatelessWidget {
     }
     return Scaffold(
       body: SafeArea(
-        bottom: false,
+        bottom: bottomSafeArea,
         child: Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,

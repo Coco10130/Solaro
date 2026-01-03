@@ -1,5 +1,3 @@
-// ignore_for_file: use_super_parameters
-
 import 'package:flutter_application/features/personalization/domain/entity/place_entity.dart';
 
 class PlaceModel extends PlaceEntity {

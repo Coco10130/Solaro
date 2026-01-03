@@ -4,6 +4,7 @@ import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/gen/assets.gen.dart';
+import 'package:go_router/go_router.dart';
 
 class NotFoundPage extends StatelessWidget {
   const NotFoundPage({super.key});
@@ -33,7 +34,12 @@ class NotFoundPage extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            PrimaryButton(text: 'GO HOME'),
+            PrimaryButton(
+              text: 'GO HOME',
+              onPressed: () {
+                context.go('/home');
+              },
+            ),
           ],
         ),
       ),
