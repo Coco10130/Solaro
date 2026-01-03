@@ -66,4 +66,4 @@ class PlaceOfBirthEvent extends ConnectNavigationEvent {
 
 // class StartPersonBPhaseEvent extends ConnectNavigationEvent {}
 
-// class ShowDataEvent extends ConnectNavigationEvent {}
+class ShowDataEvent extends ConnectNavigationEvent {}

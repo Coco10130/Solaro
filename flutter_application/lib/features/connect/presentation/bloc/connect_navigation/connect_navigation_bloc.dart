@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_event.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
@@ -13,6 +15,7 @@ class ConnectNavigationBloc
     on<TimeOfBirthEvent>(_timeOfBirthEvent);
     on<PlaceOfBirthEvent>(_placeOfBirthEvent);
     // on<StartPersonBPhaseEvent>(_startPersonBPhaseEvent);
+    on<ShowDataEvent>(_showDataEvent);
   }
 
   void _onNextPageRequested(
@@ -74,5 +77,33 @@ class ConnectNavigationBloc
       timezone: event.timezone,
     );
     emit(state.copyWith(personA: updatedPerson));
+  }
+
+  void _showDataEvent(
+    ShowDataEvent event,
+    Emitter<ConnectNavigationState> emit,
+  ) {
+    final connectNavigationState = state;
+    log(
+      "PICTURE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.picture}",
+    );
+    log(
+      "NAME OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.name}",
+    );
+    log(
+      "DATE OF BIRTH OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.dateOfBirth}",
+    );
+    log(
+      "TIME OF BIRTH PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.timeOfBirth}",
+    );
+    log(
+      "PLACE OF BIRTH LAT PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.latitude}",
+    );
+    log(
+      "PLACE OF BIRTH LONG PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.longitude}",
+    );
+    log(
+      "TIMEZONE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.timezone}",
+    );
   }
 }

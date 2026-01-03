@@ -4,21 +4,16 @@ import 'package:flutter_application/features/connect/presentation/widgets/connec
 
 enum ConnectNavigationStateStatus { initial, loading, success, failed }
 
-
 class ConnectNavigationState extends Equatable {
   final int currentPageIndex;
   final ConnectNavigationStateStatus status;
-
   final String? errorMessage;
-
   final PersonEntity personA;
 
   const ConnectNavigationState._({
     required this.currentPageIndex,
     required this.status,
-
     this.errorMessage,
-
     required this.personA,
   });
 
@@ -44,17 +39,13 @@ class ConnectNavigationState extends Equatable {
   ConnectNavigationState copyWith({
     int? currentPageIndex,
     ConnectNavigationStateStatus? status,
-
     String? errorMessage,
-
     PersonEntity? personA,
   }) {
     return ConnectNavigationState._(
       currentPageIndex: currentPageIndex ?? this.currentPageIndex,
       status: status ?? this.status,
-
       errorMessage: errorMessage ?? this.errorMessage,
-
       personA: personA ?? this.personA,
     );
   }
@@ -63,9 +54,7 @@ class ConnectNavigationState extends Equatable {
   List<Object?> get props => [
     currentPageIndex,
     status,
-
     errorMessage,
-
     personA,
   ];
 }

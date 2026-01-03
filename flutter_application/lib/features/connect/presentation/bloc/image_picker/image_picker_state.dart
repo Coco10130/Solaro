@@ -17,18 +17,17 @@ class ImagePickerState extends Equatable {
     ImagePickerStateStatus? status,
     String? personAPicture,
     String? errorMessage,
+    bool clearPersonAPicture = false,
   }) {
     return ImagePickerState(
       status: status ?? this.status,
-      personAPicture: personAPicture ?? this.personAPicture,
+      personAPicture: clearPersonAPicture
+          ? null
+          : personAPicture ?? this.personAPicture,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
 
   @override
-  List<Object?> get props => [
-    status,
-    personAPicture,
-    errorMessage,
-  ];
+  List<Object?> get props => [status, personAPicture, errorMessage];
 }

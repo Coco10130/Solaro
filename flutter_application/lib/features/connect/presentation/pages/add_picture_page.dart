@@ -35,7 +35,9 @@ class AddPicturePage extends StatelessWidget {
             const SizedBox(height: 24),
             Expanded(child: _addPicture(context, state)),
             const SizedBox(height: 24),
-            state.personAPicture != null ? _picture(state) : SizedBox.shrink(),
+            state.personAPicture != null
+                ? _picture(context, state)
+                : SizedBox.shrink(),
           ],
         );
       },
@@ -46,6 +48,7 @@ class AddPicturePage extends StatelessWidget {
     return Center(
       child: CircleContainer(
         icon: Icons.add_photo_alternate_outlined,
+        state: state,
         onTap: () {
           context.read<ImagePickerBloc>().add(OpenImagePickerEvent());
         },
@@ -53,7 +56,7 @@ class AddPicturePage extends StatelessWidget {
     );
   }
 
-  Widget _picture(ImagePickerState state) {
+  Widget _picture(BuildContext context, ImagePickerState state) {
     return DottedBorder(
       options: RoundedRectDottedBorderOptions(
         dashPattern: [6, 3],
@@ -80,7 +83,12 @@ class AddPicturePage extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            Icon(Icons.close, color: AppColors.textSecondary),
+            GestureDetector(
+              onTap: () {
+                context.read<ImagePickerBloc>().add(RemoveImageEvent());
+              },
+              child: Icon(Icons.close, color: AppColors.textSecondary),
+            ),
           ],
         ),
       ),

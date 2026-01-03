@@ -9,6 +9,7 @@ class ImagePickerBloc extends Bloc<ImagePickerEvent, ImagePickerState> {
 
   ImagePickerBloc() : super(const ImagePickerState()) {
     on<OpenImagePickerEvent>(_openImagePicker);
+    on<RemoveImageEvent>(_removeImageEvent);
   }
 
   Future<void> _openImagePicker(
@@ -43,5 +44,12 @@ class ImagePickerBloc extends Bloc<ImagePickerEvent, ImagePickerState> {
         ),
       );
     }
+  }
+
+  void _removeImageEvent(
+    RemoveImageEvent event,
+    Emitter<ImagePickerState> emit,
+  ) {
+    emit(state.copyWith(clearPersonAPicture: true));
   }
 }

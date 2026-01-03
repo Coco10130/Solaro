@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
@@ -134,27 +132,7 @@ class ConnectLayout extends StatelessWidget {
     ConnectNavigationState connectNavigationState,
   ) {
     if (connectNavigationState.isLastPage) {
-      log(
-        "PICTURE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.picture}",
-      );
-      log(
-        "NAME OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.name}",
-      );
-      log(
-        "DATE OF BIRTH OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.dateOfBirth}",
-      );
-      log(
-        "TIME OF BIRTH PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.timeOfBirth}",
-      );
-      log(
-        "PLACE OF BIRTH LAT PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.latitude}",
-      );
-      log(
-        "PLACE OF BIRTH LONG PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.longitude}",
-      );
-      log(
-        "TIMEZONE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.timezone}",
-      );
+      context.read<ConnectNavigationBloc>().add(ShowDataEvent());
     } else if (_canProceed(connectNavigationState)) {
       context.read<ConnectNavigationBloc>().add(NextPageRequestedEvent());
     } else {

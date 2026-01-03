@@ -1,14 +1,23 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/card_background.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_state.dart';
 
 import '../../../../config/theme/app_colors.dart';
 
 class CircleContainer extends StatefulWidget {
   final IconData icon;
   final VoidCallback? onTap;
+  final ImagePickerState? state;
 
-  const CircleContainer({super.key, this.icon = Icons.person_add, this.onTap});
+  const CircleContainer({
+    super.key,
+    this.icon = Icons.person_add,
+    this.onTap,
+    this.state,
+  });
 
   @override
   State<CircleContainer> createState() => _CircleContainerState();
@@ -35,6 +44,7 @@ class _CircleContainerState extends State<CircleContainer>
 
   @override
   Widget build(BuildContext context) {
+    final picture = widget.state?.personAPicture;
     return GestureDetector(
       onTap: widget.onTap,
       child: CardBackground(
@@ -47,15 +57,31 @@ class _CircleContainerState extends State<CircleContainer>
             radius: Radius.circular(500),
             gradient: AppColors.primaryGradient,
           ),
-          child: SizedBox(
-            height: 120,
-            width: 120,
-            child: Center(
-              child: Icon(
-                widget.icon,
-                color: AppColors.textSecondary,
-                size: 32,
-              ),
+          child: ClipOval(
+            child: SizedBox(
+              height: 120,
+              width: 120,
+              child: picture != null
+                  ? Image.file(
+                      File(picture),
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Center(
+                          child: Icon(
+                            widget.icon,
+                            color: AppColors.textSecondary,
+                            size: 32,
+                          ),
+                        );
+                      },
+                    )
+                  : Center(
+                      child: Icon(
+                        widget.icon,
+                        color: AppColors.textSecondary,
+                        size: 32,
+                      ),
+                    ),
             ),
           ),
         ),
