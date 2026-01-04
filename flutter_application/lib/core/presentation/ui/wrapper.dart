@@ -112,6 +112,14 @@ class _WrapperState extends State<Wrapper> {
     final userDetails = state.user?.userDetails;
     final location = GoRouterState.of(context).uri.path;
 
+    if (!location.startsWith('/connect-layout') && !_isNavBarVisible) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() => _isNavBarVisible = true);
+        }
+      });
+    }
+    
     final shouldShowNavBar =
         userDetails != null && location != '/connect-layout';
 

@@ -18,3 +18,6 @@ export 'package:flutter_application/features/home/presentation/pages/planetary_h
 export 'package:flutter_application/features/personalization/domain/entity/personalization_entity.dart';
 export 'package:flutter_application/features/personalization/presentation/pages/creating_user_info_page.dart';
 export 'package:flutter_application/features/void/presentation/pages/void_page.dart';
+export 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_bloc.dart';
+export 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_bloc.dart';
+export 'package:flutter_bloc/flutter_bloc.dart';

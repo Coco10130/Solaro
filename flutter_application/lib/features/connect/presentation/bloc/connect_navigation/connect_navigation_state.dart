@@ -10,6 +10,7 @@ class ConnectNavigationState extends Equatable {
   final String? errorMessage;
   final PersonEntity personA;
   final PersonEntity personB;
+  final bool isEditingPersonA;
 
   const ConnectNavigationState._({
     required this.currentPageIndex,
@@ -17,6 +18,7 @@ class ConnectNavigationState extends Equatable {
     this.errorMessage,
     required this.personA,
     required this.personB,
+    required this.isEditingPersonA,
   });
 
   int get totalPages => ConnectLayout.pageHeaders.length;
@@ -24,13 +26,19 @@ class ConnectNavigationState extends Equatable {
   bool get isLastPage => currentPageIndex >= totalPages - 1;
   double get progress => (currentPageIndex + 1) / totalPages;
 
-  bool get isPersonAComplete => personA.picture != null;
-  // personA.name != null &&
-  // personA.dateOfBirth != null &&
-  // personA.timeOfBirth != null &&
-  // personA.latitude != null;
+  bool get isPersonAComplete =>
+      personA.picture != null &&
+      personA.name != null &&
+      personA.dateOfBirth != null &&
+      personA.timeOfBirth != null &&
+      personA.place != null;
 
-  bool get isPersonBComplete => personB.picture != null;
+  bool get isPersonBComplete =>
+      personB.picture != null &&
+      personB.name != null &&
+      personB.dateOfBirth != null &&
+      personB.timeOfBirth != null &&
+      personB.place != null;
 
   bool get bothComplete => isPersonAComplete && isPersonBComplete;
 
@@ -39,6 +47,7 @@ class ConnectNavigationState extends Equatable {
     status: ConnectNavigationStateStatus.initial,
     personA: PersonEntity(),
     personB: PersonEntity(),
+    isEditingPersonA: true,
   );
 
   ConnectNavigationState copyWith({
@@ -47,6 +56,7 @@ class ConnectNavigationState extends Equatable {
     String? errorMessage,
     PersonEntity? personA,
     PersonEntity? personB,
+    bool? isEditingPersonA,
   }) {
     return ConnectNavigationState._(
       currentPageIndex: currentPageIndex ?? this.currentPageIndex,
@@ -54,6 +64,7 @@ class ConnectNavigationState extends Equatable {
       errorMessage: errorMessage ?? this.errorMessage,
       personA: personA ?? this.personA,
       personB: personB ?? this.personB,
+      isEditingPersonA: isEditingPersonA ?? this.isEditingPersonA,
     );
   }
 
@@ -64,5 +75,6 @@ class ConnectNavigationState extends Equatable {
     errorMessage,
     personA,
     personB,
+    isEditingPersonA,
   ];
 }

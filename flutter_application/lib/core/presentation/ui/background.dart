@@ -37,18 +37,16 @@ class Background extends StatelessWidget {
         backgroundImage = null;
         break;
     }
-    return Scaffold(
-      body: SafeArea(
-        bottom: bottomSafeArea,
-        child: Container(
-          height: MediaQuery.of(context).size.height,
-          width: MediaQuery.of(context).size.width,
-          decoration: BoxDecoration(
-            color: AppColors.background,
-            image: backgroundImage,
-          ),
-          child: child,
+    return SafeArea(
+      bottom: bottomSafeArea,
+      child: Container(
+        height: MediaQuery.of(context).size.height,
+        width: MediaQuery.of(context).size.width,
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          image: backgroundImage,
         ),
+        child: child,
       ),
     );
   }

@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_event.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
 
@@ -61,40 +60,69 @@ class ConnectNavigationBloc
     DateOfBirthEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    final updatedPerson = state.personA.copyWith(
-      dateOfBirth: event.dateOfBirth,
-    );
-    emit(state.copyWith(personA: updatedPerson));
+    if (event.person == "personA") {
+      final updatedPerson = state.personA.copyWith(
+        dateOfBirth: event.dateOfBirth,
+      );
+      emit(state.copyWith(personA: updatedPerson));
+    } else {
+      final updatedPerson = state.personB.copyWith(
+        dateOfBirth: event.dateOfBirth,
+      );
+      emit(state.copyWith(personB: updatedPerson));
+    }
   }
 
   void _timeOfBirthEvent(
     TimeOfBirthEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    final updatedPerson = state.personA.copyWith(
-      timeOfBirth: event.timeOfBirth,
-    );
-    emit(state.copyWith(personA: updatedPerson));
+    if (event.person == "personA") {
+      final updatedPerson = state.personA.copyWith(
+        timeOfBirth: event.timeOfBirth,
+      );
+      emit(state.copyWith(personA: updatedPerson));
+    } else {
+      final updatedPerson = state.personB.copyWith(
+        timeOfBirth: event.timeOfBirth,
+      );
+      emit(state.copyWith(personB: updatedPerson));
+    }
   }
 
   void _placeOfBirthEvent(
     PlaceOfBirthEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    final updatedPerson = state.personA.copyWith(
-      place: event.place,
-      latitude: event.latitude,
-      longitude: event.longitude,
-      timezone: event.timezone,
-    );
-    emit(state.copyWith(personA: updatedPerson));
+    if (event.person == "personA") {
+      final updatedPerson = state.personA.copyWith(
+        place: event.place,
+        latitude: event.latitude,
+        longitude: event.longitude,
+        timezone: event.timezone,
+      );
+      emit(state.copyWith(personA: updatedPerson));
+    } else {
+      final updatedPerson = state.personB.copyWith(
+        place: event.place,
+        latitude: event.latitude,
+        longitude: event.longitude,
+        timezone: event.timezone,
+      );
+      emit(state.copyWith(personB: updatedPerson));
+    }
   }
 
   void _startPersonBPhaseEvent(
     StartPersonBPhaseEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    emit(state.copyWith(currentPageIndex: 0, personB: const PersonEntity()));
+    emit(
+      state.copyWith(
+        currentPageIndex: 0,
+        isEditingPersonA: false,
+      ),
+    );
   }
 
   void _showDataEvent(

@@ -13,7 +13,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../config/theme/app_colors.dart';
 
 class AddPlaceOfBirthPage extends StatefulWidget {
-  const AddPlaceOfBirthPage({super.key});
+  final String person;
+  const AddPlaceOfBirthPage({super.key, required this.person});
 
   @override
   State<AddPlaceOfBirthPage> createState() => _AddPlaceOfBirthPageState();
@@ -26,11 +27,11 @@ class _AddPlaceOfBirthPageState extends State<AddPlaceOfBirthPage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final currentValue = context
-        .read<ConnectNavigationBloc>()
-        .state
-        .personA
-        .place;
+    final state = context.read<ConnectNavigationBloc>().state;
+    final currentPerson = widget.person == 'personA'
+        ? state.personA
+        : state.personB;
+    final currentValue = currentPerson.place;
 
     if (_searchPlacesController.text != currentValue) {
       _searchPlacesController.text = currentValue ?? "";
@@ -87,14 +88,27 @@ class _AddPlaceOfBirthPageState extends State<AddPlaceOfBirthPage> {
               SliverToBoxAdapter(
                 child:
                     BlocConsumer<ConnectNavigationBloc, ConnectNavigationState>(
-                      listenWhen: (prev, curr) =>
-                          prev.personA.place != curr.personA.place,
+                      listenWhen: (prev, curr) {
+                        // Listen to the correct person's place changes
+                        final prevPlace = widget.person == 'personA'
+                            ? prev.personA.place
+                            : prev.personB.place;
+                        final currPlace = widget.person == 'personA'
+                            ? curr.personA.place
+                            : curr.personB.place;
+                        return prevPlace != currPlace;
+                      },
                       listener: (context, state) {
+                        // Update controller with the correct person's place
+                        final currentPerson = widget.person == 'personA'
+                            ? state.personA
+                            : state.personB;
+
                         if (_searchPlacesController.text !=
-                            state.personA.place) {
+                            currentPerson.place) {
                           _isUpdatingProgrammatically = true;
                           _searchPlacesController.text =
-                              state.personA.place ?? "";
+                              currentPerson.place ?? "";
                           _isUpdatingProgrammatically = false;
                         }
                       },
@@ -169,6 +183,7 @@ class _AddPlaceOfBirthPageState extends State<AddPlaceOfBirthPage> {
         onTap: () {
           context.read<ConnectNavigationBloc>().add(
             PlaceOfBirthEvent(
+              person: widget.person,
               place: fullAddress,
               longitude: place.longitude,
               latitude: place.latitude,

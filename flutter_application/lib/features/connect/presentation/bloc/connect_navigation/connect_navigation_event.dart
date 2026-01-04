@@ -18,7 +18,7 @@ class PictureEvent extends ConnectNavigationEvent {
   const PictureEvent({required this.picture, required this.person});
 
   @override
-  List<Object?> get props => [picture];
+  List<Object?> get props => [person, picture];
 }
 
 class NameEvent extends ConnectNavigationEvent {
@@ -28,28 +28,31 @@ class NameEvent extends ConnectNavigationEvent {
   const NameEvent({required this.name, required this.person});
 
   @override
-  List<Object?> get props => [name];
+  List<Object?> get props => [person, name];
 }
 
 class DateOfBirthEvent extends ConnectNavigationEvent {
+  final String person;
   final String dateOfBirth;
 
-  const DateOfBirthEvent({required this.dateOfBirth});
+  const DateOfBirthEvent({required this.dateOfBirth, required this.person});
 
   @override
-  List<Object?> get props => [dateOfBirth];
+  List<Object?> get props => [person, dateOfBirth];
 }
 
 class TimeOfBirthEvent extends ConnectNavigationEvent {
+  final String person;
   final String timeOfBirth;
 
-  const TimeOfBirthEvent({required this.timeOfBirth});
+  const TimeOfBirthEvent({required this.timeOfBirth, required this.person});
 
   @override
-  List<Object?> get props => [timeOfBirth];
+  List<Object?> get props => [person, timeOfBirth];
 }
 
 class PlaceOfBirthEvent extends ConnectNavigationEvent {
+  final String person;
   final String place;
   final double longitude;
   final double latitude;
@@ -60,10 +63,11 @@ class PlaceOfBirthEvent extends ConnectNavigationEvent {
     required this.latitude,
     required this.longitude,
     required this.timezone,
+    required this.person,
   });
 
   @override
-  List<Object?> get props => [place, latitude, longitude, timezone];
+  List<Object?> get props => [person, place, latitude, longitude, timezone];
 }
 
 class StartPersonBPhaseEvent extends ConnectNavigationEvent {}

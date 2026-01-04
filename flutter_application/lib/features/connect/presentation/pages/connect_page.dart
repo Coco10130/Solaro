@@ -1,30 +1,37 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
+import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_bloc.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/circle_container.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/heart_icon.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class ConnectPage extends StatelessWidget {
-  final ConnectNavigationState? connectNavigationState;
-
-  const ConnectPage({super.key, this.connectNavigationState});
+  const ConnectPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Background(
-      bottomSafeArea: true,
-      type: BackgroundType.secondary,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 18),
-        child: _body(context),
-      ),
+    return BlocBuilder<ConnectNavigationBloc, ConnectNavigationState>(
+      builder: (context, state) {
+        return Background(
+          bottomSafeArea: true,
+          type: BackgroundType.secondary,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 24, 16, 18),
+            child: _body(context, state),
+          ),
+        );
+      },
     );
   }
 
-  Widget _body(BuildContext context) {
+  Widget _body(BuildContext context, ConnectNavigationState state) {
     return Column(
       children: [
         Header(title: 'Link', isNotification: true),
@@ -45,35 +52,50 @@ class ConnectPage extends StatelessWidget {
           style: TextStyle(color: AppColors.textSecondary),
         ),
         const SizedBox(height: 24),
-        Expanded(child: _person(context)),
+        Expanded(child: _person(context, state)),
         const SizedBox(height: 24),
         const Spacer(),
+        if (state.bothComplete == true) ...[
+          PrimaryButton(
+            text: 'CHECK COMPATIBILITY',
+            onPressed: () {
+              log("${state.personA}");
+              log("${state.personB}");
+            },
+          ),
+          const SizedBox(height: 6),
+        ],
       ],
     );
   }
 
-  Widget _person(BuildContext context) {
+  Widget _person(BuildContext context, ConnectNavigationState state) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        _personAddDetails(context, 'Person 1', 'personA'),
+        _personAddDetails(context, 'Person 1', 'personA', state),
         const SizedBox(width: 24),
         Icon(Icons.add_rounded, color: AppColors.textSecondary),
         const SizedBox(width: 24),
-        _personAddDetails(context, 'Person 2', 'personB'),
+        _personAddDetails(context, 'Person 2', 'personB', state),
       ],
     );
   }
 
-  Widget _personAddDetails(BuildContext context, String label, String person) {
+  Widget _personAddDetails(
+    BuildContext context,
+    String label,
+    String person,
+    ConnectNavigationState state,
+  ) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         CircleContainer(
           person: person,
-          connectNavigationState: connectNavigationState,
+          connectNavigationState: state,
           onTap: () {
             context.push('/connect-layout', extra: person);
           },

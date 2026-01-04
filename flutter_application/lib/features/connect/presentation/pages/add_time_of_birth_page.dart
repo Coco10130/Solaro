@@ -8,7 +8,8 @@ import '../../../../config/theme/app_colors.dart';
 import '../../../../gen/assets.gen.dart';
 
 class AddTimeOfBirthPage extends StatelessWidget {
-  const AddTimeOfBirthPage({super.key});
+  final String person;
+  const AddTimeOfBirthPage({super.key, required this.person});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,7 @@ class AddTimeOfBirthPage extends StatelessWidget {
         CustomTimePicker(
           onTimeChanged: (value) {
             context.read<ConnectNavigationBloc>().add(
-              TimeOfBirthEvent(timeOfBirth: value),
+              TimeOfBirthEvent(timeOfBirth: value, person: person),
             );
           },
         ),

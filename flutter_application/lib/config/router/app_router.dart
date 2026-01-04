@@ -1,9 +1,3 @@
-import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
-import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_bloc.dart';
-import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
-import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_bloc.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'router_imports.dart';
 
 class AppRouter {
@@ -109,13 +103,9 @@ class AppRouter {
                 name: 'connect',
                 path: '/connect',
                 pageBuilder: (context, state) {
-                  final connectNavigationState =
-                      state.extra as ConnectNavigationState?;
                   return _buildPageWithFadeTransition(
                     key: state.pageKey,
-                    child: ConnectPage(
-                      connectNavigationState: connectNavigationState,
-                    ),
+                    child: ConnectPage(),
                   );
                 },
               ),

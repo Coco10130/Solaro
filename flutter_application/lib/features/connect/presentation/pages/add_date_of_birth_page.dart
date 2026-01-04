@@ -11,18 +11,22 @@ import '../../../../config/theme/app_colors.dart';
 import '../../../../gen/assets.gen.dart';
 
 class AddDateOfBirthPage extends StatelessWidget {
-  const AddDateOfBirthPage({super.key});
+  final String person;
+  const AddDateOfBirthPage({super.key, required this.person});
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<ConnectNavigationBloc, ConnectNavigationState>(
       listener: (context, state) {},
       builder: (context, state) {
+        final currentPerson = person == 'personA'
+            ? state.personA
+            : state.personB;
         DateTime initialDate = DateTime.now();
-        if (state.personA.dateOfBirth != null) {
+        if (currentPerson.dateOfBirth != null) {
           initialDate = DateFormat(
             'yyyy-MM-dd',
-          ).parse(state.personA.dateOfBirth ?? "");
+          ).parse(currentPerson.dateOfBirth ?? "");
         }
         return Column(
           children: [
@@ -44,7 +48,7 @@ class AddDateOfBirthPage extends StatelessWidget {
               onChange: (DateTime newDate, _) {
                 final formattedDate = DateFormat('yyyy-MM-dd').format(newDate);
                 context.read<ConnectNavigationBloc>().add(
-                  DateOfBirthEvent(dateOfBirth: formattedDate),
+                  DateOfBirthEvent(dateOfBirth: formattedDate, person: person),
                 );
               },
               pickerTheme: DateTimePickerTheme(

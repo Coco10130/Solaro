@@ -30,18 +30,18 @@ class ConnectLayout extends StatelessWidget {
     return [
       AddPicturePage(person: person),
       AddNamePage(person: person),
-      // AddDateOfBirthPage(),
-      // AddTimeOfBirthPage(),
-      // AddPlaceOfBirthPage(),
+      AddDateOfBirthPage(person: person),
+      AddTimeOfBirthPage(person: person),
+      AddPlaceOfBirthPage(person: person),
     ];
   }
 
   static const List<String> pageHeaders = [
     'Picture',
     'Name',
-    // 'Date of Birth',
-    // 'Time of Birth',
-    // 'Place of Birth',
+    'Date of Birth',
+    'Time of Birth',
+    'Place of Birth',
   ];
 
   @override
@@ -123,10 +123,10 @@ class ConnectLayout extends StatelessWidget {
         PrimaryButton(
           text:
               connectNavigationState.isLastPage &&
-                  connectNavigationState.isPersonAComplete
+                  connectNavigationState.isEditingPersonA
               ? "PROCEED TO 2ND PERSON"
               : connectNavigationState.isLastPage &&
-                    connectNavigationState.bothComplete
+                    connectNavigationState.isEditingPersonA == false
               ? "FINISH"
               : "NEXT",
           onPressed: () => _handleButtonPress(context, connectNavigationState),
@@ -139,14 +139,25 @@ class ConnectLayout extends StatelessWidget {
     BuildContext context,
     ConnectNavigationState connectNavigationState,
   ) {
+    if (!connectNavigationState.isLastPage &&
+        !_canProceed(connectNavigationState)) {
+      _showValidationMessage(context, connectNavigationState.currentPageIndex);
+      return;
+    }
+    
     if (connectNavigationState.isLastPage) {
+      if (!_canProceed(connectNavigationState)) {
+        _showValidationMessage(
+          context,
+          connectNavigationState.currentPageIndex,
+        );
+        return;
+      }
       context.read<ConnectNavigationBloc>().add(StartPersonBPhaseEvent());
       context.read<ImagePickerBloc>().add(RemoveImageEvent(person: person));
-      context.go('/connect', extra: connectNavigationState);
-    } else if (_canProceed(connectNavigationState)) {
-      context.read<ConnectNavigationBloc>().add(NextPageRequestedEvent());
+      context.go('/connect');
     } else {
-      _showValidationMessage(context, connectNavigationState.currentPageIndex);
+      context.read<ConnectNavigationBloc>().add(NextPageRequestedEvent());
     }
   }
 
@@ -160,9 +171,7 @@ class ConnectLayout extends StatelessWidget {
       1 => currentPerson.name?.isNotEmpty == true,
       2 => currentPerson.dateOfBirth?.isNotEmpty == true,
       3 => currentPerson.timeOfBirth?.isNotEmpty == true,
-      4 =>
-        currentPerson.longitude?.toString().isNotEmpty == true ||
-            currentPerson.latitude?.toString().isNotEmpty == true,
+      4 => currentPerson.place?.isNotEmpty == true,
       _ => true,
     };
   }
