@@ -14,7 +14,6 @@ class ConnectNavigationBloc
     on<DateOfBirthEvent>(_dateOfBirthEvent);
     on<TimeOfBirthEvent>(_timeOfBirthEvent);
     on<PlaceOfBirthEvent>(_placeOfBirthEvent);
-    // on<StartPersonBPhaseEvent>(_startPersonBPhaseEvent);
     on<ShowDataEvent>(_showDataEvent);
   }
 
@@ -37,13 +36,23 @@ class ConnectNavigationBloc
   }
 
   void _pictureEvent(PictureEvent event, Emitter<ConnectNavigationState> emit) {
-    final updatedPerson = state.personA.copyWith(picture: event.picture);
-    emit(state.copyWith(personA: updatedPerson));
+    if (event.person == "personA") {
+      final updatedPerson = state.personA.copyWith(picture: event.picture);
+      emit(state.copyWith(personA: updatedPerson));
+    } else {
+      final updatedPerson = state.personB.copyWith(picture: event.picture);
+      emit(state.copyWith(personB: updatedPerson));
+    }
   }
 
   void _nameEvent(NameEvent event, Emitter<ConnectNavigationState> emit) {
-    final updatedPerson = state.personA.copyWith(name: event.name);
-    emit(state.copyWith(personA: updatedPerson));
+    if (event.person == "personA") {
+      final updatedPerson = state.personA.copyWith(name: event.name);
+      emit(state.copyWith(personA: updatedPerson));
+    } else {
+      final updatedPerson = state.personB.copyWith(name: event.name);
+      emit(state.copyWith(personB: updatedPerson));
+    }
   }
 
   void _dateOfBirthEvent(

@@ -1,19 +1,23 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
-import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/circle_container.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/heart_icon.dart';
 import 'package:go_router/go_router.dart';
 
 class ConnectPage extends StatelessWidget {
-  final PersonEntity? personEntity;
+  final ConnectNavigationState? connectNavigationState;
 
-  const ConnectPage({super.key, this.personEntity});
+  const ConnectPage({super.key, this.connectNavigationState});
 
   @override
   Widget build(BuildContext context) {
+    log("PERSON A PICTURE: ${connectNavigationState?.personA.picture}");
+    log("PERSON B PICTURE: ${connectNavigationState?.personB.picture}");
     return Background(
       bottomSafeArea: true,
       type: BackgroundType.secondary,
@@ -57,29 +61,30 @@ class ConnectPage extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        _personAddDetails(context, 'Person 1'),
+        _personAddDetails(context, 'Person 1', 'personA'),
         const SizedBox(width: 24),
         Icon(Icons.add_rounded, color: AppColors.textSecondary),
         const SizedBox(width: 24),
-        _personAddDetails(context, 'Person 2'),
+        _personAddDetails(context, 'Person 2', 'personB'),
       ],
     );
   }
 
-  Widget _personAddDetails(BuildContext context, String person) {
-    return GestureDetector(
-      onTap: () {
-        context.push('/connect-layout');
-      },
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          CircleContainer(),
-          const SizedBox(height: 16),
-          Text(person, style: TextStyle(color: AppColors.textPrimary)),
-        ],
-      ),
+  Widget _personAddDetails(BuildContext context, String label, String person) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        CircleContainer(
+          person: person,
+          connectNavigationState: connectNavigationState,
+          onTap: () {
+            context.push('/connect-layout', extra: person);
+          },
+        ),
+        const SizedBox(height: 16),
+        Text(label, style: TextStyle(color: AppColors.textPrimary)),
+      ],
     );
   }
 }

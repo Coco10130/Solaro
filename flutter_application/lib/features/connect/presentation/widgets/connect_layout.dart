@@ -6,6 +6,7 @@ import 'package:flutter_application/core/presentation/ui/header.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/core/presentation/ui/progress_bar.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_bloc.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_event.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_state.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_bloc.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_event.dart';
@@ -16,82 +17,81 @@ import 'package:flutter_application/features/connect/presentation/pages/add_pict
 import 'package:flutter_application/features/connect/presentation/pages/add_place_of_birth_page.dart';
 import 'package:flutter_application/features/connect/presentation/pages/add_time_of_birth_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/presentation/ui/snackbar.dart';
 
 class ConnectLayout extends StatelessWidget {
-  const ConnectLayout({super.key});
+  final String person;
 
-  static const List<Widget> pages = [
-    AddPicturePage(),
-    AddNamePage(),
-    AddDateOfBirthPage(),
-    AddTimeOfBirthPage(),
-    AddPlaceOfBirthPage(),
-  ];
+  const ConnectLayout({super.key, required this.person});
+
+  List<Widget> _getPages(int currentIndex) {
+    return [
+      AddPicturePage(person: person),
+      // AddNamePage(person: person),
+      // AddDateOfBirthPage(),
+      // AddTimeOfBirthPage(),
+      // AddPlaceOfBirthPage(),
+    ];
+  }
 
   static const List<String> pageHeaders = [
     'Picture',
-    'Name',
-    'Date of Birth',
-    'Time of Birth',
-    'Place of Birth',
+    // 'Name',
+    // 'Date of Birth',
+    // 'Time of Birth',
+    // 'Place of Birth',
   ];
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => ConnectNavigationBloc()),
-        BlocProvider(create: (context) => ImagePickerBloc()),
-      ],
-      child: BlocBuilder<ImagePickerBloc, ImagePickerState>(
-        builder: (context, imagePickerState) {
-          return BlocConsumer<ConnectNavigationBloc, ConnectNavigationState>(
-            listener: (context, connectNavigationState) {},
-            builder: (context, connectNavigationState) {
-              final isLoading =
-                  imagePickerState.status == ImagePickerStateStatus.loading;
-              return PopScope(
-                canPop: connectNavigationState.isFirstPage,
-                onPopInvokedWithResult: (didPop, result) {
-                  if (!didPop && !connectNavigationState.isFirstPage) {
-                    context.read<ConnectNavigationBloc>().add(
-                      PreviousPageRequestedEvent(),
-                    );
-                  }
-                },
-                child: Background(
-                  type: BackgroundType.secondary,
-                  child: Stack(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 24,
-                        ),
-                        child: _body(context, connectNavigationState),
+    return BlocBuilder<ImagePickerBloc, ImagePickerState>(
+      builder: (context, imagePickerState) {
+        return BlocConsumer<ConnectNavigationBloc, ConnectNavigationState>(
+          listener: (context, connectNavigationState) {},
+          builder: (context, connectNavigationState) {
+            final isLoading =
+                imagePickerState.status == ImagePickerStateStatus.loading;
+            return PopScope(
+              canPop: connectNavigationState.isFirstPage,
+              onPopInvokedWithResult: (didPop, result) {
+                if (!didPop && !connectNavigationState.isFirstPage) {
+                  context.read<ConnectNavigationBloc>().add(
+                    PreviousPageRequestedEvent(),
+                  );
+                }
+              },
+              child: Background(
+                type: BackgroundType.secondary,
+                child: Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 24,
                       ),
-                      if (isLoading)
-                        Positioned(
-                          top: 0,
-                          bottom: 0,
-                          left: 0,
-                          right: 0,
-                          child: Container(
-                            alignment: Alignment.center,
-                            color: AppColors.background.withValues(alpha: 0.5),
-                            child: const CustomLoadingIndicator(),
-                          ),
+                      child: _body(context, connectNavigationState),
+                    ),
+                    if (isLoading)
+                      Positioned(
+                        top: 0,
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        child: Container(
+                          alignment: Alignment.center,
+                          color: AppColors.background.withValues(alpha: 0.5),
+                          child: const CustomLoadingIndicator(),
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 ),
-              );
-            },
-          );
-        },
-      ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 
@@ -99,6 +99,7 @@ class ConnectLayout extends StatelessWidget {
     BuildContext context,
     ConnectNavigationState connectNavigationState,
   ) {
+    final pages = _getPages(connectNavigationState.currentPageIndex);
     return Column(
       children: [
         Header(
@@ -120,7 +121,13 @@ class ConnectLayout extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         PrimaryButton(
-          text: connectNavigationState.isLastPage ? "FINISH" : "NEXT",
+          text:
+              connectNavigationState.isLastPage &&
+                  connectNavigationState.isPersonAComplete
+              ? "PROCEED TO 2ND PERSON"
+              : connectNavigationState.isLastPage
+              ? "FINISH"
+              : "NEXT",
           onPressed: () => _handleButtonPress(context, connectNavigationState),
         ),
       ],
@@ -133,6 +140,8 @@ class ConnectLayout extends StatelessWidget {
   ) {
     if (connectNavigationState.isLastPage) {
       context.read<ConnectNavigationBloc>().add(ShowDataEvent());
+      context.read<ImagePickerBloc>().add(RemoveImageEvent(person: person));
+      context.go('/connect', extra: connectNavigationState);
     } else if (_canProceed(connectNavigationState)) {
       context.read<ConnectNavigationBloc>().add(NextPageRequestedEvent());
     } else {

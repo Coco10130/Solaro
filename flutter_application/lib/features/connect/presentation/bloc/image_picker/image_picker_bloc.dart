@@ -30,12 +30,21 @@ class ImagePickerBloc extends Bloc<ImagePickerEvent, ImagePickerState> {
         return;
       }
 
-      emit(
-        state.copyWith(
-          status: ImagePickerStateStatus.success,
-          personAPicture: file.path,
-        ),
-      );
+      if (event.person == "personA") {
+        emit(
+          state.copyWith(
+            status: ImagePickerStateStatus.success,
+            personAPicture: file.path,
+          ),
+        );
+      } else {
+        emit(
+          state.copyWith(
+            status: ImagePickerStateStatus.success,
+            personBPicture: file.path,
+          ),
+        );
+      }
     } catch (e) {
       emit(
         state.copyWith(
@@ -50,6 +59,10 @@ class ImagePickerBloc extends Bloc<ImagePickerEvent, ImagePickerState> {
     RemoveImageEvent event,
     Emitter<ImagePickerState> emit,
   ) {
-    emit(state.copyWith(clearPersonAPicture: true));
+    if (event.person == "personA") {
+      emit(state.copyWith(clearPersonAPicture: true));
+    } else {
+      emit(state.copyWith(clearPersonBPicture: true));
+    }
   }
 }

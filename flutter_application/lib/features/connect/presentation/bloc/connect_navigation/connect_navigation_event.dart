@@ -12,18 +12,20 @@ class NextPageRequestedEvent extends ConnectNavigationEvent {}
 class PreviousPageRequestedEvent extends ConnectNavigationEvent {}
 
 class PictureEvent extends ConnectNavigationEvent {
+  final String person;
   final String? picture;
 
-  const PictureEvent({required this.picture});
+  const PictureEvent({required this.picture, required this.person});
 
   @override
   List<Object?> get props => [picture];
 }
 
 class NameEvent extends ConnectNavigationEvent {
+  final String person;
   final String name;
 
-  const NameEvent({required this.name});
+  const NameEvent({required this.name, required this.person});
 
   @override
   List<Object?> get props => [name];

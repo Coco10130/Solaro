@@ -12,15 +12,19 @@ import '../../../../config/theme/app_colors.dart';
 import '../widgets/circle_container.dart';
 
 class AddPicturePage extends StatelessWidget {
-  const AddPicturePage({super.key});
+  final String person;
+  const AddPicturePage({super.key, required this.person});
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<ImagePickerBloc, ImagePickerState>(
       listener: (context, state) {
         if (state.status == ImagePickerStateStatus.success) {
+          final picked = person == "personA"
+              ? state.personAPicture
+              : state.personBPicture;
           context.read<ConnectNavigationBloc>().add(
-            PictureEvent(picture: state.personAPicture),
+            PictureEvent(picture: picked, person: person),
           );
         }
       },
@@ -35,7 +39,7 @@ class AddPicturePage extends StatelessWidget {
             const SizedBox(height: 24),
             Expanded(child: _addPicture(context, state)),
             const SizedBox(height: 24),
-            state.personAPicture != null
+            (state.personAPicture != null || state.personBPicture != null)
                 ? _picture(context, state)
                 : SizedBox.shrink(),
           ],
@@ -48,9 +52,12 @@ class AddPicturePage extends StatelessWidget {
     return Center(
       child: CircleContainer(
         icon: Icons.add_photo_alternate_outlined,
-        state: state,
+        imagePickerState: state,
+        person: person,
         onTap: () {
-          context.read<ImagePickerBloc>().add(OpenImagePickerEvent());
+          context.read<ImagePickerBloc>().add(
+            OpenImagePickerEvent(person: person),
+          );
         },
       ),
     );
@@ -77,7 +84,7 @@ class AddPicturePage extends StatelessWidget {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Text(
-                  state.personAPicture.toString(),
+                  state.personAPicture ?? state.personBPicture ?? '',
                   style: AppTextStyles.bodyMedium,
                 ),
               ),
@@ -85,7 +92,9 @@ class AddPicturePage extends StatelessWidget {
             const SizedBox(width: 16),
             GestureDetector(
               onTap: () {
-                context.read<ImagePickerBloc>().add(RemoveImageEvent());
+                context.read<ImagePickerBloc>().add(
+                  RemoveImageEvent(person: person),
+                );
               },
               child: Icon(Icons.close, color: AppColors.textSecondary),
             ),

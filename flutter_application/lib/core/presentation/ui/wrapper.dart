@@ -110,6 +110,10 @@ class _WrapperState extends State<Wrapper> {
   Widget _buildScaffold(BuildContext context, GetCurrentUserDataState state) {
     final selectedIndex = _calculateSelectedIndex(context);
     final userDetails = state.user?.userDetails;
+    final location = GoRouterState.of(context).uri.path;
+
+    final shouldShowNavBar =
+        userDetails != null && location != '/connect-layout';
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -120,7 +124,7 @@ class _WrapperState extends State<Wrapper> {
             )
           : CompleteProfilePage(state: state),
       extendBody: true,
-      bottomNavigationBar: userDetails != null
+      bottomNavigationBar: shouldShowNavBar
           ? AnimatedSlide(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,

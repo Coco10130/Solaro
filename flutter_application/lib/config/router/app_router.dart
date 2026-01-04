@@ -1,3 +1,9 @@
+import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_bloc.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'router_imports.dart';
 
 class AppRouter {
@@ -88,13 +94,43 @@ class AppRouter {
               child: const VoidPage(),
             ),
           ),
-          GoRoute(
-            name: 'connect',
-            path: '/connect',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const ConnectPage(),
-            ),
+          ShellRoute(
+            builder: (context, state, child) {
+              return MultiBlocProvider(
+                providers: [
+                  BlocProvider(create: (context) => ConnectNavigationBloc()),
+                  BlocProvider(create: (context) => ImagePickerBloc()),
+                ],
+                child: child,
+              );
+            },
+            routes: [
+              GoRoute(
+                name: 'connect',
+                path: '/connect',
+                pageBuilder: (context, state) {
+                  final connectNavigationState =
+                      state.extra as ConnectNavigationState?;
+                  return _buildPageWithFadeTransition(
+                    key: state.pageKey,
+                    child: ConnectPage(
+                      connectNavigationState: connectNavigationState,
+                    ),
+                  );
+                },
+              ),
+              GoRoute(
+                name: 'connect-layout',
+                path: '/connect-layout',
+                pageBuilder: (context, state) {
+                  final person = state.extra as String;
+                  return _buildPageWithFadeTransition(
+                    key: state.pageKey,
+                    child: ConnectLayout(person: person),
+                  );
+                },
+              ),
+            ],
           ),
           GoRoute(
             name: 'profile',
@@ -125,16 +161,6 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: PlanetaryHoursInfoPage(planet: planet),
-          );
-        },
-      ),
-      GoRoute(
-        name: 'connect-layout',
-        path: '/connect-layout',
-        pageBuilder: (context, state) {
-          return _buildPageWithFadeTransition(
-            key: state.pageKey,
-            child: ConnectLayout(),
           );
         },
       ),

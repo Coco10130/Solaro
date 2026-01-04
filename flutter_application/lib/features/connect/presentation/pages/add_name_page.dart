@@ -8,7 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../config/theme/app_colors.dart';
 
 class AddNamePage extends StatefulWidget {
-  const AddNamePage({super.key});
+  final String person;
+  const AddNamePage({super.key, required this.person});
 
   @override
   State<AddNamePage> createState() => _AddNamePageState();
@@ -59,7 +60,7 @@ class _AddNamePageState extends State<AddNamePage> {
             controller: nameController,
             onChanged: (value) {
               context.read<ConnectNavigationBloc>().add(
-                NameEvent(name: nameController.text),
+                NameEvent(name: nameController.text, person: widget.person),
               );
             },
           ),

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/card_background.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_state.dart';
 
 import '../../../../config/theme/app_colors.dart';
@@ -10,13 +11,17 @@ import '../../../../config/theme/app_colors.dart';
 class CircleContainer extends StatefulWidget {
   final IconData icon;
   final VoidCallback? onTap;
-  final ImagePickerState? state;
+  final ImagePickerState? imagePickerState;
+  final ConnectNavigationState? connectNavigationState;
+  final String person;
 
   const CircleContainer({
     super.key,
     this.icon = Icons.person_add,
     this.onTap,
-    this.state,
+    this.imagePickerState,
+    this.connectNavigationState,
+    required this.person,
   });
 
   @override
@@ -44,7 +49,13 @@ class _CircleContainerState extends State<CircleContainer>
 
   @override
   Widget build(BuildContext context) {
-    final picture = widget.state?.personAPicture;
+    final picture = widget.person == "personA"
+        ? widget.imagePickerState?.personAPicture ??
+              widget.connectNavigationState?.personA.picture
+        : widget.person == "personB"
+        ? widget.imagePickerState?.personBPicture ??
+              widget.connectNavigationState?.personB.picture
+        : null;
     return GestureDetector(
       onTap: widget.onTap,
       child: CardBackground(
