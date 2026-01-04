@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
+import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_event.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
 
@@ -15,6 +16,7 @@ class ConnectNavigationBloc
     on<TimeOfBirthEvent>(_timeOfBirthEvent);
     on<PlaceOfBirthEvent>(_placeOfBirthEvent);
     on<ShowDataEvent>(_showDataEvent);
+    on<StartPersonBPhaseEvent>(_startPersonBPhaseEvent);
   }
 
   void _onNextPageRequested(
@@ -86,6 +88,13 @@ class ConnectNavigationBloc
       timezone: event.timezone,
     );
     emit(state.copyWith(personA: updatedPerson));
+  }
+
+  void _startPersonBPhaseEvent(
+    StartPersonBPhaseEvent event,
+    Emitter<ConnectNavigationState> emit,
+  ) {
+    emit(state.copyWith(currentPageIndex: 0, personB: const PersonEntity()));
   }
 
   void _showDataEvent(

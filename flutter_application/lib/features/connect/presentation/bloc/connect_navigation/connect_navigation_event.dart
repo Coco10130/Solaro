@@ -66,6 +66,6 @@ class PlaceOfBirthEvent extends ConnectNavigationEvent {
   List<Object?> get props => [place, latitude, longitude, timezone];
 }
 
-// class StartPersonBPhaseEvent extends ConnectNavigationEvent {}
+class StartPersonBPhaseEvent extends ConnectNavigationEvent {}
 
 class ShowDataEvent extends ConnectNavigationEvent {}

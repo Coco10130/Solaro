@@ -21,11 +21,11 @@ class _AddNamePageState extends State<AddNamePage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final currentValue = context
-        .read<ConnectNavigationBloc>()
-        .state
-        .personA
-        .name;
+    final state = context.read<ConnectNavigationBloc>().state;
+    final currentValue = widget.person == 'personA'
+        ? state.personA.name
+        : state.personB.name;
+
     if (nameController.text != currentValue) {
       nameController.text = currentValue ?? "";
     }
@@ -40,11 +40,22 @@ class _AddNamePageState extends State<AddNamePage> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<ConnectNavigationBloc, ConnectNavigationState>(
-      listenWhen: (previous, current) =>
-          previous.personA.name != current.personA.name,
+      listenWhen: (previous, current) {
+        final prevName = widget.person == 'personA'
+            ? previous.personA.name
+            : previous.personB.name;
+        final currName = widget.person == 'personA'
+            ? current.personA.name
+            : current.personB.name;
+        return prevName != currName;
+      },
       listener: (context, state) {
-        if (nameController.text != state.personA.name) {
-          nameController.text = state.personA.name ?? "";
+        final currentName = widget.person == 'personA'
+            ? state.personA.name
+            : state.personB.name;
+
+        if (nameController.text != currentName) {
+          nameController.text = currentName ?? "";
         }
       },
       child: Column(

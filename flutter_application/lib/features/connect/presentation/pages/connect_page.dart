@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
@@ -16,8 +14,6 @@ class ConnectPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log("PERSON A PICTURE: ${connectNavigationState?.personA.picture}");
-    log("PERSON B PICTURE: ${connectNavigationState?.personB.picture}");
     return Background(
       bottomSafeArea: true,
       type: BackgroundType.secondary,

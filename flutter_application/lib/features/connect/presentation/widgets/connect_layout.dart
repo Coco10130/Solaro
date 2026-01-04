@@ -29,7 +29,7 @@ class ConnectLayout extends StatelessWidget {
   List<Widget> _getPages(int currentIndex) {
     return [
       AddPicturePage(person: person),
-      // AddNamePage(person: person),
+      AddNamePage(person: person),
       // AddDateOfBirthPage(),
       // AddTimeOfBirthPage(),
       // AddPlaceOfBirthPage(),
@@ -38,7 +38,7 @@ class ConnectLayout extends StatelessWidget {
 
   static const List<String> pageHeaders = [
     'Picture',
-    // 'Name',
+    'Name',
     // 'Date of Birth',
     // 'Time of Birth',
     // 'Place of Birth',
@@ -125,7 +125,8 @@ class ConnectLayout extends StatelessWidget {
               connectNavigationState.isLastPage &&
                   connectNavigationState.isPersonAComplete
               ? "PROCEED TO 2ND PERSON"
-              : connectNavigationState.isLastPage
+              : connectNavigationState.isLastPage &&
+                    connectNavigationState.bothComplete
               ? "FINISH"
               : "NEXT",
           onPressed: () => _handleButtonPress(context, connectNavigationState),
@@ -139,7 +140,7 @@ class ConnectLayout extends StatelessWidget {
     ConnectNavigationState connectNavigationState,
   ) {
     if (connectNavigationState.isLastPage) {
-      context.read<ConnectNavigationBloc>().add(ShowDataEvent());
+      context.read<ConnectNavigationBloc>().add(StartPersonBPhaseEvent());
       context.read<ImagePickerBloc>().add(RemoveImageEvent(person: person));
       context.go('/connect', extra: connectNavigationState);
     } else if (_canProceed(connectNavigationState)) {
@@ -150,16 +151,18 @@ class ConnectLayout extends StatelessWidget {
   }
 
   bool _canProceed(ConnectNavigationState connectNavigationState) {
+    final currentPerson = person == 'personA'
+        ? connectNavigationState.personA
+        : connectNavigationState.personB;
+
     return switch (connectNavigationState.currentPageIndex) {
-      0 => connectNavigationState.personA.picture?.isNotEmpty == true,
-      1 => connectNavigationState.personA.name?.isNotEmpty == true,
-      2 => connectNavigationState.personA.dateOfBirth?.isNotEmpty == true,
-      3 => connectNavigationState.personA.timeOfBirth?.isNotEmpty == true,
+      0 => currentPerson.picture?.isNotEmpty == true,
+      1 => currentPerson.name?.isNotEmpty == true,
+      2 => currentPerson.dateOfBirth?.isNotEmpty == true,
+      3 => currentPerson.timeOfBirth?.isNotEmpty == true,
       4 =>
-        connectNavigationState.personA.longitude?.toString().isNotEmpty ==
-                true ||
-            connectNavigationState.personA.latitude?.toString().isNotEmpty ==
-                true,
+        currentPerson.longitude?.toString().isNotEmpty == true ||
+            currentPerson.latitude?.toString().isNotEmpty == true,
       _ => true,
     };
   }
