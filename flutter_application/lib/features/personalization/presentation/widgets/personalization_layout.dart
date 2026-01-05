@@ -54,23 +54,25 @@ class PersonalizationLayout extends StatelessWidget {
           context.read<NavigationBloc>().add(PreviousPageRequestedEvent());
         }
       },
-      child: Background(
-        type: BackgroundType.personalization,
-        child: Stack(
-          children: [
-            AbsorbPointer(
-              absorbing: isLoading,
-              child: _buildBody(context, state),
-            ),
-            if (isLoading)
-              Positioned.fill(
-                child: Container(
-                  alignment: Alignment.center,
-                  color: AppColors.background.withValues(alpha: 0.5),
-                  child: const CustomLoadingIndicator(),
-                ),
+      child: Scaffold(
+        body: Background(
+          type: BackgroundType.personalization,
+          child: Stack(
+            children: [
+              AbsorbPointer(
+                absorbing: isLoading,
+                child: _buildBody(context, state),
               ),
-          ],
+              if (isLoading)
+                Positioned.fill(
+                  child: Container(
+                    alignment: Alignment.center,
+                    color: AppColors.background.withValues(alpha: 0.5),
+                    child: const CustomLoadingIndicator(),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );

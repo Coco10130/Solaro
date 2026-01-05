@@ -161,22 +161,28 @@ class ConnectLayout extends StatelessWidget {
     }
   }
 
-  bool _canProceed(ConnectNavigationState connectNavigationState) {
-    final currentPersonPicture = person == 'personA'
-        ? connectNavigationState.personAImage
-        : connectNavigationState.personBImage;
+  bool _canProceed(ConnectNavigationState state) {
     final currentPerson = person == 'personA'
-        ? connectNavigationState.personA
-        : connectNavigationState.personB;
+        ? state.entity?.personA
+        : state.entity?.personB;
+    final currentPersonPicture = person == 'personA'
+        ? state.entity?.personAImage
+        : state.entity?.personBImage;
 
-    return switch (connectNavigationState.currentPageIndex) {
-      0 => currentPersonPicture?.isNotEmpty == true,
-      1 => currentPerson.name?.isNotEmpty == true,
-      2 => currentPerson.dateOfBirth?.isNotEmpty == true,
-      3 => currentPerson.timeOfBirth?.isNotEmpty == true,
-      4 => currentPerson.place?.isNotEmpty == true,
-      _ => true,
-    };
+    switch (state.currentPageIndex) {
+      case 0:
+        return (currentPersonPicture?.isNotEmpty ?? false);
+      case 1:
+        return (currentPerson?.name?.isNotEmpty ?? false);
+      case 2:
+        return (currentPerson?.dateOfBirth?.isNotEmpty ?? false);
+      case 3:
+        return (currentPerson?.timeOfBirth?.isNotEmpty ?? false);
+      case 4:
+        return (currentPerson?.place?.isNotEmpty ?? false);
+      default:
+        return true;
+    }
   }
 
   void _showValidationMessage(BuildContext context, int pageIndex) {

@@ -1,23 +1,25 @@
 import 'dart:developer';
-
 import 'package:bloc/bloc.dart';
-import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_event.dart';
-import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
+import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
+import 'connect_navigation_event.dart';
+import 'connect_navigation_state.dart';
 
 class ConnectNavigationBloc
     extends Bloc<ConnectNavigationEvent, ConnectNavigationState> {
   ConnectNavigationBloc() : super(ConnectNavigationState.initial()) {
     on<NextPageRequestedEvent>(_onNextPageRequested);
     on<PreviousPageRequestedEvent>(_onPreviousPageRequested);
-    on<PictureEvent>(_pictureEvent);
-    on<NameEvent>(_nameEvent);
-    on<DateOfBirthEvent>(_dateOfBirthEvent);
-    on<TimeOfBirthEvent>(_timeOfBirthEvent);
-    on<PlaceOfBirthEvent>(_placeOfBirthEvent);
-    on<ShowDataEvent>(_showDataEvent);
-    on<StartPersonBPhaseEvent>(_startPersonBPhaseEvent);
+    on<PictureEvent>(_onPersonFieldEvent);
+    on<NameEvent>(_onPersonFieldEvent);
+    on<DateOfBirthEvent>(_onPersonFieldEvent);
+    on<TimeOfBirthEvent>(_onPersonFieldEvent);
+    on<PlaceOfBirthEvent>(_onPersonFieldEvent);
+    on<StartPersonBPhaseEvent>(_onStartPersonBPhaseEvent);
+    on<ShowDataEvent>(_onShowDataEvent);
   }
 
+  // ---------------- Navigation ----------------
   void _onNextPageRequested(
     NextPageRequestedEvent event,
     Emitter<ConnectNavigationState> emit,
@@ -36,113 +38,107 @@ class ConnectNavigationBloc
     }
   }
 
-  void _pictureEvent(PictureEvent event, Emitter<ConnectNavigationState> emit) {
-    if (event.person == "personA") {
-      emit(state.copyWith(personAImage: event.picture));
-    } else {
-      emit(state.copyWith(personBImage: event.picture));
-    }
-  }
-
-  void _nameEvent(NameEvent event, Emitter<ConnectNavigationState> emit) {
-    if (event.person == "personA") {
-      final updatedPerson = state.personA.copyWith(name: event.name);
-      emit(state.copyWith(personA: updatedPerson));
-    } else {
-      final updatedPerson = state.personB.copyWith(name: event.name);
-      emit(state.copyWith(personB: updatedPerson));
-    }
-  }
-
-  void _dateOfBirthEvent(
-    DateOfBirthEvent event,
+  // ---------------- Generic Person Field Event ----------------
+  void _onPersonFieldEvent(
+    ConnectNavigationEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    if (event.person == "personA") {
-      final updatedPerson = state.personA.copyWith(
-        dateOfBirth: event.dateOfBirth,
-      );
-      emit(state.copyWith(personA: updatedPerson));
-    } else {
-      final updatedPerson = state.personB.copyWith(
-        dateOfBirth: event.dateOfBirth,
-      );
-      emit(state.copyWith(personB: updatedPerson));
+    final currentEntity = state.entity ?? _emptyEntity();
+
+    if (event is PictureEvent) {
+      final updatedEntity = event.person == 'personA'
+          ? currentEntity.copyWith(personAImage: event.picture)
+          : currentEntity.copyWith(personBImage: event.picture);
+
+      emit(state.copyWith(entity: updatedEntity));
+    }
+
+    if (event is NameEvent) {
+      final updatedEntity = event.person == 'personA'
+          ? currentEntity.copyWith(
+              personA: currentEntity.personA.copyWith(name: event.name),
+            )
+          : currentEntity.copyWith(
+              personB: currentEntity.personB.copyWith(name: event.name),
+            );
+      emit(state.copyWith(entity: updatedEntity));
+    }
+
+    if (event is DateOfBirthEvent) {
+      final updatedEntity = event.person == 'personA'
+          ? currentEntity.copyWith(
+              personA: currentEntity.personA.copyWith(
+                dateOfBirth: event.dateOfBirth,
+              ),
+            )
+          : currentEntity.copyWith(
+              personB: currentEntity.personB.copyWith(
+                dateOfBirth: event.dateOfBirth,
+              ),
+            );
+      emit(state.copyWith(entity: updatedEntity));
+    }
+
+    if (event is TimeOfBirthEvent) {
+      final updatedEntity = event.person == 'personA'
+          ? currentEntity.copyWith(
+              personA: currentEntity.personA.copyWith(
+                timeOfBirth: event.timeOfBirth,
+              ),
+            )
+          : currentEntity.copyWith(
+              personB: currentEntity.personB.copyWith(
+                timeOfBirth: event.timeOfBirth,
+              ),
+            );
+      emit(state.copyWith(entity: updatedEntity));
+    }
+
+    if (event is PlaceOfBirthEvent) {
+      final updatedEntity = event.person == 'personA'
+          ? currentEntity.copyWith(
+              personA: currentEntity.personA.copyWith(
+                place: event.place,
+                latitude: event.latitude,
+                longitude: event.longitude,
+                timezone: event.timezone,
+              ),
+            )
+          : currentEntity.copyWith(
+              personB: currentEntity.personB.copyWith(
+                place: event.place,
+                latitude: event.latitude,
+                longitude: event.longitude,
+                timezone: event.timezone,
+              ),
+            );
+      emit(state.copyWith(entity: updatedEntity));
     }
   }
 
-  void _timeOfBirthEvent(
-    TimeOfBirthEvent event,
-    Emitter<ConnectNavigationState> emit,
-  ) {
-    if (event.person == "personA") {
-      final updatedPerson = state.personA.copyWith(
-        timeOfBirth: event.timeOfBirth,
-      );
-      emit(state.copyWith(personA: updatedPerson));
-    } else {
-      final updatedPerson = state.personB.copyWith(
-        timeOfBirth: event.timeOfBirth,
-      );
-      emit(state.copyWith(personB: updatedPerson));
-    }
-  }
-
-  void _placeOfBirthEvent(
-    PlaceOfBirthEvent event,
-    Emitter<ConnectNavigationState> emit,
-  ) {
-    if (event.person == "personA") {
-      final updatedPerson = state.personA.copyWith(
-        place: event.place,
-        latitude: event.latitude,
-        longitude: event.longitude,
-        timezone: event.timezone,
-      );
-      emit(state.copyWith(personA: updatedPerson));
-    } else {
-      final updatedPerson = state.personB.copyWith(
-        place: event.place,
-        latitude: event.latitude,
-        longitude: event.longitude,
-        timezone: event.timezone,
-      );
-      emit(state.copyWith(personB: updatedPerson));
-    }
-  }
-
-  void _startPersonBPhaseEvent(
+  // ---------------- Person B Phase ----------------
+  void _onStartPersonBPhaseEvent(
     StartPersonBPhaseEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
     emit(state.copyWith(currentPageIndex: 0, isEditingPersonA: false));
   }
 
-  void _showDataEvent(
+  // ---------------- Show Data ----------------
+  void _onShowDataEvent(
     ShowDataEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    final connectNavigationState = state;
-    log(
-      "PICTURE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personAImage}",
-    );
-    log(
-      "NAME OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.name}",
-    );
-    log(
-      "DATE OF BIRTH OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.dateOfBirth}",
-    );
-    log(
-      "TIME OF BIRTH PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.timeOfBirth}",
-    );
-    log(
-      "PLACE OF BIRTH LAT PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.latitude}",
-    );
-    log(
-      "PLACE OF BIRTH LONG PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.longitude}",
-    );
-    log(
-      "TIMEZONE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.timezone}",
+    log("ShowDataEvent fired. Entity: ${state.entity}");
+  }
+
+  // ---------------- Helper ----------------
+  CheckCompatibilityEntity _emptyEntity() {
+    return CheckCompatibilityEntity(
+      personA: PersonEntity(),
+      personB: PersonEntity(),
+      personAImage: '',
+      personBImage: '',
     );
   }
 }

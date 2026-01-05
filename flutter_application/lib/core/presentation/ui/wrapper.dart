@@ -59,6 +59,15 @@ class _WrapperState extends State<Wrapper> {
     // depth 0 = outer NestedScrollView (header collapse)
     // depth 1 = inner TabBarView content
 
+    final location = GoRouterState.of(context).uri.path;
+
+    if (location == '/connect-layout') {
+      if (!_isNavBarVisible) {
+        setState(() => _isNavBarVisible = true);
+      }
+      return false;
+    }
+
     if (notification.metrics.axis != Axis.vertical) {
       return false;
     }
@@ -112,14 +121,6 @@ class _WrapperState extends State<Wrapper> {
     final userDetails = state.user?.userDetails;
     final location = GoRouterState.of(context).uri.path;
 
-    if (!location.startsWith('/connect-layout') && !_isNavBarVisible) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          setState(() => _isNavBarVisible = true);
-        }
-      });
-    }
-    
     final shouldShowNavBar =
         userDetails != null && location != '/connect-layout';
 

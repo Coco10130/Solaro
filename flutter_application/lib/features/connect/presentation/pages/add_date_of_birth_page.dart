@@ -20,13 +20,13 @@ class AddDateOfBirthPage extends StatelessWidget {
       listener: (context, state) {},
       builder: (context, state) {
         final currentPerson = person == 'personA'
-            ? state.personA
-            : state.personB;
+            ? state.entity?.personA
+            : state.entity?.personB;
         DateTime initialDate = DateTime.now();
-        if (currentPerson.dateOfBirth != null) {
+        if (currentPerson?.dateOfBirth != null) {
           initialDate = DateFormat(
             'yyyy-MM-dd',
-          ).parse(currentPerson.dateOfBirth ?? "");
+          ).parse(currentPerson?.dateOfBirth ?? "");
         }
         return Column(
           children: [

@@ -3,11 +3,21 @@ import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/card_background.dart';
 import 'package:flutter_application/core/presentation/ui/progress_bar.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
 
 enum KeyInsightsCardType { love, communication, chemistry, longTermPotential }
 
 class KeyInsightsCard extends StatelessWidget {
-  const KeyInsightsCard({super.key});
+  final ScoresEntity scores;
+  final ScoreDetailEntity score;
+  final KeyInsightsCardType type; 
+
+  const KeyInsightsCard({
+    super.key,
+    required this.scores,
+    required this.score,
+    required this.type,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +32,7 @@ class KeyInsightsCard extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(500),
-                    gradient: gradient(KeyInsightsCardType.chemistry),
+                    gradient: gradient(type),
                   ),
                   child: Icon(
                     Icons.favorite_rounded,
@@ -31,7 +41,7 @@ class KeyInsightsCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 16),
                 Text(
-                  "Love & Emotional",
+                  scoreTitle(score, scores),
                   style: AppTextStyles.bodyLargeSemiBold,
                 ),
               ],
@@ -41,19 +51,16 @@ class KeyInsightsCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: ProgressBar(
-                    progress: 0.87,
-                    gradient: gradient(KeyInsightsCardType.chemistry),
+                    progress: score.value / 100,
+                    gradient: gradient(type),
                   ),
                 ),
                 const SizedBox(width: 16),
-                Text('32%', style: AppTextStyles.bodyMedium),
+                Text('${score.value}%', style: AppTextStyles.bodyMedium),
               ],
             ),
             const SizedBox(height: 16),
-            Text(
-              'Deep emotional resonance and mutual understanding create a strong foundation for intimacy.',
-              style: AppTextStyles.bodyMedium,
-            ),
+            Text(score.description, style: AppTextStyles.bodyMedium),
           ],
         ),
       ),
@@ -71,5 +78,13 @@ class KeyInsightsCard extends StatelessWidget {
       case KeyInsightsCardType.longTermPotential:
         return AppColors.workGradient;
     }
+  }
+
+  String scoreTitle(ScoreDetailEntity score, ScoresEntity scores) {
+    if (score == scores.loveEmotional) return "Love & Emotional";
+    if (score == scores.communication) return "Communication";
+    if (score == scores.chemistry) return "Chemistry";
+    if (score == scores.longTerm) return "Long - Term Potential";
+    return "Unknown";
   }
 }

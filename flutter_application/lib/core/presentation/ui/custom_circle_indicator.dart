@@ -5,6 +5,7 @@ import 'package:percent_indicator/circular_percent_indicator.dart';
 
 class CustomCircleProgressIndicator extends StatefulWidget {
   final String? navigationRoute;
+  final Object? navigationExtra;
   final double percent;
   final double radius;
   final Color card;
@@ -14,6 +15,7 @@ class CustomCircleProgressIndicator extends StatefulWidget {
   const CustomCircleProgressIndicator({
     super.key,
     this.navigationRoute,
+    this.navigationExtra,
     required this.percent,
     this.radius = 100.0,
     this.card = AppColors.card,
@@ -79,7 +81,7 @@ class _CustomCircleProgressIndicatorState
       Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted && widget.navigationRoute != null) {
           // WILL TURN INTO GO LATER
-          context.push(widget.navigationRoute!);
+          context.push(widget.navigationRoute!, extra: widget.navigationExtra);
         }
       });
     }

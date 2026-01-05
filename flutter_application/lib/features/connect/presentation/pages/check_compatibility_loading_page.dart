@@ -1,10 +1,20 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/core/presentation/ui/custom_circle_indicator.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/check_compatibility/check_compatibility_bloc.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/check_compatibility/check_compatibility_event.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/check_compatibility/check_compatibility_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CheckCompatibilityLoadingPage extends StatefulWidget {
-  const CheckCompatibilityLoadingPage({super.key});
+  final CheckCompatibilityEntity entity;
+
+  const CheckCompatibilityLoadingPage({super.key, required this.entity});
 
   @override
   State<CheckCompatibilityLoadingPage> createState() =>
@@ -13,41 +23,35 @@ class CheckCompatibilityLoadingPage extends StatefulWidget {
 
 class _CheckCompatibilityLoadingPageState
     extends State<CheckCompatibilityLoadingPage> {
-  double _progress = 0.0;
-
-  @override
-  void initState() {
-    super.initState();
-    _startProgressSimulation();
-  }
-
-  void _startProgressSimulation() {
-    final steps = [
-      (Duration(milliseconds: 500), 0.2), // 20% after 500ms
-      (Duration(milliseconds: 1000), 0.4), // 40% after 1s total
-      (Duration(milliseconds: 1500), 0.6), // 60% after 1.5s total
-      (Duration(milliseconds: 2000), 0.8), // 80% after 2s total
-      (Duration(milliseconds: 2500), 0.95), // 95% after 2.5s total
-      (Duration(milliseconds: 3000), 1.0), // 100% after 3s total
-    ];
-
-    for (var step in steps) {
-      Future.delayed(step.$1, () {
-        if (mounted) {
-          setState(() {
-            _progress = step.$2;
-          });
-        }
-      });
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Background(type: BackgroundType.secondary, child: _buildBody());
+    return BlocProvider(
+      create: (context) =>
+          getIt<CheckCompatibilityBloc>()
+            ..add(CheckCompatibility(entity: widget.entity)),
+      child: BlocConsumer<CheckCompatibilityBloc, CheckCompatibilityState>(
+        listener: (context, state) {
+          _buildListener(state);
+        },
+        builder: (context, state) {
+          return Scaffold(
+            body: Background(
+              type: BackgroundType.secondary,
+              child: _buildBody(state),
+            ),
+          );
+        },
+      ),
+    );
   }
 
-  Widget _buildBody() {
+  void _buildListener(CheckCompatibilityState state) {
+    if (state.status == CheckCompatibilityStateStatus.failed) {
+      log("ERROR IN CHECK COMPATIBILITY: ${state.errorMessage}");
+    } 
+  }
+
+  Widget _buildBody(CheckCompatibilityState state) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       child: Center(
@@ -55,19 +59,20 @@ class _CheckCompatibilityLoadingPageState
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             CustomCircleProgressIndicator(
-              percent: _progress,
+              percent: state.progress,
               navigationRoute: '/compatibility-result',
+              navigationExtra: state.response,
             ),
             const SizedBox(height: 32),
-            _buildLoadingMessage(),
+            _buildLoadingMessage(state),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildLoadingMessage() {
-    final loadingMessage = _getLoadingMessage(_progress);
+  Widget _buildLoadingMessage(CheckCompatibilityState state) {
+    final loadingMessage = _getLoadingMessage(state.progress);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,

@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/card_background.dart';
 import 'package:flutter_application/core/presentation/ui/custom_circle_indicator.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
 
 class ResultMatch extends StatelessWidget {
-  const ResultMatch({super.key});
+  final SummaryEntity summary;
+
+  const ResultMatch({super.key, required this.summary});
 
   @override
   Widget build(BuildContext context) {
+    final percent = (summary.totalScore / 100).clamp(0.0, 1.0);
     return SliverToBoxAdapter(
       child: CardBackground(
         child: Padding(
@@ -19,7 +23,7 @@ class ResultMatch extends StatelessWidget {
                   height: 100,
                   width: 100,
                   child: CustomCircleProgressIndicator(
-                    percent: 0.8,
+                    percent: percent,
                     radius: 48,
                     lineWidth: 16,
                     fontSize: 12,
@@ -27,7 +31,7 @@ class ResultMatch extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 16),
-                _matchResultInfo(),
+                _matchResultInfo(summary),
               ],
             ),
           ),
@@ -36,14 +40,14 @@ class ResultMatch extends StatelessWidget {
     );
   }
 
-  Widget _matchResultInfo() {
+  Widget _matchResultInfo(SummaryEntity summary) {
     return Expanded(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Scorpio x Pisces',
+            summary.zodiacPairing,
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 16,
@@ -52,7 +56,7 @@ class ResultMatch extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'A harmonious connection with deep emotional potential and natural understanding',
+            summary.tagline,
             style: TextStyle(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 16),
@@ -63,7 +67,7 @@ class ResultMatch extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              'Strong Match',
+              summary.matchLabel,
               style: TextStyle(color: AppColors.textPrimary, fontSize: 12),
             ),
           ),

@@ -95,6 +95,9 @@ class AddPicturePage extends StatelessWidget {
                 context.read<ImagePickerBloc>().add(
                   RemoveImageEvent(person: person),
                 );
+                context.read<ConnectNavigationBloc>().add(
+                  PictureEvent(picture: '', person: person),
+                );
               },
               child: Icon(Icons.close, color: AppColors.textSecondary),
             ),

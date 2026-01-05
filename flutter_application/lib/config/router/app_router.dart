@@ -1,3 +1,6 @@
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
+
 import 'router_imports.dart';
 
 class AppRouter {
@@ -158,9 +161,10 @@ class AppRouter {
         name: 'check-compatibility-loading',
         path: '/check-compatibility-loading',
         pageBuilder: (context, state) {
+          final entity = state.extra as CheckCompatibilityEntity;
           return _buildPageWithFadeTransition(
             key: state.pageKey,
-            child: CheckCompatibilityLoadingPage(),
+            child: CheckCompatibilityLoadingPage(entity: entity),
           );
         },
       ),
@@ -168,9 +172,10 @@ class AppRouter {
         name: 'compatibility-result',
         path: '/compatibility-result',
         pageBuilder: (context, state) {
+          final response = state.extra as CheckCompatibilityResponseEntity;
           return _buildPageWithFadeTransition(
             key: state.pageKey,
-            child: CompatibilityResultPage(),
+            child: CompatibilityResultPage(response: response),
           );
         },
       ),

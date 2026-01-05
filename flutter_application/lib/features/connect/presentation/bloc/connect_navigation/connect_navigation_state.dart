@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/connect_layout.dart';
 
 enum ConnectNavigationStateStatus { initial, loading, success, failed }
@@ -8,20 +8,14 @@ class ConnectNavigationState extends Equatable {
   final int currentPageIndex;
   final ConnectNavigationStateStatus status;
   final String? errorMessage;
-  final PersonEntity personA;
-  final PersonEntity personB;
-  final String? personAImage;
-  final String? personBImage;
+  final CheckCompatibilityEntity? entity;
   final bool isEditingPersonA;
 
   const ConnectNavigationState._({
     required this.currentPageIndex,
     required this.status,
     this.errorMessage,
-    required this.personA,
-    required this.personB,
-    this.personAImage,
-    this.personBImage,
+    this.entity,
     required this.isEditingPersonA,
   });
 
@@ -31,24 +25,22 @@ class ConnectNavigationState extends Equatable {
   double get progress => (currentPageIndex + 1) / totalPages;
 
   bool get isPersonAComplete =>
-      personA.name != null &&
-      personA.dateOfBirth != null &&
-      personA.timeOfBirth != null &&
-      personA.place != null;
+      entity?.personA.name != null &&
+      entity?.personA.dateOfBirth != null &&
+      entity?.personA.timeOfBirth != null &&
+      entity?.personA.place != null;
 
   bool get isPersonBComplete =>
-      personB.name != null &&
-      personB.dateOfBirth != null &&
-      personB.timeOfBirth != null &&
-      personB.place != null;
+      entity?.personB.name != null &&
+      entity?.personB.dateOfBirth != null &&
+      entity?.personB.timeOfBirth != null &&
+      entity?.personB.place != null;
 
   bool get bothComplete => isPersonAComplete && isPersonBComplete;
 
   factory ConnectNavigationState.initial() => const ConnectNavigationState._(
     currentPageIndex: 0,
     status: ConnectNavigationStateStatus.initial,
-    personA: PersonEntity(),
-    personB: PersonEntity(),
     isEditingPersonA: true,
   );
 
@@ -56,20 +48,14 @@ class ConnectNavigationState extends Equatable {
     int? currentPageIndex,
     ConnectNavigationStateStatus? status,
     String? errorMessage,
-    PersonEntity? personA,
-    PersonEntity? personB,
-    String? personAImage,
-    String? personBImage,
+    CheckCompatibilityEntity? entity,
     bool? isEditingPersonA,
   }) {
     return ConnectNavigationState._(
       currentPageIndex: currentPageIndex ?? this.currentPageIndex,
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
-      personA: personA ?? this.personA,
-      personB: personB ?? this.personB,
-      personAImage: personAImage ?? this.personAImage,
-      personBImage: personBImage ?? this.personBImage,
+      entity: entity ?? this.entity,
       isEditingPersonA: isEditingPersonA ?? this.isEditingPersonA,
     );
   }
@@ -79,10 +65,7 @@ class ConnectNavigationState extends Equatable {
     currentPageIndex,
     status,
     errorMessage,
-    personA,
-    personB,
-    personAImage,
-    personBImage,
+    entity,
     isEditingPersonA,
   ];
 }

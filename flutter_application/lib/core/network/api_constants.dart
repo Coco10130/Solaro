@@ -28,4 +28,6 @@ class ApiConstants {
 
   static const String cosmicInsightEndpoint =
       "astrology/v1/cosmic-insight/personalized";
+
+      static const String checkCompatibility = 'compatibility/v1/manual-check';
 }

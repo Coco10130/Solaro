@@ -51,10 +51,10 @@ class _CircleContainerState extends State<CircleContainer>
   Widget build(BuildContext context) {
     final picture = widget.person == "personA"
         ? widget.imagePickerState?.personAPicture ??
-              widget.connectNavigationState?.personAImage
+              widget.connectNavigationState?.entity?.personAImage
         : widget.person == "personB"
         ? widget.imagePickerState?.personBPicture ??
-              widget.connectNavigationState?.personBImage
+              widget.connectNavigationState?.entity?.personBImage
         : null;
     return GestureDetector(
       onTap: widget.onTap,

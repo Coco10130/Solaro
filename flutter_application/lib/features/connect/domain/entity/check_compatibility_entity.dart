@@ -14,6 +14,20 @@ class CheckCompatibilityEntity extends Equatable {
     required this.personBImage,
   });
 
+  CheckCompatibilityEntity copyWith({
+    PersonEntity? personA,
+    PersonEntity? personB,
+    String? personAImage,
+    String? personBImage,
+  }) {
+    return CheckCompatibilityEntity(
+      personA: personA ?? this.personA,
+      personB: personB ?? this.personB,
+      personAImage: personAImage ?? this.personAImage,
+      personBImage: personBImage ?? this.personBImage,
+    );
+  }
+
   @override
   List<Object?> get props => [personA, personB, personAImage, personBImage];
 }

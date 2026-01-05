@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
@@ -18,20 +16,27 @@ class ConnectPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ConnectNavigationBloc, ConnectNavigationState>(
-      builder: (context, state) {
-        return Background(
-          bottomSafeArea: true,
-          type: BackgroundType.secondary,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 18),
-            child: _body(context, state),
-          ),
+      builder: (context, connectNavigationState) {
+        return Stack(
+          children: [
+            Background(
+              bottomSafeArea: true,
+              type: BackgroundType.secondary,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 24, 16, 18),
+                child: _body(context, connectNavigationState),
+              ),
+            ),
+          ],
         );
       },
     );
   }
 
-  Widget _body(BuildContext context, ConnectNavigationState state) {
+  Widget _body(
+    BuildContext context,
+    ConnectNavigationState connectNavigationState,
+  ) {
     return Column(
       children: [
         Header(title: 'Link', isNotification: true),
@@ -52,15 +57,17 @@ class ConnectPage extends StatelessWidget {
           style: TextStyle(color: AppColors.textSecondary),
         ),
         const SizedBox(height: 24),
-        Expanded(child: _person(context, state)),
+        Expanded(child: _person(context, connectNavigationState)),
         const SizedBox(height: 24),
         const Spacer(),
-        if (state.bothComplete == true) ...[
+        if (connectNavigationState.bothComplete == true) ...[
           PrimaryButton(
             text: 'CHECK COMPATIBILITY',
             onPressed: () {
-              log("${state.personAImage}, ${state.personA}");
-              log("${state.personBImage}, ${state.personB}");
+              context.push(
+                '/check-compatibility-loading',
+                extra: connectNavigationState.entity,
+              );
             },
           ),
           const SizedBox(height: 6),
@@ -69,16 +76,29 @@ class ConnectPage extends StatelessWidget {
     );
   }
 
-  Widget _person(BuildContext context, ConnectNavigationState state) {
+  Widget _person(
+    BuildContext context,
+    ConnectNavigationState connectNavigationState,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        _personAddDetails(context, 'Person 1', 'personA', state),
+        _personAddDetails(
+          context,
+          'Person 1',
+          'personA',
+          connectNavigationState,
+        ),
         const SizedBox(width: 24),
         Icon(Icons.add_rounded, color: AppColors.textSecondary),
         const SizedBox(width: 24),
-        _personAddDetails(context, 'Person 2', 'personB', state),
+        _personAddDetails(
+          context,
+          'Person 2',
+          'personB',
+          connectNavigationState,
+        ),
       ],
     );
   }
@@ -87,7 +107,7 @@ class ConnectPage extends StatelessWidget {
     BuildContext context,
     String label,
     String person,
-    ConnectNavigationState state,
+    ConnectNavigationState connectNavigationState,
   ) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -95,7 +115,7 @@ class ConnectPage extends StatelessWidget {
       children: [
         CircleContainer(
           person: person,
-          connectNavigationState: state,
+          connectNavigationState: connectNavigationState,
           onTap: () {
             context.push('/connect-layout', extra: person);
           },

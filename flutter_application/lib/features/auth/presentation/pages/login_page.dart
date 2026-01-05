@@ -27,25 +27,27 @@ class LoginPage extends StatelessWidget {
         },
         builder: (context, state) {
           final isLoading = state.status == AuthStateStatus.loading;
-          return Stack(
-            children: [
-              Background(
-                type: BackgroundType.personalization,
-                child: body(context, isLoading),
-              ),
-              if (isLoading)
-                Positioned(
-                  top: 0,
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  child: Container(
-                    alignment: Alignment.center,
-                    color: AppColors.background.withValues(alpha: 0.5),
-                    child: const CustomLoadingIndicator(),
-                  ),
+          return Scaffold(
+            body: Stack(
+              children: [
+                Background(
+                  type: BackgroundType.personalization,
+                  child: body(context, isLoading),
                 ),
-            ],
+                if (isLoading)
+                  Positioned(
+                    top: 0,
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: Container(
+                      alignment: Alignment.center,
+                      color: AppColors.background.withValues(alpha: 0.5),
+                      child: const CustomLoadingIndicator(),
+                    ),
+                  ),
+              ],
+            ),
           );
         },
       ),

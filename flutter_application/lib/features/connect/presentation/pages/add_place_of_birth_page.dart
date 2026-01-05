@@ -29,9 +29,9 @@ class _AddPlaceOfBirthPageState extends State<AddPlaceOfBirthPage> {
     super.didChangeDependencies();
     final state = context.read<ConnectNavigationBloc>().state;
     final currentPerson = widget.person == 'personA'
-        ? state.personA
-        : state.personB;
-    final currentValue = currentPerson.place;
+        ? state.entity?.personA
+        : state.entity?.personB;
+    final currentValue = currentPerson?.place;
 
     if (_searchPlacesController.text != currentValue) {
       _searchPlacesController.text = currentValue ?? "";
@@ -91,24 +91,24 @@ class _AddPlaceOfBirthPageState extends State<AddPlaceOfBirthPage> {
                       listenWhen: (prev, curr) {
                         // Listen to the correct person's place changes
                         final prevPlace = widget.person == 'personA'
-                            ? prev.personA.place
-                            : prev.personB.place;
+                            ? prev.entity?.personA.place
+                            : prev.entity?.personB.place;
                         final currPlace = widget.person == 'personA'
-                            ? curr.personA.place
-                            : curr.personB.place;
+                            ? curr.entity?.personA.place
+                            : curr.entity?.personB.place;
                         return prevPlace != currPlace;
                       },
                       listener: (context, state) {
                         // Update controller with the correct person's place
                         final currentPerson = widget.person == 'personA'
-                            ? state.personA
-                            : state.personB;
+                            ? state.entity?.personA
+                            : state.entity?.personB;
 
                         if (_searchPlacesController.text !=
-                            currentPerson.place) {
+                            currentPerson?.place) {
                           _isUpdatingProgrammatically = true;
                           _searchPlacesController.text =
-                              currentPerson.place ?? "";
+                              currentPerson?.place ?? "";
                           _isUpdatingProgrammatically = false;
                         }
                       },
@@ -167,7 +167,8 @@ class _AddPlaceOfBirthPageState extends State<AddPlaceOfBirthPage> {
   Widget searchedPlacesCard(BuildContext context, PlaceEntity place) {
     final fullAddress = '${place.name}, ${place.address}';
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
         border: Border(bottom: BorderSide(color: AppColors.surface, width: 1)),
       ),
       child: ListTile(
