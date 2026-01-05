@@ -8,15 +8,13 @@ const {
   getCachedCompatibility,
   deleteCachedCompatibility,
 } = require("../services/compatibilityCache");
+const { uploadImage } = require("../helpers/cloudinaryUploader");
 
 const manualCompatibilityCheck = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
-    // const parsedData = JSON.parse(req.body.data);
-    // console.log(parsedData);
-    // const { personA, personB } = req.body;
     const personA = JSON.parse(req.body.personA);
     const personB = JSON.parse(req.body.personB);
     const personAImage = req.files.personAImage?.[0];
@@ -25,6 +23,9 @@ const manualCompatibilityCheck = async (req, res) => {
     if (!personA || !personB) {
       throw new HttpError("personA and personB data are required", 400);
     }
+
+    if (!personAImage) throw new HttpError("Person A Image is required", 400);
+    if (!personBImage) throw new HttpError("Person B Image is required", 400);
 
     const compatibilityCalculations =
       await astroService.compatibilityCalculations(personA, personB);
@@ -37,14 +38,33 @@ const manualCompatibilityCheck = async (req, res) => {
         compatibilityCalculations
       );
 
-    const cachedResultId = await cacheCompatibilityResult(
-      userId,
-      interpretedCompatibility
+    const personAUploadResult = await uploadImage(
+      personAImage.buffer,
+      "images"
     );
 
-    return res
-      .status(200)
-      .json({ data: interpretedCompatibility, cachedResultId });
+    const personBUploadResult = await uploadImage(
+      personBImage.buffer,
+      "images"
+    );
+
+    const result = {
+      compatibility_data: interpretedCompatibility,
+      personA: {
+        name: personA.name,
+        image: personAUploadResult.url,
+        public_id: personAUploadResult.public_id,
+      },
+      personB: {
+        name: personB.name,
+        image: personBUploadResult.url,
+        public_id: personBUploadResult.public_id,
+      },
+    };
+
+    const cachedResultId = await cacheCompatibilityResult(userId, result);
+
+    return res.status(200).json({ data: result, cachedResultId });
   } catch (error) {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
@@ -70,10 +90,12 @@ const saveCompatibilityResult = async (req, res) => {
 
     await SavedMatch.create({
       user_id: userId,
-      summary: cached.summary,
-      scores: cached.scores,
-      key_highlights: cached.key_highlights,
-      cosmic_tip: cached.cosmic_tip,
+      summary: cached.compatibility_data.summary,
+      scores: cached.compatibility_data.scores,
+      key_highlights: cached.compatibility_data.key_highlights,
+      cosmic_tip: cached.compatibility_data.cosmic_tip,
+      personA: cached.personA,
+      personB: cached.personB,
     });
 
     await deleteCachedCompatibility(userId, cachedResultId);

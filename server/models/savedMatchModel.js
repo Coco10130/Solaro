@@ -88,11 +88,38 @@ const KeyHighlightSchema = mongoose.Schema(
   }
 );
 
+const PersonSchema = mongoose.Schema(
+  {
+    image: {
+      type: String,
+      required: true,
+    },
+
+    name: {
+      type: String,
+      required: true,
+    },
+  },
+  {
+    _id: false,
+  }
+);
+
 const SavedMatchSchema = new mongoose.Schema(
   {
     user_id: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
+      required: true,
+    },
+
+    personA: {
+      type: PersonSchema,
+      required: true,
+    },
+
+    personB: {
+      type: PersonSchema,
       required: true,
     },
 
