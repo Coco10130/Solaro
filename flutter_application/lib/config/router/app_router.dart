@@ -1,5 +1,8 @@
 import 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
 import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
+import 'package:flutter_application/features/profile/presentation/pages/saved_matches_info_card_page.dart';
+import 'package:flutter_application/features/profile/presentation/pages/saved_matches_page.dart';
+import 'package:flutter_application/features/settings/presentation/pages/settings_page.dart';
 
 import 'router_imports.dart';
 
@@ -176,6 +179,36 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: CompatibilityResultPage(response: response),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'saved-matches',
+        path: '/saved-matches',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: SavedMatchesPage(),
+          );
+        },
+      ),
+      GoRoute(
+        name: 'saved-matches-info-card',
+        path: '/saved-matches-info-card',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: SavedMatchesInfoCardPage(),
+          );
+        },
+      ),
+       GoRoute(
+        name: 'settings',
+        path: '/settings',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: SettingsPage(),
           );
         },
       ),

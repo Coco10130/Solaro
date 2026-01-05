@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/heart_icon.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class ResultPicturesCard extends StatelessWidget {
-  const ResultPicturesCard({super.key});
+  final CheckCompatibilityResponseEntity person;
+  const ResultPicturesCard({super.key, required this.person});
 
   @override
   Widget build(BuildContext context) {
@@ -12,17 +15,17 @@ class ResultPicturesCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _userPictures(),
+          _userPictures(person.personA),
           const SizedBox(width: 24),
           HeartIcon(padding: 16),
           const SizedBox(width: 24),
-          _userPictures(),
+          _userPictures(person.personB),
         ],
       ),
     );
   }
 
-  Widget _userPictures() {
+  Widget _userPictures(PersonDataEntity person) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -30,12 +33,25 @@ class ResultPicturesCard extends StatelessWidget {
         Container(
           height: 120,
           width: 120,
-          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.card,
             shape: BoxShape.circle,
           ),
-          child: Center(child: Text('picture')),
+          child: ClipOval(
+            child: Image.network(
+              person.image,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Center(
+                  child: Icon(
+                    PhosphorIcons.info(),
+                    color: AppColors.error,
+                    size: 32,
+                  ),
+                );
+              },
+            ),
+          ),
         ),
         const SizedBox(height: 16),
         Text(

@@ -1,10 +1,14 @@
-import 'package:flutter_application/config/router/router_imports.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/pages/error_screen.dart';
 import 'package:flutter_application/core/presentation/pages/loading_screen.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/get_current_user_data/get_current_user_data_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/get_current_user_data/get_current_user_data_event.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/get_current_user_data/get_current_user_data_state.dart';
+import 'package:flutter_application/features/profile/presentation/bloc/get_saved_compatibility/get_saved_compatibility_bloc.dart';
+import 'package:flutter_application/features/profile/presentation/bloc/get_saved_compatibility/get_saved_compatibility_event.dart';
+import 'package:flutter_application/features/profile/presentation/bloc/get_saved_compatibility/get_saved_compatibility_state.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/astro_summary_cards.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/contact_information.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/focus_areas.dart';
@@ -19,46 +23,83 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
-      listener: (context, state) {},
-      builder: (context, state) {
-        return Background(
-          type: BackgroundType.main,
-          child: RefreshIndicator(
-            onRefresh: () async {
-              context.read<GetCurrentUserDataBloc>().add(GetCurrentUserEvent());
+    return BlocProvider(
+      create: (context) =>
+          getIt<GetSavedCompatibilityBloc>()..add(GetSavedCompatibility()),
+      child: BlocBuilder<GetSavedCompatibilityBloc, GetSavedCompatibilityState>(
+        builder: (context, getSavedCompatibilityState) {
+          return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
+            listener: (context, getCurrentUserDataState) {},
+            builder: (context, getCurrentUserDataState) {
+              return _buildBody(
+                context,
+                getCurrentUserDataState,
+                getSavedCompatibilityState,
+              );
             },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-              child: _builderContent(state),
-            ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
-  Widget _builderContent(GetCurrentUserDataState state) {
-    switch (state.status) {
+  Widget _buildBody(
+    BuildContext context,
+    GetCurrentUserDataState getCurrentUserDataState,
+    GetSavedCompatibilityState getSavedCompatibilityState,
+  ) {
+    return Background(
+      type: BackgroundType.main,
+      child: RefreshIndicator(
+        onRefresh: () async {
+          context.read<GetCurrentUserDataBloc>().add(GetCurrentUserEvent());
+          context.read<GetSavedCompatibilityBloc>().add(
+            GetSavedCompatibility(),
+          );
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          child: _builderContent(
+            getCurrentUserDataState,
+            getSavedCompatibilityState,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _builderContent(
+    GetCurrentUserDataState getCurrentUserDataState,
+    GetSavedCompatibilityState getSavedCompatibilityState,
+  ) {
+    switch (getCurrentUserDataState.status) {
       case GetCurrentUserDataStateStatus.loading:
         return LoadingScreen();
 
       case GetCurrentUserDataStateStatus.success:
-        return _successContent(state);
+        return _successContent(
+          getCurrentUserDataState,
+          getSavedCompatibilityState,
+        );
 
       case GetCurrentUserDataStateStatus.failure:
-        return ErrorScreen(errorMessage: state.errorMessage ?? "Error");
+        return ErrorScreen(
+          errorMessage: getCurrentUserDataState.errorMessage ?? "Error",
+        );
 
       default:
         return SizedBox.shrink();
     }
   }
 
-  Widget _successContent(GetCurrentUserDataState state) {
-    final user = state.user!;
+  Widget _successContent(
+    GetCurrentUserDataState getCurrentUserDataState,
+    GetSavedCompatibilityState getSavedCompatibilityState,
+  ) {
+    final user = getCurrentUserDataState.user!;
     return CustomScrollView(
       slivers: [
-        ProfileHeader(state: state),
+        ProfileHeader(state: getCurrentUserDataState),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
         AstroSummaryCards(),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
@@ -70,7 +111,8 @@ class ProfilePage extends StatelessWidget {
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
         FocusAreas(),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
-        SavedMatches(),
+        SavedMatches(getSavedCompatibilityState: getSavedCompatibilityState),
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
     );
   }

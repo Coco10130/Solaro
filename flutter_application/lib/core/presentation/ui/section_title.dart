@@ -6,11 +6,15 @@ class SectionTitle extends StatelessWidget {
   final String title;
   final bool showSeeAll;
   final VoidCallback? onTap;
+  final FontWeight? fontWeight;
+  final Color? color;
   const SectionTitle({
     super.key,
     required this.title,
     this.showSeeAll = false,
     this.onTap,
+    this.fontWeight = FontWeight.w600,
+    this.color = AppColors.textPrimary,
   });
 
   @override
@@ -21,7 +25,14 @@ class SectionTitle extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: AppTextStyles.bodyLargeBold),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: fontWeight,
+              color: color,
+            ),
+          ),
           if (showSeeAll)
             GestureDetector(
               onTap: onTap,

@@ -1,24 +1,48 @@
 import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
 
 class CheckCompatibilityResponseModel extends CheckCompatibilityResponseEntity {
-  CheckCompatibilityResponseModel({
-    required super.summary,
-    required super.scores,
-    required super.keyHighlights,
-    required super.cosmicTip,
+  const CheckCompatibilityResponseModel({
+    required super.compatibilityData,
+    required super.personA,
+    required super.personB,
     required super.cachedResultId,
   });
 
   factory CheckCompatibilityResponseModel.fromJson(Map<String, dynamic> json) {
     return CheckCompatibilityResponseModel(
-      summary: SummaryModel.fromJson(json['data']['summary']),
-      scores: ScoresModel.fromJson(json['data']['scores']),
-      keyHighlights: KeyHighlightsModel.fromJson(
-        json['data']['key_highlights'],
+      compatibilityData: CompatibilityDataModel.fromJson(
+        json['data']['compatibility_data'],
       ),
-      cosmicTip: json['data']['cosmic_tip'],
+      personA: PersonDataModel.fromJson(json['data']['personA']),
+      personB: PersonDataModel.fromJson(json['data']['personB']),
       cachedResultId: json['cachedResultId'],
     );
+  }
+}
+
+class CompatibilityDataModel extends CompatibilityDataEntity {
+  const CompatibilityDataModel({
+    required super.summary,
+    required super.scores,
+    required super.keyHighlights,
+    required super.cosmicTip,
+  });
+
+  factory CompatibilityDataModel.fromJson(Map<String, dynamic> json) {
+    return CompatibilityDataModel(
+      summary: SummaryModel.fromJson(json['summary']),
+      scores: ScoresModel.fromJson(json['scores']),
+      keyHighlights: KeyHighlightsModel.fromJson(json['key_highlights']),
+      cosmicTip: json['cosmic_tip'],
+    );
+  }
+}
+
+class PersonDataModel extends PersonDataEntity {
+  const PersonDataModel({required super.image});
+
+  factory PersonDataModel.fromJson(Map<String, dynamic> json) {
+    return PersonDataModel(image: json['image']);
   }
 }
 

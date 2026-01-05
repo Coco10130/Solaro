@@ -13,7 +13,7 @@ class ProfileHeader extends StatelessWidget {
     return SliverToBoxAdapter(
       child: Column(
         children: [
-          Header(title: 'Profile'),
+          Header(title: 'Profile', isSettings: true),
           const SizedBox(height: 24),
           _profile(),
           const SizedBox(height: 24),

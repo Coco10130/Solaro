@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/core/presentation/ui/custom_loading_indicator.dart';
-import 'package:flutter_application/core/presentation/ui/header.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/core/presentation/ui/progress_bar.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_bloc.dart';
@@ -16,6 +15,7 @@ import 'package:flutter_application/features/connect/presentation/pages/add_name
 import 'package:flutter_application/features/connect/presentation/pages/add_picture_page.dart';
 import 'package:flutter_application/features/connect/presentation/pages/add_place_of_birth_page.dart';
 import 'package:flutter_application/features/connect/presentation/pages/add_time_of_birth_page.dart';
+import 'package:flutter_application/features/connect/presentation/widgets/connect_header.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -102,10 +102,9 @@ class ConnectLayout extends StatelessWidget {
     final pages = _getPages(connectNavigationState.currentPageIndex);
     return Column(
       children: [
-        Header(
-          title: pageHeaders[connectNavigationState.currentPageIndex],
-          showBackButton: true,
-          fontSize: 16,
+        ConnectHeader(
+          header: pageHeaders[connectNavigationState.currentPageIndex],
+          useConnectNav: true,
         ),
         const SizedBox(height: 24),
         ProgressBar(progress: connectNavigationState.progress),

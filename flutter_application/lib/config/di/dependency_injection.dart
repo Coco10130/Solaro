@@ -2,6 +2,7 @@ import 'package:flutter_application/config/di/auth/auth.dart';
 import 'package:flutter_application/config/di/connect/connect.dart';
 import 'package:flutter_application/config/di/home/home.dart';
 import 'package:flutter_application/config/di/personalization/personalization.dart';
+import 'package:flutter_application/config/di/profile/profile.dart';
 import 'package:path/path.dart' as p;
 
 import 'di_imports.dart';
@@ -16,6 +17,7 @@ Future<void> setup() async {
   personalization();
   home();
   connect();
+  profile();
 }
 
 // ==================== CORE ==================== //

@@ -32,4 +32,6 @@ class ApiConstants {
   static const String checkCompatibility = 'compatibility/v1/manual-check';
 
   static const String saveCompatibilityMatch = 'compatibility/v1/save';
+
+  static const String getSaveCompatibility = 'compatibility/v1/get/saves';
 }

@@ -13,6 +13,7 @@ class Header extends StatelessWidget {
   final bool isNotification;
   final bool isSettings;
   final double? fontSize;
+  final bool useConnectNav;
   const Header({
     super.key,
     this.title = '',
@@ -21,6 +22,7 @@ class Header extends StatelessWidget {
     this.isNotification = false,
     this.fontSize = 24,
     this.isSettings = false,
+    this.useConnectNav = false,
   });
 
   @override
@@ -65,7 +67,7 @@ class Header extends StatelessWidget {
                 : isNotification
                 ? notificationButton()
                 : isSettings
-                ? settingsButton()
+                ? settingsButton(context)
                 : Container(),
           ),
         ),
@@ -91,9 +93,11 @@ class Header extends StatelessWidget {
     );
   }
 
-  Widget settingsButton() {
+  Widget settingsButton(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        context.push('/settings');
+      },
       child: CardBackground(
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),

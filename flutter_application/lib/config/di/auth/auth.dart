@@ -1,5 +1,6 @@
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/features/auth/domain/usecase/get_current_user_data_use_case.dart';
+import 'package:flutter_application/features/auth/domain/usecase/login_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecase/logout_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/get_current_user_data/get_current_user_data_bloc.dart';
 
@@ -61,6 +62,10 @@ void _authUseCases() {
     () => RegisterUseCase(getIt<AuthRepository>()),
   );
 
+  getIt.registerLazySingleton<LoginUseCase>(
+    () => LoginUseCase(getIt<AuthRepository>()),
+  );
+
   getIt.registerLazySingleton<GetCurrentUserDataUseCase>(
     () => GetCurrentUserDataUseCase(getIt<AuthRepository>()),
   );
@@ -73,6 +78,7 @@ void _authUseCases() {
 void _authBlocs() {
   getIt.registerFactory<AuthBloc>(
     () => AuthBloc(
+      loginUseCase: getIt<LoginUseCase>(),
       registerUseCase: getIt<RegisterUseCase>(),
       logoutUseCase: getIt<LogoutUseCase>(),
     ),

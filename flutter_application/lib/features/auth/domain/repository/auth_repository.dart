@@ -5,6 +5,7 @@ import 'package:flutter_application/features/auth/domain/entity/user_entity.dart
 
 abstract class AuthRepository {
   Future<Either<Failure, AuthSessionEntity>> googleRegister();
+  Future<Either<Failure, AuthSessionEntity>> googleLogin();
   Future<Either<Failure, UserEntity>> getCurrentUserData();
 
   Future<Either<Failure, void>> logout();

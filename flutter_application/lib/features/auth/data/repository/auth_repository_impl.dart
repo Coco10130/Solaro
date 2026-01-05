@@ -86,4 +86,25 @@ class AuthRepositoryImpl implements AuthRepository {
     if (cachedUser != null) return Right(cachedUser);
     return Left(failure);
   }
+
+  @override
+  Future<Either<Failure, AuthSessionModel>> googleLogin() async {
+    try {
+      final authSession = await authRemoteDatasource.googleLogin();
+      await authLocalDatasource.saveTokenData(authSession);
+      return Right(authSession);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NotFoundException catch (e) {
+      return Left(NotFoundFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } on GoogleSignInException catch (e) {
+      return Left(ServerFailure(e.description ?? 'Google sign-in failed'));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 }

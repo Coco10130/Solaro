@@ -109,7 +109,7 @@ class LoginPage extends StatelessWidget {
           type: SecondaryButtonType.google,
           onPressed: () {
             // context.go('/home');
-            context.read<AuthBloc>().add(RegisterEvent());
+            context.read<AuthBloc>().add(LoginEvent());
           },
         ),
         SizedBox(height: 14),

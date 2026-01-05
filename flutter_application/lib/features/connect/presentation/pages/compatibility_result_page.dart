@@ -65,7 +65,7 @@ class CompatibilityResultPage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          _buildBody(context),
+          AbsorbPointer(absorbing: isLoading, child: _buildBody(context)),
           if (isLoading)
             Positioned.fill(
               child: Container(
@@ -95,17 +95,19 @@ class CompatibilityResultPage extends StatelessWidget {
               ),
             ),
             SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            ResultPicturesCard(),
+            ResultPicturesCard(person: response),
             SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            ResultMatch(summary: response.summary),
+            ResultMatch(summary: response.compatibilityData.summary),
             SliverToBoxAdapter(child: const SizedBox(height: 24)),
             SliverToBoxAdapter(child: SectionTitle(title: 'Key Insights')),
             SliverToBoxAdapter(child: const SizedBox(height: 16)),
             _keyInsights(),
             SliverToBoxAdapter(child: const SizedBox(height: 8)),
-            KeyHighlightsSection(keyHighlights: response.keyHighlights),
+            KeyHighlightsSection(
+              keyHighlights: response.compatibilityData.keyHighlights,
+            ),
             SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            CosmicCard(cosmicTip: response.cosmicTip),
+            CosmicCard(cosmicTip: response.compatibilityData.cosmicTip),
             SliverToBoxAdapter(child: const SizedBox(height: 24)),
             UnlockFullPotentialCard(),
             SliverToBoxAdapter(child: const SizedBox(height: 24)),
@@ -128,19 +130,19 @@ class CompatibilityResultPage extends StatelessWidget {
   Widget _keyInsights() {
     final scoreList = [
       {
-        'score': response.scores.loveEmotional,
+        'score': response.compatibilityData.scores.loveEmotional,
         'type': KeyInsightsCardType.love,
       },
       {
-        'score': response.scores.communication,
+        'score': response.compatibilityData.scores.communication,
         'type': KeyInsightsCardType.communication,
       },
       {
-        'score': response.scores.chemistry,
+        'score': response.compatibilityData.scores.chemistry,
         'type': KeyInsightsCardType.chemistry,
       },
       {
-        'score': response.scores.longTerm,
+        'score': response.compatibilityData.scores.longTerm,
         'type': KeyInsightsCardType.longTermPotential,
       },
     ];
@@ -150,7 +152,7 @@ class CompatibilityResultPage extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
           child: KeyInsightsCard(
-            scores: response.scores,
+            scores: response.compatibilityData.scores,
             score: item['score'] as ScoreDetailEntity,
             type: item['type'] as KeyInsightsCardType,
           ),
