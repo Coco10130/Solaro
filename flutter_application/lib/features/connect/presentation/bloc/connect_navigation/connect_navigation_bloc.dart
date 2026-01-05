@@ -38,11 +38,9 @@ class ConnectNavigationBloc
 
   void _pictureEvent(PictureEvent event, Emitter<ConnectNavigationState> emit) {
     if (event.person == "personA") {
-      final updatedPerson = state.personA.copyWith(picture: event.picture);
-      emit(state.copyWith(personA: updatedPerson));
+      emit(state.copyWith(personAImage: event.picture));
     } else {
-      final updatedPerson = state.personB.copyWith(picture: event.picture);
-      emit(state.copyWith(personB: updatedPerson));
+      emit(state.copyWith(personBImage: event.picture));
     }
   }
 
@@ -117,12 +115,7 @@ class ConnectNavigationBloc
     StartPersonBPhaseEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    emit(
-      state.copyWith(
-        currentPageIndex: 0,
-        isEditingPersonA: false,
-      ),
-    );
+    emit(state.copyWith(currentPageIndex: 0, isEditingPersonA: false));
   }
 
   void _showDataEvent(
@@ -131,7 +124,7 @@ class ConnectNavigationBloc
   ) {
     final connectNavigationState = state;
     log(
-      "PICTURE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.picture}",
+      "PICTURE OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personAImage}",
     );
     log(
       "NAME OF PERSON A IN CONNECT LAYOUT ${connectNavigationState.personA.name}",

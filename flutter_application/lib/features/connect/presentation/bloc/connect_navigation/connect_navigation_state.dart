@@ -10,6 +10,8 @@ class ConnectNavigationState extends Equatable {
   final String? errorMessage;
   final PersonEntity personA;
   final PersonEntity personB;
+  final String? personAImage;
+  final String? personBImage;
   final bool isEditingPersonA;
 
   const ConnectNavigationState._({
@@ -18,6 +20,8 @@ class ConnectNavigationState extends Equatable {
     this.errorMessage,
     required this.personA,
     required this.personB,
+    this.personAImage,
+    this.personBImage,
     required this.isEditingPersonA,
   });
 
@@ -27,14 +31,12 @@ class ConnectNavigationState extends Equatable {
   double get progress => (currentPageIndex + 1) / totalPages;
 
   bool get isPersonAComplete =>
-      personA.picture != null &&
       personA.name != null &&
       personA.dateOfBirth != null &&
       personA.timeOfBirth != null &&
       personA.place != null;
 
   bool get isPersonBComplete =>
-      personB.picture != null &&
       personB.name != null &&
       personB.dateOfBirth != null &&
       personB.timeOfBirth != null &&
@@ -56,6 +58,8 @@ class ConnectNavigationState extends Equatable {
     String? errorMessage,
     PersonEntity? personA,
     PersonEntity? personB,
+    String? personAImage,
+    String? personBImage,
     bool? isEditingPersonA,
   }) {
     return ConnectNavigationState._(
@@ -64,6 +68,8 @@ class ConnectNavigationState extends Equatable {
       errorMessage: errorMessage ?? this.errorMessage,
       personA: personA ?? this.personA,
       personB: personB ?? this.personB,
+      personAImage: personAImage ?? this.personAImage,
+      personBImage: personBImage ?? this.personBImage,
       isEditingPersonA: isEditingPersonA ?? this.isEditingPersonA,
     );
   }
@@ -75,6 +81,8 @@ class ConnectNavigationState extends Equatable {
     errorMessage,
     personA,
     personB,
+    personAImage,
+    personBImage,
     isEditingPersonA,
   ];
 }

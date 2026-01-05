@@ -144,7 +144,7 @@ class ConnectLayout extends StatelessWidget {
       _showValidationMessage(context, connectNavigationState.currentPageIndex);
       return;
     }
-    
+
     if (connectNavigationState.isLastPage) {
       if (!_canProceed(connectNavigationState)) {
         _showValidationMessage(
@@ -162,12 +162,15 @@ class ConnectLayout extends StatelessWidget {
   }
 
   bool _canProceed(ConnectNavigationState connectNavigationState) {
+    final currentPersonPicture = person == 'personA'
+        ? connectNavigationState.personAImage
+        : connectNavigationState.personBImage;
     final currentPerson = person == 'personA'
         ? connectNavigationState.personA
         : connectNavigationState.personB;
 
     return switch (connectNavigationState.currentPageIndex) {
-      0 => currentPerson.picture?.isNotEmpty == true,
+      0 => currentPersonPicture?.isNotEmpty == true,
       1 => currentPerson.name?.isNotEmpty == true,
       2 => currentPerson.dateOfBirth?.isNotEmpty == true,
       3 => currentPerson.timeOfBirth?.isNotEmpty == true,

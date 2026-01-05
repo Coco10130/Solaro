@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class PersonEntity extends Equatable {
-  final String? picture;
   final String? name;
   final String? dateOfBirth;
   final String? timeOfBirth;
@@ -11,7 +10,6 @@ class PersonEntity extends Equatable {
   final String? timezone;
 
   const PersonEntity({
-    this.picture,
     this.name,
     this.dateOfBirth,
     this.timeOfBirth,
@@ -22,7 +20,6 @@ class PersonEntity extends Equatable {
   });
 
   PersonEntity copyWith({
-    String? picture,
     String? name,
     String? dateOfBirth,
     String? timeOfBirth,
@@ -32,7 +29,6 @@ class PersonEntity extends Equatable {
     String? timezone,
   }) {
     return PersonEntity(
-      picture: picture ?? this.picture,
       name: name ?? this.name,
       dateOfBirth: dateOfBirth ?? this.dateOfBirth,
       timeOfBirth: timeOfBirth ?? this.timeOfBirth,
@@ -45,7 +41,6 @@ class PersonEntity extends Equatable {
 
   @override
   List<Object?> get props => [
-    picture,
     name,
     dateOfBirth,
     timeOfBirth,

@@ -59,8 +59,8 @@ class ConnectPage extends StatelessWidget {
           PrimaryButton(
             text: 'CHECK COMPATIBILITY',
             onPressed: () {
-              log("${state.personA}");
-              log("${state.personB}");
+              log("${state.personAImage}, ${state.personA}");
+              log("${state.personBImage}, ${state.personB}");
             },
           ),
           const SizedBox(height: 6),
