@@ -2,6 +2,7 @@ const express = require("express");
 const {
   manualCompatibilityCheck,
   saveCompatibilityResult,
+  getSavedCompatibility,
 } = require("../controllers/compatibilityController");
 const router = express.Router();
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
@@ -23,5 +24,7 @@ router.post(
 );
 
 router.post("/v1/save", saveCompatibilityResult);
+
+router.get("/v1/get/saves", getSavedCompatibility);
 
 module.exports = router;

@@ -10,6 +10,7 @@ const normalizeDailyAstro = require("../utils/normalizeDailyAstro");
 const mapAstroToDailySignals = require("../utils/mapAstroToDailySignals");
 const cosmicPrompts = require("../config/cosmicTipsPrompts");
 const balanceTipsPrompts = require("../config/balanceTipsPrompts");
+const voidPrompts = require("../config/voidPrompts");
 const cosmicInterpretationPrompt = require("../config/compatibilityInterpretationPrompt");
 
 class GroqService {
@@ -174,6 +175,123 @@ class GroqService {
     }
   }
 
+  async generateVoidInsight(category, question, userProfile) {
+    const userPrompt = voidPrompts.buildUserPrompt(
+      category,
+      question,
+      userProfile
+    );
+
+    try {
+      const response = await this.client.chat.completions.create({
+        model: this.model,
+        messages: [
+          { role: "system", content: voidPrompts.systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.85,
+        max_tokens: 150, // Reduced from 500 for shorter responses
+      });
+
+      const rawText = response.choices[0]?.message?.content?.trim();
+
+      // Extract cosmic context (first sentence or key phrase)
+      const firstSentence = rawText.split(/[.!?]/)[0] + ".";
+
+      return {
+        message: rawText,
+        cosmic_context: firstSentence,
+        category,
+      };
+    } catch (err) {
+      console.error("Groq Void Insight Error:", err);
+      throw new HttpError("Failed to generate cosmic insight", 500);
+    }
+  }
+
+  async generateQuickVoidInsight(category, userProfile) {
+    const userPrompt = voidPrompts.buildQuickInsightPrompt(
+      category,
+      userProfile
+    );
+
+    try {
+      const response = await this.client.chat.completions.create({
+        model: this.model,
+        messages: [
+          { role: "system", content: voidPrompts.systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.8,
+        max_tokens: 150,
+      });
+
+      const rawText = response.choices[0]?.message?.content?.trim();
+
+      return {
+        message: rawText,
+        category,
+      };
+    } catch (err) {
+      console.error("Groq Quick Void Insight Error:", err);
+      throw new HttpError("Failed to generate quick insight", 500);
+    }
+  }
+
+  async generatePersonalizedQuestions(category, userProfile) {
+    const userPrompt = voidPrompts.buildPersonalizedQuestionsPrompt(
+      category,
+      userProfile
+    );
+
+    try {
+      const response = await this.client.chat.completions.create({
+        model: this.model,
+        messages: [
+          {
+            role: "system",
+            content: voidPrompts.questionGeneratorSystemPrompt,
+          },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.9,
+        max_tokens: 300,
+      });
+
+      const rawText = response.choices[0]?.message?.content?.trim();
+      const parsed = parseGroqJSON(rawText);
+
+      return {
+        questions: Array.isArray(parsed.questions) ? parsed.questions : [],
+        category,
+      };
+    } catch (err) {
+      console.error("Groq Personalized Questions Error:", err);
+      throw new HttpError("Failed to generate personalized questions", 500);
+    }
+  }
+
+  async generateAllPersonalizedQuestions(userProfile) {
+    const categories = ["love", "social", "work", "self"];
+    const results = {};
+
+    // Generate for all categories in parallel
+    const promises = categories.map(async (category) => {
+      const result = await this.generatePersonalizedQuestions(
+        category,
+        userProfile
+      );
+      return { category, questions: result.questions };
+    });
+
+    const allResults = await Promise.all(promises);
+
+    allResults.forEach(({ category, questions }) => {
+      results[category] = questions;
+    });
+
+    return results;
+  }
   async interpretCompatibilityCalculation(astroData) {
     const userPrompt = cosmicInterpretationPrompt.buildUserPrompt(astroData);
 

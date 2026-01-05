@@ -38,7 +38,6 @@ async function getAllCachedCompatibility(userId) {
       };
     })
   );
-
   return results;
 }
 
