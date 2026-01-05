@@ -228,10 +228,6 @@ const getAllPersonalizedQuestions = async (req, res) => {
   }
 };
 
-/**
- * Ask a question and get personalized insight
- * POST /api/void/ask
- */
 const askQuestion = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -302,10 +298,6 @@ const askQuestion = async (req, res) => {
   }
 };
 
-/**
- * Get quick insight for a category (no question needed)
- * POST /api/void/quick-insight
- */
 const getQuickInsight = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -387,10 +379,6 @@ const getQuickInsight = async (req, res) => {
   }
 };
 
-/**
- * Get user's insight history
- * GET /api/void/history?category=love&limit=10
- */
 const getInsightHistory = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -440,10 +428,6 @@ const getInsightHistory = async (req, res) => {
   }
 };
 
-/**
- * Get all quick insights for today (for home screen)
- * POST /api/void/today-insights
- */
 const getTodayInsights = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -650,10 +634,6 @@ const saveInsight = async (req, res) => {
   }
 };
 
-/**
- * Remove an insight from favorites
- * DELETE /api/void/v1/save/:id
- */
 const unsaveInsight = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -681,10 +661,6 @@ const unsaveInsight = async (req, res) => {
   }
 };
 
-/**
- * Get all saved insights
- * GET /api/void/v1/saved?category=love
- */
 const getSavedInsights = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -727,10 +703,6 @@ const getSavedInsights = async (req, res) => {
   }
 };
 
-/**
- * Check if a specific insight is saved
- * GET /api/void/v1/check-saved/:id
- */
 const checkIfSaved = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);

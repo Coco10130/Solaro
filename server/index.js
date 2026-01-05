@@ -54,10 +54,7 @@ app.use("/api/friend", friendRoute);
 app.use("/api/astrology", astrologyRoute);
 app.use("/api/cosmic-insight", cosmicInsightRoute);
 app.use("/api", planetaryHourRoute);
-
-// Void routes
 app.use("/api/void", voidRoute);
-
 
 app.get("/", (req, res) => {
   res.send("Solaro server is running");
