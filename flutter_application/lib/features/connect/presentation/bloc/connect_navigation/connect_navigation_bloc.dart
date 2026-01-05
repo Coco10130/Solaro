@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
 import 'package:flutter_application/features/connect/domain/entity/person_entity.dart';
@@ -16,7 +15,7 @@ class ConnectNavigationBloc
     on<TimeOfBirthEvent>(_onPersonFieldEvent);
     on<PlaceOfBirthEvent>(_onPersonFieldEvent);
     on<StartPersonBPhaseEvent>(_onStartPersonBPhaseEvent);
-    on<ShowDataEvent>(_onShowDataEvent);
+    on<ResetDataEvent>(_resetDataEvent);
   }
 
   // ---------------- Navigation ----------------
@@ -124,12 +123,12 @@ class ConnectNavigationBloc
     emit(state.copyWith(currentPageIndex: 0, isEditingPersonA: false));
   }
 
-  // ---------------- Show Data ----------------
-  void _onShowDataEvent(
-    ShowDataEvent event,
+  // ---------------- Reset Data ----------------
+  void _resetDataEvent(
+    ResetDataEvent event,
     Emitter<ConnectNavigationState> emit,
   ) {
-    log("ShowDataEvent fired. Entity: ${state.entity}");
+    emit(ConnectNavigationState.initial());
   }
 
   // ---------------- Helper ----------------

@@ -24,4 +24,13 @@ class CompatibilityRepositoryImpl implements CompatibilityRepository {
       () => checkCompatibilityRemoteDataResource.checkCompatibility(model),
     );
   }
+
+  @override
+  Future<Either<Failure, void>> saveCompatibilityMatch(String cachedResultId) {
+    return repoRequest(
+      () => checkCompatibilityRemoteDataResource.saveCompatibilityMatch(
+        cachedResultId,
+      ),
+    );
+  }
 }

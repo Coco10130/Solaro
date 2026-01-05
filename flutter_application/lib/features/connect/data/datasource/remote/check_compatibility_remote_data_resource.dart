@@ -31,8 +31,16 @@ class CheckCompatibilityRemoteDataResource {
       data: formData,
       auth: true,
     );
-    final json = response.data['data'];
+    final json = response.data;
     final model = CheckCompatibilityResponseModel.fromJson(json);
     return model;
+  }
+
+  Future<void> saveCompatibilityMatch(String cachedResultId) async {
+    await apiClient.post(
+      ApiConstants.saveCompatibilityMatch,
+      data: {'cachedResultId': cachedResultId},
+      auth: true,
+    );
   }
 }

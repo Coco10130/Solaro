@@ -4,7 +4,7 @@ import 'package:flutter_application/features/connect/presentation/bloc/check_com
 import 'package:flutter_application/features/connect/presentation/bloc/check_compatibility/check_compatibility_state.dart';
 
 class CheckCompatibilityBloc
-    extends Bloc<CheckCompatibility, CheckCompatibilityState> {
+    extends Bloc<CheckCompatibilityEvent, CheckCompatibilityState> {
   final CheckCompatibilityUseCase checkCompatibilityUseCase;
   CheckCompatibilityBloc({required this.checkCompatibilityUseCase})
     : super(const CheckCompatibilityState()) {

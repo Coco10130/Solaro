@@ -11,10 +11,12 @@ class CheckCompatibilityResponseModel extends CheckCompatibilityResponseEntity {
 
   factory CheckCompatibilityResponseModel.fromJson(Map<String, dynamic> json) {
     return CheckCompatibilityResponseModel(
-      summary: SummaryModel.fromJson(json['summary']),
-      scores: ScoresModel.fromJson(json['scores']),
-      keyHighlights: KeyHighlightsModel.fromJson(json['key_highlights']),
-      cosmicTip: json['cosmic_tip'],
+      summary: SummaryModel.fromJson(json['data']['summary']),
+      scores: ScoresModel.fromJson(json['data']['scores']),
+      keyHighlights: KeyHighlightsModel.fromJson(
+        json['data']['key_highlights'],
+      ),
+      cosmicTip: json['data']['cosmic_tip'],
       cachedResultId: json['cachedResultId'],
     );
   }

@@ -7,4 +7,6 @@ abstract class CompatibilityRepository {
   Future<Either<Failure, CheckCompatibilityResponseEntity>> checkCompatibility(
     CheckCompatibilityEntity request,
   );
+
+  Future<Either<Failure, void>> saveCompatibilityMatch(String cachedResultId);
 }

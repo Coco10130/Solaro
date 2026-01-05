@@ -31,7 +31,7 @@ class CosmicTipsCard extends StatelessWidget {
     return Row(
       children: [
         FaIcon(FontAwesomeIcons.bullseye, color: Color(0xFF4EE0B8), size: 16),
-        SizedBox(width: 12),
+        SizedBox(width: 6),
         Text('Cosmic Tips for Today', style: AppTextStyles.bodyLargeMedium),
       ],
     );

@@ -4,6 +4,7 @@ import 'package:flutter_application/core/presentation/ui/background.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_bloc.dart';
+import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_event.dart';
 import 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_state.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/circle_container.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/heart_icon.dart';
@@ -64,6 +65,7 @@ class ConnectPage extends StatelessWidget {
           PrimaryButton(
             text: 'CHECK COMPATIBILITY',
             onPressed: () {
+              context.read<ConnectNavigationBloc>().add(ResetDataEvent());
               context.push(
                 '/check-compatibility-loading',
                 extra: connectNavigationState.entity,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/section_title.dart';
 import 'package:flutter_application/features/home/domain/entity/daily_guidance_entity.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class DailyGuidanceSection extends StatelessWidget {
   final DailyGuidanceEntity? data;
@@ -22,7 +23,7 @@ class DailyGuidanceSection extends StatelessWidget {
                 Expanded(
                   child: container(
                     Colors.greenAccent,
-                    Icons.wb_sunny_outlined,
+                    PhosphorIcons.sun(),
                     "Do's",
                     dailyGuidance.dos,
                   ),
@@ -31,7 +32,7 @@ class DailyGuidanceSection extends StatelessWidget {
                 Expanded(
                   child: container(
                     Colors.redAccent,
-                    Icons.mode_night_outlined,
+                    PhosphorIcons.moon(),
                     "Don'ts",
                     dailyGuidance.donts,
                   ),
@@ -70,8 +71,8 @@ class DailyGuidanceSection extends StatelessWidget {
   Widget _header(Color color, IconData icon, String title) {
     return Row(
       children: [
-        Icon(icon, color: color, size: 20),
-        const SizedBox(width: 12),
+        Icon(icon, color: color, size: 16),
+        const SizedBox(width: 6),
         Text(
           title,
           style: TextStyle(
