@@ -3,8 +3,8 @@ const crypto = require("crypto");
 
 const CACHE_PREFIX = "compatibility:";
 const IMAGE_PREFIX = "compatibility_images:";
-const CACHE_TTL = 5;
-const IMAGE_TTL = CACHE_TTL + 5; // Images key lives slightly longer
+const CACHE_TTL = 3600;
+const IMAGE_TTL = CACHE_TTL + 60; // Images key lives slightly longer
 
 function generateResultId() {
   return crypto.randomUUID();
@@ -15,7 +15,6 @@ async function cacheCompatibilityResult(userId, data) {
   const key = `${CACHE_PREFIX}${userId}:${resultId}`;
   const imageKey = `${IMAGE_PREFIX}${userId}:${resultId}`;
 
-  // Store main data (expires first)
   await redisClient.set(key, JSON.stringify(data), { EX: CACHE_TTL });
 
   // Store image public_ids (expires slightly later for cleanup)
