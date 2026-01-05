@@ -9,6 +9,7 @@ STRICT RULES:
 - Write in second person ("you")
 - Mystical but grounded
 - Poetic but practical
+ - Use standard double quotes only (")
 - Focus on dating, relationships, and personal growth
 
 TAG RULES:

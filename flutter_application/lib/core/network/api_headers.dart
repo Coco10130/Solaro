@@ -5,10 +5,12 @@ class ApiHeaders {
 
   ApiHeaders({required this.secureStorage});
 
-  Future<Map<String, dynamic>> getApiHeaders() async {
-    final token = await secureStorage.getField('token');
+  Future<Map<String, dynamic>?> getApiHeaders() async {
+
+    final token = await secureStorage.getToken();
+
     if (token == null || token.isEmpty) {
-      throw Exception('No token found');
+      return null;
     }
     return {
       'Authorization': 'Bearer $token',
@@ -17,7 +19,6 @@ class ApiHeaders {
     };
   }
 
-  /// Use for public/unauthenticated requests
   static Map<String, dynamic> getPublicHeaders() {
     return {'Accept': 'application/json'};
   }

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/background.dart';
-import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
 import 'package:flutter_application/features/chat/presentation/widget/user_list_card.dart';
 
 import '../../../../core/ui/custom_search_bar.dart';
 import '../../../../core/ui/header.dart';
+import '../../../auth/domain/entities/user_entities.dart';
 import '../../../home/presentation/widget/friends_card.dart';
 
 class ChatPage extends StatefulWidget {

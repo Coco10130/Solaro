@@ -8,10 +8,6 @@ const tokenDecode = require("../helpers/tokenDecoder");
 const voidPrompts = require("../config/voidPrompts");
 const { DateTime } = require("luxon");
 
-/**
- * Get available categories with suggested questions
- * GET /api/void/categories
- */
 const getCategories = async (req, res) => {
   try {
     const categories = Object.entries(voidPrompts.categories).map(
@@ -34,10 +30,6 @@ const getCategories = async (req, res) => {
   }
 };
 
-/**
- * Get suggested questions for a specific category
- * GET /api/void/categories/:category/questions
- */
 const getCategoryQuestions = async (req, res) => {
   try {
     const { category } = req.params;
@@ -69,10 +61,6 @@ const getCategoryQuestions = async (req, res) => {
   }
 };
 
-/**
- * Get PERSONALIZED questions for a specific category
- * POST /api/void/v1/personalized-questions
- */
 const getPersonalizedQuestions = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -109,7 +97,8 @@ const getPersonalizedQuestions = async (req, res) => {
         data: {
           category: category.toLowerCase(),
           name: voidPrompts.categories[category.toLowerCase()].name,
-          description: voidPrompts.categories[category.toLowerCase()].description,
+          description:
+            voidPrompts.categories[category.toLowerCase()].description,
           questions: cached.questions[category.toLowerCase()],
           personalized: true,
         },
@@ -150,10 +139,6 @@ const getPersonalizedQuestions = async (req, res) => {
   }
 };
 
-/**
- * Get ALL personalized questions for all categories at once
- * POST /api/void/v1/all-personalized-questions
- */
 const getAllPersonalizedQuestions = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -268,7 +253,10 @@ const askQuestion = async (req, res) => {
     const userDetails = await UserDetails.findOne({ user_id: userId });
 
     if (!userDetails) {
-      throw new HttpError("User profile not found. Please complete your profile first.", 404);
+      throw new HttpError(
+        "User profile not found. Please complete your profile first.",
+        404
+      );
     }
 
     const localDate = DateTime.now().setZone(timezone).toISODate();
@@ -298,7 +286,7 @@ const askQuestion = async (req, res) => {
     return res.status(200).json({
       success: true,
       data: {
-        id: savedInsight._id,  // Include ID for save/check operations
+        id: savedInsight._id,
         category: category.toLowerCase(),
         question,
         insight: insight.message,
@@ -338,7 +326,10 @@ const getQuickInsight = async (req, res) => {
     const userDetails = await UserDetails.findOne({ user_id: userId });
 
     if (!userDetails) {
-      throw new HttpError("User profile not found. Please complete your profile first.", 404);
+      throw new HttpError(
+        "User profile not found. Please complete your profile first.",
+        404
+      );
     }
 
     const localDate = DateTime.now().setZone(timezone).toISODate();
@@ -597,7 +588,8 @@ const saveInsight = async (req, res) => {
     }
 
     // Option 2: Save with full data (from ask response)
-    if (!question) throw new HttpError("Question or insight_id is required", 400);
+    if (!question)
+      throw new HttpError("Question or insight_id is required", 400);
     if (!insight) throw new HttpError("Insight is required", 400);
     if (!category) throw new HttpError("Category is required", 400);
 

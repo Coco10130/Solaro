@@ -38,7 +38,7 @@ class _VoidPageState extends State<VoidPage> {
   }
 
   int _activeIndex = 0;
-  
+
   @override
   Widget build(BuildContext context) {
     return Background(
@@ -47,7 +47,7 @@ class _VoidPageState extends State<VoidPage> {
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 18),
         child: Column(
           children: [
-            Header(title: 'Void'),
+            Header(title: 'Void', isNotification: true),
             const SizedBox(height: 24),
             CustomTabBar(
               tabs: ['Love', 'Social', 'Work', 'Self'],

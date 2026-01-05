@@ -1,5 +1,6 @@
 import 'package:flutter_application/core/storage/secure_storage.dart';
-import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
+
+import '../model/auth_response_model.dart';
 
 class AuthLocalDatasource {
   final SecureStorage secureStorage;
@@ -9,7 +10,6 @@ class AuthLocalDatasource {
   Future<void> saveData(AuthResponseModel authResponse) async {
     await secureStorage.saveAuthData(
       token: authResponse.token,
-      userJson: authResponse.user.toJson(),
     );
   }
 

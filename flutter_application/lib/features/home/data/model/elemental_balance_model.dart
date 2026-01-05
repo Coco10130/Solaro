@@ -27,7 +27,7 @@ class ElementalBalanceModel {
   ElementalBalanceEntity toEntity() {
     return ElementalBalanceEntity(
       element: element,
-      color: hexToColor(color),
+      color: ColorUtil.hexToColor(color),
       percent: percent,
     );
   }

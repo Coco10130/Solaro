@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request, jsonify
 import os
 import swisseph as swe
 from dotenv import load_dotenv
@@ -20,6 +20,25 @@ def create_app():
     print("✅ Swiss Ephemeris path set to:", EPHE_PATH)
 
     # --------------------------------------------------
+    # Check API key (Global)
+    # --------------------------------------------------
+    @app.before_request
+    def check_api_key():
+        public_endpoints = ["health.health_check"]
+
+        if request.endpoint in public_endpoints:
+            return None
+        
+        api_key = request.headers.get("X-API-Key")
+        valid_api_key = os.getenv("API_KEY")
+
+        if not api_key:
+            return jsonify({"error": "API key is missing"}), 401
+        
+        if api_key != valid_api_key:
+            return jsonify({"error": "Invalid API key"}), 403
+
+    # --------------------------------------------------
     # Register Blueprints
     # --------------------------------------------------
     from app.routes.health_routes import health_bp
@@ -31,6 +50,7 @@ def create_app():
     from app.routes.elemental_routes import elemental_bp
     from app.routes.daily_guidance_route import daily_guidance_bp
     from app.routes.lunar_event_route import lunar_event_bp
+    from app.routes.compatibility_route import compatibility_calculation_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(daily_bp)
@@ -41,5 +61,6 @@ def create_app():
     app.register_blueprint(elemental_bp)
     app.register_blueprint(daily_guidance_bp)
     app.register_blueprint(lunar_event_bp)
+    app.register_blueprint(compatibility_calculation_bp)
 
     return app

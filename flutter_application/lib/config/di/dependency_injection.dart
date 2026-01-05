@@ -22,10 +22,8 @@ import 'package:flutter_application/features/personalization/data/repositories/p
 import 'package:flutter_application/features/personalization/domain/repositories/personalization_repository.dart';
 import 'package:flutter_application/features/personalization/domain/repositories/places_repository.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
-import 'package:flutter_application/features/personalization/domain/usecases/retrieve_place_usecases.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/search_places_usecases.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
-import 'package:flutter_application/features/personalization/presentation/bloc/retrievePlaces/retrieve_places_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -46,9 +44,7 @@ Future<void> setup() async {
 Future<void> _registerCore() async {
   getIt.registerLazySingleton<Dio>(() => Dio());
   getIt.registerLazySingleton<SecureStorage>(() => SecureStorage());
-  getIt.registerLazySingleton<ApiClient>(
-    () => ApiClient(getIt<Dio>(), getIt<SecureStorage>()),
-  );
+  getIt.registerLazySingleton<ApiClient>(() => ApiClient(getIt<Dio>()));
 
   getIt.registerSingletonAsync<GoogleSignIn>(() async {
     final googleSignIn = GoogleSignIn.instance;
@@ -105,7 +101,7 @@ void _registerAuthUseCases() {
     () => AuthRegisterUseCases(authRepository: getIt<AuthRepository>()),
   );
 
-   getIt.registerLazySingleton<LogoutUseCase>(
+  getIt.registerLazySingleton<LogoutUseCase>(
     () => LogoutUseCase(authRepository: getIt<AuthRepository>()),
   );
 }
@@ -115,7 +111,7 @@ void _registerAuthBlocs() {
     () => AuthBloc(
       authLoginUseCases: getIt<AuthLoginUseCases>(),
       authRegisterUseCases: getIt<AuthRegisterUseCases>(),
-      logoutUseCase: getIt<LogoutUseCase>()
+      logoutUseCase: getIt<LogoutUseCase>(),
     ),
   );
 }
@@ -158,14 +154,7 @@ void _registerHomeUseCases() {
 
 void _registerHomeBlocs() {
   getIt.registerFactory<HomeBloc>(
-    () => HomeBloc(homeUseCases: getIt<HomeUseCases>())
-      ..add(FetchNatalSummaryEvent())
-      ..add(FetchDailyGuidanceEvent())
-      ..add(FetchPlanetaryHoursEvent())
-      ..add(FetchLunarInfoEvent())
-      ..add(FetchCosmicInsightEvent())
-      ..add(LoadHomeUserEvent())
-      ..add(FetchElementalInsightEvent()),
+    () => HomeBloc(homeUseCases: getIt<HomeUseCases>()),
   );
 }
 
@@ -226,14 +215,11 @@ void _registerPersonalizationUseCases() {
     () => SearchPlacesUsecases(placesRepository: getIt<PlacesRepository>()),
   );
 
-  getIt.registerLazySingleton<RetrievePlaceUsecases>(
-    () => RetrievePlaceUsecases(placesRepository: getIt<PlacesRepository>()),
-  );
-
   // Personalization
   getIt.registerLazySingleton<PersonalizationUseCases>(
     () => PersonalizationUseCases(
       personalizationRepository: getIt<PersonalizationRepository>(),
+      secureStorage: getIt<SecureStorage>(),
     ),
   );
 }
@@ -244,16 +230,9 @@ void _registerPersonalizationBlocs() {
     () => SearchPlacesBloc(searchPlacesUsecases: getIt<SearchPlacesUsecases>()),
   );
 
-  getIt.registerFactory<RetrievePlacesBloc>(
-    () => RetrievePlacesBloc(
-      retrievePlaceUsecases: getIt<RetrievePlaceUsecases>(),
-    ),
-  );
-
   // Personalization BLoC with parameter
-  getIt.registerFactoryParam<PersonalizationBloc, int, void>(
-    (totalPages, _) => PersonalizationBloc(
-      totalPages: totalPages,
+  getIt.registerFactory<PersonalizationBloc>(
+    () => PersonalizationBloc(
       personalizationUseCases: getIt<PersonalizationUseCases>(),
     ),
   );

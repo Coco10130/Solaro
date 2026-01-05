@@ -56,6 +56,7 @@ const UserDetailsSchema = new mongoose.Schema(
         "widowed",
       ],
       required: true,
+      alias: "relationshipStatus",
     },
 
     birth_place: {

@@ -9,7 +9,9 @@ class CreateAccountRequestEntity {
   final double lon;
   final double lat;
   final String birthPlace;
+  final String relationshipStatus;
   final String gender;
+  final String userName;
   final String contact;
   final String zodiacSign;
 
@@ -19,9 +21,11 @@ class CreateAccountRequestEntity {
     required this.birthDate,
     required this.birthTime,
     required this.timezone,
+    required this.userName,
     required this.lon,
     required this.lat,
     required this.birthPlace,
+    required this.relationshipStatus,
     required this.gender,
     required this.contact,
     required this.zodiacSign,
@@ -32,14 +36,16 @@ class CreateAccountRequestEntity {
       goalsLists: state.selectedGoals.map((e) => e.toLowerCase()).toList(),
       interests: state.selectedInterest.map((e) => e.toLowerCase()).toList(),
       birthDate: state.dateOfBirth,
+      userName: state.username,
       birthTime: state.timeOfBirth,
-      timezone: 'asia/manila',
+      timezone: state.timezone,
       lon: state.longitude ?? 0.0,
       lat: state.latitude ?? 0.0,
+      relationshipStatus: state.selectedRelationshipStatus.toLowerCase(),
       birthPlace: state.placeOfBirth.toLowerCase(),
       gender: state.selectedGender.toLowerCase(),
-      contact: '', // add .toLowerCase() if needed
-      zodiacSign: '', // add .toLowerCase() if needed
+      contact: '',
+      zodiacSign: '',
     );
   }
 }

@@ -1,8 +1,9 @@
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
 import 'package:flutter_application/features/personalization/data/model/create_account_request_model.dart';
-import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+
+import '../../../auth/data/model/auth_response_model.dart';
 
 class PersonalizationRemoteDatasource {
   final ApiClient apiClient;

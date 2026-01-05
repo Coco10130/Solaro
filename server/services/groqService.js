@@ -11,6 +11,7 @@ const mapAstroToDailySignals = require("../utils/mapAstroToDailySignals");
 const cosmicPrompts = require("../config/cosmicTipsPrompts");
 const balanceTipsPrompts = require("../config/balanceTipsPrompts");
 const voidPrompts = require("../config/voidPrompts");
+const cosmicInterpretationPrompt = require("../config/compatibilityInterpretationPrompt");
 
 class GroqService {
   constructor() {
@@ -160,7 +161,7 @@ class GroqService {
           { role: "system", content: balanceTipsPrompts.systemPrompt },
           { role: "user", content: userPrompt },
         ],
-        temperature: 0.7,
+        temperature: 0.8,
         max_tokens: 250,
       });
 
@@ -173,16 +174,7 @@ class GroqService {
       throw new HttpError("Failed to generate balance tips", 500);
     }
   }
-  // ============================================
-  // VOID INSIGHT METHODS
-  // ============================================
 
-  /**
-   * Generate personalized Void insight based on user question
-   * @param {string} category - love, social, work, or self
-   * @param {string} question - User's question
-   * @param {object} userProfile - User's astrological profile
-   */
   async generateVoidInsight(category, question, userProfile) {
     const userPrompt = voidPrompts.buildUserPrompt(
       category,
@@ -217,11 +209,6 @@ class GroqService {
     }
   }
 
-  /**
-   * Generate quick insight for category (shorter response)
-   * @param {string} category - love, social, work, or self
-   * @param {object} userProfile - User's astrological profile
-   */
   async generateQuickVoidInsight(category, userProfile) {
     const userPrompt = voidPrompts.buildQuickInsightPrompt(
       category,
@@ -251,11 +238,6 @@ class GroqService {
     }
   }
 
-  /**
-   * Generate personalized questions for a category based on user's profile
-   * @param {string} category - love, social, work, or self
-   * @param {object} userProfile - User's astrological profile
-   */
   async generatePersonalizedQuestions(category, userProfile) {
     const userPrompt = voidPrompts.buildPersonalizedQuestionsPrompt(
       category,
@@ -289,10 +271,6 @@ class GroqService {
     }
   }
 
-  /**
-   * Generate personalized questions for ALL categories at once
-   * @param {object} userProfile - User's astrological profile
-   */
   async generateAllPersonalizedQuestions(userProfile) {
     const categories = ["love", "social", "work", "self"];
     const results = {};
@@ -313,6 +291,24 @@ class GroqService {
     });
 
     return results;
+  }
+  async interpretCompatibilityCalculation(astroData) {
+    const userPrompt = cosmicInterpretationPrompt.buildUserPrompt(astroData);
+
+    const response = await this.client.chat.completions.create({
+      model: this.model,
+      messages: [
+        { role: "system", content: cosmicInterpretationPrompt.systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+      temperature: 0.4,
+      max_tokens: 700,
+    });
+
+    const rawText = response.choices[0]?.message?.content?.trim();
+
+    const parsed = parseGroqJSON(rawText);
+    return parsed;
   }
 }
 

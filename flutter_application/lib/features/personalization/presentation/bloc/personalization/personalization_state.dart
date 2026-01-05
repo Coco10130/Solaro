@@ -5,11 +5,11 @@ enum PersonalizationStatus { initial, loading, success, error }
 @immutable
 class PersonalizationState extends Equatable {
   final int currentPageIndex;
-  final int totalPages;
   final Set<String> selectedGoals;
   final Set<String> selectedInterest;
   final String dateOfBirth;
   final String timeOfBirth;
+  final String timezone;
   final String placeOfBirth;
   final double? longitude;
   final double? latitude;
@@ -23,7 +23,6 @@ class PersonalizationState extends Equatable {
 
   PersonalizationState({
     required this.currentPageIndex,
-    required this.totalPages,
     this.status = PersonalizationStatus.initial,
     this.authResponse,
     this.errorMessage,
@@ -32,6 +31,7 @@ class PersonalizationState extends Equatable {
     this.timeOfBirth = '',
     this.placeOfBirth = '',
     this.longitude,
+    this.timezone = '',
     this.latitude,
     this.username = '',
     this.selectedGender = '',
@@ -41,13 +41,13 @@ class PersonalizationState extends Equatable {
   }) : selectedGoals = Set.unmodifiable(selectedGoals),
        selectedInterest = Set.unmodifiable(selectedInterest);
 
+  int get totalPages => PersonalizationLayout.pages.length;
   bool get isFirstPage => currentPageIndex == 0;
   bool get isLastPage => currentPageIndex >= totalPages - 1;
   double get progress => (currentPageIndex + 1) / totalPages;
 
   PersonalizationState copyWith({
     int? currentPageIndex,
-    int? totalPages,
     Set<String>? selectedGoals,
     String? dateOfBirth,
     String? timeOfBirth,
@@ -55,6 +55,7 @@ class PersonalizationState extends Equatable {
     double? longitude,
     double? latitude,
     String? username,
+    String? timezone,
     String? selectedGender,
     String? selectedRelationshipStatus,
     PersonalizationStatus? status,
@@ -65,13 +66,13 @@ class PersonalizationState extends Equatable {
   }) {
     return PersonalizationState(
       currentPageIndex: currentPageIndex ?? this.currentPageIndex,
-      totalPages: totalPages ?? this.totalPages,
       selectedGoals: selectedGoals ?? this.selectedGoals,
       dateOfBirth: dateOfBirth ?? this.dateOfBirth,
       timeOfBirth: timeOfBirth ?? this.timeOfBirth,
       placeOfBirth: placeOfBirth ?? this.placeOfBirth,
       longitude: longitude ?? this.longitude,
       latitude: latitude ?? this.latitude,
+      timezone: timezone ?? this.timezone,
       username: username ?? this.username,
       selectedGender: selectedGender ?? this.selectedGender,
       selectedRelationshipStatus:
@@ -92,6 +93,7 @@ class PersonalizationState extends Equatable {
     dateOfBirth,
     timeOfBirth,
     placeOfBirth,
+    timezone,
     longitude,
     latitude,
     username,

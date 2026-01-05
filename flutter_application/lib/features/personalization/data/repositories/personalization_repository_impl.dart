@@ -6,9 +6,9 @@ import 'package:flutter_application/features/personalization/data/datasources/pe
 import 'package:flutter_application/features/personalization/data/model/create_account_request_model.dart';
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/domain/repositories/personalization_repository.dart';
-import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
-import 'package:flutter_application/features/shared/data/model/user_data_model.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
+
+import '../../../auth/data/model/auth_response_model.dart';
+import '../../../auth/domain/entities/auth_response_entity.dart';
 
 class PersonalizationRepositoryImpl implements PersonalizationRepository {
   final PersonalizationRemoteDatasource personalizationRemoteDatasource;
@@ -23,9 +23,8 @@ class PersonalizationRepositoryImpl implements PersonalizationRepository {
   Future<Either<Failure, AuthResponseEntity>> googleRegister() async {
     try {
       final model = await personalizationRemoteDatasource.googleRegister();
-      final entity = model.toEntity();
       await personalizationLocalDatasource.saveData(model);
-      return Right(entity);
+      return Right(model.toEntity());
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } on CacheException catch (e) {
@@ -38,10 +37,7 @@ class PersonalizationRepositoryImpl implements PersonalizationRepository {
   @override
   Future<void> saveToken(AuthResponseEntity authResponse) async {
     await personalizationLocalDatasource.saveData(
-      AuthResponseModel(
-        token: authResponse.token,
-        user: UserDataModel.fromEntity(authResponse.user),
-      ),
+      AuthResponseModel(token: authResponse.token),
     );
   }
 

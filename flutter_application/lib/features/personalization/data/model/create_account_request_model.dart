@@ -10,15 +10,19 @@ class CreateAccountRequestModel {
   final double lat;
   final String birthPlace;
   final String gender;
+  final String userName;
   final String contact;
+  final String relationshipStatus;
   final String zodiacSign;
 
   CreateAccountRequestModel({
     required this.goalsLists,
     required this.interests,
+    required this.relationshipStatus,
     required this.birthDate,
     required this.birthTime,
     required this.timezone,
+    required this.userName,
     required this.lon,
     required this.lat,
     required this.birthPlace,
@@ -33,8 +37,10 @@ class CreateAccountRequestModel {
     return CreateAccountRequestModel(
       goalsLists: entity.goalsLists,
       interests: entity.interests,
+      userName: entity.userName,
       birthDate: entity.birthDate,
       birthTime: entity.birthTime,
+      relationshipStatus: entity.relationshipStatus,
       timezone: entity.timezone,
       lon: entity.lon,
       lat: entity.lat,
@@ -51,7 +57,9 @@ class CreateAccountRequestModel {
       'interests': interests,
       'birthDate': birthDate,
       'birthTime': birthTime,
+      'relationshipStatus': relationshipStatus,
       'timezone': timezone,
+      'userName': userName,
       'lon': lon,
       'lat': lat,
       'birthPlace': birthPlace,
@@ -66,8 +74,10 @@ class CreateAccountRequestModel {
       goalsLists: goalsLists,
       interests: interests,
       birthDate: birthDate,
+      relationshipStatus: relationshipStatus,
       birthTime: birthTime,
       timezone: timezone,
+      userName: userName,
       lon: lon,
       lat: lat,
       birthPlace: birthPlace,

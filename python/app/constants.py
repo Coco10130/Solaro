@@ -24,7 +24,6 @@ DAILY_PLANETS = {
     "saturn": swe.SATURN,
 }
 
-# All planets (including outer planets)
 ALL_PLANETS = {
     "Sun": swe.SUN,
     "Moon": swe.MOON,
@@ -38,20 +37,17 @@ ALL_PLANETS = {
     "Pluto": swe.PLUTO
 }
 
-# Planet weights for elemental balance
 PLANET_WEIGHTS = {
     "Sun": 3, "Moon": 3, "Mercury": 2, "Venus": 2, "Mars": 2,
     "Jupiter": 1, "Saturn": 1, "Uranus": 1, "Neptune": 1, "Pluto": 1
 }
 
-# Sign elements
 SIGN_ELEMENTS = {
     "Aries": "Fire", "Taurus": "Earth", "Gemini": "Air", "Cancer": "Water",
     "Leo": "Fire", "Virgo": "Earth", "Libra": "Air", "Scorpio": "Water",
     "Sagittarius": "Fire", "Capricorn": "Earth", "Aquarius": "Air", "Pisces": "Water"
 }
 
-# Element colors
 ELEMENT_COLORS = {
     "Fire": "#FF6B6B",
     "Earth": "#4CAF50",
@@ -59,7 +55,6 @@ ELEMENT_COLORS = {
     "Water": "#6366F1"
 }
 
-# Element traits
 ELEMENT_TRAITS = {
     "Fire": ["Passion", "Energy", "Leadership", "Creativity"],
     "Earth": ["Stability", "Practicality", "Patience", "Reliability"],
@@ -67,7 +62,6 @@ ELEMENT_TRAITS = {
     "Water": ["Intuition", "Emotion", "Empathy", "Sensitivity"]
 }
 
-# Planetary hours
 PLANET_SEQUENCE = ["Saturn", "Jupiter", "Mars", "Sun", "Venus", "Mercury", "Moon"]
 
 DAY_RULERS = {
@@ -113,4 +107,68 @@ SIGN_RULERS = {
     "Capricorn": "Saturn",
     "Aquarius": "Uranus",
     "Pisces": "Neptune",
+}
+
+
+COMPAT_PLANETS = {
+    "sun": swe.SUN,
+    "moon": swe.MOON,
+    "mercury": swe.MERCURY,
+    "venus": swe.VENUS,
+    "mars": swe.MARS,
+    "jupiter": swe.JUPITER,
+    "saturn": swe.SATURN,
+    "uranus": swe.URANUS,
+    "neptune": swe.NEPTUNE,
+    "pluto": swe.PLUTO,
+}
+
+COMPAT_ASPECTS = [
+    ("conjunction", 0, 8),
+    ("sextile", 60, 4),
+    ("square", 90, 6),
+    ("trine", 120, 6),
+    ("opposition", 180, 8),
+]
+
+ASPECT_HARMONY_WEIGHT = {
+    "conjunction": 1.0,
+    "sextile": 0.8,
+    "trine": 1.0,
+    "square": -0.8,
+    "opposition": -1.0,
+}
+
+SECTION_RULES = {
+    "love_emotional": {
+        ("moon", "moon"): 3.0,
+        ("moon", "sun"): 2.0,
+        ("venus", "moon"): 2.5,
+        ("venus", "sun"): 1.5,
+    },
+    "communication": {
+        ("mercury", "mercury"): 3.0,
+        ("mercury", "moon"): 1.5,
+        ("mercury", "sun"): 1.2,
+    },
+    "chemistry": {
+        ("venus", "mars"): 4.0,
+        ("mars", "moon"): 2.0,
+        ("venus", "moon"): 1.5,
+    },
+    "long_term": {
+        ("saturn", "sun"): 2.5,
+        ("saturn", "moon"): 2.0,
+        ("saturn", "venus"): 1.6,
+        ("saturn", "mars"): 1.6,
+        ("jupiter", "sun"): 1.2,
+        ("jupiter", "moon"): 1.2,
+    },
+}
+
+TOTAL_SECTION_WEIGHTS = {
+    "love_emotional": 0.30,
+    "communication": 0.20,
+    "chemistry": 0.25,
+    "long_term": 0.25,
 }

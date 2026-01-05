@@ -4,8 +4,10 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_application/features/personalization/domain/entities/create_account_request_entity.dart';
 import 'package:flutter_application/features/personalization/domain/usecases/personalization_use_cases.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
+import 'package:flutter_application/features/personalization/presentation/widget/personalization_layout.dart';
 import 'package:meta/meta.dart';
+
+import '../../../../auth/domain/entities/auth_response_entity.dart';
 
 part 'personalization_event.dart';
 part 'personalization_state.dart';
@@ -14,12 +16,8 @@ class PersonalizationBloc
     extends Bloc<PersonalizationEvent, PersonalizationState> {
   final PersonalizationUseCases personalizationUseCases;
 
-  PersonalizationBloc({
-    required int totalPages,
-    required this.personalizationUseCases,
-  }) : super(
-         PersonalizationState(currentPageIndex: 0, totalPages: totalPages),
-       ) {
+  PersonalizationBloc({required this.personalizationUseCases})
+    : super(PersonalizationState(currentPageIndex: 0)) {
     on<NextPageRequestedEvent>(_onNextPageRequested);
     on<PreviousPageRequestedEvent>(_onPreviousPageRequested);
     on<GoalToggledEvent>(_onGoalToggle);
@@ -43,12 +41,10 @@ class PersonalizationBloc
     emit(state.copyWith(status: PersonalizationStatus.loading, percent: 0.0));
 
     try {
-      final request = CreateAccountRequestEntity.fromState(state);
-
       // Show "in progress"
       emit(state.copyWith(percent: 0.5));
 
-      final result = await personalizationUseCases.createAccount(request);
+      final result = await personalizationUseCases.createAccount(event.data);
 
       result.fold(
         (failure) => emit(
@@ -78,19 +74,23 @@ class PersonalizationBloc
     emit(state.copyWith(status: PersonalizationStatus.loading));
     try {
       final result = await personalizationUseCases.googleRegister();
-      result.fold(
-        (failure) => emit(
+      await result.fold(
+        (failure) async => emit(
           state.copyWith(
             status: PersonalizationStatus.error,
             errorMessage: failure.message,
           ),
         ),
-        (authResponse) => emit(
-          state.copyWith(
-            status: PersonalizationStatus.success,
-            authResponse: authResponse,
-          ),
-        ),
+        (authResponse) async {
+          await personalizationUseCases.saveAuthToken(authResponse);
+
+          emit(
+            state.copyWith(
+              status: PersonalizationStatus.success,
+              authResponse: authResponse,
+            ),
+          );
+        },
       );
     } catch (e) {
       emit(
@@ -106,15 +106,6 @@ class PersonalizationBloc
     ShowDataEvent event,
     Emitter<PersonalizationState> emit,
   ) async {
-    // log(
-    //   'Show data event: ${state.selectedGoals.toList().toString()}, '
-    //   '${state.dateOfBirth}, ${state.timeOfBirth}, '
-    //   '${state.placeOfBirth}, '
-    //   'Lat: ${state.longitude}, Lng: ${state.latitude}, '
-    //   '${state.username}, ${state.selectedGender}, '
-    //   '${state.selectedRelationshipStatus}, '
-    //   '${state.selectedInterest.toList().toString()}',
-    // );
     final request = CreateAccountRequestEntity.fromState(state);
     log('CreateAccountRequestEntity:');
     log('Goals: ${request.goalsLists}');
@@ -186,6 +177,7 @@ class PersonalizationBloc
         placeOfBirth: event.placeOfBirth,
         longitude: event.longitude,
         latitude: event.latitude,
+        timezone: event.timezone,
       ),
     );
   }

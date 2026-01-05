@@ -6,10 +6,8 @@ import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_local_datasource.dart';
 import 'package:flutter_application/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:flutter_application/features/auth/domain/repositories/auth_repository.dart';
-import 'package:flutter_application/features/shared/data/model/auth_response_model.dart';
-import 'package:flutter_application/features/shared/data/model/user_data_model.dart';
-import 'package:flutter_application/features/shared/domain/entities/auth_response_entity.dart';
-import 'package:flutter_application/features/shared/domain/entities/user_entities.dart';
+import '../../domain/entities/auth_response_entity.dart';
+import '../model/auth_response_model.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDatasource authRemoteDatasource;
@@ -34,7 +32,6 @@ class AuthRepositoryImpl implements AuthRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
-      log('Error on AuthRepoImpl Catch: ${e.toString()}');
       return Left(ServerFailure('Unexpected error: ${e.toString()}'));
     }
   }
@@ -62,10 +59,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> saveToken(AuthResponseEntity authResponse) async {
     try {
       await authLocalDatasource.saveData(
-        AuthResponseModel(
-          token: authResponse.token,
-          user: UserDataModel.fromEntity(authResponse.user),
-        ),
+        AuthResponseModel(token: authResponse.token),
       );
     } catch (e) {
       throw CacheException('Failed to save token');
@@ -73,18 +67,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<UserEntities?> getCachedUser() async {
-    try {
-      final authResponse = await authLocalDatasource.getData();
-      if (authResponse == null) return null;
-
-      return authResponse.toEntity().user;
-    } catch (e) {
-      log('Failed to get cached user: $e');
-      return null;
-    }
-  }
-
+  // Future<UserEntities?> getCachedUser() async {
+  //   try {
+  //     final authResponse = await authLocalDatasource.getData();
+  //     if (authResponse == null) return null;
+  //   } catch (e) {
+  //     log('Failed to get cached user: $e');
+  //     return null;
+  //   }
+  // }
   @override
   Future<Either<Failure, void>> logout() async {
     try {

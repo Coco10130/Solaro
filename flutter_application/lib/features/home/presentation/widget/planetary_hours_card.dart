@@ -3,7 +3,7 @@ import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/ui/card_background.dart';
 import 'package:flutter_application/core/ui/progress_bar.dart';
 import 'package:flutter_application/core/utils/time_utils.dart';
-import 'package:flutter_application/features/home/domain/entities/planetary_hours_entity.dart';
+import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
 
 class PlanetaryHoursCard extends StatelessWidget {
   final PlanetaryHoursEntity data;

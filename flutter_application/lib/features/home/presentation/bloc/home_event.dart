@@ -16,3 +16,13 @@ class LoadHomeUserEvent extends HomeEvent {}
 class FetchCosmicInsightEvent extends HomeEvent {}
 
 class FetchLunarInfoEvent extends HomeEvent {}
+
+class FetchPlanetaryHoursInfoEvent extends HomeEvent {
+  final String planet;
+
+  FetchPlanetaryHoursInfoEvent({required this.planet});
+}
+
+class FetchCosmicTipsEvent extends HomeEvent {}
+
+class FetchUserEvent extends HomeEvent {}

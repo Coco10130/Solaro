@@ -39,4 +39,8 @@ class TimeUtils {
         '${DateFormat('h').format(end)} '
         '${DateFormat('a').format(end)}';
   }
+
+  static int getTimezoneOffsetHours() {
+    return DateTime.now().timeZoneOffset.inHours;
+  }
 }

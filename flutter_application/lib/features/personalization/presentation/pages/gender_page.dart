@@ -31,7 +31,7 @@ class GenderPage extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.textSecondary),
         ),
-        Expanded(child: genderSelection(context, selectedGender)),
+        genderSelection(context, selectedGender),
       ],
     );
   }

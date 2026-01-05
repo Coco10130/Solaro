@@ -1,17 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/home/presentation/widget/cosmic_tips.dart';
+import 'package:flutter_application/features/home/presentation/widget/planetary_hours_list.dart';
 
 import '../../../../core/ui/section_title.dart';
-import '../../../shared/domain/entities/user_entities.dart';
 import '../../domain/entities/lunar_info_entity.dart';
-import '../../domain/entities/planetary_hours_entity.dart';
+import '../../domain/entities/planetaryEntities/planetary_hours_entity.dart';
 import '../bloc/home_bloc.dart';
 import '../widget/birth_chart_card.dart';
 import '../widget/daily_insights.dart';
 import '../widget/elemental_balance_container.dart';
-import '../widget/friends_card.dart';
-import '../widget/planetary_hours_card.dart';
 import '../widget/status_card.dart';
 import '../widget/todays_guidance.dart';
 
@@ -70,6 +69,8 @@ class ExplorePage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           _statusSection(state),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          SliverToBoxAdapter(child: CosmicTips(state: state)),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: SectionTitle(
               title: 'Planetary Hour',
@@ -80,10 +81,15 @@ class ExplorePage extends StatelessWidget {
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
-          _planetaryHoursSection(hours),
+          PlanetaryHoursList(hours: hours, count: 1),
           const SliverToBoxAdapter(child: SizedBox(height: 8)),
-          const SliverToBoxAdapter(child: DailyInsights()),
-
+          SliverToBoxAdapter(child: DailyInsights(state: state)),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          const SliverToBoxAdapter(
+            child: SectionTitle(title: "Today's Guidance"),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
+          const SliverToBoxAdapter(child: TodaysGuidance()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: SectionTitle(
@@ -96,26 +102,7 @@ class ExplorePage extends StatelessWidget {
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 16)),
           SliverToBoxAdapter(child: ElementalBalanceContainer(state: state)),
-
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          const SliverToBoxAdapter(
-            child: SectionTitle(title: "Today's Guidance"),
-          ),
-          const SliverToBoxAdapter(child: SizedBox(height: 16)),
-          const SliverToBoxAdapter(child: TodaysGuidance()),
           const SliverToBoxAdapter(child: SizedBox(height: 18)),
-        ],
-      ),
-    );
-  }
-
-  static SliverToBoxAdapter _friendsSection() {
-    return SliverToBoxAdapter(
-      child: Column(
-        children: [
-          const SectionTitle(title: '', showSeeAll: true),
-          const SizedBox(height: 16),
-          FriendsCard(friendsList: userDataEntitiesList),
         ],
       ),
     );
@@ -131,48 +118,34 @@ class ExplorePage extends StatelessWidget {
     final lunarInfo = state.lunarInfo ?? LunarInfoEntity.fallback();
     final isLoading = state.lunarInfoStatus == HomeStatus.loading;
     return SliverToBoxAdapter(
-      child: Row(
-        children: [
-          Expanded(
-            child: StatusCard(
-              icon: Icons.calendar_today,
-              title: 'Lunar Day',
-              heading: isLoading ? "..." : "Day ${lunarInfo.lunarDay.day}",
-              description: isLoading
-                  ? "Loading..."
-                  : lunarInfo.lunarDay.description,
-              type: StatusCardType.type1,
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            Expanded(
+              child: StatusCard(
+                icon: Icons.calendar_today,
+                title: 'Lunar Day',
+                heading: isLoading ? "..." : "Day ${lunarInfo.lunarDay.day}",
+                description: isLoading
+                    ? "Loading..."
+                    : lunarInfo.lunarDay.description,
+                type: StatusCardType.type1,
+              ),
             ),
-          ),
-          SizedBox(width: 16),
-          Expanded(
-            child: StatusCard(
-              icon: Icons.star,
-              title: 'Next Event',
-              heading: isLoading ? "..." : lunarInfo.nextLunarEvent.name,
-              description: isLoading
-                  ? "Loading..."
-                  : "${lunarInfo.nextLunarEvent.daysUntilText} • ${lunarInfo.nextLunarEvent.moonSign}",
-              type: StatusCardType.type2,
+            SizedBox(width: 16),
+            Expanded(
+              child: StatusCard(
+                icon: Icons.star,
+                title: 'Next Event',
+                heading: isLoading ? "..." : lunarInfo.nextLunarEvent.name,
+                description: isLoading
+                    ? "Loading..."
+                    : "${lunarInfo.nextLunarEvent.daysUntilText} • ${lunarInfo.nextLunarEvent.moonSign}",
+                type: StatusCardType.type2,
+              ),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  static SliverList _planetaryHoursSection(List<PlanetaryHoursEntity> hours) {
-    final visibleHours = hours.isNotEmpty
-        ? hours.take(1).toList()
-        : [PlanetaryHoursEntity.fallback()];
-
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (context, index) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: PlanetaryHoursCard(data: visibleHours[index]),
+          ],
         ),
-        childCount: visibleHours.length,
       ),
     );
   }

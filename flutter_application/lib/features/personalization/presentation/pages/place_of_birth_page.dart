@@ -1,14 +1,17 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_gradients.dart';
 import 'package:flutter_application/core/ui/custom_input_field.dart';
-import 'package:flutter_application/features/personalization/domain/entities/mapbox_places_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_event.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/searchPlaces/search_places_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../domain/entities/places_entity.dart';
 
 class PlaceOfBirthPage extends StatefulWidget {
   const PlaceOfBirthPage({super.key});
@@ -19,8 +22,7 @@ class PlaceOfBirthPage extends StatefulWidget {
 
 class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
   late final TextEditingController _searchPlacesController;
-
-  bool _placeSelected = false;
+  bool _isUpdatingProgrammatically = false;
 
   @override
   void initState() {
@@ -68,12 +70,16 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
         _searchPlacesController.text.isNotEmpty) {
       content = searchPlaces(context, searchState);
     } else if (searchState.status == SearchPlacesStateStatus.failed) {
+      log('SEARCH: ${searchState.errorMessage}');
       content = SliverFillRemaining(
         hasScrollBody: false,
         child: Center(
           child: Text(
             searchState.errorMessage ?? 'Something went wrong',
-            style: const TextStyle(fontSize: 16),
+            style: const TextStyle(
+              fontSize: 16,
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
       );
@@ -87,6 +93,7 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
           child: Text(
             "We will evaluate the position of stars and planets in your birthplace at the time you were born.",
             textAlign: TextAlign.center,
+            style: TextStyle(color: AppColors.textSecondary),
           ),
         ),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
@@ -95,7 +102,9 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
             listenWhen: (prev, curr) => prev.placeOfBirth != curr.placeOfBirth,
             listener: (context, state) {
               if (_searchPlacesController.text != state.placeOfBirth) {
+                _isUpdatingProgrammatically = true; // Set flag
                 _searchPlacesController.text = state.placeOfBirth;
+                _isUpdatingProgrammatically = false;
               }
             },
             builder: (context, personalizationState) {
@@ -103,6 +112,7 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
                 controller: _searchPlacesController,
                 hintText: 'Birth place',
                 onChanged: (value) {
+                  if (_isUpdatingProgrammatically) return;
                   if (value.isEmpty) {
                     context.read<SearchPlacesBloc>().add(ClearSearchEvent());
                   } else {
@@ -137,21 +147,21 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
           ),
           sliver: SliverList(
             delegate: SliverChildBuilderDelegate((context, index) {
-              final place = searchState.mapboxPlacesEntity![index];
+              final place = searchState.placesEntity![index];
               return searchedPlacesCard(context, place);
-            }, childCount: searchState.mapboxPlacesEntity!.length),
+            }, childCount: searchState.placesEntity!.length),
           ),
         ),
       ),
     );
   }
 
-  Widget searchedPlacesCard(BuildContext context, MapboxPlacesEntity place) {
+  Widget searchedPlacesCard(BuildContext context, PlacesEntity place) {
     final fullAddress = '${place.name}, ${place.address}';
 
     return Container(
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.black, width: 1)),
+        border: Border(bottom: BorderSide(color: AppColors.surface, width: 1)),
       ),
       child: ListTile(
         title: Text(
@@ -159,18 +169,17 @@ class _PlaceOfBirthPageState extends State<PlaceOfBirthPage> {
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
-            color: Colors.amber,
+            color: AppColors.textPrimary,
           ),
         ),
         subtitle: Text(place.address),
         onTap: () {
-          // _searchPlacesController.text = fullAddress;
-
           context.read<PersonalizationBloc>().add(
             PlaceOfBirthEvent(
               placeOfBirth: fullAddress,
               longitude: place.longitude,
               latitude: place.latitude,
+              timezone: place.timezone,
             ),
           );
 
