@@ -32,12 +32,12 @@ class PersonalInformationCard extends StatelessWidget {
             heading: "Birth Date",
             data: TimeUtils.formatDateLong(userDetails.birthDate ?? ""),
           ),
-          const SizedBox(height: 16),
-          UserData(
-            icon: PhosphorIcons.clock(PhosphorIconsStyle.bold),
-            heading: "Birth Time",
-            data: userDetails.birthDate ?? "",
-          ),
+          // const SizedBox(height: 16),
+          // UserData(
+          //   icon: PhosphorIcons.clock(PhosphorIconsStyle.bold),
+          //   heading: "Birth Time",
+          //   data: userDetails.birthDate ?? "",
+          // ),
           const SizedBox(height: 16),
           UserData(
             icon: PhosphorIcons.mapPin(PhosphorIconsStyle.bold),

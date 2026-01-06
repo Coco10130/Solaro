@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/card_background.dart';
+import 'package:flutter_application/core/utils/icon_utils.dart';
 import 'package:flutter_application/features/home/domain/entity/natal_summary_entity.dart';
 import 'package:flutter_application/gen/assets.gen.dart';
 
@@ -38,7 +39,9 @@ class NatalSummaryCard extends StatelessWidget {
                             gradient: AppColors.primaryGradient,
                             shape: BoxShape.circle,
                           ),
-                          child: _getSignIcon(natalSummaryEntity?.sign),
+                          child: IconUtils.getSignIcon(
+                            natalSummaryEntity?.sign,
+                          ),
                         ),
                         const SizedBox(width: 16),
                         Expanded(
@@ -112,20 +115,5 @@ class NatalSummaryCard extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  Widget _getSignIcon(String? sign) {
-    switch (sign) {
-      case 'Cancer':
-        return Image(
-          image: Assets.icons.cancer.provider(),
-          color: Colors.white,
-        );
-      case 'Leo':
-        return Image(image: Assets.icons.leo.provider(), color: Colors.white);
-
-      default:
-        return const Icon(Icons.help_outline, size: 24, color: Colors.white);
-    }
   }
 }

@@ -6,7 +6,7 @@ export '../../core/presentation/pages/not_found_page.dart';
 export '../../features/auth/presentation/pages/login_page.dart';
 export '../../features/personalization/presentation/widgets/personalization_layout.dart';
 export '../../features/home/presentation/pages/home_page.dart';
-export '../../core/presentation/ui/wrapper.dart';
+export '../../wrapper.dart';
 export 'package:flutter_application/features/profile/presentation/pages/profile_page.dart';
 export '../../core/storage/secure_storage.dart';
 
@@ -21,3 +21,9 @@ export 'package:flutter_application/features/void/presentation/pages/void_page.d
 export 'package:flutter_application/features/connect/presentation/bloc/connect_navigation/connect_navigation_bloc.dart';
 export 'package:flutter_application/features/connect/presentation/bloc/image_picker/image_picker_bloc.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
+export 'package:flutter_application/features/chat/presentation/pages/chat_page.dart';
+export 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
+export 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
+export 'package:flutter_application/features/profile/presentation/pages/saved_matches_info_card_page.dart';
+export 'package:flutter_application/features/profile/presentation/pages/saved_matches_page.dart';
+export 'package:flutter_application/features/settings/presentation/pages/settings_page.dart';

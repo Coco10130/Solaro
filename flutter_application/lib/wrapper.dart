@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/presentation/ui/confirmation_exit_app_dialog.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home/home_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/home/home_event.dart';
 import 'package:flutter_application/features/home/presentation/pages/complete_profile_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../config/di/dependency_injection.dart';
-import '../../../features/auth/presentation/bloc/get_current_user_data/get_current_user_data_bloc.dart';
-import '../../../features/auth/presentation/bloc/get_current_user_data/get_current_user_data_event.dart';
-import '../../../features/auth/presentation/bloc/get_current_user_data/get_current_user_data_state.dart';
-import 'custom_bottom_nav_bar.dart';
+import 'config/di/dependency_injection.dart';
+import 'features/auth/presentation/bloc/get_current_user_data/get_current_user_data_bloc.dart';
+import 'features/auth/presentation/bloc/get_current_user_data/get_current_user_data_event.dart';
+import 'features/auth/presentation/bloc/get_current_user_data/get_current_user_data_state.dart';
+import 'core/presentation/ui/custom_bottom_nav_bar.dart';
 
 class Wrapper extends StatefulWidget {
   final Widget child;
@@ -89,6 +91,25 @@ class _WrapperState extends State<Wrapper> {
     return false;
   }
 
+  Future<bool> _onWillPop() async {
+    // Check if we can pop (i.e., if we're not at a root route)
+    if (GoRouter.of(context).canPop()) {
+      return true; // Allow normal back navigation
+    }
+
+    // We're at a root route, show exit confirmation
+    final shouldExit = await showDialog<bool>(
+      context: context,
+      builder: (context) => ConfirmationExitAppDialog(),
+    );
+
+    if (shouldExit == true) {
+      SystemNavigator.pop(); // Exit the app
+    }
+
+    return false; // Prevent default pop behavior
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -124,26 +145,33 @@ class _WrapperState extends State<Wrapper> {
     final shouldShowNavBar =
         userDetails != null && location != '/connect-layout';
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: userDetails != null
-          ? NotificationListener<ScrollNotification>(
-              onNotification: _handleScrollNotification,
-              child: widget.child,
-            )
-          : CompleteProfilePage(state: state),
-      extendBody: true,
-      bottomNavigationBar: shouldShowNavBar
-          ? AnimatedSlide(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeInOut,
-              offset: _isNavBarVisible ? Offset.zero : const Offset(0, 1),
-              child: CustomBottomNavBar(
-                selectedIndex: selectedIndex,
-                onTabChange: _onItemTapped,
-              ),
-            )
-          : null,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        await _onWillPop();
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: userDetails != null
+            ? NotificationListener<ScrollNotification>(
+                onNotification: _handleScrollNotification,
+                child: widget.child,
+              )
+            : CompleteProfilePage(state: state),
+        extendBody: true,
+        bottomNavigationBar: shouldShowNavBar
+            ? AnimatedSlide(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeInOut,
+                offset: _isNavBarVisible ? Offset.zero : const Offset(0, 1),
+                child: CustomBottomNavBar(
+                  selectedIndex: selectedIndex,
+                  onTabChange: _onItemTapped,
+                ),
+              )
+            : null,
+      ),
     );
   }
 }

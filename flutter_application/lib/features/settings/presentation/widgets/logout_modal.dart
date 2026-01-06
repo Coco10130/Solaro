@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/presentation/ui/ink_well.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/core/presentation/ui/snackbar.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
@@ -68,12 +69,12 @@ class LogoutModal extends StatelessWidget {
           'Are you sure you want to logout?',
           style: TextStyle(color: AppColors.textSecondary),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 32),
         IntrinsicHeight(
           child: Row(
             children: [
               Expanded(
-                child: InkWell(
+                child: CustomInkWell(
                   onTap: () {
                     context.pop();
                   },

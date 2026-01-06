@@ -10,7 +10,7 @@ enum KeyInsightsCardType { love, communication, chemistry, longTermPotential }
 class KeyInsightsCard extends StatelessWidget {
   final ScoresEntity scores;
   final ScoreDetailEntity score;
-  final KeyInsightsCardType type; 
+  final KeyInsightsCardType type;
 
   const KeyInsightsCard({
     super.key,
@@ -58,6 +58,12 @@ class KeyInsightsCard extends StatelessWidget {
                 const SizedBox(width: 16),
                 Text('${score.value}%', style: AppTextStyles.bodyMedium),
               ],
+            ),
+            const SizedBox(height: 16),
+            Divider(
+              height: 1,
+              color: AppColors.surface,
+              radius: BorderRadius.circular(2),
             ),
             const SizedBox(height: 16),
             Text(score.description, style: AppTextStyles.bodyMedium),

@@ -54,12 +54,7 @@ class SettingsPage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           ProfileHeader(state: state),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(
-            child: InkWell(
-              onTap: () => showLogoutSheet(context),
-              child: AccountSection(),
-            ),
-          ),
+          AccountSection(onTap: () => showLogoutSheet(context)),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),

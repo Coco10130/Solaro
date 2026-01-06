@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/back_button.dart';
+import 'package:flutter_application/core/presentation/ui/notification_button.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -11,6 +12,7 @@ class Header extends StatelessWidget {
   final bool showBackButton;
   final bool isChat;
   final bool isNotification;
+  final bool isAddFriend;
   final bool isSettings;
   final double? fontSize;
   final bool useConnectNav;
@@ -20,6 +22,7 @@ class Header extends StatelessWidget {
     this.showBackButton = false,
     this.isChat = false,
     this.isNotification = false,
+    this.isAddFriend = false,
     this.fontSize = 24,
     this.isSettings = false,
     this.useConnectNav = false,
@@ -65,22 +68,15 @@ class Header extends StatelessWidget {
             child: isChat
                 ? chatButton()
                 : isNotification
-                ? notificationButton()
+                ? NotificationButton()
                 : isSettings
                 ? settingsButton(context)
+                : isAddFriend
+                ? addFriendButton()
                 : Container(),
           ),
         ),
       ],
-    );
-  }
-
-  Widget notificationButton() {
-    return CardBackground(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
-        child: Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
-      ),
     );
   }
 
@@ -89,6 +85,15 @@ class Header extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
         child: Icon(Icons.person_add, color: AppColors.textPrimary),
+      ),
+    );
+  }
+
+  Widget addFriendButton() {
+    return CardBackground(
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
+        child: Icon(Icons.person_add_alt, color: AppColors.textPrimary),
       ),
     );
   }

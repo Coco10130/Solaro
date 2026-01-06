@@ -1,9 +1,3 @@
-import 'package:flutter_application/features/connect/domain/entity/check_compatibility_entity.dart';
-import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
-import 'package:flutter_application/features/profile/presentation/pages/saved_matches_info_card_page.dart';
-import 'package:flutter_application/features/profile/presentation/pages/saved_matches_page.dart';
-import 'package:flutter_application/features/settings/presentation/pages/settings_page.dart';
-
 import 'router_imports.dart';
 
 class AppRouter {
@@ -129,6 +123,14 @@ class AppRouter {
             ],
           ),
           GoRoute(
+            name: 'chat',
+            path: '/chat',
+            pageBuilder: (context, state) => _buildPageWithFadeTransition(
+              key: state.pageKey,
+              child: const ChatPage(),
+            ),
+          ),
+          GoRoute(
             name: 'profile',
             path: '/profile',
             pageBuilder: (context, state) => _buildPageWithFadeTransition(
@@ -202,7 +204,7 @@ class AppRouter {
           );
         },
       ),
-       GoRoute(
+      GoRoute(
         name: 'settings',
         path: '/settings',
         pageBuilder: (context, state) {

@@ -18,6 +18,8 @@ import 'package:flutter_application/features/profile/presentation/widgets/profil
 import 'package:flutter_application/features/profile/presentation/widgets/saved_matches.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../widgets/birth_chart_card.dart';
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
@@ -106,6 +108,8 @@ class ProfilePage extends StatelessWidget {
         PersonalInformationCard(user: user),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ContactInformation(user: user),
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+        BirthChartCard(),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),
         GoalsAndInterestCard(),
         const SliverToBoxAdapter(child: SizedBox(height: 24)),

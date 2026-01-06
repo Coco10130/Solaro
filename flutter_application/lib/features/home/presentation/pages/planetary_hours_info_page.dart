@@ -238,7 +238,7 @@ class PlanetaryHoursInfoPage extends StatelessWidget {
     return CardBackground(
       stroke: false,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: Column(
           children: [
             Row(
@@ -261,10 +261,10 @@ class PlanetaryHoursInfoPage extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             ...items.map(
               (item) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Row(
                   children: [
                     Icon(

@@ -69,58 +69,61 @@ class HomePage extends StatelessWidget {
       length: 3,
       child: Builder(
         builder: (context) {
-          return NestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      top: 24,
-                      left: 16,
-                      right: 16,
-                    ),
-                    child: HomeHeader(state: getCurrentUserDataState),
-                  ),
-                ),
-                SliverToBoxAdapter(child: const SizedBox(height: 16)),
-                SliverPersistentHeader(
-                  pinned: true,
-                  delegate: StickyTabBarDelegate(
-                    TabBar(
-                      indicator: UnderlineTabIndicator(
-                        borderSide: BorderSide(
-                          width: 2,
-                          color: AppColors.textSecondary,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                        insets: EdgeInsets.zero,
-                      ),
-                      dividerHeight: 2,
-                      dividerColor: AppColors.surface,
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      labelStyle: TextStyle(fontFamily: 'Poppins'),
-                      labelColor: AppColors.textPrimary,
-                      unselectedLabelColor: AppColors.textSecondary,
-                      tabs: const [
-                        Tab(text: "Explore"),
-                        Tab(text: 'Planetary'),
-                        Tab(text: "Elements"),
-                      ],
-                    ),
-                  ),
-                ),
-              ];
-            },
-            body: TabBarView(
-              physics: BouncingScrollPhysics(),
-              children: [
-                ExplorePage(state: homeState),
-                PlanetaryHoursPage(hours: homeState.planetaryHoursEntity),
-                ElementalBalancePage(insight: homeState.elementalInsightEntity),
-              ],
-            ),
-          );
+          return _buildContents(getCurrentUserDataState, homeState);
         },
+      ),
+    );
+  }
+
+  Widget _buildContents(
+    GetCurrentUserDataState getCurrentUserDataState,
+    HomeState homeState,
+  ) {
+    return NestedScrollView(
+      headerSliverBuilder: (context, innerBoxIsScrolled) {
+        return [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 24, left: 16, right: 16),
+              child: HomeHeader(state: getCurrentUserDataState),
+            ),
+          ),
+          SliverToBoxAdapter(child: const SizedBox(height: 16)),
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: StickyTabBarDelegate(
+              TabBar(
+                indicator: UnderlineTabIndicator(
+                  borderSide: BorderSide(
+                    width: 2,
+                    color: AppColors.textSecondary,
+                  ),
+                  borderRadius: BorderRadius.circular(4),
+                  insets: EdgeInsets.zero,
+                ),
+                dividerHeight: 2,
+                dividerColor: AppColors.surface,
+                indicatorSize: TabBarIndicatorSize.tab,
+                labelStyle: TextStyle(fontFamily: 'Poppins'),
+                labelColor: AppColors.textPrimary,
+                unselectedLabelColor: AppColors.textSecondary,
+                tabs: const [
+                  Tab(text: "Explore"),
+                  Tab(text: 'Planetary'),
+                  Tab(text: "Elements"),
+                ],
+              ),
+            ),
+          ),
+        ];
+      },
+      body: TabBarView(
+        physics: BouncingScrollPhysics(),
+        children: [
+          ExplorePage(state: homeState),
+          PlanetaryHoursPage(hours: homeState.planetaryHoursEntity),
+          ElementalBalancePage(insight: homeState.elementalInsightEntity),
+        ],
       ),
     );
   }

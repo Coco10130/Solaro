@@ -8,6 +8,12 @@ class GoalsAndInterestCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<String> goalsAndInterests = [
+      "❤️ Find my perfect match",
+      "💞 Improve relationship with my partner",
+      "😊 Understand myself and others better",
+    ];
+
     return SectionBackground(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -19,6 +25,16 @@ class GoalsAndInterestCard extends StatelessWidget {
               fontSize: 16,
             ),
           ),
+          const SizedBox(height: 4),
+          ...goalsAndInterests.map((gAndI) {
+            return Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                gAndI,
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            );
+          }),
         ],
       ),
     );
