@@ -40,12 +40,13 @@ class CompatibilityDataEntity extends Equatable {
 }
 
 class PersonDataEntity extends Equatable {
-  final String image;
+  final String? name;
+  final String? image;
 
-  const PersonDataEntity({required this.image});
+  const PersonDataEntity({required this.image, required this.name});
 
   @override
-  List<Object?> get props => [image];
+  List<Object?> get props => [name, image];
 }
 
 class SummaryEntity extends Equatable {

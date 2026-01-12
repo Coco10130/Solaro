@@ -39,10 +39,13 @@ class CompatibilityDataModel extends CompatibilityDataEntity {
 }
 
 class PersonDataModel extends PersonDataEntity {
-  const PersonDataModel({required super.image});
+  const PersonDataModel({required super.image, required super.name});
 
   factory PersonDataModel.fromJson(Map<String, dynamic> json) {
-    return PersonDataModel(image: json['image']);
+    return PersonDataModel(
+      name: json['name'] ?? "Guest",
+      image: json['image'] ?? "Image Guest",
+    );
   }
 }
 

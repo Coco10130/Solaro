@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/features/profile/presentation/widgets/section_background.dart';
 
 class AstroSummaryCards extends StatelessWidget {
   const AstroSummaryCards({super.key});
@@ -22,7 +21,12 @@ class AstroSummaryCards extends StatelessWidget {
 
   Widget _card(String title, String info) {
     return Expanded(
-      child: SectionBackground(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(24),
+        ),
         child: Column(
           children: [
             Container(

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/presentation/ui/image_fallback.dart';
 import 'package:flutter_application/core/utils/time_utils.dart';
+import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
 import 'package:flutter_application/features/profile/domain/entity/saved_compatibility_entity.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -14,7 +16,7 @@ class SaveCompatibilityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-      context.push('/saved-matches-info-card');
+        context.push('/saved-matches-info-card');
       },
       child: Container(
         padding: const EdgeInsets.all(12),
@@ -24,22 +26,14 @@ class SaveCompatibilityCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Container(
-              height: 48,
-              width: 48,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.card,
-              ),
-              child: Icon(PhosphorIcons.user(), color: AppColors.primary),
-            ),
+            _picture(entity.personA ?? entity.personB),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'John Doe',
+                    entity.personA?.name ?? entity.personB?.name ?? "Guest",
                     style: TextStyle(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.w600,
@@ -60,6 +54,33 @@ class SaveCompatibilityCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _picture(PersonDataEntity? data) {
+    return Container(
+      height: 48,
+      width: 48,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.card),
+      child: ClipOval(
+        child: data?.image != null
+            ? Image.network(
+                data!.image!,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return ImageFallback(
+                    icon: PhosphorIcons.user(),
+                    color: AppColors.primary,
+                    size: 24,
+                  );
+                },
+              )
+            : ImageFallback(
+                icon: PhosphorIcons.user(),
+                color: AppColors.primary,
+                size: 24,
+              ),
       ),
     );
   }

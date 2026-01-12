@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/pages/error_screen.dart';
@@ -28,7 +30,12 @@ class ProfilePage extends StatelessWidget {
     return BlocProvider(
       create: (context) =>
           getIt<GetSavedCompatibilityBloc>()..add(GetSavedCompatibility()),
-      child: BlocBuilder<GetSavedCompatibilityBloc, GetSavedCompatibilityState>(
+      child: BlocConsumer<GetSavedCompatibilityBloc, GetSavedCompatibilityState>(
+        listener: (context, state) {
+          if(state.status == GetSavedCompatibilityStateStatus.failed){
+            log("FAILED IN GET SAVED COMPATIBILITY: ${state.errorMessage}");
+          }
+        },
         builder: (context, getSavedCompatibilityState) {
           return BlocConsumer<GetCurrentUserDataBloc, GetCurrentUserDataState>(
             listener: (context, getCurrentUserDataState) {},

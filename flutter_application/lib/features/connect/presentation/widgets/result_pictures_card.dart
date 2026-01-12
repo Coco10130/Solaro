@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/presentation/ui/image_fallback.dart';
 import 'package:flutter_application/features/connect/domain/entity/check_compatibility_response_entity.dart';
 import 'package:flutter_application/features/connect/presentation/widgets/heart_icon.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -38,24 +39,20 @@ class ResultPicturesCard extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           child: ClipOval(
-            child: Image.network(
-              person.image,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) {
-                return Center(
-                  child: Icon(
-                    PhosphorIcons.info(),
-                    color: AppColors.error,
-                    size: 32,
-                  ),
-                );
-              },
-            ),
+            child: person.image != null && person.image!.isNotEmpty
+                ? Image.network(
+                    person.image!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return ImageFallback(icon: PhosphorIcons.info());
+                    },
+                  )
+                : ImageFallback(icon: PhosphorIcons.info()),
           ),
         ),
         const SizedBox(height: 16),
         Text(
-          'Name',
+          person.name ?? "Guest",
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 16,

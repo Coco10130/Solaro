@@ -3,6 +3,8 @@ import 'package:flutter_application/features/profile/domain/entity/saved_compati
 
 class SavedCompatibilityModel extends SavedCompatibilityEntity {
   const SavedCompatibilityModel({
+    required super.personA,
+    required super.personB,
     required super.summary,
     required super.scores,
     required super.keyHighlights,
@@ -11,10 +13,27 @@ class SavedCompatibilityModel extends SavedCompatibilityEntity {
   });
 
   factory SavedCompatibilityModel.fromJson(Map<String, dynamic> json) {
+    final data = json['data'];
+
+    final Map<String, dynamic> safeData = data is Map<String, dynamic>
+        ? data
+        : {};
+
+    final rawPersonA = safeData['personA'];
+    final rawPersonB = safeData['personB'];
+
     return SavedCompatibilityModel(
-      summary: SummaryModel.fromJson(json['summary']),
-      scores: ScoresModel.fromJson(json['scores']),
-      keyHighlights: KeyHighlightsModel.fromJson(json['key_highlights']),
+      personA: rawPersonA is Map<String, dynamic>
+          ? PersonDataModel.fromJson(rawPersonA)
+          : null,
+
+      personB: rawPersonB is Map<String, dynamic>
+          ? PersonDataModel.fromJson(rawPersonB)
+          : null,
+
+      summary: SummaryModel.fromJson(json['summary'] ?? {}),
+      scores: ScoresModel.fromJson(json['scores'] ?? {}),
+      keyHighlights: KeyHighlightsModel.fromJson(json['key_highlights'] ?? {}),
       cosmicTip: json['cosmic_tip'],
       createdAt: json['created_at'],
     );
