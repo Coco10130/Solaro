@@ -1,5 +1,5 @@
 const { redisSubscriber } = require("../lib/redis");
-const { deleteImages } = require("../helpers/cloudinaryUploader");
+const { deleteImages } = require("../helpers/cloudinaryUploaderHelper");
 const {
   getImagePublicIds,
   CACHE_PREFIX,
@@ -23,7 +23,7 @@ const initExpirationListener = async () => {
       } catch (error) {
         console.error("Error handling expiration:", error);
       }
-    }
+    },
   );
 
   console.log("Redis expiration listener initialized");

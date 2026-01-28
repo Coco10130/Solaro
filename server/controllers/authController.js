@@ -1,8 +1,8 @@
 const User = require("../models/userModel");
-const signToken = require("../helpers/signToken");
+const signToken = require("../helpers/signTokenHelper");
 const { OAuth2Client } = require("google-auth-library");
 const axios = require("axios");
-const { uploadImage } = require("../helpers/cloudinaryUploader");
+const { uploadImage } = require("../helpers/cloudinaryUploaderHelper");
 const { sendOtp, verifyOtp } = require("../helpers/otpHelper");
 
 const { comparePassword } = require("../helpers/authenticationHelper");

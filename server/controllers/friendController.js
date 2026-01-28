@@ -3,7 +3,7 @@ const Friendship = require("../models/friendshipModel.js");
 const User = require("../models/userModel.js");
 const withTransaction = require("../utils/withTransaction.js");
 const HttpError = require("../utils/httpError.js");
-const tokenDecode = require("../helpers/tokenDecoder.js");
+const tokenDecode = require("../helpers/tokenDecoderHelper.js");
 
 const sendFriendRequest = async (req, res) => {
   try {
@@ -42,7 +42,7 @@ const sendFriendRequest = async (req, res) => {
         } else {
           throw new HttpError(
             "This user already sent you a friend request",
-            400
+            400,
           );
         }
       }
@@ -54,7 +54,7 @@ const sendFriendRequest = async (req, res) => {
             receiver_id: receiverId,
           },
         ],
-        { session }
+        { session },
       );
 
       return {
@@ -102,7 +102,7 @@ const acceptFriendRequest = async (req, res) => {
             friend_id: friendRequest.sender_id,
           },
         ],
-        { session, ordered: true }
+        { session, ordered: true },
       );
 
       return { message: "Friend request accepted" };
@@ -126,7 +126,7 @@ const rejectFriendRequest = async (req, res) => {
 
       const friendRequest = await FriendRequest.findOneAndDelete(
         { _id: requestId, receiver_id: userId, status: "pending" },
-        { session }
+        { session },
       );
 
       if (!friendRequest) throw new HttpError("Friend request not found", 404);

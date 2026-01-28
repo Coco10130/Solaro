@@ -2,8 +2,8 @@ const passport = require("passport");
 const AppleStrategy = require("passport-apple");
 const User = require("../models/userModel.js");
 const axios = require("axios");
-const { uploadImage } = require("../helpers/cloudinaryUploader.js");
-const generateRandomUsername = require("../helpers/generateRandomUsername.js");
+const { uploadImage } = require("../helpers/cloudinaryUploaderHelper.js");
+const generateRandomUsername = require("../helpers/generateRandomUsernameHelper.js");
 
 const callbackUrl =
   process.env.NODE === "production"
@@ -53,8 +53,8 @@ passport.use(
         console.error("Apple OAuth Error:", error);
         return done(error, null);
       }
-    }
-  )
+    },
+  ),
 );
 
 passport.serializeUser((user, done) => done(null, user._id));

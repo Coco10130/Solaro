@@ -7,8 +7,8 @@ const ElementalTips = require("../models/elementalTipsModel");
 const astrologyService = require("../services/astroService");
 const groqService = require("../services/groqService");
 const HttpError = require("../utils/httpError");
-const tokenDecode = require("../helpers/tokenDecoder");
-const getTimezoneOffset = require("../helpers/getTimezoneOffset");
+const tokenDecode = require("../helpers/tokenDecoderHelper");
+const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
 const formatCosmicTips = require("../utils/formatCosmicTips");
 const groupInterests = require("../utils/interestGrouping");
 const { DateTime } = require("luxon");
@@ -28,7 +28,7 @@ const getNatalSummary = async (req, res) => {
       userDetail.birth_date,
       userBirthPlace.lon,
       userBirthPlace.lat,
-      getTimezoneOffset(userBirthPlace.timezone)
+      getTimezoneOffset(userBirthPlace.timezone),
     );
 
     return res.status(200).json({ data: natalSummary.natal_summary });
@@ -55,7 +55,7 @@ const getPlanetaryHours = async (req, res) => {
       userDetail.birth_date,
       userBirthPlace.lon,
       userBirthPlace.lat,
-      getTimezoneOffset(userBirthPlace.timezone)
+      getTimezoneOffset(userBirthPlace.timezone),
     );
 
     const response = {
@@ -96,7 +96,7 @@ const getElementalBalance = async (req, res) => {
       userDetail.birth_date,
       userBirthPlace.lon,
       userBirthPlace.lat,
-      getTimezoneOffset(userBirthPlace.timezone)
+      getTimezoneOffset(userBirthPlace.timezone),
     );
 
     let tips;
@@ -108,12 +108,11 @@ const getElementalBalance = async (req, res) => {
         userDetail.birth_date,
         userBirthPlace.lon,
         userBirthPlace.lat,
-        getTimezoneOffset(userBirthPlace.timezone)
+        getTimezoneOffset(userBirthPlace.timezone),
       );
 
-      const elementalTipsResponse = await groqService.generateBalanceTips(
-        elementalTips
-      );
+      const elementalTipsResponse =
+        await groqService.generateBalanceTips(elementalTips);
 
       await ElementalTips.create({
         user_id: userId,
@@ -174,16 +173,15 @@ const getCosmicTips = async (req, res) => {
 
     const groupedInterest = groupInterests(goals.interests);
 
-    const geminiResponse = await groqService.generateCosmicTips(
-      groupedInterest
-    );
+    const geminiResponse =
+      await groqService.generateCosmicTips(groupedInterest);
 
     const tipsToSave = formatCosmicTips(geminiResponse);
 
     const saved = await CosmicTips.findOneAndUpdate(
       { user_id: userId, local_date: localDate },
       { $set: { tips: tipsToSave } },
-      { upsert: true, new: true }
+      { upsert: true, new: true },
     ).lean();
 
     return res
@@ -242,12 +240,12 @@ const getDailyGuidance = async (req, res) => {
 
     const rawDailyGuidance = await astrologyService.dailyGuidance(
       localDate,
-      timezone
+      timezone,
     );
 
     const interpretedDailyGuidance = await groqService.generateDailyGuidance(
       userInterests,
-      rawDailyGuidance
+      rawDailyGuidance,
     );
 
     await DailyGuidance.create({
@@ -311,7 +309,7 @@ const getPersonalizedDailyCosmicInsight = async (req, res) => {
 
     const insight = await groqService.generateDailyCosmicInsight(
       cosmicSignals,
-      userProfile
+      userProfile,
     );
 
     return res.status(200).json({

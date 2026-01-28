@@ -2,7 +2,7 @@ const groqService = require("../services/groqService");
 const UserDetails = require("../models/userDetails");
 const astroService = require("../services/astroService");
 const Goals = require("../models/goalsModel");
-const tokenDecode = require("../helpers/tokenDecoder");
+const tokenDecode = require("../helpers/tokenDecoderHelper");
 
 const ASTRO_URL = process.env.ASTRO_URL || "http://127.0.0.1:5000/";
 
@@ -59,7 +59,7 @@ const getDailyCosmicInsight = async (req, res) => {
 
     const insight = await groqService.generateDailyCosmicInsight(
       cosmicSignals,
-      null
+      null,
     );
 
     return res.status(200).json({
@@ -80,7 +80,7 @@ const getCustomDailyCosmicInsight = async (req, res) => {
 
     const insight = await groqService.generateDailyCosmicInsight(
       signals,
-      userProfile || null
+      userProfile || null,
     );
 
     return res.status(200).json({

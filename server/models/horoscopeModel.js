@@ -14,13 +14,8 @@ const HoroscopeSchema = new mongoose.Schema(
     },
 
     date: {
-      type: Date,
+      type: String,
       required: true,
-      default: () => {
-        const d = new Date();
-        d.setHours(0, 0, 0, 0);
-        return d;
-      },
     },
 
     heading: {
@@ -31,6 +26,12 @@ const HoroscopeSchema = new mongoose.Schema(
     tags: {
       type: [String],
       default: [],
+    },
+
+    day_at_glance: {
+      love: { type: String, required: true },
+      work: { type: String, required: true },
+      self: { type: String, required: true },
     },
   },
   {
@@ -43,6 +44,6 @@ const HoroscopeSchema = new mongoose.Schema(
 
 HoroscopeSchema.index({ user_id: 1, date: 1 }, { unique: true });
 
-const HoroscopeModel = mongoose.model("Horoscope", HoroscopeSchema);
+const Horoscope = mongoose.model("Horoscope", HoroscopeSchema);
 
-module.exports = HoroscopeModel;
+module.exports = Horoscope;
