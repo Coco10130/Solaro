@@ -14,48 +14,84 @@ import 'package:flutter/widgets.dart';
 class $AssetsFontsGen {
   const $AssetsFontsGen();
 
-  /// File path: assets/fonts/Poppins-Bold.ttf
-  String get poppinsBold => 'assets/fonts/Poppins-Bold.ttf';
+  /// File path: assets/fonts/Inter_18pt-Black.ttf
+  String get inter18ptBlack => 'assets/fonts/Inter_18pt-Black.ttf';
 
-  /// File path: assets/fonts/Poppins-BoldItalic.ttf
-  String get poppinsBoldItalic => 'assets/fonts/Poppins-BoldItalic.ttf';
+  /// File path: assets/fonts/Inter_18pt-BlackItalic.ttf
+  String get inter18ptBlackItalic => 'assets/fonts/Inter_18pt-BlackItalic.ttf';
 
-  /// File path: assets/fonts/Poppins-Italic.ttf
-  String get poppinsItalic => 'assets/fonts/Poppins-Italic.ttf';
+  /// File path: assets/fonts/Inter_18pt-Bold.ttf
+  String get inter18ptBold => 'assets/fonts/Inter_18pt-Bold.ttf';
 
-  /// File path: assets/fonts/Poppins-Light.ttf
-  String get poppinsLight => 'assets/fonts/Poppins-Light.ttf';
+  /// File path: assets/fonts/Inter_18pt-BoldItalic.ttf
+  String get inter18ptBoldItalic => 'assets/fonts/Inter_18pt-BoldItalic.ttf';
 
-  /// File path: assets/fonts/Poppins-LightItalic.ttf
-  String get poppinsLightItalic => 'assets/fonts/Poppins-LightItalic.ttf';
+  /// File path: assets/fonts/Inter_18pt-ExtraBold.ttf
+  String get inter18ptExtraBold => 'assets/fonts/Inter_18pt-ExtraBold.ttf';
 
-  /// File path: assets/fonts/Poppins-Medium.ttf
-  String get poppinsMedium => 'assets/fonts/Poppins-Medium.ttf';
+  /// File path: assets/fonts/Inter_18pt-ExtraBoldItalic.ttf
+  String get inter18ptExtraBoldItalic =>
+      'assets/fonts/Inter_18pt-ExtraBoldItalic.ttf';
 
-  /// File path: assets/fonts/Poppins-MediumItalic.ttf
-  String get poppinsMediumItalic => 'assets/fonts/Poppins-MediumItalic.ttf';
+  /// File path: assets/fonts/Inter_18pt-ExtraLight.ttf
+  String get inter18ptExtraLight => 'assets/fonts/Inter_18pt-ExtraLight.ttf';
 
-  /// File path: assets/fonts/Poppins-Regular.ttf
-  String get poppinsRegular => 'assets/fonts/Poppins-Regular.ttf';
+  /// File path: assets/fonts/Inter_18pt-ExtraLightItalic.ttf
+  String get inter18ptExtraLightItalic =>
+      'assets/fonts/Inter_18pt-ExtraLightItalic.ttf';
 
-  /// File path: assets/fonts/Poppins-SemiBold.ttf
-  String get poppinsSemiBold => 'assets/fonts/Poppins-SemiBold.ttf';
+  /// File path: assets/fonts/Inter_18pt-Italic.ttf
+  String get inter18ptItalic => 'assets/fonts/Inter_18pt-Italic.ttf';
 
-  /// File path: assets/fonts/Poppins-SemiBoldItalic.ttf
-  String get poppinsSemiBoldItalic => 'assets/fonts/Poppins-SemiBoldItalic.ttf';
+  /// File path: assets/fonts/Inter_18pt-Light.ttf
+  String get inter18ptLight => 'assets/fonts/Inter_18pt-Light.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-LightItalic.ttf
+  String get inter18ptLightItalic => 'assets/fonts/Inter_18pt-LightItalic.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-Medium.ttf
+  String get inter18ptMedium => 'assets/fonts/Inter_18pt-Medium.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-MediumItalic.ttf
+  String get inter18ptMediumItalic =>
+      'assets/fonts/Inter_18pt-MediumItalic.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-Regular.ttf
+  String get inter18ptRegular => 'assets/fonts/Inter_18pt-Regular.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-SemiBold.ttf
+  String get inter18ptSemiBold => 'assets/fonts/Inter_18pt-SemiBold.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-SemiBoldItalic.ttf
+  String get inter18ptSemiBoldItalic =>
+      'assets/fonts/Inter_18pt-SemiBoldItalic.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-Thin.ttf
+  String get inter18ptThin => 'assets/fonts/Inter_18pt-Thin.ttf';
+
+  /// File path: assets/fonts/Inter_18pt-ThinItalic.ttf
+  String get inter18ptThinItalic => 'assets/fonts/Inter_18pt-ThinItalic.ttf';
 
   /// List of all assets
   List<String> get values => [
-    poppinsBold,
-    poppinsBoldItalic,
-    poppinsItalic,
-    poppinsLight,
-    poppinsLightItalic,
-    poppinsMedium,
-    poppinsMediumItalic,
-    poppinsRegular,
-    poppinsSemiBold,
-    poppinsSemiBoldItalic,
+    inter18ptBlack,
+    inter18ptBlackItalic,
+    inter18ptBold,
+    inter18ptBoldItalic,
+    inter18ptExtraBold,
+    inter18ptExtraBoldItalic,
+    inter18ptExtraLight,
+    inter18ptExtraLightItalic,
+    inter18ptItalic,
+    inter18ptLight,
+    inter18ptLightItalic,
+    inter18ptMedium,
+    inter18ptMediumItalic,
+    inter18ptRegular,
+    inter18ptSemiBold,
+    inter18ptSemiBoldItalic,
+    inter18ptThin,
+    inter18ptThinItalic,
   ];
 }
 
@@ -88,6 +124,10 @@ class $AssetsImagesGen {
   AssetGenImage get a404Image =>
       const AssetGenImage('assets/images/404_image.png');
 
+  /// File path: assets/images/ask_the_stars_image.jpg
+  AssetGenImage get askTheStarsImage =>
+      const AssetGenImage('assets/images/ask_the_stars_image.jpg');
+
   /// File path: assets/images/background.png
   AssetGenImage get background =>
       const AssetGenImage('assets/images/background.png');
@@ -102,6 +142,9 @@ class $AssetsImagesGen {
 
   /// File path: assets/images/image_1.png
   AssetGenImage get image1 => const AssetGenImage('assets/images/image_1.png');
+
+  /// File path: assets/images/leaves.png
+  AssetGenImage get leaves => const AssetGenImage('assets/images/leaves.png');
 
   /// File path: assets/images/moon.png
   AssetGenImage get moon => const AssetGenImage('assets/images/moon.png');
@@ -124,33 +167,36 @@ class $AssetsImagesGen {
   AssetGenImage get timeAndDate =>
       const AssetGenImage('assets/images/time_and_date.png');
 
+  /// File path: assets/images/transit.webp
+  AssetGenImage get transit =>
+      const AssetGenImage('assets/images/transit.webp');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     a404,
     a404Image,
+    askTheStarsImage,
     background,
     birthChart,
     dailyCosmicInsights,
     image1,
+    leaves,
     moon,
     pisces,
     scorpion,
     secondBackground,
     star1,
     timeAndDate,
+    transit,
   ];
 }
 
 class Assets {
   const Assets._();
 
-  static const String aEnv = '.env';
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
-
-  /// List of all assets
-  static List<String> get values => [aEnv];
 }
 
 class AssetGenImage {

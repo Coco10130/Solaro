@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application/config/router/app_router.dart';
-
-import 'config/di/dependency_injection.dart';
 import 'config/theme/app_colors.dart';
 
 final appRouter = AppRouter();
@@ -14,7 +12,6 @@ Future<void> main() async {
     SystemUiOverlayStyle(statusBarColor: AppColors.background),
   );
 
-  await setup();
 
   runApp(const MyApp());
 }
@@ -28,7 +25,7 @@ class MyApp extends StatelessWidget {
       title: 'Solaro',
       theme: ThemeData(
         useMaterial3: true,
-        fontFamily: 'Poppins',
+        fontFamily: 'Inter',
       ),
       debugShowCheckedModeBanner: false,
       routerConfig: appRouter.router,

@@ -1,223 +1,103 @@
-import 'router_imports.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/pages/not_found_page.dart';
+import 'package:flutter_application/core/presentation/pages/wrapper.dart';
+import 'package:flutter_application/features/auth/presentation/pages/auth_layout.dart';
+import 'package:flutter_application/features/auth/presentation/pages/forgot_password.dart';
+import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
+import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/explore/presentation/pages/explore_page.dart';
+import '../../features/forecast/presentation/pages/forecast_page.dart';
+import '../../features/match/presentation/pages/match_page.dart';
+import '../../features/you/presentation/pages/you_page.dart';
 
 class AppRouter {
-  static final _shellNavigatorKey = GlobalKey<NavigatorState>();
-  final SecureStorage _secureStorage = SecureStorage();
-  bool _hasInitializedAuth = false;
-
-  late final GoRouter router = GoRouter(
+  final GoRouter router = GoRouter(
     initialLocation: '/welcome',
-    redirect: _handleRedirect,
-    routes: _buildRoutes(),
     errorPageBuilder: _buildErrorPage,
-  );
-
-  Future<String?> _handleRedirect(
-    BuildContext context,
-    GoRouterState state,
-  ) async {
-    if (_hasInitializedAuth && state.matchedLocation == state.uri.toString()) {
-      return null;
-    }
-
-    final isAuthenticated = await _checkAuthentication();
-    final isGoingToAuth = _isAuthRoute(state.matchedLocation);
-
-    _hasInitializedAuth = true;
-
-    if (isAuthenticated && isGoingToAuth) return '/home';
-    if (!isAuthenticated && !isGoingToAuth) return '/welcome';
-
-    return null;
-  }
-
-  Future<bool> _checkAuthentication() async {
-    final tokenData = await _secureStorage.getTokenData();
-    return tokenData?.accessToken?.isNotEmpty ?? false;
-  }
-
-  bool _isAuthRoute(String location) {
-    return location == '/welcome' || location == '/login';
-  }
-
-  List<RouteBase> _buildRoutes() {
-    return [
+    routes: [
       GoRoute(
-        name: 'welcome',
+        path: '/auth-layout',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: AuthLayout(),
+          );
+        },
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: ForgotPassword(),
+          );
+        },
+      ),
+      GoRoute(
         path: '/welcome',
-        pageBuilder: (context, state) => _buildPageWithFadeTransition(
-          key: state.pageKey,
-          child: const WelcomePage(),
-        ),
-      ),
-      GoRoute(
-        name: 'login',
-        path: '/login',
-        pageBuilder: (context, state) => _buildPageWithSlideTransition(
-          key: state.pageKey,
-          child: const LoginPage(),
-        ),
-      ),
-      GoRoute(
-        name: 'personalization',
-        path: '/personalization',
-        pageBuilder: (context, state) => _buildPageWithSlideTransition(
-          key: state.pageKey,
-          child: const PersonalizationLayout(),
-        ),
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: WelcomePage(),
+          );
+        },
       ),
       ShellRoute(
-        navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) => Wrapper(child: child),
         routes: [
           GoRoute(
-            name: 'home',
             path: '/home',
             pageBuilder: (context, state) {
               return _buildPageWithFadeTransition(
                 key: state.pageKey,
-                child: const HomePage(),
+                child: HomePage(),
               );
             },
           ),
           GoRoute(
-            name: 'void',
-            path: '/void',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const VoidPage(),
-            ),
-          ),
-          ShellRoute(
-            builder: (context, state, child) {
-              return MultiBlocProvider(
-                providers: [
-                  BlocProvider(create: (context) => ConnectNavigationBloc()),
-                  BlocProvider(create: (context) => ImagePickerBloc()),
-                ],
-                child: child,
+            path: '/forecast',
+            pageBuilder: (context, state) {
+              return _buildPageWithFadeTransition(
+                key: state.pageKey,
+                child: ForecastPage(),
               );
             },
-            routes: [
-              GoRoute(
-                name: 'connect',
-                path: '/connect',
-                pageBuilder: (context, state) {
-                  return _buildPageWithFadeTransition(
-                    key: state.pageKey,
-                    child: ConnectPage(),
-                  );
-                },
-              ),
-              GoRoute(
-                name: 'connect-layout',
-                path: '/connect-layout',
-                pageBuilder: (context, state) {
-                  final person = state.extra as String;
-                  return _buildPageWithFadeTransition(
-                    key: state.pageKey,
-                    child: ConnectLayout(person: person),
-                  );
-                },
-              ),
-            ],
           ),
           GoRoute(
-            name: 'chat',
-            path: '/chat',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const ChatPage(),
-            ),
+            path: '/you',
+            pageBuilder: (context, state) {
+              return _buildPageWithFadeTransition(
+                key: state.pageKey,
+                child: YouPage(),
+              );
+            },
           ),
           GoRoute(
-            name: 'profile',
-            path: '/profile',
-            pageBuilder: (context, state) => _buildPageWithFadeTransition(
-              key: state.pageKey,
-              child: const ProfilePage(),
-            ),
+            path: '/match',
+            pageBuilder: (context, state) {
+              return _buildPageWithFadeTransition(
+                key: state.pageKey,
+                child: MatchPage(),
+              );
+            },
+          ),
+          GoRoute(
+            path: '/explore',
+            pageBuilder: (context, state) {
+              return _buildPageWithFadeTransition(
+                key: state.pageKey,
+                child: ExplorePage(),
+              );
+            },
           ),
         ],
       ),
-      GoRoute(
-        name: 'create-user-info',
-        path: '/create-user-info',
-        pageBuilder: (context, state) {
-          final request = state.extra as PersonalizationEntity;
-          return _buildPageWithFadeTransition(
-            key: state.pageKey,
-            child: CreatingUserInfoPage(request: request),
-          );
-        },
-      ),
-      GoRoute(
-        name: 'planetary-hours-info',
-        path: '/planetary-hours-info',
-        pageBuilder: (context, state) {
-          final String planet = state.extra as String;
-          return _buildPageWithFadeTransition(
-            key: state.pageKey,
-            child: PlanetaryHoursInfoPage(planet: planet),
-          );
-        },
-      ),
-      GoRoute(
-        name: 'check-compatibility-loading',
-        path: '/check-compatibility-loading',
-        pageBuilder: (context, state) {
-          final entity = state.extra as CheckCompatibilityEntity;
-          return _buildPageWithFadeTransition(
-            key: state.pageKey,
-            child: CheckCompatibilityLoadingPage(entity: entity),
-          );
-        },
-      ),
-      GoRoute(
-        name: 'compatibility-result',
-        path: '/compatibility-result',
-        pageBuilder: (context, state) {
-          final response = state.extra as CheckCompatibilityResponseEntity;
-          return _buildPageWithFadeTransition(
-            key: state.pageKey,
-            child: CompatibilityResultPage(response: response),
-          );
-        },
-      ),
-      GoRoute(
-        name: 'saved-matches',
-        path: '/saved-matches',
-        pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
-            key: state.pageKey,
-            child: SavedMatchesPage(),
-          );
-        },
-      ),
-      GoRoute(
-        name: 'saved-matches-info-card',
-        path: '/saved-matches-info-card',
-        pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
-            key: state.pageKey,
-            child: SavedMatchesInfoCardPage(),
-          );
-        },
-      ),
-      GoRoute(
-        name: 'settings',
-        path: '/settings',
-        pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
-            key: state.pageKey,
-            child: SettingsPage(),
-          );
-        },
-      ),
-    ];
-  }
+    ],
+  );
 
-  Page _buildErrorPage(BuildContext context, GoRouterState state) {
+  static Page _buildErrorPage(BuildContext context, GoRouterState state) {
     return _buildPageWithSlideTransition(
       key: state.pageKey,
       child: const NotFoundPage(),
