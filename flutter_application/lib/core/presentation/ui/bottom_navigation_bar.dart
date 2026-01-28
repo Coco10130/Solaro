@@ -13,7 +13,7 @@ class MyBottomNavigationBar extends StatelessWidget {
 
     if (location.startsWith('/home')) return 0;
     if (location.startsWith('/forecast')) return 1;
-    if (location.startsWith('/you')) return 2;
+    if (location.startsWith('/report')) return 2;
     if (location.startsWith('/match')) return 3;
     if (location.startsWith('/explore')) return 4;
 
@@ -29,7 +29,7 @@ class MyBottomNavigationBar extends StatelessWidget {
         context.go('/forecast');
         break;
       case 2:
-        context.go('/you');
+        context.go('/report');
         break;
       case 3:
         context.go('/match');
@@ -73,7 +73,7 @@ class MyBottomNavigationBar extends StatelessWidget {
           BottomNavigationBarItem(
             icon: Icon(PhosphorIcons.userCircle(PhosphorIconsStyle.regular)),
             activeIcon: Icon(PhosphorIcons.userCircle(PhosphorIconsStyle.fill)),
-            label: 'You',
+            label: 'Report',
           ),
           BottomNavigationBarItem(
             icon: Icon(PhosphorIcons.heart(PhosphorIconsStyle.regular)),

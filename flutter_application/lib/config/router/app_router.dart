@@ -10,7 +10,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/match/presentation/pages/match_page.dart';
-import '../../features/you/presentation/pages/you_page.dart';
+import '../../features/report/presentation/pages/report_page.dart';
 
 class AppRouter {
   final GoRouter router = GoRouter(
@@ -66,11 +66,11 @@ class AppRouter {
             },
           ),
           GoRoute(
-            path: '/you',
+            path: '/report',
             pageBuilder: (context, state) {
               return _buildPageWithFadeTransition(
                 key: state.pageKey,
-                child: YouPage(),
+                child: ReportPage(),
               );
             },
           ),
