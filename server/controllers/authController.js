@@ -3,6 +3,7 @@ const signToken = require("../helpers/signToken");
 const { OAuth2Client } = require("google-auth-library");
 const axios = require("axios");
 const { uploadImage } = require("../helpers/cloudinaryUploader");
+const { sendOtp, verifyOtp } = require("../helpers/otpHelper");
 
 const { comparePassword } = require("../helpers/authenticationHelper");
 
@@ -54,7 +55,7 @@ const googleAuthCallback = (req, res) => {
   return res.redirect(
     `solaro://creating-account` +
       `?token=${token}` +
-      `&onboarding_completed=${onboardingCompleted}`
+      `&onboarding_completed=${onboardingCompleted}`,
   );
 };
 
@@ -166,9 +167,60 @@ const googleAndroidRegister = async (req, res) => {
   }
 };
 
+const emailOtp = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    // Validate input
+    if (!email) {
+      return res.status(400).json({
+        success: false,
+        errorMessage: "Email is required",
+      });
+    }
+
+    // Email format validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({
+        success: false,
+        errorMessage: "Invalid email format",
+      });
+    }
+
+    const existingEmail = await User.findOne({ email });
+
+    if (existingEmail) {
+      return res.status(400).json({
+        success: false,
+        errorMessage: "Email already in use",
+      });
+    }
+
+    const hash = await sendOtp({
+      email: email,
+      subject: "Your Solaro Verification Code",
+    });
+
+    return res.status(200).json({
+      message: "OTP sent successfully. Please check your email.",
+      hash: hash,
+    });
+  } catch (error) {
+    console.error("Error in emailOtp controller:", error);
+
+    return res.status(500).json({
+      success: false,
+      errorMessage: "Failed to send OTP. Please try again later.",
+      ...(process.env.NODE_ENV === "development" && { debug: error.message }),
+    });
+  }
+};
+
 module.exports = {
   googleAuthCallback,
   clientLogin,
   googleAndroidLogin,
   googleAndroidRegister,
+  emailOtp,
 };

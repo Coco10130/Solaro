@@ -31,7 +31,7 @@ class GroqService {
 
     const userPrompt = cosmicInsightPrompts.buildUserPrompt(
       cosmicSignals,
-      userProfile
+      userProfile,
     );
 
     try {
@@ -72,7 +72,7 @@ class GroqService {
 
     const userPrompt = horoScopePrompts.buildUserPrompt(
       userSign,
-      normalizedAstro
+      normalizedAstro,
     );
 
     const response = await this.client.chat.completions.create({
@@ -85,10 +85,18 @@ class GroqService {
       max_tokens: 300,
     });
 
+    const rawText = response.choices[0]?.message?.content?.trim();
+    const parsed = parseGroqJSON(rawText);
+
     return {
       zodiac_sign: userSign,
       date: normalizedAstro.date,
-      horoscope: response.choices[0]?.message?.content?.trim(),
+      heading: parsed.heading || "Today's Focus",
+      horoscope: parsed.message || "",
+      tags:
+        Array.isArray(parsed.tags) && parsed.tags.length === 3
+          ? parsed.tags
+          : ["calm", "focused", "grounded"],
     };
   }
 
@@ -125,7 +133,7 @@ class GroqService {
 
     const userPrompt = dailyGuidancePrompts.buildUserPrompt(
       interests,
-      daily.signals
+      daily.signals,
     );
 
     const response = await this.client.chat.completions.create({
@@ -179,7 +187,7 @@ class GroqService {
     const userPrompt = voidPrompts.buildUserPrompt(
       category,
       question,
-      userProfile
+      userProfile,
     );
 
     try {
@@ -212,7 +220,7 @@ class GroqService {
   async generateQuickVoidInsight(category, userProfile) {
     const userPrompt = voidPrompts.buildQuickInsightPrompt(
       category,
-      userProfile
+      userProfile,
     );
 
     try {
@@ -241,7 +249,7 @@ class GroqService {
   async generatePersonalizedQuestions(category, userProfile) {
     const userPrompt = voidPrompts.buildPersonalizedQuestionsPrompt(
       category,
-      userProfile
+      userProfile,
     );
 
     try {
@@ -279,7 +287,7 @@ class GroqService {
     const promises = categories.map(async (category) => {
       const result = await this.generatePersonalizedQuestions(
         category,
-        userProfile
+        userProfile,
       );
       return { category, questions: result.questions };
     });

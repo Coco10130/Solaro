@@ -1,6 +1,6 @@
 const UserDetails = require("../models/userDetails");
 const astrologyService = require("../services/astroService");
-const geminiService = require("../services/geminiService");
+// const geminiService = require("../services/geminiService");
 const groqService = require("../services/groqService");
 const HttpError = require("../utils/httpError");
 const tokenDecode = require("../helpers/tokenDecoder");
@@ -34,7 +34,7 @@ const generateHoroscope = async (req, res) => {
     if (!VALID_SIGNS.includes(normalizedSign)) {
       throw new HttpError(
         `Invalid zodiac sign. Must be one of: ${VALID_SIGNS.join(", ")}`,
-        400
+        400,
       );
     }
 
@@ -50,7 +50,7 @@ const generateHoroscope = async (req, res) => {
 
     const result = await groqService.generateHoroscope(
       normalizedSign,
-      astroData
+      astroData,
     );
 
     return res.status(200).json(result);
