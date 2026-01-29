@@ -2,7 +2,7 @@ const FriendRequest = require("../models/friendRequestModel.js");
 const Friendship = require("../models/friendshipModel.js");
 const User = require("../models/userModel.js");
 const withTransaction = require("../utils/withTransaction.js");
-const HttpError = require("../utils/httpError.js");
+const HttpError = require("../utils/httpErrorUtil.js");
 const tokenDecode = require("../helpers/tokenDecoderHelper.js");
 
 const sendFriendRequest = async (req, res) => {

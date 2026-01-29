@@ -1,5 +1,5 @@
 const axios = require("axios");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const getUserLocalDate = require("../helpers/getUserLocalDateHelper");
 const { DateTime } = require("luxon");
 const {
@@ -227,7 +227,7 @@ class AstrologyService {
           "X-API-Key": API_KEY,
         },
         timeout: 15_000,
-      }
+      },
     );
 
     return response.data;

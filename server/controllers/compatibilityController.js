@@ -1,6 +1,6 @@
 const SavedMatch = require("../models/savedMatchModel");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const astroService = require("../services/astroService");
 const groqService = require("../services/groqService");
 const {

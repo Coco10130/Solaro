@@ -1,8 +1,4 @@
 const groqService = require("../services/groqService");
-const UserDetails = require("../models/userDetails");
-const astroService = require("../services/astroService");
-const Goals = require("../models/goalsModel");
-const tokenDecode = require("../helpers/tokenDecoderHelper");
 
 const ASTRO_URL = process.env.ASTRO_URL || "http://127.0.0.1:5000/";
 

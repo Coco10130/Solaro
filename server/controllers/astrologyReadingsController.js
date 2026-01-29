@@ -1,4 +1,4 @@
-const UserDetails = require("../models/userDetails");
+const UserDetails = require("../models/userDetailsModel");
 const Goals = require("../models/goalsModel");
 const CosmicTips = require("../models/cosmicTipsModel");
 const DailyGuidance = require("../models/dailyGuidanceModel");
@@ -6,7 +6,7 @@ const ElementalTips = require("../models/elementalTipsModel");
 
 const astrologyService = require("../services/astroService");
 const groqService = require("../services/groqService");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
 const formatCosmicTips = require("../utils/formatCosmicTips");

@@ -20,6 +20,7 @@ async function seedUser() {
       user_name: "Client",
       email: clientEmail,
       role: "user",
+      full_name: "Client User",
       password: hashedPassword,
       user_avatar: "https://placehold.co/300x300/orange/white",
     });

@@ -1,9 +1,9 @@
 const User = require("../models/userModel");
 const Goals = require("../models/goalsModel");
-const UserDetails = require("../models/userDetails");
+const UserDetails = require("../models/userDetailsModel");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const withTransaction = require("../utils/withTransaction");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const { DateTime } = require("luxon");
 const astroService = require("../services/astroService");
 

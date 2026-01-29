@@ -1,7 +1,7 @@
-const UserDetails = require("../models/userDetails");
+const UserDetails = require("../models/userDetailsModel");
 const astrologyService = require("../services/astroService");
 const planetaryHoursData = require("../data/planetaryHoursData");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
 

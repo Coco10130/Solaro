@@ -1,9 +1,9 @@
-const UserDetails = require("../models/userDetails");
+const UserDetails = require("../models/userDetailsModel");
 const VoidInsight = require("../models/voidInsightModel");
 const VoidQuestions = require("../models/voidQuestionsModel");
 const VoidSavedInsight = require("../models/voidSavedInsightModel");
 const groqService = require("../services/groqService");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const voidPrompts = require("../config/voidPrompts");
 const { DateTime } = require("luxon");

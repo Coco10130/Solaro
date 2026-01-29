@@ -1,5 +1,4 @@
 function calculatePersonalYearNumber(birthDate, currentYear) {
-  // Handle both Date objects and strings
   const date = birthDate instanceof Date ? birthDate : new Date(birthDate);
 
   const birthDay = date.getDate();

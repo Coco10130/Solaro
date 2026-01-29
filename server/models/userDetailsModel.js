@@ -81,7 +81,7 @@ const UserDetailsSchema = new mongoose.Schema(
       createdAt: "created_at",
       updatedAt: "updated_at",
     },
-  }
+  },
 );
 
 UserDetailsSchema.index({ user_id: 1 }, { unique: true });
