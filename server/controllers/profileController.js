@@ -159,7 +159,7 @@ const updateProfile = async (req, res) => {
         }
 
         const birthDateTimeLocal = DateTime.fromISO(
-          `${birthDate}T${birthTime}`,
+          `${birthDate}T${birthTime ? birthTime : "00:00:00"}`,
           {
             zone: timezone,
           },
@@ -289,19 +289,9 @@ const createUserInfo = async (req, res) => {
       //! VALIDATIONS
       if (!user) throw new HttpError("User not found", 404);
 
-      const birthDateTimeLocal = DateTime.fromISO(`${birthDate}T${birthTime}`, {
-        zone: timezone,
-      });
-
-      if (!birthDateTimeLocal.isValid) {
-        throw new HttpError("Invalid birth date or time.", 400);
-      }
-
-      const birthDateLocalISO = birthDateTimeLocal.toISO({
-        suppressMilliseconds: true,
-        includeOffset: false,
-      });
-
+      // Validate required fields first
+      if (!birthDate) throw new HttpError("Birth date is required", 400);
+      if (!timezone) throw new HttpError("Timezone is required", 400);
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
       if (!relationshipStatus)
@@ -314,12 +304,97 @@ const createUserInfo = async (req, res) => {
         throw new HttpError("Goal/s is required", 400);
       }
 
-      // Optional: Check if username is already taken, uncomment this if needed
-      // const existingUserName = await User.findOne({ userName });
+      // Extract date only
+      const dateOnly = birthDate.includes("T")
+        ? birthDate.split("T")[0]
+        : birthDate;
 
-      // if (existingUserName) throw new HttpError("Username already taken", 400);
+      const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+      if (!dateRegex.test(dateOnly)) {
+        throw new HttpError(
+          "Invalid birth date format. Expected: YYYY-MM-DD",
+          400,
+        );
+      }
 
-      const response = await astroService.zodiacSign(birthDate);
+      // Validate timezone
+      const testDateTime = DateTime.local().setZone(timezone);
+      if (!testDateTime.isValid) {
+        throw new HttpError(`Invalid timezone: ${timezone}`, 400);
+      }
+
+      // Create midnight in user's timezone
+      let birthDateTimeLocal;
+
+      if (birthTime && typeof birthTime === "string" && birthTime.trim()) {
+        // User provided birth time - use it
+        const trimmedTime = birthTime.trim();
+        let timeToUse;
+
+        // Add seconds if not provided (e.g., "14:30" -> "14:30:00")
+        if (trimmedTime.match(/^\d{2}:\d{2}$/)) {
+          timeToUse = `${trimmedTime}:00`;
+        } else if (trimmedTime.match(/^\d{2}:\d{2}:\d{2}$/)) {
+          timeToUse = trimmedTime;
+        } else {
+          throw new HttpError(
+            "Invalid birth time format. Expected: HH:MM or HH:MM:SS",
+            400,
+          );
+        }
+
+        birthDateTimeLocal = DateTime.fromISO(`${dateOnly}T${timeToUse}`, {
+          zone: timezone,
+        });
+      } else {
+        // No birth time provided - use midnight (start of day) in user's timezone
+        const [year, month, day] = dateOnly.split("-").map(Number);
+
+        birthDateTimeLocal = DateTime.fromObject(
+          {
+            year,
+            month,
+            day,
+            hour: 0,
+            minute: 0,
+            second: 0,
+            millisecond: 0,
+          },
+          { zone: timezone },
+        );
+      }
+
+      if (!birthDateTimeLocal.isValid) {
+        console.error("[ERROR] DateTime creation failed:", {
+          dateOnly,
+          birthTime,
+          timezone,
+          reason: birthDateTimeLocal.invalidReason,
+          explanation: birthDateTimeLocal.invalidExplanation,
+        });
+
+        throw new HttpError(
+          `Invalid birth date or time: ${birthDateTimeLocal.invalidReason || "Unknown error"}`,
+          400,
+        );
+      }
+
+      // Store as ISO string with timezone offset
+      const birthDateLocalISO = birthDateTimeLocal.toISO({
+        suppressMilliseconds: true,
+      });
+
+      console.log("[DEBUG] Birth DateTime Info:", {
+        input: { birthDate, birthTime, timezone },
+        parsed: {
+          dateOnly,
+          localTime: birthDateTimeLocal.toISO(),
+          offset: birthDateTimeLocal.offsetNameShort,
+          stored: birthDateLocalISO,
+        },
+      });
+
+      const response = await astroService.zodiacSign(dateOnly);
 
       const birth_place = {
         name: birthPlace,
@@ -341,6 +416,7 @@ const createUserInfo = async (req, res) => {
         gender,
         relationship_status: relationshipStatus,
         zodiac_sign: response.zodiac_sign.toLowerCase(),
+        has_birth_time: !!(birthTime && birthTime.trim()),
       };
 
       await User.findByIdAndUpdate(
