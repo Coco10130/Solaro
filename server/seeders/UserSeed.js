@@ -21,6 +21,8 @@ async function seedUser() {
       email: clientEmail,
       role: "user",
       full_name: "Client User",
+      user_image:
+        "https://res.cloudinary.com/dyh0e7q7q/image/upload/v1766934455/profiles/zxr7lytlwtu2gmk0ovkt.png",
       password: hashedPassword,
       user_avatar: "https://placehold.co/300x300/orange/white",
     });

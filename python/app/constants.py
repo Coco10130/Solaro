@@ -172,3 +172,68 @@ TOTAL_SECTION_WEIGHTS = {
     "chemistry": 0.25,
     "long_term": 0.25,
 }
+
+RELATIONSHIP_WEIGHTS = {
+    "love": {
+        "love_emotional": 0.35,
+        "communication": 0.25,
+        "chemistry": 0.25,
+        "long_term": 0.15,
+    },
+    "business": {
+        "love_emotional": 0.10,
+        "communication": 0.35,
+        "chemistry": 0.10,
+        "long_term": 0.45,
+    },
+    "friendship": {
+        "love_emotional": 0.20,
+        "communication": 0.40,
+        "chemistry": 0.15,
+        "long_term": 0.25,
+    },
+    "family": {
+        "love_emotional": 0.30,
+        "communication": 0.30,
+        "chemistry": 0.05,
+        "long_term": 0.35,
+    },
+}
+
+RELATIONSHIP_SECTION_RULES = {
+    "love": {
+        "love_emotional": {
+            ("Sun", "Moon"): 1.0,
+            ("Moon", "Moon"): 1.0,
+            ("Venus", "Mars"): 1.0,
+            ("Moon", "Venus"): 0.8,
+        },
+        "chemistry": {
+            ("Mars", "Venus"): 1.0,
+            ("Mars", "Mars"): 0.7,
+        },
+    },
+    "business": {
+        "communication": {
+            ("Mercury", "Mercury"): 1.0,
+            ("Sun", "Mercury"): 0.8,
+        },
+        "long_term": {
+            ("Saturn", "Sun"): 0.9,
+            ("Jupiter", "Saturn"): 0.8,
+        },
+    },
+    "friendship": {
+        "communication": {
+            ("Mercury", "Mercury"): 1.0,
+            ("Sun", "Sun"): 0.8,
+        },
+    },
+    "family": {
+        "love_emotional": {
+            ("Moon", "Moon"): 1.0,
+            ("Sun", "Moon"): 0.9,
+        },
+      
+    },
+}

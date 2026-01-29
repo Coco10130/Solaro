@@ -5,6 +5,7 @@ const {
   getPersonalNumber,
   calculateNumerology,
   getDailyAffirmation,
+  personalNumberInterpretation,
 } = require("../controllers/horoscopeController");
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 
@@ -17,5 +18,7 @@ router.get("/v1/personal-number", getPersonalNumber);
 router.get("/v1/daily-affirmation", getDailyAffirmation);
 
 router.get("/v1/calculate/numerology", calculateNumerology);
+
+router.get("/v1/personal-number/interpretation", personalNumberInterpretation);
 
 module.exports = router;

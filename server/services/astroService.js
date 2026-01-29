@@ -212,10 +212,11 @@ class AstrologyService {
     return response.data;
   }
 
-  async compatibilityCalculations(personA, personB) {
+  async compatibilityCalculations(personA, personB, relationshipType) {
     const payload = {
       personA: parseBirthData(personA),
       personB: parseBirthData(personB),
+      relationshipType: relationshipType,
     };
 
     const response = await axios.post(
