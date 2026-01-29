@@ -1,34 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_gradients.dart';
-import 'package:flutter_application/core/presentation/ui/custom_ink_well.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
 
 class PrimaryButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  const PrimaryButton({super.key, required this.text, this.onPressed});
+  final String label;
+  final VoidCallback onTap;
+  final Icon? icon;
+
+  const PrimaryButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        gradient: AppGradients.primary,
-        borderRadius: BorderRadius.circular(60),
-      ),
-      child: CustomInkWell(
-        onTap: onPressed,
-        child: Container(
-          padding: EdgeInsets.symmetric(vertical: 16),
-          child: Center(
-            child: Text(
-              text,
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w600,
-              ),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(500),
+          color: AppColors.primaryDefault,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[icon!, const SizedBox(width: 8)],
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.bodySemiBold.copyWith(color: Colors.white),
             ),
-          ),
+          ],
         ),
       ),
     );

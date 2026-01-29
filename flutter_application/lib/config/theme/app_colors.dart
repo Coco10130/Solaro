@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  AppColors._();
+  static const primary = Color(0xFF0284c7);
+  static const primaryDefault = Color(0xFF0f172a);
+  static const primaryTeal = Color(0xff14b8a6);
+  static const secondaryTeal = Color(0xff0d9488);
 
-  static const Color primary = Color(0xFF7F5AD4);
-  static const Color background = Color(0xFF0A0A0F);
-  static const Color card = Color(0xFF1A1A24);
-  static const Color surface = Color(0xFF252530);
+  static const background = Color(0xFFF8FAFC);
+  static const secondaryBackground = Color(0xFFF1F5F9);
+  static const card = Color(0xffffffff);
 
-  static const Color textPrimary = Colors.white;
-  static const Color textSecondary = Color(0xFFA0A0B8);
-  static const Color textMuted = Color(0xFF6B6B80);
+  static const textPrimary = Color(0xFF0f172a);
+  static const textSecondary = Color(0xFF64748b);
+  static const textTertiary = Color(0xFF94a3b8);
+  static const textMuted = Color(0xFFcbd5e1);
 
-  static const Color success = Color(0xFF3AC42F);
-  static const Color error = Color(0xFFFF6062);
+  static const border = Color(0xffcbd5e1);
+  static const borderLight = Color(0xffe2e8f0);
 }

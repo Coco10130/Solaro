@@ -1,0 +1,121 @@
+import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+
+import '../../../../config/theme/app_colors.dart';
+import '../../../../config/theme/app_text_styles.dart';
+
+class Challenge extends StatelessWidget {
+  const Challenge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionTitle(),
+        const SizedBox(height: 16),
+        _buildChallengeCard(context),
+      ],
+    );
+  }
+
+  Widget _buildSectionTitle() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Row(
+        children: [
+          Icon(
+            PhosphorIcons.shieldWarning(PhosphorIconsStyle.fill),
+            color: Colors.yellow,
+            size: 20,
+          ),
+          const SizedBox(width: 12),
+          Text(
+            'challenge'.toUpperCase(),
+            style: AppTextStyles.bodyBold.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildChallengeCard(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.borderLight),
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Text('Scattered Energy', style: AppTextStyles.subHeadingSemiBold),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.yellow.shade100,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  'Moderate',
+                  style: AppTextStyles.captionBold.copyWith(
+                    color: Colors.yellow.shade800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            "With high 5 energy, it's easy to start ten things and finish none. Focus on one major task before noon to ground yourself.",
+            style: AppTextStyles.bodyRegular.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildProgressBar(context),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProgressBar(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text("Focus Level", style: AppTextStyles.captionMedium),
+            const Spacer(),
+            Text("60%", style: AppTextStyles.captionRegular),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Container(
+          width: double.infinity,
+          height: 6,
+          decoration: BoxDecoration(
+            color: AppColors.secondaryBackground,
+            borderRadius: BorderRadius.circular(500),
+          ),
+          child: FractionallySizedBox(
+            alignment: Alignment.centerLeft,
+            widthFactor: 0.6,
+            child: Container(
+              height: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.yellow,
+                borderRadius: BorderRadius.circular(500),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

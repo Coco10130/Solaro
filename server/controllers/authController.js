@@ -99,7 +99,7 @@ const googleAndroidLogin = async (req, res) => {
     });
   } catch (error) {
     console.error("Google Android Login Error (controller):", error);
-    return res.status(500).json({ message: "Invalid Google token" });
+    return res.status(500).json({ errorMessage: "Invalid Google token" });
   }
 };
 
@@ -148,7 +148,7 @@ const googleAndroidRegister = async (req, res) => {
       cloudinaryUrl = uploadResult.url;
     }
 
-    await User.create({
+    const newUser = await User.create({
       auth_provider: "google",
       provider_user_id: sub,
       full_name: name,

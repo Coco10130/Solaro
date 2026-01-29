@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+
+class DailyAffirmationCard extends StatelessWidget {
+  const DailyAffirmationCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight),
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.background,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 4,
+                  offset: Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Container(
+              height: 40,
+              width: 40,
+              decoration: BoxDecoration(
+                color: Color(0xFFEAD6C9),
+                shape: BoxShape.circle,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'DAILY AFFIRMATION',
+            style: GoogleFonts.jetBrainsMono(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textTertiary,
+              letterSpacing: 2,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            '“I trust the timing of my life. What is meant for me will not pass by”',
+            textAlign: TextAlign.center,
+            style: AppTextStyles.headingRegular.copyWith(
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildActionBar(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildActionBar() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+      decoration: BoxDecoration(
+        color: AppColors.secondaryBackground,
+        borderRadius: BorderRadius.circular(500),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('Reflect', style: AppTextStyles.captionSemiBold),
+          const SizedBox(width: 12),
+          SizedBox(
+            height: 16,
+            child: VerticalDivider(color: AppColors.borderLight, thickness: 1),
+          ),
+          const SizedBox(width: 12),
+          Icon(
+            PhosphorIcons.heart(PhosphorIconsStyle.regular),
+            color: AppColors.textSecondary,
+            size: 16,
+          ),
+          const SizedBox(width: 12),
+          Icon(
+            PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
+            color: AppColors.textSecondary,
+            size: 16,
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,84 +1,107 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/presentation/ui/back_button.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:go_router/go_router.dart';
-
-import 'card_background.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class Header extends StatelessWidget {
   final String title;
-  final bool showBackButton;
-  final bool isChat;
-  final bool isNotification;
-  final double? fontSize;
-  const Header({
-    super.key,
-    this.title = '',
-    this.showBackButton = false,
-    this.isChat = false,
-    this.isNotification = false,
-    this.fontSize = 24,
-  });
+
+  const Header({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
+    final location = GoRouterState.of(context).uri.path;
+    final report = location == '/report';
+    final explore = location == '/explore';
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        showBackButton
-            ? Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: BackButtonWidget(
-                    onTap: () {
-                      context.pop();
-                    },
+        report || explore
+            ? SizedBox.shrink()
+            : Expanded(
+                child: Text(
+                  'SOLARO',
+                  style: AppTextStyles.captionBold.copyWith(
+                    color: AppColors.textSecondary,
+                    letterSpacing: 3,
                   ),
                 ),
-              )
-            : SizedBox.shrink(),
+              ),
         Expanded(
           flex: 2,
           child: Text(
             title,
-            textAlign: showBackButton ? TextAlign.center : null,
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: fontSize,
-              fontWeight: FontWeight.bold,
+            textAlign: report || explore ? TextAlign.start : TextAlign.center,
+            maxLines: 1,
+            style: AppTextStyles.headingSemiBold.copyWith(
+              fontStyle: FontStyle.italic,
             ),
           ),
         ),
         Expanded(
-          flex: 1,
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: isChat
-                ? chatButton()
-                : isNotification
-                ? notificationButton()
-                : Container(),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              report
+                  ? Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.secondaryBackground,
+                      ),
+                      child: Icon(
+                        PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
+                        size: 16,
+                      ),
+                    )
+                  : SizedBox.shrink(),
+
+              explore
+                  ? Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.secondaryBackground,
+                      ),
+                      child: Icon(
+                        PhosphorIcons.bagSimple(PhosphorIconsStyle.regular),
+                        size: 16,
+                      ),
+                    )
+                  : SizedBox.shrink(),
+
+              const SizedBox(width: 16),
+
+              Container(
+                padding: const EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.card,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.deepPurple.withValues(alpha: 0.12),
+                      blurRadius: 12,
+                    ),
+                  ],
+                ),
+                child: Container(
+                  height: 28,
+                  width: 28,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.red,
+                    image: DecorationImage(
+                      image: NetworkImage(
+                        "https://i.pinimg.com/736x/f4/0c/6f/f40c6f5fc070d90ee72eda4f797c6ad2.jpg",
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],
-    );
-  }
-
-  Widget notificationButton() {
-    return CardBackground(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
-        child: Icon(Icons.notifications_outlined, color: AppColors.textPrimary),
-      ),
-    );
-  }
-
-  Widget chatButton() {
-    return CardBackground(
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 11, 12, 13),
-        child: Icon(Icons.person_add, color: AppColors.textPrimary),
-      ),
     );
   }
 }

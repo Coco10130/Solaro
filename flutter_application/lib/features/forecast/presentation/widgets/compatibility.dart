@@ -1,0 +1,93 @@
+import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+
+import '../../../../config/theme/app_colors.dart';
+import '../../../../config/theme/app_text_styles.dart';
+
+class Compatibility extends StatelessWidget {
+  const Compatibility({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionTitle(),
+        const SizedBox(height: 16),
+        IntrinsicHeight(
+          child: Row(
+            children: [
+              Expanded(
+                child: _buildCompatibilityCard(
+                  "best match",
+                  "1 & 3",
+                  "Creative Synergy",
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: _buildCompatibilityCard("avoid", "4", "Too Rigid"),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSectionTitle() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Row(
+        children: [
+          Icon(
+            PhosphorIcons.heart(PhosphorIconsStyle.fill),
+            color: Colors.pink,
+            size: 20,
+          ),
+          const SizedBox(width: 12),
+          Text(
+            'compatibility'.toUpperCase(),
+            style: AppTextStyles.bodyBold.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCompatibilityCard(
+    String heading,
+    String description,
+    String status,
+  ) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.borderLight),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        children: [
+          Text(
+            heading.toUpperCase(),
+            style: AppTextStyles.bodyBold.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            description,
+            style: AppTextStyles.headingSemiBold.copyWith(
+              height: 0.9,
+              fontSize: 32,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(status, style: AppTextStyles.captionRegular),
+        ],
+      ),
+    );
+  }
+}

@@ -1,158 +1,92 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/ui/background.dart';
-import 'package:flutter_application/features/home/domain/entities/planetaryEntities/planetary_hours_entity.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/presentation/ui/header.dart';
+import 'package:flutter_application/features/home/domain/entity/day_at_a_glance_entity.dart';
+import 'package:flutter_application/features/home/presentation/widgets/ask_the_stars.dart';
+import 'package:flutter_application/features/home/presentation/widgets/daily_affirmation_card.dart';
+import 'package:flutter_application/features/home/presentation/widgets/notification_banner.dart';
+import 'package:flutter_application/features/home/presentation/widgets/todays_focus.dart';
+import 'package:flutter_application/features/home/presentation/widgets/your_number_card.dart';
 
-import '../../../../config/di/dependency_injection.dart';
-import '../bloc/home_bloc.dart';
-import '../widget/header.dart';
-import 'elemental_balance_page.dart';
-import 'explore_page.dart';
-import 'planetary_hours_page.dart';
+import '../widgets/day_at_a_glance_card.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Background(
-      type: BackgroundType.main,
-      child: BlocProvider(
-        create: (context) => getIt<HomeBloc>()
-          ..add(FetchUserEvent())
-          ..add(FetchNatalSummaryEvent())
-          ..add(FetchDailyGuidanceEvent())
-          ..add(FetchCosmicTipsEvent())
-          ..add(FetchPlanetaryHoursEvent())
-          ..add(FetchLunarInfoEvent())
-          ..add(FetchCosmicInsightEvent())
-          // ..add(LoadHomeUserEvent())
-          ..add(FetchElementalInsightEvent()),
-        child: BlocConsumer<HomeBloc, HomeState>(
-          listener: (context, state) {
-            if (state.dailyGuidanceStatus == HomeStatus.loading) {
-              log("DAILY GUIDANCE: Loading");
-            }
-            if (state.dailyGuidanceStatus == HomeStatus.success) {
-              log("DAILY GUIDANCE: Success");
-              log("DAILY GUIDANCE DATA: ${state.dailyGuidance}");
-            }
-            if (state.cosmicTipsStatus == HomeStatus.error) {
-              log("COSMIC TIPS: Failed: ${state.errorMessage}");
-            }
-          },
-          buildWhen: (prev, curr) =>
-              prev.user != curr.user ||
-              prev.elementalInsight != curr.elementalInsight ||
-              prev.elementalStatus != curr.elementalStatus ||
-              prev.lunarInfo != curr.lunarInfo ||
-              prev.cosmicInsight != curr.cosmicInsight ||
-              prev.cosmicInsightStatus != curr.cosmicInsightStatus ||
-              prev.planetaryHours != curr.planetaryHours ||
-              prev.dailyGuidance != curr.dailyGuidance ||
-              prev.cosmicTipsStatus != curr.cosmicTipsStatus ||
-              prev.cosmicTips != curr.cosmicTips,
-          builder: (context, state) {
-            final hours = state.planetaryHours ?? [];
-            return body(state, hours);
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget body(HomeState state, List<PlanetaryHoursEntity> hours) {
-    return DefaultTabController(
-      length: 3,
-      child: Builder(
-        builder: (context) {
-          final tabController = DefaultTabController.of(context);
-          return NestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) {
-              return [
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.only(
-                      top: 24,
-                      left: 16,
-                      right: 16,
-                    ),
-                    child: Header(state: state),
-                  ),
-                ),
-                SliverToBoxAdapter(child: const SizedBox(height: 24)),
-                SliverPersistentHeader(
-                  pinned: true,
-                  delegate: _StickyTabBarDelegate(
-                    TabBar(
-                      indicator: UnderlineTabIndicator(
-                        borderSide: BorderSide(
-                          width: 2,
-                          color: AppColors.textSecondary,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                        insets: EdgeInsets.zero,
-                      ),
-                      dividerHeight: 2,
-                      dividerColor: AppColors.surface,
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      labelStyle: TextStyle(fontFamily: 'Poppins'),
-                      labelColor: AppColors.textPrimary,
-                      unselectedLabelColor: AppColors.textSecondary,
-                      tabs: const [
-                        Tab(text: "Explore"),
-                        Tab(text: 'Planetary'),
-                        Tab(text: "Elements"),
-                      ],
-                    ),
-                  ),
-                ),
-              ];
-            },
-            body: TabBarView(
-              physics: const BouncingScrollPhysics(),
-              children: [
-                ExplorePage(
-                  state: state,
-                  tabController: tabController,
-                  hours: hours,
-                ),
-                PlanetaryHoursPage(hours: hours),
-                ElementalBalancePage(state: state),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _StickyTabBarDelegate extends SliverPersistentHeaderDelegate {
-  const _StickyTabBarDelegate(this.tabBar);
-
-  final TabBar tabBar;
+class _HomePageState extends State<HomePage> {
+  final List<DayAtAGlanceEntity> items = [
+    DayAtAGlanceEntity(
+      status: "Love",
+      heading: "heading 1",
+      subheading: "subheading 1",
+    ),
+    DayAtAGlanceEntity(
+      status: "Work",
+      heading: "heading 2",
+      subheading: "subheading 2",
+    ),
+    DayAtAGlanceEntity(
+      status: "Self",
+      heading: "heading 3",
+      subheading: "subheading 3",
+    ),
+  ];
 
   @override
-  double get minExtent => tabBar.preferredSize.height;
-
-  @override
-  double get maxExtent => tabBar.preferredSize.height;
-
-  @override
-  Widget build(
-    BuildContext context,
-    double shrinkOffset,
-    bool overlapsContent,
-  ) {
-    return Container(color: AppColors.background, child: tabBar);
-  }
-
-  @override
-  bool shouldRebuild(_StickyTabBarDelegate oldDelegate) {
-    return tabBar != oldDelegate.tabBar;
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          SliverToBoxAdapter(child: const Header(title: 'Today',)),
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          SliverToBoxAdapter(child: const TodaysFocus()),
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          SliverToBoxAdapter(child: const AskTheStars()),
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                'Day at a glance',
+                style: AppTextStyles.headingMedium,
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(child: const SizedBox(height: 16)),
+          SliverList.builder(
+            itemCount: items.length,
+            itemBuilder: (context, index) {
+              final item = items[index];
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: DayAtAGlanceCard(item: item),
+              );
+            },
+          ),
+          SliverToBoxAdapter(child: const SizedBox(height: 12)),
+          SliverToBoxAdapter(child: DailyAffirmationCard()),
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          SliverToBoxAdapter(child: const YourNumberCard()),
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          SliverToBoxAdapter(
+            child: Divider(
+              thickness: 1,
+              height: 1,
+              color: AppColors.borderLight,
+            ),
+          ),
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          SliverToBoxAdapter(child: const NotificationBanner()),
+          SliverToBoxAdapter(child: const SizedBox(height: 24)),
+        ],
+      ),
+    );
   }
 }
