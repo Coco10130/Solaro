@@ -28,4 +28,8 @@ class AuthRemoteDatasource {
     );
     return AuthSessionModel.fromJson(response.data);
   }
+
+  Future<void> logout() async {
+    await googleSignIn.signOut();
+  }
 }

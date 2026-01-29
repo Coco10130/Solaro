@@ -6,17 +6,22 @@ import 'package:flutter_application/features/auth/domain/repository/auth_reposit
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../../core/error/exceptions.dart';
+import '../datasource/local/auth_local_datasource.dart';
 
 class AuthRepositoryImpl extends AuthRepository {
   final AuthRemoteDatasource authRemoteDatasource;
+  final AuthLocalDatasource authLocalDatasource;
 
-  AuthRepositoryImpl({required this.authRemoteDatasource});
+  AuthRepositoryImpl({
+    required this.authRemoteDatasource,
+    required this.authLocalDatasource,
+  });
 
   @override
   Future<Either<Failure, AuthSessionModel>> googleRegister() async {
     try {
       final authSession = await authRemoteDatasource.googleRegister();
-      // await authLocalDatasource.saveTokenData(authSession);
+      await authLocalDatasource.saveTokenData(authSession);
       return Right(authSession);
     } on UnauthorizedException catch (e) {
       return Left(UnauthorizedFailure(e.message));
@@ -28,6 +33,27 @@ class AuthRepositoryImpl extends AuthRepository {
       return Left(ServerFailure(e.message));
     } on GoogleSignInException catch (e) {
       return Left(ServerFailure(e.description ?? 'Google sign-in failed'));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> logout() async {
+    try {
+      await authRemoteDatasource.logout();
+      await authLocalDatasource.clearCachedUser();
+      return Right(null);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } on GoogleSignInException catch (e) {
+      return Left(
+        ServerFailure(e.description ?? 'Google sign-in logout failed'),
+      );
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }

@@ -1,7 +1,10 @@
 import '../../core/network/api_client.dart';
+import '../../core/storage/secure_storage.dart';
+import '../../features/auth/data/datasource/local/auth_local_datasource.dart';
 import '../../features/auth/data/datasource/remote/auth_remote_datasource.dart';
 import '../../features/auth/data/repository/auth_repository_impl.dart';
 import '../../features/auth/domain/repository/auth_repository.dart';
+import '../../features/auth/domain/usecases/logout_use_case.dart';
 import '../../features/auth/domain/usecases/register_use_case.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
 import 'dependency_injection.dart';
@@ -35,19 +38,19 @@ void _authDataSources() {
     ),
   );
 
-  // getIt.registerLazySingleton<AuthLocalDatasource>(
-  //   () => AuthLocalDatasource(
-  //     secureStorage: getIt<SecureStorage>(),
-  //     userBox: getIt(),
-  //   ),
-  // );
+  getIt.registerLazySingleton<AuthLocalDatasource>(
+    () => AuthLocalDatasource(
+      secureStorage: getIt<SecureStorage>(),
+      // userBox: getIt(),
+    ),
+  );
 }
 
 void _authRepositories() {
   getIt.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(
       authRemoteDatasource: getIt<AuthRemoteDatasource>(),
-      // authLocalDatasource: getIt<AuthLocalDatasource>(),
+      authLocalDatasource: getIt<AuthLocalDatasource>(),
     ),
   );
 }
@@ -65,9 +68,9 @@ void _authUseCases() {
   //   () => GetCurrentUserDataUseCase(getIt<AuthRepository>()),
   // );
 
-  // getIt.registerLazySingleton<LogoutUseCase>(
-  //   () => LogoutUseCase(getIt<AuthRepository>()),
-  // );
+  getIt.registerLazySingleton<LogoutUseCase>(
+    () => LogoutUseCase(getIt<AuthRepository>()),
+  );
 }
 
 void _authBlocs() {
@@ -75,7 +78,7 @@ void _authBlocs() {
     () => AuthBloc(
       registerUseCase: getIt<RegisterUseCase>(),
       // loginUseCase: getIt<LoginUseCase>(),
-      // logoutUseCase: getIt<LogoutUseCase>(),
+      logoutUseCase: getIt<LogoutUseCase>(),
     ),
   );
 

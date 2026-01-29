@@ -11,6 +11,7 @@ import '../../core/storage/secure_storage.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/match/presentation/pages/match_page.dart';
+import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/report/presentation/pages/report_page.dart';
 
 class AppRouter {
@@ -133,6 +134,16 @@ class AppRouter {
             },
           ),
         ],
+      ),
+
+      GoRoute(
+        path: '/profile',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: ProfilePage(),
+          );
+        },
       ),
     ];
   }

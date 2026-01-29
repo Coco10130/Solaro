@@ -72,27 +72,32 @@ class Header extends StatelessWidget {
 
               const SizedBox(width: 16),
 
-              Container(
-                padding: const EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.card,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.deepPurple.withValues(alpha: 0.12),
-                      blurRadius: 12,
-                    ),
-                  ],
-                ),
+              GestureDetector(
+                onTap: () {
+                  context.go('/profile');
+                },
                 child: Container(
-                  height: 28,
-                  width: 28,
+                  padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: Colors.red,
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        "https://i.pinimg.com/736x/f4/0c/6f/f40c6f5fc070d90ee72eda4f797c6ad2.jpg",
+                    color: AppColors.card,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.deepPurple.withValues(alpha: 0.12),
+                        blurRadius: 12,
+                      ),
+                    ],
+                  ),
+                  child: Container(
+                    height: 28,
+                    width: 28,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.red,
+                      image: DecorationImage(
+                        image: NetworkImage(
+                          "https://i.pinimg.com/736x/f4/0c/6f/f40c6f5fc070d90ee72eda4f797c6ad2.jpg",
+                        ),
                       ),
                     ),
                   ),
