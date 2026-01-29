@@ -6,6 +6,7 @@ const {
   clientLogin,
   googleAndroidLogin,
   googleAndroidRegister,
+  emailOtp,
 } = require("../controllers/authController");
 
 // Start Google login
@@ -14,7 +15,7 @@ router.get(
   passport.authenticate("google", {
     scope: ["profile", "email"],
     prompt: "select_account",
-  })
+  }),
 );
 
 // Start Apple login
@@ -26,8 +27,10 @@ router.get(
   passport.authenticate("google", {
     session: false,
   }),
-  googleAuthCallback
+  googleAuthCallback,
 );
+
+router.post("/v1/email/otp", emailOtp);
 
 // Apple callback
 router.post(
@@ -35,7 +38,7 @@ router.post(
   passport.authenticate("apple", {
     failureRedirect: "/login",
     successRedirect: "/dashboard",
-  })
+  }),
 );
 
 router.post("/v1/google/android/login", googleAndroidLogin);

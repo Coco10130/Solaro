@@ -4,7 +4,7 @@ const prompts = require("../config/horoscopePrompts");
 const dailyGuidancePrompts = require("../config/dailyGuidancePrompts");
 const normalizeDailyAstro = require("../utils/normalizeDailyAstro");
 const mapAstroToDailySignals = require("../utils/mapAstroToDailySignals");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const cosmicPrompts = require("../config/cosmicTipsPrompts");
 const parseGeminiJSON = require("../utils/parseGeminiJSON");
 
@@ -87,7 +87,7 @@ class GeminiService {
 
     const userPrompt = dailyGuidancePrompts.buildUserPrompt(
       interests,
-      daily.signals
+      daily.signals,
     );
 
     const response = await this.client.models.generateContent({

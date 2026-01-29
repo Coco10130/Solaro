@@ -1,5 +1,5 @@
 const Notification = require("../models/notificationModel");
-const tokenDecode = require("../helpers/tokenDecoder");
+const tokenDecode = require("../helpers/tokenDecoderHelper");
 
 const getNotifications = async (req, res) => {
   try {

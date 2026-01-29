@@ -1,10 +1,10 @@
-const UserDetails = require("../models/userDetails");
+const UserDetails = require("../models/userDetailsModel");
 const VoidInsight = require("../models/voidInsightModel");
 const VoidQuestions = require("../models/voidQuestionsModel");
 const VoidSavedInsight = require("../models/voidSavedInsightModel");
 const groqService = require("../services/groqService");
-const HttpError = require("../utils/httpError");
-const tokenDecode = require("../helpers/tokenDecoder");
+const HttpError = require("../utils/httpErrorUtil");
+const tokenDecode = require("../helpers/tokenDecoderHelper");
 const voidPrompts = require("../config/voidPrompts");
 const { DateTime } = require("luxon");
 
@@ -18,7 +18,7 @@ const getCategories = async (req, res) => {
         color: value.color,
         description: value.description,
         suggested_questions: value.suggestedQuestions,
-      })
+      }),
     );
 
     return res.status(200).json({
@@ -39,7 +39,7 @@ const getCategoryQuestions = async (req, res) => {
     if (!categoryData) {
       throw new HttpError(
         "Invalid category. Use: love, social, work, or self",
-        400
+        400,
       );
     }
 
@@ -74,7 +74,7 @@ const getPersonalizedQuestions = async (req, res) => {
     if (!validCategories.includes(category.toLowerCase())) {
       throw new HttpError(
         "Invalid category. Use: love, social, work, or self",
-        400
+        400,
       );
     }
 
@@ -111,13 +111,13 @@ const getPersonalizedQuestions = async (req, res) => {
         zodiac_sign: userDetails.zodiac_sign,
         gender: userDetails.gender,
         relationship_status: userDetails.relationship_status,
-      }
+      },
     );
 
     await VoidQuestions.findOneAndUpdate(
       { user_id: userId, local_date: localDate },
       { $set: { [`questions.${category.toLowerCase()}`]: result.questions } },
-      { upsert: true, new: true }
+      { upsert: true, new: true },
     );
 
     return res.status(200).json({
@@ -201,7 +201,7 @@ const getAllPersonalizedQuestions = async (req, res) => {
     await VoidQuestions.findOneAndUpdate(
       { user_id: userId, local_date: localDate },
       { $set: { questions: allQuestions } },
-      { upsert: true, new: true }
+      { upsert: true, new: true },
     );
 
     const categories = ["love", "social", "work", "self"].map((cat) => ({
@@ -242,7 +242,7 @@ const askQuestion = async (req, res) => {
     if (!validCategories.includes(category.toLowerCase())) {
       throw new HttpError(
         "Invalid category. Use: love, social, work, or self",
-        400
+        400,
       );
     }
 
@@ -251,7 +251,7 @@ const askQuestion = async (req, res) => {
     if (!userDetails) {
       throw new HttpError(
         "User profile not found. Please complete your profile first.",
-        404
+        404,
       );
     }
 
@@ -267,7 +267,7 @@ const askQuestion = async (req, res) => {
         relationship_status: userDetails.relationship_status,
         birth_date: userDetails.birth_date,
         birth_place: userDetails.birth_place,
-      }
+      },
     );
 
     // Save to history and get the ID
@@ -311,7 +311,7 @@ const getQuickInsight = async (req, res) => {
     if (!validCategories.includes(category.toLowerCase())) {
       throw new HttpError(
         "Invalid category. Use: love, social, work, or self",
-        400
+        400,
       );
     }
 
@@ -320,7 +320,7 @@ const getQuickInsight = async (req, res) => {
     if (!userDetails) {
       throw new HttpError(
         "User profile not found. Please complete your profile first.",
-        404
+        404,
       );
     }
 
@@ -351,7 +351,7 @@ const getQuickInsight = async (req, res) => {
         zodiac_sign: userDetails.zodiac_sign,
         gender: userDetails.gender,
         relationship_status: userDetails.relationship_status,
-      }
+      },
     );
 
     await VoidInsight.create({
@@ -395,7 +395,7 @@ const getInsightHistory = async (req, res) => {
       if (!validCategories.includes(category.toLowerCase())) {
         throw new HttpError(
           "Invalid category. Use: love, social, work, or self",
-          400
+          400,
         );
       }
       query.category = category.toLowerCase();

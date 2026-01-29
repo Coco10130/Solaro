@@ -1,6 +1,6 @@
 const SavedMatch = require("../models/savedMatchModel");
-const tokenDecode = require("../helpers/tokenDecoder");
-const HttpError = require("../utils/httpError");
+const tokenDecode = require("../helpers/tokenDecoderHelper");
+const HttpError = require("../utils/httpErrorUtil");
 const astroService = require("../services/astroService");
 const groqService = require("../services/groqService");
 const {
@@ -8,7 +8,7 @@ const {
   getCachedCompatibility,
   deleteCachedCompatibility,
 } = require("../services/compatibilityCache");
-const { uploadImage } = require("../helpers/cloudinaryUploader");
+const { uploadImage } = require("../helpers/cloudinaryUploaderHelper");
 
 const manualCompatibilityCheck = async (req, res) => {
   try {
@@ -35,17 +35,17 @@ const manualCompatibilityCheck = async (req, res) => {
 
     const interpretedCompatibility =
       await groqService.interpretCompatibilityCalculation(
-        compatibilityCalculations
+        compatibilityCalculations,
       );
 
     const personAUploadResult = await uploadImage(
       personAImage.buffer,
-      "images"
+      "images",
     );
 
     const personBUploadResult = await uploadImage(
       personBImage.buffer,
-      "images"
+      "images",
     );
 
     const result = {

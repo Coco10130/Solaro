@@ -1,13 +1,13 @@
 const axios = require("axios");
-const HttpError = require("../utils/httpError");
-const getUserLocalDate = require("../helpers/getUserLocalDate");
+const HttpError = require("../utils/httpErrorUtil");
+const getUserLocalDate = require("../helpers/getUserLocalDateHelper");
 const { DateTime } = require("luxon");
 const {
   getPlanetChakra,
   getPlanetCrystal,
   getPlanetMantra,
 } = require("../utils/planetaryUtil");
-const parseBirthData = require("../helpers/parseBirthData");
+const parseBirthData = require("../helpers/parseBirthDataHelper");
 
 // this is from sub-server (python) url
 const ASTRO_URL = process.env.ASTRO_URL;
@@ -227,7 +227,7 @@ class AstrologyService {
           "X-API-Key": API_KEY,
         },
         timeout: 15_000,
-      }
+      },
     );
 
     return response.data;

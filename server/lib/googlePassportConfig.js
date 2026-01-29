@@ -1,8 +1,8 @@
 const { OAuth2Client } = require("google-auth-library");
 const User = require("../models/userModel");
 const axios = require("axios");
-const { uploadImage } = require("../helpers/cloudinaryUploader");
-const signToken = require("../helpers/signToken");
+const { uploadImage } = require("../helpers/cloudinaryUploaderHelper");
+const signToken = require("../helpers/signTokenHelper");
 
 const client = new OAuth2Client(process.env.GOOGLE_ANDROID_CLIENT_ID);
 

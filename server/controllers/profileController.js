@@ -1,9 +1,9 @@
 const User = require("../models/userModel");
 const Goals = require("../models/goalsModel");
-const UserDetails = require("../models/userDetails");
-const tokenDecode = require("../helpers/tokenDecoder");
+const UserDetails = require("../models/userDetailsModel");
+const tokenDecode = require("../helpers/tokenDecoderHelper");
 const withTransaction = require("../utils/withTransaction");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const { DateTime } = require("luxon");
 const astroService = require("../services/astroService");
 
@@ -41,7 +41,7 @@ const updateProfile = async (req, res) => {
       if (!userDetails) {
         throw new HttpError(
           "User details not found. Please complete onboarding first.",
-          404
+          404,
         );
       }
 
@@ -71,7 +71,7 @@ const updateProfile = async (req, res) => {
         if (!usernameRegex.test(userName)) {
           throw new HttpError(
             "Username can only contain letters, numbers, underscores, and dots",
-            400
+            400,
           );
         }
 
@@ -79,7 +79,7 @@ const updateProfile = async (req, res) => {
         if (/^[_.]|[_.]$/.test(userName)) {
           throw new HttpError(
             "Username cannot start or end with underscore or dot",
-            400
+            400,
           );
         }
 
@@ -87,7 +87,7 @@ const updateProfile = async (req, res) => {
         if (/[_.]{2,}/.test(userName)) {
           throw new HttpError(
             "Username cannot have consecutive underscores or dots",
-            400
+            400,
           );
         }
 
@@ -117,7 +117,7 @@ const updateProfile = async (req, res) => {
         if (!validGenders.includes(gender.toLowerCase())) {
           throw new HttpError(
             `Invalid gender. Must be one of: ${validGenders.join(", ")}`,
-            400
+            400,
           );
         }
         userDetailsUpdate.gender = gender.toLowerCase();
@@ -139,9 +139,9 @@ const updateProfile = async (req, res) => {
         if (!validStatuses.includes(relationshipStatus.toLowerCase())) {
           throw new HttpError(
             `Invalid relationship status. Must be one of: ${validStatuses.join(
-              ", "
+              ", ",
             )}`,
-            400
+            400,
           );
         }
         userDetailsUpdate.relationship_status =
@@ -154,7 +154,7 @@ const updateProfile = async (req, res) => {
         if (!birthDate || !birthTime || !timezone) {
           throw new HttpError(
             "Birth date, birth time, and timezone are all required when updating birth date/time",
-            400
+            400,
           );
         }
 
@@ -162,7 +162,7 @@ const updateProfile = async (req, res) => {
           `${birthDate}T${birthTime}`,
           {
             zone: timezone,
-          }
+          },
         );
 
         if (!birthDateTimeLocal.isValid) {
@@ -200,7 +200,7 @@ const updateProfile = async (req, res) => {
         ) {
           throw new HttpError(
             "Birth place, longitude, latitude, and timezone are all required when updating birth place",
-            400
+            400,
           );
         }
 
@@ -235,7 +235,7 @@ const updateProfile = async (req, res) => {
         updatedUserDetails = await UserDetails.findOneAndUpdate(
           { user_id: userId },
           userDetailsUpdate,
-          { new: true, session }
+          { new: true, session },
         );
       }
 
@@ -346,7 +346,7 @@ const createUserInfo = async (req, res) => {
       await User.findByIdAndUpdate(
         userId,
         { user_name: userName },
-        { session }
+        { session },
       );
       await Goals.create([newGoalsDetails], { session });
       await UserDetails.create([newUserDetails], { session });

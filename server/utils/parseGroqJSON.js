@@ -1,4 +1,4 @@
-const HttpError = require("./httpError");
+const HttpError = require("./httpErrorUtil");
 
 function parseGroqJSON(text) {
   if (!text) {

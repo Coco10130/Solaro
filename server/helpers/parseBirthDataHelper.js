@@ -1,4 +1,4 @@
-const getTimezoneOffset = require("../helpers/getTimezoneOffset");
+const getTimezoneOffset = require("./getTimezoneOffsetHelper");
 
 function parseBirthData(person) {
   if (!person?.birthDay || !person?.birthTime) {

@@ -1,5 +1,5 @@
 const axios = require("axios");
-const HttpError = require("../utils/httpError");
+const HttpError = require("../utils/httpErrorUtil");
 const crypto = require("crypto");
 
 const MAP_BOX_URL = process.env.MAP_BOX_BASE_URL;
@@ -31,7 +31,7 @@ async function searchMapBox(query) {
             session_token: sessionToken,
             access_token: process.env.MAP_BOX_ACCESS_TOKEN,
           },
-        }
+        },
       );
 
       const feature = retrieveRes.data?.features?.[0];
@@ -48,7 +48,7 @@ async function searchMapBox(query) {
         lon,
         place_type: feature.properties.feature_type || s.feature_type,
       };
-    })
+    }),
   );
 
   return results.filter(Boolean);
