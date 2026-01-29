@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_event.dart';
 import 'package:flutter_application/features/auth/presentation/pages/create_account.dart';
 import 'package:flutter_application/features/auth/presentation/pages/sign_in.dart';
 import 'package:flutter_application/features/auth/presentation/widgets/social_button.dart';
@@ -8,8 +11,12 @@ import 'package:flutter_application/features/auth/presentation/widgets/tab_item.
 import 'package:flutter_application/gen/assets.gen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/presentation/ui/custom_loading_indicator.dart';
 import '../../../../core/presentation/ui/primary_button.dart';
+import '../../../../core/presentation/ui/snackbar.dart';
+import '../bloc/auth/auth_state.dart';
 
 class AuthLayout extends StatefulWidget {
   const AuthLayout({super.key});
@@ -66,31 +73,86 @@ class _AuthLayoutState extends State<AuthLayout>
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => getIt<AuthBloc>(),
+      child: BlocConsumer<AuthBloc, AuthState>(
+        listener: (context, authState) {
+          _authListener(context, authState);
+        },
+        builder: (context, authState) {
+          final isLoading = authState.status == AuthStateStatus.loading;
+          return _buildScaffold(context, isLoading);
+        },
+      ),
+    );
+  }
+
+  void _authListener(BuildContext context, AuthState state) {
+    switch (state.status) {
+      case AuthStateStatus.authenticated:
+        context.go('/home');
+        break;
+      case AuthStateStatus.error:
+        snackBar(
+          context,
+          state.errorMessage ?? 'Error',
+          type: SnackbarType.error,
+        );
+        break;
+      default:
+        break;
+    }
+  }
+
+  Widget _buildScaffold(BuildContext context, bool isLoading) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(
-            PhosphorIcons.caretLeft(PhosphorIconsStyle.bold),
-            color: AppColors.textPrimary,
-          ),
-          onPressed: () => context.pop(),
-        ),
-      ),
       body: SafeArea(
-        child: Container(
+        child: SizedBox(
           width: double.infinity,
           height: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          child: SingleChildScrollView(child: _buildBody()),
+          child: Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: SingleChildScrollView(child: _buildBody(context)),
+              ),
+              if (isLoading)
+                Positioned(
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    alignment: Alignment.center,
+                    color: AppColors.primaryDefault.withValues(alpha: 0.5),
+                    child: const CustomLoadingIndicator(),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context) {
     return Column(
       children: [
+        const SizedBox(height: 24),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: GestureDetector(
+            onTap: () {
+              context.pop();
+            },
+            child: Icon(
+              PhosphorIcons.caretLeft(PhosphorIconsStyle.bold),
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ),
+        const SizedBox(height: 24),
         Text.rich(
           TextSpan(
             text: 'Protected by reCAPTCHA and subject to the Solaro ',
@@ -148,8 +210,13 @@ class _AuthLayoutState extends State<AuthLayout>
         SocialButton(
           icon: Assets.icons.google,
           label: 'Sign in using Google',
-          onTap: () {},
+          onTap: () {
+            selectedIndex == 0
+                ? null
+                : context.read<AuthBloc>().add(RegisterEvent());
+          },
         ),
+        const SizedBox(height: 24),
       ],
     );
   }

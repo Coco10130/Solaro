@@ -17,4 +17,7 @@ class AppColors {
 
   static const border = Color(0xffcbd5e1);
   static const borderLight = Color(0xffe2e8f0);
+
+  static const success = Color(0xff10b981);
+  static const error = Color(0xfff87171);
 }

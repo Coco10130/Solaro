@@ -7,16 +7,54 @@ import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/storage/secure_storage.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/match/presentation/pages/match_page.dart';
 import '../../features/report/presentation/pages/report_page.dart';
 
 class AppRouter {
-  final GoRouter router = GoRouter(
+  static final _shellNavigatorKey = GlobalKey<NavigatorState>();
+  final SecureStorage _secureStorage = SecureStorage();
+  bool _hasInitializedAuth = false;
+
+  late final GoRouter router = GoRouter(
     initialLocation: '/welcome',
+    redirect: _handleRedirect,
+    routes: _buildRoutes(),
     errorPageBuilder: _buildErrorPage,
-    routes: [
+  );
+
+  Future<String?> _handleRedirect(
+    BuildContext context,
+    GoRouterState state,
+  ) async {
+    if (_hasInitializedAuth && state.matchedLocation == state.uri.toString()) {
+      return null;
+    }
+
+    final isAuthenticated = await _checkAuthentication();
+    final isGoingToAuth = _isAuthRoute(state.matchedLocation);
+
+    _hasInitializedAuth = true;
+
+    if (isAuthenticated && isGoingToAuth) return '/home';
+    if (!isAuthenticated && !isGoingToAuth) return '/welcome';
+
+    return null;
+  }
+
+  Future<bool> _checkAuthentication() async {
+    final tokenData = await _secureStorage.getTokenData();
+    return tokenData?.accessToken?.isNotEmpty ?? false;
+  }
+
+  bool _isAuthRoute(String location) {
+    return location == '/welcome' || location == '/login';
+  }
+
+  List<RouteBase> _buildRoutes() {
+    return [
       GoRoute(
         path: '/auth-layout',
         pageBuilder: (context, state) {
@@ -44,7 +82,9 @@ class AppRouter {
           );
         },
       ),
+
       ShellRoute(
+        navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) => Wrapper(child: child),
         routes: [
           GoRoute(
@@ -94,8 +134,8 @@ class AppRouter {
           ),
         ],
       ),
-    ],
-  );
+    ];
+  }
 
   static Page _buildErrorPage(BuildContext context, GoRouterState state) {
     return _buildPageWithSlideTransition(
