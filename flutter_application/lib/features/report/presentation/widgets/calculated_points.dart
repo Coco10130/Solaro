@@ -84,6 +84,7 @@ class CalculatedPoints extends StatelessWidget {
                 color: AppColors.textPrimary,
               ),
             ),
+            
           ],
         ),
       ),

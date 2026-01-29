@@ -5,8 +5,14 @@ import 'package:flutter_application/config/theme/app_text_styles.dart';
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
+  final Icon? icon;
 
-  const PrimaryButton({super.key, required this.label, required this.onTap});
+  const PrimaryButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +25,16 @@ class PrimaryButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(500),
           color: AppColors.primaryDefault,
         ),
-        child: Text(
-          label,
-          textAlign: TextAlign.center,
-          style: AppTextStyles.bodySemiBold.copyWith(color: Colors.white),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[icon!, const SizedBox(width: 8)],
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.bodySemiBold.copyWith(color: Colors.white),
+            ),
+          ],
         ),
       ),
     );
