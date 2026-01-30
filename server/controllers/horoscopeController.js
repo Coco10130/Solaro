@@ -41,8 +41,9 @@ const generateHoroscope = async (req, res) => {
     const userDetail = await UserDetails.findOne({ user_id: userId });
     if (!userDetail) throw new HttpError("User not found.", 404);
 
-    const userTimezone = userDetail.birth_place.timezone;
+    const userBirthDate = new Date(userDetail.birth_date);
     const userBirthPlace = userDetail.birth_place;
+    const userTimezone = userBirthPlace.timezone;
 
     const DATE_TODAY = DateTime.now()
       .setZone(userTimezone)
@@ -69,6 +70,7 @@ const generateHoroscope = async (req, res) => {
     }
 
     const astroData = await astrologyService.getDailyAstrology({
+      birthDate: userBirthDate,
       tz: getTimezoneOffset(userBirthPlace.timezone),
     });
 
@@ -125,7 +127,6 @@ const generateHoroscope = async (req, res) => {
 
     return res.status(200).json({ data: responseData, cached: false });
   } catch (error) {
-    console.error("Generate Horoscope Error:", error);
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
     }

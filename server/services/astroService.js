@@ -16,10 +16,10 @@ const API_KEY = process.env.ASTRO_API_KEY;
 if (!ASTRO_URL) throw new HttpError("Missing astro url", 404);
 
 class AstrologyService {
-  async getDailyAstrology({ date = new Date(), tz = 0 }) {
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
+  async getDailyAstrology({ birthDate = new Date(), tz = 0 }) {
+    const year = birthDate.getFullYear();
+    const month = birthDate.getMonth() + 1;
+    const day = birthDate.getDate();
 
     const response = await axios.get(`${ASTRO_URL}/daily-astrology`, {
       params: { year, month, day, tz },
