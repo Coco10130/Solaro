@@ -5,6 +5,7 @@ import 'package:flutter_application/features/auth/presentation/pages/auth_layout
 import 'package:flutter_application/features/auth/presentation/pages/forgot_password.dart';
 import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
+import 'package:flutter_application/features/personalization/presentation/widgets/personalization_layout.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/storage/secure_storage.dart';
@@ -36,11 +37,27 @@ class AppRouter {
 
     final isAuthenticated = await _checkAuthentication();
     final isGoingToAuth = _isAuthRoute(state.matchedLocation);
+    final isGoingToPersonalization = state.matchedLocation == '/personalization';
 
     _hasInitializedAuth = true;
 
-    if (isAuthenticated && isGoingToAuth) return '/home';
+    // If not authenticated and not going to auth pages, redirect to welcome
     if (!isAuthenticated && !isGoingToAuth) return '/welcome';
+
+    // If authenticated, check for user details
+    if (isAuthenticated) {
+      final hasUserDetails = await _checkUserDetails();
+      
+      // If no user details and not already going to personalization, redirect there
+      if (!hasUserDetails && !isGoingToPersonalization) {
+        return '/personalization';
+      }
+      
+      // If has user details but going to auth pages, redirect to home
+      if (hasUserDetails && isGoingToAuth) {
+        return '/home';
+      }
+    }
 
     return null;
   }
@@ -50,8 +67,21 @@ class AppRouter {
     return tokenData?.accessToken?.isNotEmpty ?? false;
   }
 
+  Future<bool> _checkUserDetails() async {
+    // TODO: Implement your logic to check if user has completed personalization
+    // This could be checking for user profile data, birth details, etc.
+    // Example:
+    // final userData = await _secureStorage.getUserData();
+    // return userData?.name?.isNotEmpty ?? false;
+    
+    // For now, returning false - replace with your actual check
+    return false;
+  }
+
   bool _isAuthRoute(String location) {
-    return location == '/welcome' || location == '/login';
+    return location == '/welcome' || 
+           location == '/auth-layout' || 
+           location == '/forgot-password';
   }
 
   List<RouteBase> _buildRoutes() {
@@ -80,6 +110,17 @@ class AppRouter {
           return _buildPageWithSlideTransition(
             key: state.pageKey,
             child: WelcomePage(),
+          );
+        },
+      ),
+      
+      // Add personalization route outside of ShellRoute
+      GoRoute(
+        path: '/personalization',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: PersonalizationLayout(), // Replace with your actual page
           );
         },
       ),
