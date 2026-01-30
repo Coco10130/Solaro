@@ -12,6 +12,8 @@ const cosmicPrompts = require("../config/cosmicTipsPrompts");
 const balanceTipsPrompts = require("../config/balanceTipsPrompts");
 const voidPrompts = require("../config/voidPrompts");
 const cosmicInterpretationPrompt = require("../config/compatibilityInterpretationPrompt");
+const personalNumberInterpretationPrompts = require("../config/personalNumberInterpretationPrompt");
+const dailyChallengePrompts = require("../config/dailyChallengePrompts");
 
 class GroqService {
   constructor() {
@@ -300,17 +302,69 @@ class GroqService {
 
     return results;
   }
-  async interpretCompatibilityCalculation(astroData) {
-    const userPrompt = cosmicInterpretationPrompt.buildUserPrompt(astroData);
+  async interpretCompatibilityCalculation(astroData, relationshipType) {
+    const userPrompt = cosmicInterpretationPrompt.buildUserPrompt(
+      astroData,
+      relationshipType,
+    );
 
     const response = await this.client.chat.completions.create({
       model: this.model,
       messages: [
-        { role: "system", content: cosmicInterpretationPrompt.systemPrompt },
+        {
+          role: "system",
+          content: cosmicInterpretationPrompt.systemPrompt(relationshipType),
+        },
         { role: "user", content: userPrompt },
       ],
       temperature: 0.4,
       max_tokens: 700,
+    });
+
+    const rawText = response.choices[0]?.message?.content?.trim();
+
+    const parsed = parseGroqJSON(rawText);
+    return parsed;
+  }
+
+  async interpretPersonalNumberCalculation(personalNumber) {
+    const userPrompt =
+      personalNumberInterpretationPrompts.buildUserPrompt(personalNumber);
+
+    const response = await this.client.chat.completions.create({
+      model: this.model,
+      messages: [
+        {
+          role: "system",
+          content: personalNumberInterpretationPrompts.systemPrompt,
+        },
+        { role: "user", content: userPrompt },
+      ],
+      temperature: 0.4,
+      max_tokens: 700,
+    });
+
+    const rawText = response.choices[0]?.message?.content?.trim();
+
+    const parsed = parseGroqJSON(rawText);
+    return parsed;
+  }
+
+  async generateDailyChallenge(astroData, userInterests) {
+    const userPrompt = dailyChallengePrompts.buildUserPrompt(
+      astroData,
+      userInterests,
+    );
+
+    const response = await this.client.chat.completions.create({
+      model: this.model,
+      messages: [
+        { role: "system", content: dailyChallengePrompts.systemPrompt },
+        {
+          role: "user",
+          content: userPrompt,
+        },
+      ],
     });
 
     const rawText = response.choices[0]?.message?.content?.trim();

@@ -1,5 +1,6 @@
 const UserDetails = require("../models/userDetailsModel");
 const Affirmation = require("../models/affirmationModel");
+const NumberInterpretation = require("../models/numberInterpretationModel");
 const User = require("../models/userModel");
 const astrologyService = require("../services/astroService");
 // const geminiService = require("../services/geminiService");
@@ -40,8 +41,9 @@ const generateHoroscope = async (req, res) => {
     const userDetail = await UserDetails.findOne({ user_id: userId });
     if (!userDetail) throw new HttpError("User not found.", 404);
 
-    const userTimezone = userDetail.birth_place.timezone;
+    const userBirthDate = new Date(userDetail.birth_date);
     const userBirthPlace = userDetail.birth_place;
+    const userTimezone = userBirthPlace.timezone;
 
     const DATE_TODAY = DateTime.now()
       .setZone(userTimezone)
@@ -51,7 +53,7 @@ const generateHoroscope = async (req, res) => {
       user_id: userId,
       date: DATE_TODAY,
     })
-      .select("-_id -__v -user_id")
+      .select("-_id -__v -user_id -created_at -updated_at -date")
       .lean();
 
     if (existingHoroscope) {
@@ -68,6 +70,7 @@ const generateHoroscope = async (req, res) => {
     }
 
     const astroData = await astrologyService.getDailyAstrology({
+      birthDate: userBirthDate,
       tz: getTimezoneOffset(userBirthPlace.timezone),
     });
 
@@ -86,7 +89,6 @@ const generateHoroscope = async (req, res) => {
       JSON.stringify(horoscopeData, null, 2),
     );
 
-    // Ensure day_at_glance exists with fallback
     const dayAtGlance = horoscopeData.day_at_glance || {
       love: "A good day for honesty.",
       work: "Prioritize the one thing.",
@@ -100,14 +102,18 @@ const generateHoroscope = async (req, res) => {
       dayAtGlance.self = dayAtGlance.self || "Reset your pace tonight.";
     }
 
-    const newHoroscope = await Horoscope.create({
-      user_id: userId,
-      date: DATE_TODAY,
-      heading: horoscopeData.heading,
-      horoscope: horoscopeData.horoscope,
-      tags: horoscopeData.tags,
-      day_at_glance: dayAtGlance,
-    });
+    const newHoroscope = await Horoscope.findOneAndUpdate(
+      { user_id: userId, date: DATE_TODAY },
+      {
+        user_id: userId,
+        date: DATE_TODAY,
+        heading: horoscopeData.heading,
+        horoscope: horoscopeData.horoscope,
+        tags: horoscopeData.tags,
+        day_at_glance: dayAtGlance,
+      },
+      { upsert: true, new: true },
+    );
 
     const responseData = {
       horoscope: newHoroscope.horoscope,
@@ -121,7 +127,6 @@ const generateHoroscope = async (req, res) => {
 
     return res.status(200).json({ data: responseData, cached: false });
   } catch (error) {
-    console.error("Generate Horoscope Error:", error);
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
     }
@@ -193,11 +198,15 @@ const getDailyAffirmation = async (req, res) => {
 
     const affirmation = await AffirmationService.getDailyAffirmation();
 
-    await Affirmation.create({
-      user_id: userId,
-      affirmation: affirmation.affirmation,
-      date: DATE_TODAY,
-    });
+    await Affirmation.findOneAndUpdate(
+      { user_id: userId, date: DATE_TODAY },
+      {
+        user_id: userId,
+        affirmation: affirmation.affirmation,
+        date: DATE_TODAY,
+      },
+      { upsert: true },
+    );
 
     return res.status(200).json({ data: affirmation, cached: false });
   } catch (error) {
@@ -256,9 +265,74 @@ const calculateNumerology = async (req, res) => {
   }
 };
 
+const personalNumberInterpretation = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const userDetail = await UserDetails.findOne({ user_id: userId });
+    if (!userDetail) throw new HttpError("User not found.", 404);
+
+    const userTimezone = userDetail.birth_place.timezone;
+    const DATE_TODAY = DateTime.now()
+      .setZone(userTimezone)
+      .toFormat("yyyy-MM-dd");
+
+    const cachedInterpretation = await NumberInterpretation.findOne({
+      user_id: userId,
+      date: DATE_TODAY,
+    })
+      .select("title description tags -_id")
+      .lean();
+
+    if (cachedInterpretation) {
+      return res.status(200).json({ data: cachedInterpretation, cached: true });
+    }
+
+    const currentYear = DateTime.now().setZone(userTimezone).year;
+
+    const personalYearNumber = calculatePersonalYearNumber(
+      userDetail.birth_date,
+      currentYear,
+    );
+
+    const personalNumber = calculatePersonalDayNumber(
+      userDetail.birth_date,
+      personalYearNumber,
+    );
+
+    const interpretation =
+      await groqService.interpretPersonalNumberCalculation(personalNumber);
+
+    await NumberInterpretation.findOneAndUpdate(
+      {
+        user_id: userId,
+        date: DateTime.now().setZone(userTimezone).toFormat("yyyy-MM-dd"),
+      },
+      {
+        user_id: userId,
+        date: DateTime.now().setZone(userTimezone).toFormat("yyyy-MM-dd"),
+        title: interpretation.title,
+        description: interpretation.description,
+        tags: interpretation.tags,
+      },
+      { upsert: true },
+    );
+
+    return res.status(200).json({ data: interpretation, cached: false });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   generateHoroscope,
   getPersonalNumber,
   getDailyAffirmation,
   calculateNumerology,
+  personalNumberInterpretation,
 };

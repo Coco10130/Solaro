@@ -1,4 +1,6 @@
 const SavedMatch = require("../models/savedMatchModel");
+const User = require("../models/userModel");
+const UserDetails = require("../models/userDetailsModel");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const HttpError = require("../utils/httpErrorUtil");
 const astroService = require("../services/astroService");
@@ -15,20 +17,41 @@ const manualCompatibilityCheck = async (req, res) => {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
-    const personA = JSON.parse(req.body.personA);
     const personB = JSON.parse(req.body.personB);
-    const personAImage = req.files.personAImage?.[0];
+    const relationshipType = req.body.relationshipType;
     const personBImage = req.files.personBImage?.[0];
 
-    if (!personA || !personB) {
+    if (!personB) {
       throw new HttpError("personA and personB data are required", 400);
     }
 
-    if (!personAImage) throw new HttpError("Person A Image is required", 400);
     if (!personBImage) throw new HttpError("Person B Image is required", 400);
 
+    const user = await User.findById(userId).lean();
+    if (!user) throw new HttpError("User not found", 404);
+
+    const userDetails = await UserDetails.findOne({ user_id: userId }).lean();
+    if (!userDetails) throw new HttpError("User details not found", 404);
+
+    const birthPlace = userDetails.birth_place;
+
+    const personA = {
+      name: user.full_name,
+      birthDay: userDetails.birth_date.split("T")[0],
+      lat: birthPlace.lat,
+      lon: birthPlace.lon,
+      timezone: birthPlace.timezone,
+    };
+
+    console.log(personA);
+    console.log(personB);
+
     const compatibilityCalculations =
-      await astroService.compatibilityCalculations(personA, personB);
+      await astroService.compatibilityCalculations(
+        personA,
+        personB,
+        relationshipType,
+      );
 
     if (!compatibilityCalculations)
       throw new HttpError("Missing compatibility calculations", 404);
@@ -36,12 +59,8 @@ const manualCompatibilityCheck = async (req, res) => {
     const interpretedCompatibility =
       await groqService.interpretCompatibilityCalculation(
         compatibilityCalculations,
+        relationshipType,
       );
-
-    const personAUploadResult = await uploadImage(
-      personAImage.buffer,
-      "images",
-    );
 
     const personBUploadResult = await uploadImage(
       personBImage.buffer,
@@ -52,8 +71,7 @@ const manualCompatibilityCheck = async (req, res) => {
       compatibility_data: interpretedCompatibility,
       personA: {
         name: personA.name,
-        image: personAUploadResult.url,
-        public_id: personAUploadResult.public_id,
+        image: user.user_image,
       },
       personB: {
         name: personB.name,
