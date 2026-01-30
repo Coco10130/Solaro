@@ -17,7 +17,7 @@ class UserInfoPage extends StatelessWidget {
           child: Column(
             children: [
               PersonalizationHeader(
-                heading: "Your cosmic \n blueprint",
+                heading: "Your cosmic\nblueprint",
                 subheading:
                     "To map your unique chart, we need to know exactly when and where you began your journey.",
               ),

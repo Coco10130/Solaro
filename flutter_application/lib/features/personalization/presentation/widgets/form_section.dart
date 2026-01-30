@@ -1,115 +1,165 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_event.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/place/place_bloc.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/place/place_event.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/place/place_state.dart';
+import 'package:flutter_application/features/personalization/presentation/widgets/personalization_form.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_text_form_field.dart';
+import 'package:flutter_application/features/personalization/presentation/widgets/searched_places.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+
+import '../bloc/personalization/personalization_bloc.dart';
+import '../bloc/personalization/personalization_state.dart';
 
 class FormSection extends StatelessWidget {
   const FormSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 24),
+    return BlocConsumer<PersonalizationBloc, PersonalizationState>(
+      listener: (context, state) {},
+      builder: (context, state) {
+        return Column(
+          children: [
+            const SizedBox(height: 24),
 
-        _buildForm(
-          "username",
-          "Username",
-          PhosphorIconsRegular.userCircle,
-          PhosphorIconsRegular.user,
-          null,
-        ),
-        const SizedBox(height: 24),
+            PersonalizationForm(
+              label: "username",
+              hintText: "Username",
+              prefixIcon: PhosphorIconsRegular.userCircle,
+              suffixIcon: PhosphorIconsRegular.user,
+              type: PersonalizationTextFormFieldType.text,
+              value: state.username ?? "",
+              onChanged: (value) {
+                context.read<PersonalizationBloc>().add(
+                  UpdateUsernameEvent(username: value),
+                );
+              },
+            ),
+            const SizedBox(height: 24),
 
-        _buildForm(
-          "date of birth",
-          "Date of Birth",
-          PhosphorIconsRegular.calendar,
-          PhosphorIconsRegular.calendarBlank,
-          PersonalizationTextFormFieldType.date,
-        ),
-        const SizedBox(height: 24),
+            PersonalizationForm(
+              label: "date of birth",
+              hintText: "Date of Birth",
+              prefixIcon: PhosphorIconsRegular.calendar,
+              suffixIcon: PhosphorIconsRegular.calendarBlank,
+              type: PersonalizationTextFormFieldType.date,
+              value: state.dateOfBirth ?? "",
+              onChanged: (value) {
+                context.read<PersonalizationBloc>().add(
+                  UpdateDateOfBirthEvent(dateOfBirth: value),
+                );
+              },
+            ),
+            const SizedBox(height: 24),
 
-        _buildForm(
-          "time of birth",
-          "Time of Birth",
-          PhosphorIconsRegular.clock,
-          PhosphorIconsRegular.clock,
-          PersonalizationTextFormFieldType.time,
-        ),
-        const SizedBox(height: 24),
+            PersonalizationForm(
+              label: "time of birth",
+              hintText: "Time of Birth",
+              prefixIcon: PhosphorIconsRegular.clock,
+              suffixIcon: PhosphorIconsRegular.clock,
+              type: PersonalizationTextFormFieldType.time,
+              value: state.timeOfBirth ?? "",
+              onChanged: (value) {
+                context.read<PersonalizationBloc>().add(
+                  UpdateTimeOfBirthEvent(timeOfBirth: value),
+                );
+              },
+            ),
+            const SizedBox(height: 24),
 
-        _buildForm(
-          "place of birth",
-          "Place of Birth",
-          PhosphorIconsRegular.mapPin,
-          PhosphorIconsRegular.magnifyingGlass,
-          null,
-        ),
-        const SizedBox(height: 24),
+            _buildPlaceOfBirthSection(context, state),
 
-        _buildForm(
-          "gender",
-          "Gender",
-          PhosphorIconsRegular.genderIntersex,
-          PhosphorIconsRegular.genderIntersex,
-          PersonalizationTextFormFieldType.gender,
-        ),
-        const SizedBox(height: 24),
-      ],
+            const SizedBox(height: 24),
+
+            PersonalizationForm(
+              label: "gender",
+              hintText: "Gender",
+              prefixIcon: PhosphorIconsRegular.genderIntersex,
+              suffixIcon: PhosphorIconsRegular.genderIntersex,
+              type: PersonalizationTextFormFieldType.gender,
+              value: state.gender ?? "",
+              onChanged: (value) {
+                context.read<PersonalizationBloc>().add(
+                  UpdateGenderEvent(gender: value),
+                );
+              },
+            ),
+            const SizedBox(height: 24),
+          ],
+        );
+      },
     );
   }
 
-  Widget _buildLabel(String label, {bool showIDontKnow = false}) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 2),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              label.toUpperCase(),
-              style: AppTextStyles.captionBold.copyWith(
-                color: AppColors.textTertiary,
-              ),
+  Widget _buildPlaceOfBirthSection(
+    BuildContext context,
+    PersonalizationState state,
+  ) {
+    return BlocBuilder<PlaceBloc, PlaceState>(
+      builder: (context, placeState) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            PersonalizationForm(
+              label: "place of birth",
+              hintText: "Place of Birth",
+              prefixIcon: PhosphorIconsRegular.mapPin,
+              suffixIcon: PhosphorIconsRegular.magnifyingGlass,
+              type: PersonalizationTextFormFieldType.text,
+              value: state.placeOfBirth ?? "",
+              onChanged: (value) {
+                context.read<PlaceBloc>().add(SearchEvent(query: value));
+              },
             ),
-          ),
-          GestureDetector(
-            onTap: () {},
-            child: Text(
-              showIDontKnow ? "I don't know" : '',
-              style: AppTextStyles.captionMedium.copyWith(
+
+            // Show results below
+            if (placeState.placesEntity != null &&
+                placeState.placesEntity!.isNotEmpty)
+              SearchedPlaces(placeState: placeState),
+
+            // Show loading indicator
+            if (placeState.status == PlaceStateStatus.loading)
+              _buildLoadingIndicator(),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildLoadingIndicator() {
+    return Container(
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.secondaryBackground,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
                 color: AppColors.primary,
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Text(
+              'Searching...',
+              style: AppTextStyles.bodyRegular.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
       ),
-    );
-  }
-
-  Widget _buildForm(
-    String label,
-    String hintText,
-    IconData prefixIcon,
-    IconData suffixIcon,
-    PersonalizationTextFormFieldType? type,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildLabel(
-          label,
-          showIDontKnow: label == "time of birth" ? true : false,
-        ),
-        const SizedBox(height: 8),
-        PersonalizationTextFormField(
-          hintText: hintText,
-          prefixIcon: prefixIcon,
-          suffixIcon: suffixIcon,
-          type: type,
-        ),
-      ],
     );
   }
 }

@@ -1,9 +1,12 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_application/config/di/auth.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../core/network/api_client.dart';
 import '../../core/storage/secure_storage.dart';
+
+import 'auth.dart';
+import 'personalization.dart';
+import 'place.dart';
 
 final getIt = GetIt.instance;
 
@@ -11,6 +14,8 @@ Future<void> setup() async {
   _registerCore();
 
   auth();
+  place();
+  personalization();
 }
 
 // ==================== CORE ==================== //

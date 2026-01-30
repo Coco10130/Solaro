@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/personalization/presentation/widgets/gender_bottom_sheet.dart';
 
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
@@ -10,6 +11,8 @@ class PersonalizationTextFormField extends StatefulWidget {
   final IconData prefixIcon;
   final String hintText;
   final PersonalizationTextFormFieldType? type;
+  final String? value;
+  final ValueChanged<String>? onChanged;
 
   const PersonalizationTextFormField({
     super.key,
@@ -17,6 +20,8 @@ class PersonalizationTextFormField extends StatefulWidget {
     required this.prefixIcon,
     required this.hintText,
     this.type = PersonalizationTextFormFieldType.text,
+    this.value,
+    this.onChanged,
   });
 
   @override
@@ -26,17 +31,24 @@ class PersonalizationTextFormField extends StatefulWidget {
 
 class _PersonalizationTextFormFieldState
     extends State<PersonalizationTextFormField> {
-  late final FocusNode _focusNode;
   late final TextEditingController _controller;
+  late final FocusNode _focusNode;
 
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController();
-    _focusNode = FocusNode()
-      ..addListener(() {
-        setState(() {});
-      });
+    _controller = TextEditingController(text: widget.value);
+    _focusNode = FocusNode()..addListener(() => setState(() {}));
+  }
+
+  @override
+  void didUpdateWidget(PersonalizationTextFormField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value != oldWidget.value &&
+        widget.value != _controller.text &&
+        !_focusNode.hasFocus) {
+      _controller.text = widget.value ?? '';
+    }
   }
 
   @override
@@ -46,72 +58,53 @@ class _PersonalizationTextFormFieldState
     super.dispose();
   }
 
-  bool get _isFocused => _focusNode.hasFocus;
-
-  Future<void> _pickDate(BuildContext context) async {
-    FocusScope.of(context).unfocus();
-
-    final date = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(1900),
-      lastDate: DateTime(2100),
-    );
-
-    if (date != null) {
-      _controller.text = "${date.month}/${date.day}/${date.year}";
-    }
+  void _updateValue(String value) {
+    _controller.text = value;
+    widget.onChanged?.call(value);
   }
 
-  Future<void> _pickTime(BuildContext context) async {
-    FocusScope.of(context).unfocus();
-
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.now(),
-    );
-
-    if (time != null) {
-      _controller.text = time.format(context);
-    }
-  }
-
-  Future<void> _pickGender(BuildContext context) async {
-    FocusScope.of(context).unfocus();
-
-    final gender = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: AppColors.secondaryBackground,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) => Container(
-        padding: const EdgeInsets.symmetric(vertical: 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Select Gender', style: AppTextStyles.captionBold),
-            const SizedBox(height: 16),
-            _buildGenderOption(context, 'Male'),
-            _buildGenderOption(context, 'Female'),
-            _buildGenderOption(context, 'Non-binary'),
-            _buildGenderOption(context, 'Prefer not to say'),
-          ],
+  Future<void> _handleTap() async {
+    if (widget.type == PersonalizationTextFormFieldType.date) {
+      final date = await showDatePicker(
+        context: context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime(1900),
+        lastDate: DateTime(2100),
+      );
+      if (date != null) {
+        _updateValue("${date.month}/${date.day}/${date.year}");
+      }
+    } else if (widget.type == PersonalizationTextFormFieldType.time) {
+      final time = await showTimePicker(
+        context: context,
+        initialTime: TimeOfDay.now(),
+      );
+      if (time != null) {
+        _updateValue(time.format(context));
+      }
+    } else if (widget.type == PersonalizationTextFormFieldType.gender) {
+      final gender = await showModalBottomSheet<String>(
+        context: context,
+        backgroundColor: AppColors.secondaryBackground,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
-      ),
-    );
-
-    if (gender != null) {
-      _controller.text = gender;
+        builder: (context) => GenderBottomSheet(controller: _controller),
+      );
+      if (gender != null) {
+        _updateValue(gender);
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isFocused = _focusNode.hasFocus;
+    final isReadOnly = widget.type != PersonalizationTextFormFieldType.text;
+
     return TweenAnimationBuilder<double>(
       duration: const Duration(milliseconds: 200),
-      curve: Curves.easeInOut,
-      tween: Tween<double>(begin: 0.0, end: _isFocused ? 1.0 : 0.0),
+      tween: Tween(begin: 0.0, end: isFocused ? 1.0 : 0.0),
       builder: (context, value, child) {
         return Container(
           decoration: BoxDecoration(
@@ -125,33 +118,19 @@ class _PersonalizationTextFormFieldState
               ),
             ],
           ),
-          child: GestureDetector(
-            onTap: () async {
-              if (widget.type == PersonalizationTextFormFieldType.date) {
-                await _pickDate(context);
-              } else if (widget.type == PersonalizationTextFormFieldType.time) {
-                await _pickTime(context);
-              } else if (widget.type ==
-                  PersonalizationTextFormFieldType.gender) {
-                await _pickGender(context);
-              } else {
-                _focusNode.requestFocus();
-              }
-            },
-            child: AbsorbPointer(
-              absorbing: widget.type != PersonalizationTextFormFieldType.text,
-              child: _buildTextFormField(value),
-            ),
-          ),
+          child: _buildTextFormField(value, isReadOnly),
         );
       },
     );
   }
 
-  Widget _buildTextFormField(double value) {
+  Widget _buildTextFormField(double value, bool isReadOnly) {
     return TextFormField(
       controller: _controller,
       focusNode: _focusNode,
+      readOnly: isReadOnly,
+      onTap: isReadOnly ? _handleTap : null,
+      onChanged: widget.onChanged,
       decoration: InputDecoration(
         hintText: widget.hintText,
         hintStyle: AppTextStyles.bodySemiBold.copyWith(
@@ -181,16 +160,6 @@ class _PersonalizationTextFormFieldState
           size: 16,
         ),
       ),
-    );
-  }
-
-  Widget _buildGenderOption(BuildContext context, String gender) {
-    return ListTile(
-      title: Text(gender, style: AppTextStyles.bodySemiBold),
-      onTap: () => Navigator.pop(context, gender),
-      trailing: _controller.text == gender
-          ? Icon(Icons.check, color: AppColors.primary)
-          : null,
     );
   }
 }

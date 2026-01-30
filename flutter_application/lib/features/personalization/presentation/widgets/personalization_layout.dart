@@ -1,9 +1,18 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/place/place_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/goals_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/user_info_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+
+import '../bloc/personalization/personalization_event.dart';
+import '../bloc/place/place_state.dart';
 
 class PersonalizationLayout extends StatefulWidget {
   const PersonalizationLayout({super.key});
@@ -13,10 +22,7 @@ class PersonalizationLayout extends StatefulWidget {
 }
 
 class _PersonalizationLayoutState extends State<PersonalizationLayout> {
-  final List<Widget> pages = const [
-    UserInfoPage(),
-    GoalsPage(),
-  ];
+  final List<Widget> pages = const [UserInfoPage(), GoalsPage()];
 
   int currentIndex = 0;
   final PageController _pageController = PageController();
@@ -29,15 +35,41 @@ class _PersonalizationLayoutState extends State<PersonalizationLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: _buildContents(context),
-        ),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => getIt<PlaceBloc>()),
+        BlocProvider(create: (context) => getIt<PersonalizationBloc>()),
+      ],
+      child: BlocConsumer<PlaceBloc, PlaceState>(
+        listener: (context, placeState) {
+          _placeStateListener(context, placeState);
+        },
+        builder: (context, placeState) {
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            body: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _buildContents(context),
+              ),
+            ),
+          );
+        },
       ),
     );
+  }
+
+  void _placeStateListener(BuildContext context, PlaceState placeState) {
+    switch (placeState.status) {
+      case PlaceStateStatus.initial:
+      case PlaceStateStatus.loading:
+      case PlaceStateStatus.success:
+        log("Place loaded successfully : ${placeState.placesEntity}");
+        break;
+      case PlaceStateStatus.failed:
+        log('PlaceBloc Error: ${placeState.errorMessage}');
+        break;
+    }
   }
 
   Widget _buildContents(BuildContext context) {
@@ -60,12 +92,13 @@ class _PersonalizationLayoutState extends State<PersonalizationLayout> {
           label: currentIndex < pages.length - 1 ? "NEXT" : "FINISH",
           onTap: () {
             if (currentIndex < pages.length - 1) {
-              setState(() => currentIndex++);
-              _pageController.animateToPage(
-                currentIndex,
-                duration: const Duration(milliseconds: 400),
-                curve: Curves.easeInOut,
-              );
+              // setState(() => currentIndex++);
+              // _pageController.animateToPage(
+              //   currentIndex,
+              //   duration: const Duration(milliseconds: 400),
+              //   curve: Curves.easeInOut,
+              // );
+              context.read<PersonalizationBloc>().add(ShowUserData());
             }
           },
         ),
