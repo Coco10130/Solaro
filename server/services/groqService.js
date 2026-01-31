@@ -14,6 +14,7 @@ const voidPrompts = require("../config/voidPrompts");
 const cosmicInterpretationPrompt = require("../config/compatibilityInterpretationPrompt");
 const personalNumberInterpretationPrompts = require("../config/personalNumberInterpretationPrompt");
 const dailyChallengePrompts = require("../config/dailyChallengePrompts");
+const houseInterpretationPrompts = require("../config/houseInterpretationPrompts");
 
 class GroqService {
   constructor() {
@@ -371,6 +372,31 @@ class GroqService {
           content: userPrompt,
         },
       ],
+    });
+
+    const rawText = response.choices[0]?.message?.content?.trim();
+
+    const parsed = parseGroqJSON(rawText);
+    return parsed;
+  }
+
+  async generateHouseInterpretations(houseData, chartContext = null) {
+    const userPrompt = houseInterpretationPrompts.buildUserPrompt(
+      houseData,
+      chartContext,
+    );
+
+    const response = await this.client.chat.completions.create({
+      model: this.model,
+      messages: [
+        { role: "system", content: houseInterpretationPrompts.systemPrompt },
+        {
+          role: "user",
+          content: userPrompt,
+        },
+      ],
+      temperature: 0.7,
+      max_tokens: 2000,
     });
 
     const rawText = response.choices[0]?.message?.content?.trim();
