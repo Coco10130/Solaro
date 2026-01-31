@@ -1,6 +1,6 @@
 const Groq = require("groq-sdk");
 const config = require("../config");
-const cosmicInsightPrompts = require("../config/cosmicInsightPrompts");
+const { cosmicInsightPrompts } = require("../config/cosmicInsightPrompts");
 const parseGroqJSON = require("../utils/parseGroqJSON");
 const buildSuggestedTags = require("../utils/buildSuggestedTags");
 const HttpError = require("../utils/httpErrorUtil");
@@ -54,12 +54,7 @@ class GroqService {
       return {
         title: parsed.title || "Daily Cosmic Insight",
         message: parsed.message || "",
-        tags:
-          Array.isArray(parsed.tags) && parsed.tags.length === 2
-            ? parsed.tags
-            : suggestedTags.slice(0, 2),
         date: cosmicSignals.date,
-        moon_phase: cosmicSignals.moon_phase,
       };
     } catch (err) {
       console.error("Groq API Error:", err);

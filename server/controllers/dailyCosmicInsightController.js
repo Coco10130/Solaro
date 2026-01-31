@@ -8,38 +8,23 @@ const tokenDecode = require("../helpers/tokenDecoderHelper.js");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
 const deriveChallengeSignals = require("../utils/deriveChallengesUtil");
 
-// const ASTRO_URL = process.env.ASTRO_URL || "http://127.0.0.1:5000/";
-
-// async function fetchCosmicSignals() {
-//   const baseUrl = ASTRO_URL.replace(/\/$/, "");
-//   const response = await fetch(`${baseUrl}/cosmic-signals`);
-
-//   if (!response.ok) {
-//     throw new Error(`Failed to fetch cosmic signals: ${response.statusText}`);
-//   }
-
-//   return response.json();
-// }
-
 const getDailyCosmicInsight = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
 
     const userDetails = await UserDetails.findOne({ user_id: userId }).lean();
+    const userGoals = await Goals.findOne({ user_id: userId }).lean();
 
     if (!userDetails) throw new HttpError("User not found.", 404);
 
     const userTimezone = userDetails.birth_place.timezone;
 
-    console.log(userTimezone);
-
-    // const cosmicSignals = await fetchCosmicSignals();
     const cosmicSignals = await AstrologyService.cosmicSignals(userTimezone);
 
     const insight = await groqService.generateDailyCosmicInsight(
       cosmicSignals,
-      null,
+      userGoals.interests,
     );
 
     return res.status(200).json({
@@ -59,9 +44,6 @@ const getCustomDailyCosmicInsight = async (req, res) => {
   try {
     const { cosmicSignals, userProfile } = req.body;
 
-    // const userDetails =
-
-    // const signals = cosmicSignals || (await fetchCosmicSignals());
     const signals = cosmicSignals || (await AstrologyService.cosmicSignals());
 
     const insight = await groqService.generateDailyCosmicInsight(
