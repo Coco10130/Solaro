@@ -233,6 +233,29 @@ class AstrologyService {
 
     return response.data;
   }
+
+  async generateHouseData(birthDate, lon, lat, tz) {
+    const normalizedDate = new Date(birthDate);
+
+    if (isNaN(normalizedDate.getTime())) {
+      throw new HttpError("Invalid birth_date format", 400);
+    }
+
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+    const hour = normalizedDate.getHours();
+    const minute = normalizedDate.getMinutes();
+
+    const response = await axios.get(`${ASTRO_URL}/house-placements`, {
+      params: { year, month, day, lon, lat, tz, minute, hour },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
+    });
+
+    return response.data;
+  }
 }
 
 async function enhancedPlanetaryHours(date, lon, lat, tz) {

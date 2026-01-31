@@ -25,6 +25,7 @@ const astrologyRoute = require("./routes/astrologyReadingRoute");
 const cosmicInsightRoute = require("./routes/dailyCosmicInsightRoute");
 const planetaryHourRoute = require("./routes/planetaryHourRoute");
 const voidRoute = require("./routes/voidRoute");
+const houseRoute = require("./routes/houseRoute");
 
 const { app, server } = require("./lib/socket");
 
@@ -38,7 +39,7 @@ app.use(
     secret: "secretAuth20",
     resave: false,
     saveUninitialized: false,
-  })
+  }),
 );
 app.use(express.json());
 app.use(cookieParser());
@@ -58,6 +59,7 @@ app.use("/api/astrology", astrologyRoute);
 app.use("/api/cosmic-insight", cosmicInsightRoute);
 app.use("/api", planetaryHourRoute);
 app.use("/api/void", voidRoute);
+app.use("/api/house", houseRoute);
 
 app.get("/", (req, res) => {
   res.send("Solaro server is running");

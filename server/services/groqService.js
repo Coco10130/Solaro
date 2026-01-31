@@ -1,6 +1,6 @@
 const Groq = require("groq-sdk");
 const config = require("../config");
-const cosmicInsightPrompts = require("../config/cosmicInsightPrompts");
+const { cosmicInsightPrompts } = require("../config/cosmicInsightPrompts");
 const parseGroqJSON = require("../utils/parseGroqJSON");
 const buildSuggestedTags = require("../utils/buildSuggestedTags");
 const HttpError = require("../utils/httpErrorUtil");
@@ -14,6 +14,7 @@ const voidPrompts = require("../config/voidPrompts");
 const cosmicInterpretationPrompt = require("../config/compatibilityInterpretationPrompt");
 const personalNumberInterpretationPrompts = require("../config/personalNumberInterpretationPrompt");
 const dailyChallengePrompts = require("../config/dailyChallengePrompts");
+const houseInterpretationPrompts = require("../config/houseInterpretationPrompts");
 
 class GroqService {
   constructor() {
@@ -53,12 +54,7 @@ class GroqService {
       return {
         title: parsed.title || "Daily Cosmic Insight",
         message: parsed.message || "",
-        tags:
-          Array.isArray(parsed.tags) && parsed.tags.length === 2
-            ? parsed.tags
-            : suggestedTags.slice(0, 2),
         date: cosmicSignals.date,
-        moon_phase: cosmicSignals.moon_phase,
       };
     } catch (err) {
       console.error("Groq API Error:", err);
@@ -371,6 +367,31 @@ class GroqService {
           content: userPrompt,
         },
       ],
+    });
+
+    const rawText = response.choices[0]?.message?.content?.trim();
+
+    const parsed = parseGroqJSON(rawText);
+    return parsed;
+  }
+
+  async generateHouseInterpretations(houseData, chartContext = null) {
+    const userPrompt = houseInterpretationPrompts.buildUserPrompt(
+      houseData,
+      chartContext,
+    );
+
+    const response = await this.client.chat.completions.create({
+      model: this.model,
+      messages: [
+        { role: "system", content: houseInterpretationPrompts.systemPrompt },
+        {
+          role: "user",
+          content: userPrompt,
+        },
+      ],
+      temperature: 0.7,
+      max_tokens: 2000,
     });
 
     const rawText = response.choices[0]?.message?.content?.trim();
