@@ -6,4 +6,9 @@ class ApiConstants {
   static const String searchLocationEndpoint = 'location/v2/search';
 
   static const String createUserDetails = 'profile/v1/user/info';
+
+  // -------------------------- HOME -------------------------- //
+  static const String getDailyHoroscope = 'horoscope/v1/generate/daily';
+
 }
+

@@ -5,6 +5,7 @@ import '../../core/network/api_client.dart';
 import '../../core/storage/secure_storage.dart';
 
 import 'auth.dart';
+import 'home.dart';
 import 'personalization.dart';
 import 'place.dart';
 
@@ -16,6 +17,8 @@ Future<void> setup() async {
   auth();
   place();
   personalization();
+
+  home();
 }
 
 // ==================== CORE ==================== //

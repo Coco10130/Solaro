@@ -78,7 +78,7 @@ class AppRouter {
     // return userData?.name?.isNotEmpty ?? false;
 
     // For now, returning false - replace with your actual check
-    return false;
+    return true;
   }
 
   bool _isAuthRoute(String location) {

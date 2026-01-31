@@ -82,7 +82,10 @@ class _PersonalizationTextFormFieldState
         initialTime: TimeOfDay.now(),
       );
       if (time != null) {
-        _updateValue(time.format(context));
+        final formattedTime = DateFormat(
+          'HH:mm',
+        ).format(DateTime(0, 0, 0, time.hour, time.minute));
+        _updateValue(formattedTime);
       }
     } else if (widget.type == PersonalizationTextFormFieldType.gender) {
       final gender = await showModalBottomSheet<String>(

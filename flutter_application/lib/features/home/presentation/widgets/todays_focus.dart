@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
+import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_state.dart';
 import 'package:flutter_application/features/home/presentation/widgets/soft_gradient_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class TodaysFocus extends StatelessWidget {
-  const TodaysFocus({super.key});
+  final DailyHoroscopeState state;
+
+  const TodaysFocus({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -47,13 +51,19 @@ class TodaysFocus extends StatelessWidget {
         _buildHeader(),
         const SizedBox(height: 24),
         Text(
-          "Keep it simple. Say the thing you've been avoiding.",
+          state.dailyHoroscopeResponseEntity?.todaysFocus.horoscope ?? "Loading ..",
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.bodyRegular,
         ),
         const SizedBox(height: 24),
-        _buildStatus(),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: (state.dailyHoroscopeResponseEntity?.todaysFocus.tags ?? []).map((tag) {
+            return _buildTags(tag);
+          }).toList(),
+        ),
       ],
     );
   }
@@ -68,7 +78,7 @@ class TodaysFocus extends StatelessWidget {
               Text("TODAY'S FOCUS", style: AppTextStyles.captionBold),
               const SizedBox(height: 8),
               Text(
-                "Clarity brings momentum.",
+                state.dailyHoroscopeResponseEntity?.todaysFocus.heading ?? "Loading ...",
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.headingSemiBold,
@@ -93,28 +103,17 @@ class TodaysFocus extends StatelessWidget {
     );
   }
 
-  Widget _buildStatus() {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: AppColors.card,
-            borderRadius: BorderRadius.circular(500),
-          ),
-          child: Text('Calm', style: AppTextStyles.bodyMedium),
-        ),
-        const SizedBox(width: 16),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: AppColors.card,
-            borderRadius: BorderRadius.circular(500),
-          ),
-          child: Text('Calm', style: AppTextStyles.bodyMedium),
-        ),
-      ],
+  Widget _buildTags(String tag) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(500),
+      ),
+      child: Text(
+        tag.capitalize(),
+        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary),
+      ),
     );
   }
 }
