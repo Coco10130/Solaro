@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_state.dart';
 
 class YourNumberCard extends StatelessWidget {
-  const YourNumberCard({super.key});
+  final PersonalNumberState state;
+
+  const YourNumberCard({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class YourNumberCard extends StatelessWidget {
               bottom: -10,
               child: Center(
                 child: Text(
-                  '5',
+                  state.personalNumberEntity?.personalNumber.toString() ?? '5',
                   style: AppTextStyles.captionBold.copyWith(
                     fontSize: 180,
                     height: 0.9,
@@ -52,7 +55,8 @@ class YourNumberCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        '5',
+                        state.personalNumberEntity?.personalNumber.toString() ??
+                            '5',
                         style: AppTextStyles.headingBold.copyWith(
                           fontSize: 56,
                           height: 0.9,
@@ -63,14 +67,15 @@ class YourNumberCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Change Movement.',
+                            state.personalNumberEntity?.title ?? 'Loading ...',
                             style: AppTextStyles.bodyMedium.copyWith(
                               color: AppColors.textSecondary,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Stay Flexible.',
+                            state.personalNumberEntity?.summary ??
+                                'Loading ..  .',
                             style: AppTextStyles.bodyMedium.copyWith(
                               color: AppColors.textSecondary,
                             ),

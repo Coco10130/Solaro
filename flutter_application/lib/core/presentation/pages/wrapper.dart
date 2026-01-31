@@ -3,10 +3,12 @@ import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_event.dart';
+import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_event.dart';
+import '../../../features/home/presentation/bloc/personal_number/personal_number_event.dart';
 import '../ui/bottom_navigation_bar.dart';
 
 class Wrapper extends StatelessWidget {
@@ -25,6 +27,10 @@ class Wrapper extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               getIt<DailyAffirmationBloc>()..add(GetDailyAffirmationEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<PersonalNumberBloc>()..add(GetPersonalNumberEvent()),
         ),
       ],
       child: Scaffold(

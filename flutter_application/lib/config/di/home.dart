@@ -4,8 +4,10 @@ import 'package:flutter_application/features/home/data/repository/home_repositor
 import 'package:flutter_application/features/home/domain/repository/home_repository.dart';
 import 'package:flutter_application/features/home/domain/usecases/get_daily_affirmation_use_case.dart';
 import 'package:flutter_application/features/home/domain/usecases/get_daily_horoscope_use_case.dart';
+import 'package:flutter_application/features/home/domain/usecases/get_personal_number_use_case.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_bloc.dart';
+import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
 
 void home() {
   _homeDataSource();
@@ -34,6 +36,10 @@ void _homeUseCase() {
   getIt.registerLazySingleton<GetDailyAffirmationUseCase>(
     () => GetDailyAffirmationUseCase(getIt()),
   );
+
+  getIt.registerLazySingleton<GetPersonalNumberUseCase>(
+    () => GetPersonalNumberUseCase(getIt()),
+  );
 }
 
 void _homeBloc() {
@@ -43,5 +49,9 @@ void _homeBloc() {
 
   getIt.registerFactory<DailyAffirmationBloc>(
     () => DailyAffirmationBloc(getDailyAffirmationUseCase: getIt()),
+  );
+
+  getIt.registerFactory<PersonalNumberBloc>(
+    () => PersonalNumberBloc(getPersonalNumberUseCase: getIt()),
   );
 }
