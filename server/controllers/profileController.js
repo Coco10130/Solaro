@@ -275,7 +275,6 @@ const createUserInfo = async (req, res) => {
         lon,
         lat,
         gender,
-        relationshipStatus,
       } = req.body;
 
       const user = await User.findById(userId);
@@ -294,8 +293,6 @@ const createUserInfo = async (req, res) => {
       if (!timezone) throw new HttpError("Timezone is required", 400);
       if (!birthPlace) throw new HttpError("Birth place is required", 400);
       if (!gender) throw new HttpError("Gender is required", 400);
-      if (!relationshipStatus)
-        throw new HttpError("Relationship status is required", 400);
       if (!lon) throw new HttpError("Longitude is required", 400);
       if (!lat) throw new HttpError("Latitude is required", 400);
       if (!userName) throw new HttpError("Username is required", 400);
@@ -414,7 +411,6 @@ const createUserInfo = async (req, res) => {
         birth_date: birthDateLocalISO,
         birth_place,
         gender,
-        relationship_status: relationshipStatus,
         zodiac_sign: response.zodiac_sign.toLowerCase(),
         has_birth_time: !!(birthTime && birthTime.trim()),
       };
