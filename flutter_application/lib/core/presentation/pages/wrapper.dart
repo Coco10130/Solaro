@@ -5,6 +5,8 @@ import 'package:flutter_application/features/home/presentation/bloc/daily_horosc
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_bloc.dart';
+import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_event.dart';
 import '../ui/bottom_navigation_bar.dart';
 
 class Wrapper extends StatelessWidget {
@@ -14,9 +16,17 @@ class Wrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          getIt<DailyHoroscopeBloc>()..add(GetDailyHoroscopeEvent()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              getIt<DailyHoroscopeBloc>()..add(GetDailyHoroscopeEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<DailyAffirmationBloc>()..add(GetDailyAffirmationEvent()),
+        ),
+      ],
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: SafeArea(child: child),

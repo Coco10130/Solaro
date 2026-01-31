@@ -19,7 +19,27 @@ class DailyHoroscopeBloc
   ) async {
     emit(state.copyWith(status: DailyHoroscopeStateStatus.loading));
 
-    try {} catch (e) {
+    try {
+      final response = await getDailyHoroscopeUseCase.call();
+      response.fold(
+        (failure) {
+          emit(
+            state.copyWith(
+              status: DailyHoroscopeStateStatus.error,
+              errorMessage: failure.message,
+            ),
+          );
+        },
+        (data) {
+          emit(
+            state.copyWith(
+              status: DailyHoroscopeStateStatus.success,
+              dailyHoroscopeResponseEntity: data,
+            ),
+          );
+        },
+      );
+    } catch (e) {
       emit(
         state.copyWith(
           status: DailyHoroscopeStateStatus.error,

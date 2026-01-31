@@ -9,6 +9,7 @@ class ApiConstants {
 
   // -------------------------- HOME -------------------------- //
   static const String getDailyHoroscope = 'horoscope/v1/generate/daily';
+  static const String getDailyAffirmation = 'horoscope/v1/daily-affirmation';
 
 }
 

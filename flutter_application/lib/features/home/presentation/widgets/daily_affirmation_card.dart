@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/features/home/presentation/bloc/daily_affirmation/daily_affirmation_state.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class DailyAffirmationCard extends StatelessWidget {
-  const DailyAffirmationCard({super.key});
+  final DailyAffirmationState state;
+
+  const DailyAffirmationCard({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +55,7 @@ class DailyAffirmationCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            '“I trust the timing of my life. What is meant for me will not pass by”',
+            "\"${state.affirmation?.affirmation}\"",
             textAlign: TextAlign.center,
             style: AppTextStyles.headingRegular.copyWith(
               fontStyle: FontStyle.italic,
