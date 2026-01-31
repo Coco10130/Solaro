@@ -4,9 +4,12 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
+import '../bloc/growth_opportunity/growth_opportunity_state.dart';
 
 class GrowthOpportunity extends StatelessWidget {
-  const GrowthOpportunity({super.key});
+  final GrowthOpportunityState state;
+
+  const GrowthOpportunity({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -72,12 +75,12 @@ class GrowthOpportunity extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Embrace Flexibility',
+                  state.growthOpportunity?.title ?? 'Loading ...',
                   style: AppTextStyles.subHeadingBold,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Plans might shift unexpectedly. Instead of resisting, ask yourself: "Where is this new path leading me?" Your adaptability is your superpower today.',
+                  state.growthOpportunity?.message ?? 'Loading ...',
                   style: AppTextStyles.bodyRegular.copyWith(
                     color: AppColors.textSecondary,
                   ),

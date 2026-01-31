@@ -14,5 +14,8 @@ class ApiConstants {
 
   // -------------------------- FORECAST -------------------------- //
   static const String getMainTheme = 'horoscope/v1/personal-number/interpretation';
+  static const String getMetrics = 'horoscope/v1/calculate/numerology';
+  static const String getGrowthOpportunity = 'cosmic-insight/v1/daily';
+  static const String getChallenge = 'cosmic-insight/v1/daily/challenges';
 }
 

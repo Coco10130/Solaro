@@ -5,7 +5,7 @@ import 'package:flutter_application/features/forecast/domain/entity/metrics_enti
 import 'package:intl/intl.dart';
 
 class Metrics extends StatelessWidget {
-  final List<MetricsEntity> item;
+  final MetricsEntity? item;
 
   const Metrics({super.key, required this.item});
 
@@ -53,13 +53,22 @@ class Metrics extends StatelessWidget {
     return Wrap(
       spacing: 16,
       runSpacing: 16,
-      children: item
-          .map((metric) => _buildMetricCard(context, metric))
-          .toList(),
+      children: [
+        _buildMetricCard(context, "life path", item?.lifePath.toString() ?? ''),
+        _buildMetricCard(context, "destiny", item?.destiny.toString() ?? ''),
+        _buildMetricCard(context, "soul urge", item?.soulUrge.toString() ?? ''),
+        _buildMetricCard(
+          context,
+          "personality",
+          item?.personality.toString() ?? '',
+        ),
+        _buildMetricCard(context, "maturity", item?.maturity.toString() ?? ''),
+        _buildMetricCard(context, "balance", item?.balance.toString() ?? ''),
+      ],
     );
   }
 
-  Widget _buildMetricCard(BuildContext context, MetricsEntity metric) {
+  Widget _buildMetricCard(BuildContext context, String heading, String value) {
     return Container(
       width: (MediaQuery.of(context).size.width - 32 - 32) / 3,
       padding: const EdgeInsets.all(16),
@@ -70,7 +79,7 @@ class Metrics extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            metric.heading.toUpperCase(),
+            heading.toUpperCase(),
             style: AppTextStyles.captionBold.copyWith(
               fontSize: 10,
               color: AppColors.textTertiary,
@@ -78,11 +87,11 @@ class Metrics extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            metric.value,
+            value,
             style: AppTextStyles.headingMedium.copyWith(
               height: 0.9,
               fontSize: 32,
-              color: _getValueColor(metric.heading),
+              color: _getValueColor(heading),
             ),
           ),
         ],
@@ -92,17 +101,17 @@ class Metrics extends StatelessWidget {
 
   Color _getValueColor(String heading) {
     switch (heading) {
-      case "Life Path":
+      case 'life_path':
         return Colors.blue;
-      case "Destiny":
+      case 'destiny':
         return Colors.pink;
-      case "Soul":
+      case 'soul_urge':
         return Colors.purple;
-      case "Personality":
+      case 'personality':
         return Colors.cyan;
-      case "Maturity":
+      case 'maturity':
         return Colors.orange;
-      case "Balance":
+      case 'balance':
         return Colors.green;
       default:
         return Colors.grey;

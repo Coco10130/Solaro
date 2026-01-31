@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_state.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class Challenge extends StatelessWidget {
-  const Challenge({super.key});
+  final ChallengeState state;
+
+  const Challenge({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +57,10 @@ class Challenge extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('Scattered Energy', style: AppTextStyles.subHeadingSemiBold),
+              Text(
+                state.challengeEntity?.title ?? 'Loading ...',
+                style: AppTextStyles.subHeadingSemiBold,
+              ),
               const Spacer(),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -62,7 +69,7 @@ class Challenge extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  'Moderate',
+                  state.challengeEntity?.severity.capitalize() ?? 'Loading ...',
                   style: AppTextStyles.captionBold.copyWith(
                     color: Colors.yellow.shade800,
                   ),
@@ -72,7 +79,7 @@ class Challenge extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            "With high 5 energy, it's easy to start ten things and finish none. Focus on one major task before noon to ground yourself.",
+            state.challengeEntity?.description ?? "Loading ...",
             style: AppTextStyles.bodyRegular.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -92,7 +99,10 @@ class Challenge extends StatelessWidget {
           children: [
             Text("Focus Level", style: AppTextStyles.captionMedium),
             const Spacer(),
-            Text("60%", style: AppTextStyles.captionRegular),
+            Text(
+              "${state.challengeEntity?.focusLevel.toString()}%",
+              style: AppTextStyles.captionRegular,
+            ),
           ],
         ),
         const SizedBox(height: 6),
@@ -105,7 +115,7 @@ class Challenge extends StatelessWidget {
           ),
           child: FractionallySizedBox(
             alignment: Alignment.centerLeft,
-            widthFactor: 0.6,
+            widthFactor: (state.challengeEntity?.focusLevel ?? 0.0) / 100,
             child: Container(
               height: double.infinity,
               decoration: BoxDecoration(

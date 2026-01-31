@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_bloc.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_bloc.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/metrics/metrics_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_event.dart';
 import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../features/forecast/presentation/bloc/challenge/challenge_event.dart';
+import '../../../features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_bloc.dart';
+import '../../../features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_event.dart';
 import '../../../features/forecast/presentation/bloc/main_theme/main_theme_event.dart';
+import '../../../features/forecast/presentation/bloc/metrics/metrics_event.dart';
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_event.dart';
 import '../../../features/home/presentation/bloc/personal_number/personal_number_event.dart';
@@ -36,6 +42,16 @@ class Wrapper extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => getIt<MainThemeBloc>()..add(GetMainThemeEvent()),
+        ),
+        BlocProvider(
+          create: (context) => getIt<MetricsBloc>()..add(GetMetricsEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<GrowthOpportunityBloc>()..add(GetGrowthOpportunityEvent()),
+        ),
+        BlocProvider(
+          create: (context) => getIt<ChallengeBloc>()..add(GetChallengeEvent()),
         ),
       ],
       child: Scaffold(
