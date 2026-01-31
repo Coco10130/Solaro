@@ -81,7 +81,7 @@ class FormSection extends StatelessWidget {
               prefixIcon: PhosphorIconsRegular.genderIntersex,
               suffixIcon: PhosphorIconsRegular.genderIntersex,
               type: PersonalizationTextFormFieldType.gender,
-              value: state.gender ?? "",
+              value: state.gender ?? "", 
               onChanged: (value) {
                 context.read<PersonalizationBloc>().add(
                   UpdateGenderEvent(gender: value),

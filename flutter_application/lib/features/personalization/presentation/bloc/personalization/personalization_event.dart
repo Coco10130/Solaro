@@ -37,3 +37,15 @@ class UpdateGenderEvent extends PersonalizationEvent {
 
   UpdateGenderEvent({required this.gender});
 }
+
+class UpdateGoalsEvent extends PersonalizationEvent {
+  final String goals;
+
+  UpdateGoalsEvent({required this.goals});
+}
+
+class UpdateInterestsEvent extends PersonalizationEvent {
+  final String interests;
+
+  UpdateInterestsEvent({required this.interests});
+}

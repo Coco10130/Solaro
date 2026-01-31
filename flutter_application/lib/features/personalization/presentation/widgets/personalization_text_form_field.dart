@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/gender_bottom_sheet.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
@@ -72,7 +73,8 @@ class _PersonalizationTextFormFieldState
         lastDate: DateTime(2100),
       );
       if (date != null) {
-        _updateValue("${date.month}/${date.day}/${date.year}");
+        final formattedDate = DateFormat('yyyy-MM-dd').format(date);
+        _updateValue(formattedDate);
       }
     } else if (widget.type == PersonalizationTextFormFieldType.time) {
       final time = await showTimePicker(

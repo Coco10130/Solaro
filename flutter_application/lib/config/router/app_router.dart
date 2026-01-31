@@ -12,6 +12,8 @@ import '../../core/storage/secure_storage.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/match/presentation/pages/match_page.dart';
+import '../../features/personalization/domain/entity/user_details_entity.dart';
+import '../../features/personalization/presentation/pages/create_user_details.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/report/presentation/pages/report_page.dart';
 
@@ -37,7 +39,8 @@ class AppRouter {
 
     final isAuthenticated = await _checkAuthentication();
     final isGoingToAuth = _isAuthRoute(state.matchedLocation);
-    final isGoingToPersonalization = state.matchedLocation == '/personalization';
+    final isGoingToPersonalization =
+        state.matchedLocation == '/personalization';
 
     _hasInitializedAuth = true;
 
@@ -47,12 +50,12 @@ class AppRouter {
     // If authenticated, check for user details
     if (isAuthenticated) {
       final hasUserDetails = await _checkUserDetails();
-      
+
       // If no user details and not already going to personalization, redirect there
       if (!hasUserDetails && !isGoingToPersonalization) {
         return '/personalization';
       }
-      
+
       // If has user details but going to auth pages, redirect to home
       if (hasUserDetails && isGoingToAuth) {
         return '/home';
@@ -73,15 +76,15 @@ class AppRouter {
     // Example:
     // final userData = await _secureStorage.getUserData();
     // return userData?.name?.isNotEmpty ?? false;
-    
+
     // For now, returning false - replace with your actual check
     return false;
   }
 
   bool _isAuthRoute(String location) {
-    return location == '/welcome' || 
-           location == '/auth-layout' || 
-           location == '/forgot-password';
+    return location == '/welcome' ||
+        location == '/auth-layout' ||
+        location == '/forgot-password';
   }
 
   List<RouteBase> _buildRoutes() {
@@ -113,7 +116,7 @@ class AppRouter {
           );
         },
       ),
-      
+
       // Add personalization route outside of ShellRoute
       GoRoute(
         path: '/personalization',
@@ -183,6 +186,17 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: ProfilePage(),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: '/create-user-details',
+        pageBuilder: (context, state) {
+          final userDetails = state.extra as UserDetailsEntity;
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: CreateUserDetails(userDetails: userDetails),
           );
         },
       ),

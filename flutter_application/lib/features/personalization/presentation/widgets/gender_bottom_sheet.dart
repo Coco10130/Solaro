@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_colors.dart';
@@ -21,22 +22,22 @@ class GenderBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<GenderData> genders = [
       GenderData(
-        label: 'Male',
+        label: 'male',
         icon: PhosphorIconsRegular.genderMale,
         color: Colors.blue,
       ),
       GenderData(
-        label: 'Female',
+        label: 'female',
         icon: PhosphorIconsRegular.genderFemale,
         color: Colors.pink,
       ),
       GenderData(
-        label: 'Non-binary',
+        label: 'non-binary',
         icon: PhosphorIconsRegular.genderNonbinary,
         color: Colors.purple,
       ),
       GenderData(
-        label: 'Prefer not to say',
+        label: 'prefer not to say',
         icon: PhosphorIconsRegular.minusCircle,
         color: Colors.grey,
       ),
@@ -82,13 +83,10 @@ class GenderBottomSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          Text(data.label, style: AppTextStyles.bodySemiBold),
+          Text(data.label.capitalize(), style: AppTextStyles.bodySemiBold),
           const Spacer(),
           controller.text == data.label
-              ? Icon(
-                  PhosphorIconsFill.checkCircle,
-                  color: AppColors.success,
-                )
+              ? Icon(PhosphorIconsFill.checkCircle, color: AppColors.success)
               : SizedBox.shrink(),
         ],
       ),

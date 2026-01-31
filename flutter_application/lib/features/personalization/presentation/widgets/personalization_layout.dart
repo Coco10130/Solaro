@@ -1,18 +1,20 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/features/personalization/domain/entity/user_details_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_event.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_state.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/place/place_bloc.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/goals_page.dart';
 import 'package:flutter_application/features/personalization/presentation/pages/user_info_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../bloc/personalization/personalization_event.dart';
 import '../bloc/place/place_state.dart';
+import 'personalization_validator.dart';
 
 class PersonalizationLayout extends StatefulWidget {
   const PersonalizationLayout({super.key});
@@ -41,9 +43,7 @@ class _PersonalizationLayoutState extends State<PersonalizationLayout> {
         BlocProvider(create: (context) => getIt<PersonalizationBloc>()),
       ],
       child: BlocConsumer<PlaceBloc, PlaceState>(
-        listener: (context, placeState) {
-          _placeStateListener(context, placeState);
-        },
+        listener: (context, placeState) {},
         builder: (context, placeState) {
           return Scaffold(
             backgroundColor: AppColors.background,
@@ -59,17 +59,13 @@ class _PersonalizationLayoutState extends State<PersonalizationLayout> {
     );
   }
 
-  void _placeStateListener(BuildContext context, PlaceState placeState) {
-    switch (placeState.status) {
-      case PlaceStateStatus.initial:
-      case PlaceStateStatus.loading:
-      case PlaceStateStatus.success:
-        log("Place loaded successfully : ${placeState.placesEntity}");
-        break;
-      case PlaceStateStatus.failed:
-        log('PlaceBloc Error: ${placeState.errorMessage}');
-        break;
+  ValidationResult _validateCurrentPage(PersonalizationState state) {
+    if (currentIndex == 0) {
+      return PersonalizationValidator.validateUserInfo(state);
+    } else if (currentIndex == 1) {
+      return PersonalizationValidator.validateGoals(state);
     }
+    return ValidationResult.success();
   }
 
   Widget _buildContents(BuildContext context) {
@@ -88,18 +84,53 @@ class _PersonalizationLayoutState extends State<PersonalizationLayout> {
             children: pages,
           ),
         ),
-        PrimaryButton(
-          label: currentIndex < pages.length - 1 ? "NEXT" : "FINISH",
-          onTap: () {
-            if (currentIndex < pages.length - 1) {
-              // setState(() => currentIndex++);
-              // _pageController.animateToPage(
-              //   currentIndex,
-              //   duration: const Duration(milliseconds: 400),
-              //   curve: Curves.easeInOut,
-              // );
-              context.read<PersonalizationBloc>().add(ShowUserData());
-            }
+        BlocBuilder<PersonalizationBloc, PersonalizationState>(
+          builder: (context, state) {
+            return PrimaryButton(
+              label: currentIndex < pages.length - 1 ? "NEXT" : "FINISH",
+              onTap: () {
+                // Validate current page
+                final validationResult = _validateCurrentPage(state);
+
+                if (!validationResult.isValid) {
+                  PersonalizationValidator.showValidationError(
+                    context,
+                    validationResult.errorMessage!,
+                  );
+                  return;
+                }
+
+                if (currentIndex < pages.length - 1) {
+                  // Move to next page
+                  setState(() => currentIndex++);
+                  _pageController.animateToPage(
+                    currentIndex,
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.easeInOut,
+                  );
+                } else {
+                  // Final validation before submission
+                  final finalValidation = PersonalizationValidator.validateAll(
+                    state,
+                  );
+
+                  if (!finalValidation.isValid) {
+                    PersonalizationValidator.showValidationError(
+                      context,
+                      finalValidation.errorMessage!,
+                    );
+                    return;
+                  }
+
+                  // All validation passed
+                  context.read<PersonalizationBloc>().add(ShowUserData());
+
+                  final userDetails = UserDetailsEntity.fromState(state);
+
+                  context.push('/create-user-details', extra: userDetails);
+                }
+              },
+            );
           },
         ),
         const SizedBox(height: 24),

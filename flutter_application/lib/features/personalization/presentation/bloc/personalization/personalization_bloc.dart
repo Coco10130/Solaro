@@ -1,8 +1,5 @@
-import 'dart:developer';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/entity/user_details_entity.dart';
 import 'personalization_event.dart';
 import 'personalization_state.dart';
 
@@ -16,6 +13,8 @@ class PersonalizationBloc
     on<UpdateTimeOfBirthEvent>(_updateTimeOfBirth);
     on<UpdatePlaceOfBirthEvent>(_updatePlaceOfBirth);
     on<UpdateGenderEvent>(_updateGender);
+    on<UpdateGoalsEvent>(_updateGoals);
+    on<UpdateInterestsEvent>(_updateInterests);
   }
 
   Future<void> _showUserData(
@@ -25,14 +24,16 @@ class PersonalizationBloc
     emit(state.copyWith(status: PersonalizationStateStatus.loading));
 
     try {
-      final request = UserDetailsEntity.fromState(state);
-      log("username: ${request.username}");
-      log("birth: ${request.dateOfBirth}");
-      log("time: ${request.timeOfBirth}");
-      log("place: ${request.placeOfBirth}");
-      log("lat: ${request.lat}");
-      log("lon: ${request.lon}");
-      log("gender: ${request.gender}");
+      // final request = UserDetailsEntity.fromState(state);
+      // log("username: ${request.username}");
+      // log("birth: ${request.dateOfBirth}");
+      // log("time: ${request.timeOfBirth}");
+      // log("place: ${request.placeOfBirth}");
+      // log("lat: ${request.lat}");
+      // log("lon: ${request.lon}");
+      // log("gender: ${request.gender}");
+      // log("Goals: ${request.goals}");
+      // log("Interests: ${request.interests}");
     } catch (e) {
       emit(state.copyWith(status: PersonalizationStateStatus.failure));
     }
@@ -77,5 +78,33 @@ class PersonalizationBloc
     Emitter<PersonalizationState> emit,
   ) {
     emit(state.copyWith(gender: event.gender));
+  }
+
+  void _updateGoals(
+    UpdateGoalsEvent event,
+    Emitter<PersonalizationState> emit,
+  ) {
+    final updatedGoals = Set<String>.from(state.goals);
+    if (updatedGoals.contains(event.goals)) {
+      updatedGoals.remove(event.goals);
+    } else {
+      updatedGoals.add(event.goals);
+    }
+
+    emit(state.copyWith(goals: updatedGoals));
+  }
+
+  void _updateInterests(
+    UpdateInterestsEvent event,
+    Emitter<PersonalizationState> emit,
+  ) {
+    final updatedInterests = Set<String>.from(state.interests);
+    if (updatedInterests.contains(event.interests)) {
+      updatedInterests.remove(event.interests);
+    } else {
+      updatedInterests.add(event.interests);
+    }
+
+    emit(state.copyWith(interests: updatedInterests));
   }
 }

@@ -2,19 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/features/personalization/domain/entity/goals_entity.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_bloc.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_event.dart';
+import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../widgets/personalization_header.dart';
 
-class GoalsPage extends StatefulWidget {
+class GoalsPage extends StatelessWidget {
   const GoalsPage({super.key});
 
-  @override
-  State<GoalsPage> createState() => _GoalsPageState();
-}
-
-class _GoalsPageState extends State<GoalsPage> {
-  final List<GoalsEntity> items = const [
+  static const List<GoalsEntity> items = [
     GoalsEntity(
       icon: PhosphorIconsFill.heart,
       interest: 'Love & Relationships',
@@ -41,45 +40,50 @@ class _GoalsPageState extends State<GoalsPage> {
     ),
   ];
 
-  final Set<GoalsEntity> selectedItems = {};
-
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: PersonalizationHeader(
-            heading: "What do you\nseek guidance on?",
-            subheading:
-                "Choose the life areas where you'd like cosmic insights. Select all that apply.",
-          ),
-        ),
-        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        _buildGoalsList(),
-        SliverToBoxAdapter(child: const SizedBox(height: 24)),
-      ],
+    return BlocBuilder<PersonalizationBloc, PersonalizationState>(
+      builder: (context, state) {
+        return CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: PersonalizationHeader(
+                heading: "What do you\nseek guidance on?",
+                subheading:
+                    "Choose the life areas where you'd like cosmic insights. Select all that apply.",
+              ),
+            ),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            _buildGoalsList(context, state),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          ],
+        );
+      },
     );
   }
 
-  Widget _buildGoalsList() {
+  Widget _buildGoalsList(BuildContext context, PersonalizationState state) {
     return SliverList.builder(
       itemCount: items.length,
       itemBuilder: (context, index) {
         final item = items[index];
         final isLast = index == items.length - 1;
-        final isSelected = selectedItems.contains(item);
+        final isGoalSelected = state.goals.contains(item.goals);
+        final isInterestSelected = state.interests.contains(item.interest);
 
         return Padding(
           padding: EdgeInsets.only(bottom: isLast ? 0 : 16),
           child: GestureDetector(
             onTap: () {
-              setState(() {
-                isSelected
-                    ? selectedItems.remove(item)
-                    : selectedItems.add(item);
-              });
+              // Update both goals and interests
+              context.read<PersonalizationBloc>().add(
+                UpdateGoalsEvent(goals: item.goals),
+              );
+              context.read<PersonalizationBloc>().add(
+                UpdateInterestsEvent(interests: item.interest),
+              );
             },
-            child: _goalsCard(item, isSelected),
+            child: _goalsCard(item, isGoalSelected || isInterestSelected),
           ),
         );
       },
@@ -96,6 +100,7 @@ class _GoalsPageState extends State<GoalsPage> {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: isSelected ? AppColors.success : Colors.transparent,
+          width: isSelected ? 1.5 : 1,
         ),
       ),
       child: Row(
@@ -117,6 +122,7 @@ class _GoalsPageState extends State<GoalsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(item.interest, style: AppTextStyles.subHeadingSemiBold),
+                const SizedBox(height: 4),
                 Text(
                   item.goals,
                   style: AppTextStyles.bodyRegular.copyWith(
@@ -134,10 +140,9 @@ class _GoalsPageState extends State<GoalsPage> {
             child: Icon(
               PhosphorIconsFill.checkCircle,
               color: AppColors.success,
-              size: 16,
+              size: 20,
             ),
           ),
-          const SizedBox(height: 24),
         ],
       ),
     );

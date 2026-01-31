@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_state.dart';
+
+import '../../presentation/bloc/personalization/personalization_state.dart';
 
 class UserDetailsEntity extends Equatable {
   final String? username;
@@ -10,6 +11,9 @@ class UserDetailsEntity extends Equatable {
   final double? lat;
   final String? timezone;
   final String? gender;
+  final List<String>? goals;
+  final List<String>? interests;
+  final String? relationshipStatus;
 
   const UserDetailsEntity({
     this.username,
@@ -20,6 +24,9 @@ class UserDetailsEntity extends Equatable {
     this.lat,
     this.timezone = 'Asia/Manila',
     this.gender,
+    this.goals,
+    this.interests,
+    this.relationshipStatus = 'single',
   });
 
   factory UserDetailsEntity.fromState(PersonalizationState state) {
@@ -31,6 +38,8 @@ class UserDetailsEntity extends Equatable {
       lon: state.lon,
       lat: state.lat,
       gender: state.gender,
+      goals: state.goals.map((e) => e.toLowerCase()).toList(),
+      interests: state.interests.map((e) => e.toLowerCase()).toList(),
     );
   }
 
@@ -44,5 +53,8 @@ class UserDetailsEntity extends Equatable {
     lat,
     timezone,
     gender,
+    goals,
+    interests,
+    relationshipStatus,
   ];
 }

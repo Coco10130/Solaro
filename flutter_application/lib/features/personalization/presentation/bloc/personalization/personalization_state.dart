@@ -12,6 +12,8 @@ class PersonalizationState extends Equatable {
   final double? lon;
   final double? lat;
   final String? gender;
+  final Set<String> goals;
+  final Set<String> interests;
 
   const PersonalizationState({
     this.status,
@@ -23,6 +25,8 @@ class PersonalizationState extends Equatable {
     this.lon,
     this.lat,
     this.gender,
+    this.goals = const {},
+    this.interests = const {},
   });
 
   PersonalizationState copyWith({
@@ -35,6 +39,8 @@ class PersonalizationState extends Equatable {
     double? lon,
     double? lat,
     String? gender,
+    Set<String>? goals,
+    Set<String>? interests,
   }) {
     return PersonalizationState(
       status: status ?? this.status,
@@ -46,6 +52,8 @@ class PersonalizationState extends Equatable {
       lon: lon ?? this.lon,
       lat: lat ?? this.lat,
       gender: gender ?? this.gender,
+      goals: goals ?? this.goals,
+      interests: interests ?? this.interests,
     );
   }
 
@@ -60,5 +68,7 @@ class PersonalizationState extends Equatable {
     lon,
     lat,
     gender,
+    goals,
+    interests,
   ];
 }
