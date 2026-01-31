@@ -93,12 +93,18 @@ class GroqService {
     return {
       zodiac_sign: userSign,
       date: normalizedAstro.date,
-      heading: parsed.heading || "Today's Focus",
-      horoscope: parsed.message || "",
-      tags:
-        Array.isArray(parsed.tags) && parsed.tags.length === 3
-          ? parsed.tags
-          : ["calm", "focused", "grounded"],
+
+      today_focus: {
+        heading: parsed.heading || "Today's Focus",
+        message: parsed.message || "",
+        tags: Array.isArray(parsed.tags) ? parsed.tags : [],
+      },
+
+      day_at_glance: parsed.day_at_glance || {
+        love: "A good day for honesty.",
+        work: "Prioritize the one thing.",
+        self: "Reset your pace tonight.",
+      },
     };
   }
 

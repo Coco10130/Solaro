@@ -1,19 +1,8 @@
 const mongoose = require("mongoose");
 
-const HoroscopeSchema = new mongoose.Schema(
+const TodayFocusSchema = mongoose.Schema(
   {
-    user_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
-
     horoscope: {
-      type: String,
-      required: true,
-    },
-
-    date: {
       type: String,
       required: true,
     },
@@ -26,6 +15,27 @@ const HoroscopeSchema = new mongoose.Schema(
     tags: {
       type: [String],
       default: [],
+    },
+  },
+  { _id: false },
+);
+
+const HoroscopeSchema = new mongoose.Schema(
+  {
+    user_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    date: {
+      type: String,
+      required: true,
+    },
+
+    today_focus: {
+      type: TodayFocusSchema,
+      required: true,
     },
 
     day_at_glance: {

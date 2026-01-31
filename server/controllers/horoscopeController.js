@@ -83,43 +83,28 @@ const generateHoroscope = async (req, res) => {
       astroData,
     );
 
-    // Debug: Log what we got from Groq
-    console.log(
-      "Horoscope Data from Groq:",
-      JSON.stringify(horoscopeData, null, 2),
-    );
+    const rawTodayFocus = horoscopeData.today_focus;
 
-    const dayAtGlance = horoscopeData.day_at_glance || {
-      love: "A good day for honesty.",
-      work: "Prioritize the one thing.",
-      self: "Reset your pace tonight.",
+    const todayFocus = {
+      horoscope: rawTodayFocus.message,
+      tags: rawTodayFocus.tags,
+      heading: rawTodayFocus.heading,
     };
-
-    // Validate each field exists
-    if (!dayAtGlance.love || !dayAtGlance.work || !dayAtGlance.self) {
-      dayAtGlance.love = dayAtGlance.love || "A good day for honesty.";
-      dayAtGlance.work = dayAtGlance.work || "Prioritize the one thing.";
-      dayAtGlance.self = dayAtGlance.self || "Reset your pace tonight.";
-    }
 
     const newHoroscope = await Horoscope.findOneAndUpdate(
       { user_id: userId, date: DATE_TODAY },
       {
         user_id: userId,
         date: DATE_TODAY,
-        heading: horoscopeData.heading,
-        horoscope: horoscopeData.horoscope,
-        tags: horoscopeData.tags,
-        day_at_glance: dayAtGlance,
+        today_focus: todayFocus,
+        day_at_glance: horoscopeData.day_at_glance,
       },
       { upsert: true, new: true },
     );
 
     const responseData = {
-      horoscope: newHoroscope.horoscope,
       date: newHoroscope.date,
-      heading: newHoroscope.heading,
-      tags: newHoroscope.tags,
+      today_focus: newHoroscope.today_focus,
       day_at_glance: newHoroscope.day_at_glance,
       created_at: newHoroscope.created_at,
       updated_at: newHoroscope.updated_at,

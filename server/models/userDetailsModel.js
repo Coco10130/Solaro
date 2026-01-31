@@ -54,8 +54,9 @@ const UserDetailsSchema = new mongoose.Schema(
         "engaged",
         "divorced",
         "widowed",
+        "",
       ],
-      required: true,
+      default: "",
       alias: "relationshipStatus",
     },
 
