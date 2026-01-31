@@ -4,8 +4,11 @@ import 'package:flutter_application/features/forecast/presentation/widgets/chall
 import 'package:flutter_application/features/forecast/presentation/widgets/compatibility.dart';
 import 'package:flutter_application/features/forecast/presentation/widgets/growth_opportunity.dart';
 import 'package:flutter_application/features/forecast/presentation/widgets/main_theme.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/presentation/ui/header.dart';
+import '../bloc/main_theme/main_theme_bloc.dart';
+import '../bloc/main_theme/main_theme_state.dart';
 import '../widgets/metrics.dart';
 
 class ForecastPage extends StatelessWidget {
@@ -22,6 +25,15 @@ class ForecastPage extends StatelessWidget {
       MetricsEntity(heading: "Balance", value: "15"),
     ];
 
+    return BlocConsumer<MainThemeBloc, MainThemeState>(
+      listener: (context, mainThemeState) {},
+      builder: (context, mainThemeState) {
+        return _buildBody(items, mainThemeState);
+      },
+    );
+  }
+
+  Widget _buildBody(List<MetricsEntity> items, MainThemeState mainThemeState) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: CustomScrollView(
@@ -31,7 +43,7 @@ class ForecastPage extends StatelessWidget {
           SliverToBoxAdapter(child: const SizedBox(height: 24)),
           SliverToBoxAdapter(child: Metrics(item: items)),
           SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const MainTheme()),
+          SliverToBoxAdapter(child: MainTheme(state: mainThemeState)),
           SliverToBoxAdapter(child: const SizedBox(height: 24)),
           SliverToBoxAdapter(child: const GrowthOpportunity()),
           SliverToBoxAdapter(child: const SizedBox(height: 24)),

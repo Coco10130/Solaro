@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_application/config/di/forecast.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../core/network/api_client.dart';
@@ -19,6 +20,7 @@ Future<void> setup() async {
   personalization();
 
   home();
+  forecast();
 }
 
 // ==================== CORE ==================== //

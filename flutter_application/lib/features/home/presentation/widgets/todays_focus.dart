@@ -51,7 +51,8 @@ class TodaysFocus extends StatelessWidget {
         _buildHeader(),
         const SizedBox(height: 24),
         Text(
-          state.dailyHoroscopeResponseEntity?.todaysFocus.horoscope ?? "Loading ..",
+          state.dailyHoroscopeResponseEntity?.todaysFocus.horoscope ??
+              "Loading ..",
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.bodyRegular,
@@ -60,9 +61,11 @@ class TodaysFocus extends StatelessWidget {
         Wrap(
           spacing: 12,
           runSpacing: 12,
-          children: (state.dailyHoroscopeResponseEntity?.todaysFocus.tags ?? []).map((tag) {
-            return _buildTags(tag);
-          }).toList(),
+          children: (state.dailyHoroscopeResponseEntity?.todaysFocus.tags ?? [])
+              .map((tag) {
+                return _buildTags(tag);
+              })
+              .toList(),
         ),
       ],
     );
@@ -78,7 +81,8 @@ class TodaysFocus extends StatelessWidget {
               Text("TODAY'S FOCUS", style: AppTextStyles.captionBold),
               const SizedBox(height: 8),
               Text(
-                state.dailyHoroscopeResponseEntity?.todaysFocus.heading ?? "Loading ...",
+                state.dailyHoroscopeResponseEntity?.todaysFocus.heading ??
+                    "Loading ...",
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.headingSemiBold,

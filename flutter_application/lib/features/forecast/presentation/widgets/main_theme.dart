@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_state.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class MainTheme extends StatelessWidget {
-  const  MainTheme({super.key});
+  final MainThemeState state;
+
+  const MainTheme({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -59,10 +62,13 @@ class MainTheme extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Freedom & Change', style: AppTextStyles.headingRegular),
+          Text(
+            state.mainThemeEntity?.title ?? 'Loading ...',
+            style: AppTextStyles.headingRegular,
+          ),
           const SizedBox(height: 6),
           Text(
-            'Today vibrates with the energy of the number 5. You may feel a restless urge to break free from routine. The universe is encouraging spontaneity.',
+            state.mainThemeEntity?.description ?? 'Loading ...',
             style: AppTextStyles.bodyRegular.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -71,7 +77,11 @@ class MainTheme extends StatelessWidget {
           Wrap(
             spacing: 12,
             runSpacing: 12,
-            children: [_buildStatus('#Adventure'), _buildStatus('#Movement')],
+            children:
+                state.mainThemeEntity?.tags
+                    .map((tag) => _buildStatus(tag))
+                    .toList() ??
+                [],
           ),
         ],
       ),
@@ -83,11 +93,11 @@ class MainTheme extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(500),
-        color: Colors.red.shade50,
+        color: Colors.blue.shade50,
       ),
       child: Text(
         status,
-        style: AppTextStyles.captionSemiBold.copyWith(color: Colors.red),
+        style: AppTextStyles.captionSemiBold.copyWith(color: Colors.blue),
       ),
     );
   }

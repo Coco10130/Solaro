@@ -12,5 +12,7 @@ class ApiConstants {
   static const String getDailyAffirmation = 'horoscope/v1/daily-affirmation';
   static const String getPersonalNumber = 'horoscope/v1/personal-number';
 
+  // -------------------------- FORECAST -------------------------- //
+  static const String getMainTheme = 'horoscope/v1/personal-number/interpretation';
 }
 
