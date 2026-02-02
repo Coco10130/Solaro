@@ -183,7 +183,7 @@ class AppRouter {
       GoRoute(
         path: '/profile',
         pageBuilder: (context, state) {
-          return _buildPageWithFadeTransition(
+          return _buildPageWithSlideTransition(
             key: state.pageKey,
             child: ProfilePage(),
           );

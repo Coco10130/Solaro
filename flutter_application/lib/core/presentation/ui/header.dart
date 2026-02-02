@@ -38,75 +38,72 @@ class Header extends StatelessWidget {
             ),
           ),
         ),
-        Expanded(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              report
-                  ? Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.secondaryBackground,
-                      ),
-                      child: Icon(
-                        PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
-                        size: 16,
-                      ),
-                    )
-                  : SizedBox.shrink(),
+        Expanded(child: _buildLeftSide(context, report, explore)),
+      ],
+    );
+  }
 
-              explore
-                  ? Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.secondaryBackground,
-                      ),
-                      child: Icon(
-                        PhosphorIcons.bagSimple(PhosphorIconsStyle.regular),
-                        size: 16,
-                      ),
-                    )
-                  : SizedBox.shrink(),
+  Widget _buildLeftSide(BuildContext context, bool report, bool explore) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        report
+            ? _buildContainer(
+                PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
+              )
+            : SizedBox.shrink(),
 
-              const SizedBox(width: 16),
+        explore
+            ? _buildContainer(
+                PhosphorIcons.bagSimple(PhosphorIconsStyle.regular),
+              )
+            : SizedBox.shrink(),
 
-              GestureDetector(
-                onTap: () {
-                  context.go('/profile');
-                },
-                child: Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.card,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.deepPurple.withValues(alpha: 0.12),
-                        blurRadius: 12,
-                      ),
-                    ],
-                  ),
-                  child: Container(
-                    height: 28,
-                    width: 28,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.red,
-                      image: DecorationImage(
-                        image: NetworkImage(
-                          "https://i.pinimg.com/736x/f4/0c/6f/f40c6f5fc070d90ee72eda4f797c6ad2.jpg",
-                        ),
-                      ),
-                    ),
+        const SizedBox(width: 16),
+
+        GestureDetector(
+          onTap: () {
+            context.push('/profile');
+          },
+          child: Container(
+            padding: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.card,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.deepPurple.withValues(alpha: 0.12),
+                  blurRadius: 12,
+                ),
+              ],
+            ),
+            child: Container(
+              height: 28,
+              width: 28,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.red,
+                image: DecorationImage(
+                  image: NetworkImage(
+                    "https://i.pinimg.com/736x/f4/0c/6f/f40c6f5fc070d90ee72eda4f797c6ad2.jpg",
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildContainer(IconData icon) {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.secondaryBackground,
+      ),
+      child: Icon(icon, size: 16),
     );
   }
 }

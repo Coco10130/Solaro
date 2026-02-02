@@ -7,6 +7,7 @@ import 'package:flutter_application/core/presentation/ui/snackbar.dart';
 import 'package:flutter_application/features/personalization/domain/entity/user_details_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/create_user_details/create_user_details_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../bloc/create_user_details/create_user_details_event.dart';
 import '../bloc/create_user_details/create_user_details_state.dart';
@@ -79,11 +80,13 @@ class _CreateUserDetailsState extends State<CreateUserDetails> {
       case CreateUserDetailsStateStatus.loading:
         break;
       case CreateUserDetailsStateStatus.success:
-        return snackBar(
+        snackBar(
           context,
           "User details created successfully",
           type: SnackbarType.success,
         );
+        context.go('/home');
+        break;
       case CreateUserDetailsStateStatus.failure:
         return snackBar(
           context,

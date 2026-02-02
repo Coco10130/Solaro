@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/metrics/metrics_event.dart';
 import 'package:flutter_application/features/forecast/presentation/widgets/challenge.dart';
 import 'package:flutter_application/features/forecast/presentation/widgets/compatibility.dart';
 import 'package:flutter_application/features/forecast/presentation/widgets/growth_opportunity.dart';
@@ -29,12 +32,15 @@ class ForecastPage extends StatelessWidget {
           listener: (context, growthOpportunityState) {},
           builder: (context, growthOpportunityState) {
             return BlocConsumer<MetricsBloc, MetricsState>(
-              listener: (context, metricsState) {},
+              listener: (context, metricsState) {
+                log("Metrics State: ${metricsState.metricsEntity}");
+              },
               builder: (context, metricsState) {
                 return BlocConsumer<MainThemeBloc, MainThemeState>(
                   listener: (context, mainThemeState) {},
                   builder: (context, mainThemeState) {
                     return _buildBody(
+                      context,
                       metricsState.metricsEntity,
                       mainThemeState,
                       growthOpportunityState,
@@ -51,6 +57,7 @@ class ForecastPage extends StatelessWidget {
   }
 
   Widget _buildBody(
+    BuildContext context,
     MetricsEntity? items,
     MainThemeState mainThemeState,
     GrowthOpportunityState growthOpportunityState,
@@ -58,24 +65,29 @@ class ForecastPage extends StatelessWidget {
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const Header(title: 'Daily Reading')),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: Metrics(item: items)),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: MainTheme(state: mainThemeState)),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(
-            child: GrowthOpportunity(state: growthOpportunityState),
-          ),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: Challenge(state: challengeState)),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const Compatibility()),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        ],
+      child: RefreshIndicator(
+        onRefresh: () async {
+          context.read<MetricsBloc>().add(GetMetricsEvent());
+        },
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            SliverToBoxAdapter(child: const Header(title: 'Daily Reading')),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            SliverToBoxAdapter(child: Metrics(item: items)),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            SliverToBoxAdapter(child: MainTheme(state: mainThemeState)),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: GrowthOpportunity(state: growthOpportunityState),
+            ),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            SliverToBoxAdapter(child: Challenge(state: challengeState)),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            SliverToBoxAdapter(child: const Compatibility()),
+            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+          ],
+        ),
       ),
     );
   }

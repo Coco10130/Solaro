@@ -101,11 +101,11 @@ class Metrics extends StatelessWidget {
 
   Color _getValueColor(String heading) {
     switch (heading) {
-      case 'life_path':
+      case 'life path':
         return Colors.blue;
       case 'destiny':
         return Colors.pink;
-      case 'soul_urge':
+      case 'soul urge':
         return Colors.purple;
       case 'personality':
         return Colors.cyan;

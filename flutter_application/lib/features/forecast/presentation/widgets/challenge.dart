@@ -65,13 +65,17 @@ class Challenge extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: Colors.yellow.shade100,
+                  color: _getSeverityColor(
+                    state.challengeEntity?.severity ?? '',
+                  ).shade50,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   state.challengeEntity?.severity.capitalize() ?? 'Loading ...',
                   style: AppTextStyles.captionBold.copyWith(
-                    color: Colors.yellow.shade800,
+                    color: _getSeverityColor(
+                      state.challengeEntity?.severity ?? '',
+                    ).shade800,
                   ),
                 ),
               ),
@@ -106,7 +110,7 @@ class Challenge extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 6),
-        Container(
+        Container(  
           width: double.infinity,
           height: 6,
           decoration: BoxDecoration(
@@ -119,7 +123,7 @@ class Challenge extends StatelessWidget {
             child: Container(
               height: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.yellow,
+                color: _getSeverityColor(state.challengeEntity?.severity ?? ''),
                 borderRadius: BorderRadius.circular(500),
               ),
             ),
@@ -127,5 +131,18 @@ class Challenge extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  MaterialColor _getSeverityColor(String severity) {
+    switch (severity.toLowerCase()) {
+      case 'info':
+        return Colors.blue;
+      case 'caution':
+        return Colors.orange;
+      case 'warning':
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
   }
 }

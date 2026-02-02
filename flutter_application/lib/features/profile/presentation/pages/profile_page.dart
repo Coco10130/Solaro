@@ -20,22 +20,26 @@ class ProfilePage extends StatelessWidget {
           _authListener(context, state);
         },
         builder: (context, state) {
-          return Scaffold(
-            body: SafeArea(
-              child: Container(
-                padding: const EdgeInsets.all(24),
-                child: Center(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      context.read<AuthBloc>().add(LogoutEvent());
-                    },
-                    child: const Text('Logout'),
-                  ),
-                ),
-              ),
-            ),
-          );
+          return _buildScaffold(context);
         },
+      ),
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Container(
+          padding: const EdgeInsets.all(24),
+          child: Center(
+            child: ElevatedButton(
+              onPressed: () {
+                context.read<AuthBloc>().add(LogoutEvent());
+              },
+              child: const Text('Logout'),
+            ),
+          ),
+        ),
       ),
     );
   }
