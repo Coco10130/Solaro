@@ -9,6 +9,8 @@ import 'package:flutter_application/features/home/presentation/widgets/todays_fo
 import 'package:flutter_application/features/home/presentation/widgets/your_number_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/presentation/pages/error_screen.dart';
+import '../../../../core/presentation/pages/loading_screen.dart';
 import '../bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import '../bloc/daily_affirmation/daily_affirmation_state.dart';
 import '../bloc/daily_horoscope/daily_horoscope_bloc.dart';
@@ -17,29 +19,22 @@ import '../bloc/daily_horoscope/daily_horoscope_state.dart';
 import '../bloc/personal_number/personal_number_bloc.dart';
 import '../bloc/personal_number/personal_number_state.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  @override
   Widget build(BuildContext context) {
-    return BlocConsumer<PersonalNumberBloc, PersonalNumberState>(
-      listener: (context, personalNumberState) {},
+    return BlocBuilder<PersonalNumberBloc, PersonalNumberState>(
       builder: (context, personalNumberState) {
-        return BlocConsumer<DailyAffirmationBloc, DailyAffirmationState>(
-          listener: (context, dailyAffirmationState) {},
+        return BlocBuilder<DailyAffirmationBloc, DailyAffirmationState>(
           builder: (context, dailyAffirmationState) {
-            return BlocConsumer<DailyHoroscopeBloc, DailyHoroscopeState>(
-              listener: (context, dailyHoroscopeState) {},
+            return BlocBuilder<DailyHoroscopeBloc, DailyHoroscopeState>(
               builder: (context, dailyHoroscopeState) {
-                return _buildBody(
+                return _buildContent(
+                  context,
+                  personalNumberState,
                   dailyAffirmationState,
                   dailyHoroscopeState,
-                  personalNumberState,
                 );
               },
             );
@@ -49,10 +44,55 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildBody(
+  Widget _buildContent(
+    BuildContext context,
+    PersonalNumberState personalNumberState,
     DailyAffirmationState dailyAffirmationState,
     DailyHoroscopeState dailyHoroscopeState,
+  ) {
+    final isLoading =
+        personalNumberState.status == PersonalNumberStateStatus.loading ||
+        dailyAffirmationState.status == DailyAffirmationStateStatus.loading ||
+        dailyHoroscopeState.status == DailyHoroscopeStateStatus.loading;
+
+    final isError =
+        personalNumberState.status == PersonalNumberStateStatus.error ||
+        dailyAffirmationState.status == DailyAffirmationStateStatus.failure ||
+        dailyHoroscopeState.status == DailyHoroscopeStateStatus.error;
+
+    final isSuccess =
+        personalNumberState.status == PersonalNumberStateStatus.success &&
+        dailyAffirmationState.status == DailyAffirmationStateStatus.success &&
+        dailyHoroscopeState.status == DailyHoroscopeStateStatus.success;
+
+    if (isLoading) {
+      return const LoadingScreen();
+    }
+
+    if (isError) {
+      return const ErrorScreen(
+        errorMessage:
+            "Something went wrong while loading your daily insights. Please try again.",
+      );
+    }
+
+    if (!isSuccess) {
+      return const SizedBox.shrink();
+    }
+
+    return _buildBody(
+      context,
+      personalNumberState,
+      dailyAffirmationState,
+      dailyHoroscopeState,
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
     PersonalNumberState personalNumberState,
+    DailyAffirmationState dailyAffirmationState,
+    DailyHoroscopeState dailyHoroscopeState,
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -62,23 +102,23 @@ class _HomePageState extends State<HomePage> {
         },
         child: CustomScrollView(
           slivers: [
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: const Header(title: 'Today')),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: Header(title: 'Today')),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(child: TodaysFocus(state: dailyHoroscopeState)),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: const AskTheStars()),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: AskTheStars()),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(child: DayAtAGlance(state: dailyHoroscopeState)),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
               child: DailyAffirmationCard(state: dailyAffirmationState),
             ),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
               child: YourNumberCard(state: personalNumberState),
             ),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
               child: Divider(
                 thickness: 1,
@@ -86,9 +126,9 @@ class _HomePageState extends State<HomePage> {
                 color: AppColors.borderLight,
               ),
             ),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: const NotificationBanner()),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: NotificationBanner()),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
           ],
         ),
       ),
