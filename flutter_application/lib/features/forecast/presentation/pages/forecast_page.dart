@@ -1,7 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_event.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_event.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_event.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/metrics/metrics_event.dart';
 import 'package:flutter_application/features/forecast/presentation/widgets/challenge.dart';
 import 'package:flutter_application/features/forecast/presentation/widgets/compatibility.dart';
@@ -9,6 +10,8 @@ import 'package:flutter_application/features/forecast/presentation/widgets/growt
 import 'package:flutter_application/features/forecast/presentation/widgets/main_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/presentation/pages/error_screen.dart';
+import '../../../../core/presentation/pages/loading_screen.dart';
 import '../../../../core/presentation/ui/header.dart';
 import '../bloc/challenge/challenge_bloc.dart';
 import '../bloc/challenge/challenge_state.dart';
@@ -25,23 +28,17 @@ class ForecastPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<ChallengeBloc, ChallengeState>(
-      listener: (context, challengeState) {},
+    return BlocBuilder<ChallengeBloc, ChallengeState>(
       builder: (context, challengeState) {
-        return BlocConsumer<GrowthOpportunityBloc, GrowthOpportunityState>(
-          listener: (context, growthOpportunityState) {},
+        return BlocBuilder<GrowthOpportunityBloc, GrowthOpportunityState>(
           builder: (context, growthOpportunityState) {
-            return BlocConsumer<MetricsBloc, MetricsState>(
-              listener: (context, metricsState) {
-                log("Metrics State: ${metricsState.metricsEntity}");
-              },
+            return BlocBuilder<MetricsBloc, MetricsState>(
               builder: (context, metricsState) {
-                return BlocConsumer<MainThemeBloc, MainThemeState>(
-                  listener: (context, mainThemeState) {},
+                return BlocBuilder<MainThemeBloc, MainThemeState>(
                   builder: (context, mainThemeState) {
-                    return _buildBody(
+                    return _buildContent(
                       context,
-                      metricsState.metricsEntity,
+                      metricsState,
                       mainThemeState,
                       growthOpportunityState,
                       challengeState,
@@ -56,9 +53,57 @@ class ForecastPage extends StatelessWidget {
     );
   }
 
+  Widget _buildContent(
+    BuildContext context,
+    MetricsState metricsState,
+    MainThemeState mainThemeState,
+    GrowthOpportunityState growthOpportunityState,
+    ChallengeState challengeState,
+  ) {
+    // Determine overall status
+    final isLoading =
+        metricsState.status == MetricsStateStatus.loading ||
+        mainThemeState.status == MainThemeStateStatus.loading ||
+        growthOpportunityState.status == GrowthOpportunityStateStatus.loading ||
+        challengeState.status == ChallengeStateStatus.loading;
+
+    final isError =
+        metricsState.status == MetricsStateStatus.failure ||
+        mainThemeState.status == MainThemeStateStatus.error ||
+        growthOpportunityState.status == GrowthOpportunityStateStatus.error ||
+        challengeState.status == ChallengeStateStatus.error;
+
+    final isSuccess =
+        metricsState.status == MetricsStateStatus.success &&
+        mainThemeState.status == MainThemeStateStatus.success &&
+        growthOpportunityState.status == GrowthOpportunityStateStatus.success &&
+        challengeState.status == ChallengeStateStatus.success;
+
+    if (isLoading) {
+      return const LoadingScreen();
+    }
+
+    if (isError) {
+      return const ErrorScreen(
+        errorMessage:
+            "An error occurred while loading your forecast. Please try again.",
+      );
+    }
+
+    if (!isSuccess) return const SizedBox.shrink();
+
+    return _buildBody(
+      context,
+      metricsState.metricsEntity,
+      mainThemeState,
+      growthOpportunityState,
+      challengeState,
+    );
+  }
+
   Widget _buildBody(
     BuildContext context,
-    MetricsEntity? items,
+    MetricsEntity? metrics,
     MainThemeState mainThemeState,
     GrowthOpportunityState growthOpportunityState,
     ChallengeState challengeState,
@@ -68,24 +113,29 @@ class ForecastPage extends StatelessWidget {
       child: RefreshIndicator(
         onRefresh: () async {
           context.read<MetricsBloc>().add(GetMetricsEvent());
+          context.read<GrowthOpportunityBloc>().add(
+            GetGrowthOpportunityEvent(),
+          );
+          context.read<ChallengeBloc>().add(GetChallengeEvent());
+          context.read<MainThemeBloc>().add(GetMainThemeEvent());
         },
         child: CustomScrollView(
           slivers: [
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: const Header(title: 'Daily Reading')),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: Metrics(item: items)),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: Header(title: 'Daily Reading')),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(child: Metrics(item: metrics)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(child: MainTheme(state: mainThemeState)),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
               child: GrowthOpportunity(state: growthOpportunityState),
             ),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(child: Challenge(state: challengeState)),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
-            SliverToBoxAdapter(child: const Compatibility()),
-            SliverToBoxAdapter(child: const SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            const SliverToBoxAdapter(child: Compatibility()),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
           ],
         ),
       ),

@@ -6,11 +6,13 @@ import '../storage/secure_storage.dart';
 import 'api_constants.dart';
 import 'api_headers.dart';
 import 'auth_interceptor.dart';
+import 'token_interceptor.dart';
 
 class ApiClient {
   final Dio _dio;
+  final Function()? onTokenExpired;
 
-  ApiClient(this._dio) {
+  ApiClient(this._dio, {this.onTokenExpired}) {
     _dio.options = BaseOptions(
       baseUrl: ApiConstants.baseUrl,
       connectTimeout: const Duration(seconds: 30),
@@ -20,6 +22,13 @@ class ApiClient {
     _dio.interceptors.add(
       AuthInterceptor(
         apiHeaders: ApiHeaders(secureStorage: getIt<SecureStorage>()),
+      ),
+    );
+
+    _dio.interceptors.add(
+      TokenInterceptor(
+        secureStorage: getIt<SecureStorage>(),
+        onTokenExpired: onTokenExpired,
       ),
     );
 

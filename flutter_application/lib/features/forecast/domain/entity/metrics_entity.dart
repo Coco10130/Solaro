@@ -7,6 +7,7 @@ class MetricsEntity extends Equatable {
   final int personality;
   final int maturity;
   final int balance;
+  final String activeRetrograde;
 
   const MetricsEntity({
     required this.lifePath,
@@ -15,6 +16,7 @@ class MetricsEntity extends Equatable {
     required this.personality,
     required this.maturity,
     required this.balance,
+    required this.activeRetrograde,
   });
 
   @override
@@ -25,5 +27,6 @@ class MetricsEntity extends Equatable {
     personality,
     maturity,
     balance,
+    activeRetrograde,
   ];
 }

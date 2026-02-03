@@ -6,6 +6,7 @@ import 'package:flutter_application/features/auth/presentation/pages/forgot_pass
 import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_layout.dart';
+import 'package:flutter_application/features/settings/presentation/pages/settings_page.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/storage/secure_storage.dart';
@@ -19,15 +20,22 @@ import '../../features/report/presentation/pages/report_page.dart';
 
 class AppRouter {
   static final _shellNavigatorKey = GlobalKey<NavigatorState>();
+  static final _rootNavigatorKey = GlobalKey<NavigatorState>();
   final SecureStorage _secureStorage = SecureStorage();
   bool _hasInitializedAuth = false;
 
   late final GoRouter router = GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: '/welcome',
     redirect: _handleRedirect,
     routes: _buildRoutes(),
     errorPageBuilder: _buildErrorPage,
   );
+
+  // Add logout method
+  void logout() {
+    router.go('/welcome');
+  }
 
   Future<String?> _handleRedirect(
     BuildContext context,
@@ -77,7 +85,7 @@ class AppRouter {
     // final userData = await _secureStorage.getUserData();
     // return userData?.name?.isNotEmpty ?? false;
 
-    // For now, returning false - replace with your actual check
+    // For now, returning true - replace with your actual check
     return true;
   }
 
@@ -123,7 +131,7 @@ class AppRouter {
         pageBuilder: (context, state) {
           return _buildPageWithSlideTransition(
             key: state.pageKey,
-            child: PersonalizationLayout(), // Replace with your actual page
+            child: PersonalizationLayout(),
           );
         },
       ),
@@ -197,6 +205,16 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: CreateUserDetails(userDetails: userDetails),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: '/settings',
+        pageBuilder: (context, state) {
+          return _buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: SettingsPage(),
           );
         },
       ),

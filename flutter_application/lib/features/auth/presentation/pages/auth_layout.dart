@@ -212,7 +212,7 @@ class _AuthLayoutState extends State<AuthLayout>
           label: 'Sign in using Google',
           onTap: () {
             selectedIndex == 0
-                ? null
+                ? context.read<AuthBloc>().add(LoginEvent())
                 : context.read<AuthBloc>().add(RegisterEvent());
           },
         ),

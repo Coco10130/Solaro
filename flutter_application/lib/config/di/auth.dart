@@ -4,6 +4,7 @@ import '../../features/auth/data/datasource/local/auth_local_datasource.dart';
 import '../../features/auth/data/datasource/remote/auth_remote_datasource.dart';
 import '../../features/auth/data/repository/auth_repository_impl.dart';
 import '../../features/auth/domain/repository/auth_repository.dart';
+import '../../features/auth/domain/usecases/login_use_case.dart';
 import '../../features/auth/domain/usecases/logout_use_case.dart';
 import '../../features/auth/domain/usecases/register_use_case.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
@@ -60,9 +61,9 @@ void _authUseCases() {
     () => RegisterUseCase(getIt<AuthRepository>()),
   );
 
-  // getIt.registerLazySingleton<LoginUseCase>(
-  //   () => LoginUseCase(getIt<AuthRepository>()),
-  // );
+  getIt.registerLazySingleton<LoginUseCase>(
+    () => LoginUseCase(getIt<AuthRepository>()),
+  );
 
   // getIt.registerLazySingleton<GetCurrentUserDataUseCase>(
   //   () => GetCurrentUserDataUseCase(getIt<AuthRepository>()),
@@ -77,7 +78,7 @@ void _authBlocs() {
   getIt.registerFactory<AuthBloc>(
     () => AuthBloc(
       registerUseCase: getIt<RegisterUseCase>(),
-      // loginUseCase: getIt<LoginUseCase>(),
+      loginUseCase: getIt<LoginUseCase>(),
       logoutUseCase: getIt<LogoutUseCase>(),
     ),
   );

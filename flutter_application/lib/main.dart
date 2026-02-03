@@ -13,7 +13,7 @@ Future<void> main() async {
     SystemUiOverlayStyle(statusBarColor: AppColors.background),
   );
 
-  await setup();
+  await setup(appRouter);
 
   runApp(const MyApp());
 }

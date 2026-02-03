@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
 import 'package:intl/intl.dart';
 
@@ -38,7 +39,7 @@ class Metrics extends StatelessWidget {
               borderRadius: BorderRadius.circular(500),
             ),
             child: Text(
-              'Mercury Retrograde',
+              "${item?.activeRetrograde.capitalize()} Retrograde",
               style: AppTextStyles.captionBold.copyWith(
                 color: AppColors.primary,
               ),

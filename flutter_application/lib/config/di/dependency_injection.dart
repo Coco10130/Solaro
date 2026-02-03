@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_application/config/di/forecast.dart';
 import 'package:flutter_application/config/di/profile.dart';
+import 'package:flutter_application/config/router/app_router.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../core/network/api_client.dart';
@@ -13,8 +14,8 @@ import 'place.dart';
 
 final getIt = GetIt.instance;
 
-Future<void> setup() async {
-  _registerCore();
+Future<void> setup(AppRouter appRouter) async {
+  _registerCore(appRouter);
 
   auth();
   place();
@@ -26,10 +27,17 @@ Future<void> setup() async {
 }
 
 // ==================== CORE ==================== //
-Future<void> _registerCore() async {
+Future<void> _registerCore(AppRouter appRouter) async {
   getIt.registerLazySingleton<Dio>(() => Dio());
   getIt.registerLazySingleton<SecureStorage>(() => SecureStorage());
-  getIt.registerLazySingleton<ApiClient>(() => ApiClient(getIt<Dio>()));
+  getIt.registerLazySingleton<ApiClient>(
+    () => ApiClient(
+      getIt<Dio>(),
+      onTokenExpired: () {
+        appRouter.logout();
+      },
+    ),
+  );
 
   await getIt.allReady();
 }
