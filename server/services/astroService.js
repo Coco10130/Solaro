@@ -9,7 +9,6 @@ const {
 } = require("../utils/planetaryUtil");
 const parseBirthData = require("../helpers/parseBirthDataHelper");
 
-// this is from sub-server (python) url
 const ASTRO_URL = process.env.ASTRO_URL;
 const API_KEY = process.env.ASTRO_API_KEY;
 
@@ -248,6 +247,25 @@ class AstrologyService {
     const minute = normalizedDate.getMinutes();
 
     const response = await axios.get(`${ASTRO_URL}/house-placements`, {
+      params: { year, month, day, lon, lat, tz, minute, hour },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
+    });
+
+    return response.data;
+  }
+
+  async natalChart(userBirthDate, lat, lon, tz) {
+    const normalizedDate = new Date(userBirthDate);
+
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+    const hour = normalizedDate.getHours();
+    const minute = normalizedDate.getMinutes();
+
+    const response = await axios.get(`${ASTRO_URL}/natal-chart`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
       headers: {
         "X-API-Key": API_KEY,

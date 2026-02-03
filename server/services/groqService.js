@@ -97,9 +97,21 @@ class GroqService {
       },
 
       day_at_glance: parsed.day_at_glance || {
-        love: "A good day for honesty.",
-        work: "Prioritize the one thing.",
-        self: "Reset your pace tonight.",
+        love: {
+          heading: "A good day for honesty.",
+          description:
+            "Today invites honesty in matters of the heart. Whether you're deepening a connection or navigating vulnerability, clarity will be your compass. Speak your truth gently — love flows more freely when you're real.",
+        },
+        work: {
+          heading: "Prioritize the one thing.",
+          description:
+            "Your focus is sharper than usual today. Pick one task and give it your full attention. Small, steady progress will move you further than rushing through everything.",
+        },
+        self: {
+          heading: "Reset your pace tonight.",
+          description:
+            "You've been carrying more than you realize. Take a quiet moment tonight to breathe and let go. Small gestures of self-care can shift your energy more than you think.",
+        },
       },
     };
   }

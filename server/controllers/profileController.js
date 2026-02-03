@@ -261,8 +261,7 @@ const updateProfile = async (req, res) => {
 const createUserInfo = async (req, res) => {
   try {
     const result = await withTransaction(async (session) => {
-      const userToken = tokenDecode(req.headers.authorization);
-      const userId = userToken.id;
+      const userId = req.user._id;
 
       const {
         goalsLists,
@@ -286,7 +285,6 @@ const createUserInfo = async (req, res) => {
       if (userDetails) throw new HttpError("User details already exists", 400);
 
       //! VALIDATIONS
-      if (!user) throw new HttpError("User not found", 404);
 
       // Validate required fields first
       if (!birthDate) throw new HttpError("Birth date is required", 400);
@@ -362,14 +360,6 @@ const createUserInfo = async (req, res) => {
       }
 
       if (!birthDateTimeLocal.isValid) {
-        console.error("[ERROR] DateTime creation failed:", {
-          dateOnly,
-          birthTime,
-          timezone,
-          reason: birthDateTimeLocal.invalidReason,
-          explanation: birthDateTimeLocal.invalidExplanation,
-        });
-
         throw new HttpError(
           `Invalid birth date or time: ${birthDateTimeLocal.invalidReason || "Unknown error"}`,
           400,
@@ -379,16 +369,6 @@ const createUserInfo = async (req, res) => {
       // Store as ISO string with timezone offset
       const birthDateLocalISO = birthDateTimeLocal.toISO({
         suppressMilliseconds: true,
-      });
-
-      console.log("[DEBUG] Birth DateTime Info:", {
-        input: { birthDate, birthTime, timezone },
-        parsed: {
-          dateOnly,
-          localTime: birthDateTimeLocal.toISO(),
-          offset: birthDateTimeLocal.offsetNameShort,
-          stored: birthDateLocalISO,
-        },
       });
 
       const response = await astroService.zodiacSign(dateOnly);
@@ -428,7 +408,6 @@ const createUserInfo = async (req, res) => {
 
     return res.status(201).json(result);
   } catch (error) {
-    console.log(error.message);
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
     }
