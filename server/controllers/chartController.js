@@ -1,7 +1,12 @@
+const groqService = require("../services/groqService");
 const UserDetails = require("../models/userDetailsModel");
+const Goals = require("../models/goalsModel");
 const HttpError = require("../utils/httpErrorUtil");
 const AstrologyService = require("../services/astroService");
+const GroqService = require("../services/groqService");
+const tokenDecode = require("../helpers/tokenDecoderHelper.js");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
+const deriveChallengeSignals = require("../utils/deriveChallengesUtil");
 
 const getNatalChart = async (req, res) => {
   try {
@@ -49,6 +54,17 @@ const getNatalChart = async (req, res) => {
       rising: big_three.ascendant.sign,
     };
 
+    const housePlacements = Object.entries(houses).map(([num, data]) => ({
+      number: Number(num),
+      roman: data.roman,
+      name: data.name,
+      theme: data.theme,
+      sign: data.sign,
+      planets: data.planets,
+    }));
+
+    const elementalBalance = elements.percentages;
+
     return res.status(200).json({
       data: {
         chart: chartPositions,
@@ -84,7 +100,7 @@ const getElementalBalance = async (req, res) => {
       userBirthPlace.lon,
       getTimezoneOffset(userTimezone),
     );
-    const { elements } = natalChartData;
+    const { big_three, houses, aspects, elements, planets } = natalChartData;
 
     const elementalBalance = elements.percentages;
 
