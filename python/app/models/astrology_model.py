@@ -97,3 +97,54 @@ def natal_summary(sun, moon, rising):
         "quality": rising["quality"],
         "ruling_planet": rising["ruler"]
     }
+
+
+def element_dominance(planets):
+    """Count planets per element, return dominant + percentages."""
+    counts = {"Fire": 0, "Earth": 0, "Air": 0, "Water": 0}
+
+    for name, info in planets.items():
+        counts[info["element"]] += 1
+
+    total = sum(counts.values())
+    dominant = max(counts, key=counts.get)
+
+    percentages = {
+        element: round((count / total) * 100)
+        for element, count in counts.items()
+    }
+
+    return {
+        "dominant": dominant,
+        "percentages": percentages,
+    }
+
+def assign_planets_to_houses(cusps, planets):
+    houses = {}
+
+    for i in range(12):
+        house_num = i + 1
+        cusp_start = cusps[i]
+        cusp_end = cusps[(i + 1) % 12]
+
+        planets_in_house = []
+
+        for name, info in planets.items():
+            lon = info["lon"]
+
+            # Handle the wrap-around at 360 -> 0
+            if cusp_start < cusp_end:
+                inside = cusp_start <= lon < cusp_end
+            else:
+                inside = lon >= cusp_start or lon < cusp_end
+
+            if inside:
+                planets_in_house.append(name)
+
+        houses[house_num] = {
+            "cusp_lon": round(cusp_start, 6),
+            "sign": get_sign(cusp_start),
+            "planets": planets_in_house,
+        }
+
+    return houses

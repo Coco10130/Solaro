@@ -20,6 +20,23 @@ const TodayFocusSchema = mongoose.Schema(
   { _id: false },
 );
 
+const DayAtGlanceSchema = mongoose.Schema(
+  {
+    heading: {
+      type: String,
+      required: true,
+    },
+
+    description: {
+      type: String,
+      required: true,
+    },
+  },
+  {
+    _id: false,
+  },
+);
+
 const HoroscopeSchema = new mongoose.Schema(
   {
     user_id: {
@@ -39,9 +56,9 @@ const HoroscopeSchema = new mongoose.Schema(
     },
 
     day_at_glance: {
-      love: { type: String, required: true },
-      work: { type: String, required: true },
-      self: { type: String, required: true },
+      love: DayAtGlanceSchema,
+      work: DayAtGlanceSchema,
+      self: DayAtGlanceSchema,
     },
   },
   {

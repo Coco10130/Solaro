@@ -27,25 +27,26 @@ const userHousePlacements = async (req, res) => {
 
     const userBirthDate = userDetails.birth_date;
     const userBirthPlace = userDetails.birth_place;
+    const userTimezone = userBirthPlace.timezone;
 
-    const houseAstroData = await astrologyService.generateHouseData(
+    const natalChartData = await astrologyService.natalChart(
       userBirthDate,
-      userBirthPlace.lon,
       userBirthPlace.lat,
-      getTimezoneOffset(userBirthPlace.timezone),
+      userBirthPlace.lon,
+      getTimezoneOffset(userTimezone),
     );
+    const { houses } = natalChartData;
 
-    const chartContext = {
-      ascendant: houseAstroData.angles.ascendant.sign,
-      midheaven: houseAstroData.angles.midheaven.sign,
-    };
+    const housePlacements = Object.entries(houses).map(([num, data]) => ({
+      number: Number(num),
+      roman: data.roman,
+      name: data.name,
+      theme: data.theme,
+      sign: data.sign,
+      planets: data.planets,
+    }));
 
-    const interpretations = await groqService.generateHouseInterpretations(
-      houseAstroData,
-      chartContext,
-    );
-
-    return res.status(200).json({ data: interpretations });
+    return res.status(200).json({ data: housePlacements });
   } catch (error) {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });

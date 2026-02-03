@@ -60,3 +60,19 @@ def jsonify_planetary_hours(meta, day_ruler, current_hour, upcoming_hours, all_h
 
 def jsonify_error(message, code=500):
     return jsonify({"error": message}), code
+
+
+def jsonify_natal_chart(meta, sun, moon, ascendant, natal_summary, planets, aspects, houses, elements):
+    return jsonify({
+        "meta": meta,
+        "natal_summary": natal_summary,
+        "big_three": {
+            "sun": sun,
+            "moon": moon,
+            "ascendant": ascendant,
+        },
+        "planets": planets,
+        "aspects": aspects,
+        "houses": houses,
+        "elements": elements,
+    })

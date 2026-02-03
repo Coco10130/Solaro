@@ -237,3 +237,18 @@ RELATIONSHIP_SECTION_RULES = {
       
     },
 }
+
+HOUSE_LABELS = {
+    1: {"roman": "I",     "name": "1st House", "theme": "Self"},
+    2: {"roman": "II",    "name": "2nd House", "theme": "Values"},
+    3: {"roman": "III",   "name": "3rd House", "theme": "Mind"},
+    4: {"roman": "IV",    "name": "4th House", "theme": "Roots"},
+    5: {"roman": "V",     "name": "5th House", "theme": "Joy"},
+    6: {"roman": "VI",    "name": "6th House", "theme": "Health"},
+    7: {"roman": "VII",   "name": "7th House", "theme": "Bonds"},
+    8: {"roman": "VIII",  "name": "8th House", "theme": "Power"},
+    9: {"roman": "IX",    "name": "9th House", "theme": "Growth"},
+    10: {"roman": "X",    "name": "10th House", "theme": "Career"},
+    11: {"roman": "XI",   "name": "11th House", "theme": "Hopes"},
+    12: {"roman": "XII",  "name": "12th House", "theme": "Soul"},
+}

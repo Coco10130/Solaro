@@ -26,6 +26,7 @@ const cosmicInsightRoute = require("./routes/dailyCosmicInsightRoute");
 const planetaryHourRoute = require("./routes/planetaryHourRoute");
 const voidRoute = require("./routes/voidRoute");
 const houseRoute = require("./routes/houseRoute");
+const chartRoute = require("./routes/chartRoute.js");
 
 const { app, server } = require("./lib/socket");
 
@@ -60,6 +61,7 @@ app.use("/api/cosmic-insight", cosmicInsightRoute);
 app.use("/api", planetaryHourRoute);
 app.use("/api/void", voidRoute);
 app.use("/api/house", houseRoute);
+app.use("/api/chart", chartRoute);
 
 app.get("/", (req, res) => {
   res.send("Solaro server is running");
