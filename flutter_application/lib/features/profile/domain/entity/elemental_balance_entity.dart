@@ -1,19 +1,18 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 
 class ElementalBalanceEntity extends Equatable {
-  final String element;
-  final IconData icon;
-  final String percentage;
-  final MaterialColor color;
+  final int air;
+  final int earth;
+  final int fire;
+  final int water;
 
   const ElementalBalanceEntity({
-    required this.element,
-    required this.icon,
-    required this.percentage,
-    required this.color,
+    required this.air,
+    required this.earth,
+    required this.fire,
+    required this.water,
   });
 
   @override
-  List<Object?> get props => [element, icon, percentage, color];
+  List<Object?> get props => [air, earth, fire, water];
 }

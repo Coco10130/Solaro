@@ -14,6 +14,7 @@ class ProfileHeader extends StatelessWidget {
           'Profile',
           style: AppTextStyles.headingSemiBold.copyWith(
             fontStyle: FontStyle.italic,
+            fontSize: 32,
           ),
         ),
         const Spacer(),

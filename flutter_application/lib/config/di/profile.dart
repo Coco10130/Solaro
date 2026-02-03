@@ -1,0 +1,39 @@
+import 'package:flutter_application/features/profile/domain/usecases/get_elemental_balance_use_case.dart';
+import 'package:flutter_application/features/profile/presentation/bloc/elemental_balance/elemental_balance_bloc.dart';
+
+import '../../core/network/api_client.dart';
+import '../../features/profile/data/datasource/remote/profile_remote_datasource.dart';
+import '../../features/profile/data/repository/profile_repository_impl.dart';
+import '../../features/profile/domain/repository/profile_repository.dart';
+import 'dependency_injection.dart';
+
+void profile() {
+  _profileDataSource();
+  _profileRepositories();
+  _profileUseCase();
+  _profileBloc();
+}
+
+void _profileDataSource() {
+  getIt.registerLazySingleton<ProfileRemoteDatasource>(
+    () => ProfileRemoteDatasource(apiClient: getIt<ApiClient>()),
+  );
+}
+
+void _profileRepositories() {
+  getIt.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(profileRemoteDatasource: getIt()),
+  );
+}
+
+void _profileUseCase() {
+  getIt.registerLazySingleton<GetElementalBalanceUseCase>(
+    () => GetElementalBalanceUseCase(getIt()),
+  );
+}
+
+void _profileBloc() {
+  getIt.registerFactory<ElementalBalanceBloc>(
+    () => ElementalBalanceBloc(getElementalBalanceUseCase: getIt()),
+  );
+}
