@@ -46,7 +46,7 @@ def create_app():
     from app.routes.chart_routes import chart_bp
     from app.routes.energy_routes import energy_bp
     from app.routes.cosmic_signal_routes import cosmic_signal_bp
-    from app.routes.planetary_hours_routes import planetary_hours_bp
+    from app.routes.planet_positions_routes import planet_positions_bp
     from app.routes.elemental_routes import elemental_bp
     from app.routes.daily_guidance_route import daily_guidance_bp
     from app.routes.lunar_event_route import lunar_event_bp
@@ -59,7 +59,7 @@ def create_app():
     app.register_blueprint(chart_bp)
     app.register_blueprint(energy_bp)
     app.register_blueprint(cosmic_signal_bp)
-    app.register_blueprint(planetary_hours_bp)
+    app.register_blueprint(planet_positions_bp)
     app.register_blueprint(elemental_bp)
     app.register_blueprint(daily_guidance_bp)
     app.register_blueprint(lunar_event_bp)

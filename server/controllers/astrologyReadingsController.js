@@ -9,6 +9,8 @@ const groqService = require("../services/groqService");
 const HttpError = require("../utils/httpErrorUtil");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
+const formatAscendantAndHouses = require("../helpers/formatAscendantsAndHousesHelper");
+const decimalToDms = require("../helpers/decimalToDmsHelper");
 const formatCosmicTips = require("../utils/formatCosmicTips");
 const groupInterests = require("../utils/interestGrouping");
 const { DateTime } = require("luxon");
@@ -44,6 +46,37 @@ const getPlanetaryHours = async (req, res) => {
   }
 };
 
+const getAscendantsAndHouses = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const userDetails = await UserDetails.findOne({ user_id: userId }).lean();
+
+    if (!userDetails) throw new HttpError("User details not found.", 404);
+
+    const userBirthDate = userDetails.birth_date;
+    const userBirthPlace = userDetails.birth_place;
+    const userTimezone = userBirthPlace.timezone;
+
+    const astroData = await astrologyService.natalChart(
+      userBirthDate,
+      userBirthPlace.lat,
+      userBirthPlace.lon,
+      getTimezoneOffset(userTimezone),
+    );
+
+    const formattedAscendantsAndHouse = formatAscendantAndHouses(astroData);
+
+    return res.status(200).json({ data: formattedAscendantsAndHouse });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   getPlanetaryHours,
+  getAscendantsAndHouses,
 };

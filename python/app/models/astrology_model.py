@@ -7,6 +7,43 @@ from app.constants import (
     SIGN_RULERS,
 )
 
+PLANET_ROLES = {
+    "sun": "The Self",
+    "moon": "Emotions",
+    "mercury": "Communication",
+    "venus": "Love",
+    "mars": "Action",
+    "jupiter": "Expansion",
+    "saturn": "Discipline",
+}
+
+
+def decimal_to_dms(deg_in_sign):
+    degrees = int(deg_in_sign)
+    minutes_decimal = (deg_in_sign - degrees) * 60
+    minutes = int(minutes_decimal)
+    seconds = int((minutes_decimal - minutes) * 60)
+
+    return f"{degrees:02d}° {minutes:02d}' {seconds:02d}\""
+
+
+def get_planet_positions(jd):
+    positions = []
+
+    for name, pid in DAILY_PLANETS.items():
+        xx, _ = swe.calc_ut(jd, pid, swe.FLG_SPEED)
+        lon = float(xx[0])
+        info = sign_info(lon)
+
+        positions.append({
+            "planet": name,
+            "role": PLANET_ROLES[name],
+            "sign": info["sign"],
+            "dms": decimal_to_dms(info["deg_in_sign"]),
+        })
+
+    return positions
+
 
 def norm360(x):
     return x % 360.0
