@@ -5,16 +5,8 @@ const User = require("../models/userModel");
 const Horoscope = require("../models/horoscopeModel");
 const HttpError = require("../utils/httpErrorUtil");
 const astrologyService = require("../services/astroService");
-const groqService = require("../services/groqService");
-const AffirmationService = require("../services/affirmationService");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
-const calculatePersonalYearNumber = require("../helpers/calculatePersonalYearNumberHelper");
-const calculatePersonalDayNumber = require("../helpers/calculatePersonalNumberHelper");
-const personalYearMeanings = require("../constants/personalNumberMeaning");
-const {
-  NumerologyCalculator,
-} = require("../services/numerologyCalculatorService");
 const { DateTime } = require("luxon");
 
 const userHousePlacements = async (req, res) => {

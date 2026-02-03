@@ -54,17 +54,6 @@ const getNatalChart = async (req, res) => {
       rising: big_three.ascendant.sign,
     };
 
-    const housePlacements = Object.entries(houses).map(([num, data]) => ({
-      number: Number(num),
-      roman: data.roman,
-      name: data.name,
-      theme: data.theme,
-      sign: data.sign,
-      planets: data.planets,
-    }));
-
-    const elementalBalance = elements.percentages;
-
     return res.status(200).json({
       data: {
         chart: chartPositions,

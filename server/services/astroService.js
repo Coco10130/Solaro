@@ -274,6 +274,17 @@ class AstrologyService {
 
     return response.data;
   }
+
+  async planetaryRetrograde(tz) {
+    const response = await axios.get(`${ASTRO_URL}/active-retrogrades`, {
+      params: { tz },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
+    });
+
+    return response.data.active_retrogrades[0];
+  }
 }
 
 async function enhancedPlanetaryHours(date, lon, lat, tz) {
