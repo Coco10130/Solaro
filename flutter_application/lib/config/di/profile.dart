@@ -6,7 +6,9 @@ import '../../features/profile/data/datasource/remote/profile_remote_datasource.
 import '../../features/profile/data/repository/profile_repository_impl.dart';
 import '../../features/profile/domain/repository/profile_repository.dart';
 import '../../features/profile/domain/usecases/get_house_placement_use_case.dart';
+import '../../features/profile/domain/usecases/get_natal_chart_response_use_case.dart';
 import '../../features/profile/presentation/bloc/house_placement/house_placement_bloc.dart';
+import '../../features/profile/presentation/bloc/natal_chart/natal_chart_bloc.dart';
 import 'dependency_injection.dart';
 
 void profile() {
@@ -35,6 +37,9 @@ void _profileUseCase() {
   getIt.registerLazySingleton<GetHousePlacementUseCase>(
     () => GetHousePlacementUseCase(getIt()),
   );
+  getIt.registerLazySingleton<GetNatalChartResponseUseCase>(
+    () => GetNatalChartResponseUseCase(getIt()),
+  );
 }
 
 void _profileBloc() {
@@ -43,5 +48,8 @@ void _profileBloc() {
   );
   getIt.registerFactory<HousePlacementBloc>(
     () => HousePlacementBloc(getHousePlacementUseCase: getIt()),
+  );
+  getIt.registerFactory<NatalChartBloc>(
+    () => NatalChartBloc(getNatalChartResponseUseCase: getIt()),
   );
 }

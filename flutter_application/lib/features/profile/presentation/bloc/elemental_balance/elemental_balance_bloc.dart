@@ -23,7 +23,7 @@ class ElementalBalanceBloc
       (failure) {
         emit(
           state.copyWith(
-            status: ElementalBalanceStateStatus.failure,
+            status: ElementalBalanceStateStatus.error,
             errorMessage: failure.message,
           ),
         );

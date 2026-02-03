@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_application/features/profile/domain/entity/elemental_balance_entity.dart';
 
-enum ElementalBalanceStateStatus { initial, loading, success, failure }
+enum ElementalBalanceStateStatus { initial, loading, success, error }
 
 class ElementalBalanceState extends Equatable {
   final ElementalBalanceStateStatus status;
