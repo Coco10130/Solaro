@@ -5,6 +5,8 @@ import '../../core/network/api_client.dart';
 import '../../features/profile/data/datasource/remote/profile_remote_datasource.dart';
 import '../../features/profile/data/repository/profile_repository_impl.dart';
 import '../../features/profile/domain/repository/profile_repository.dart';
+import '../../features/profile/domain/usecases/get_house_placement_use_case.dart';
+import '../../features/profile/presentation/bloc/house_placement/house_placement_bloc.dart';
 import 'dependency_injection.dart';
 
 void profile() {
@@ -30,10 +32,16 @@ void _profileUseCase() {
   getIt.registerLazySingleton<GetElementalBalanceUseCase>(
     () => GetElementalBalanceUseCase(getIt()),
   );
+  getIt.registerLazySingleton<GetHousePlacementUseCase>(
+    () => GetHousePlacementUseCase(getIt()),
+  );
 }
 
 void _profileBloc() {
   getIt.registerFactory<ElementalBalanceBloc>(
     () => ElementalBalanceBloc(getElementalBalanceUseCase: getIt()),
+  );
+  getIt.registerFactory<HousePlacementBloc>(
+    () => HousePlacementBloc(getHousePlacementUseCase: getIt()),
   );
 }

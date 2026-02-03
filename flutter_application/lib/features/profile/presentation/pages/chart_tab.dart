@@ -1,5 +1,6 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_application/features/profile/domain/entity/house_placement_entity.dart';
 import 'package:flutter_application/features/profile/domain/entity/natal_chart_entity.dart';
 import 'package:flutter_application/features/profile/presentation/bloc/elemental_balance/elemental_balance_event.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/chart_card.dart';
@@ -10,6 +11,8 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../bloc/elemental_balance/elemental_balance_bloc.dart';
 import '../bloc/elemental_balance/elemental_balance_state.dart';
+import '../bloc/house_placement/house_placement_bloc.dart';
+import '../bloc/house_placement/house_placement_state.dart';
 
 class ChartTab extends StatelessWidget {
   const ChartTab({super.key});
@@ -35,70 +38,67 @@ class ChartTab extends StatelessWidget {
     ),
   ];
 
-  final List<HousePlacementEntity> housePlacement = const [
-    HousePlacementEntity(
-      houseNumber: 1,
-      sign: "Libra",
-      planets: ["Jupiter"],
-      status: "Self",
-    ),
-    HousePlacementEntity(
-      houseNumber: 2,
-      sign: "Scorpio",
-      planets: ["Sun", "Mars", "Pluto"],
-      status: "Values",
-    ),
-    HousePlacementEntity(
-      houseNumber: 3,
-      sign: "Sagittarius",
-      planets: ["Empty House"],
-      status: "Mind",
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<ElementalBalanceBloc, ElementalBalanceState>(
-      listener: (context, elementalBalanceState) {},
-      builder: (context, elementalBalanceState) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: RefreshIndicator(
-            onRefresh: () async {
-              context.read<ElementalBalanceBloc>().add(
-                GetElementalBalanceEvent(),
-              );
-            },
-            child: CustomScrollView(
-              slivers: [
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                SliverToBoxAdapter(child: _buildSpace()),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                SliverToBoxAdapter(
-                  child: Row(
-                    children: [
-                      for (int i = 0; i < natalCharts.length; i++) ...[
-                        _buildChartCard(natalCharts[i]),
-                        if (i != natalCharts.length - 1)
-                          const SizedBox(width: 16),
-                      ],
-                    ],
-                  ),
-                ),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                SliverToBoxAdapter(
-                  child: HousePlacement(housePlacement: housePlacement),
-                ),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-                SliverToBoxAdapter(
-                  child: ElementalBalance(state: elementalBalanceState),
-                ),
-                const SliverToBoxAdapter(child: SizedBox(height: 24)),
-              ],
-            ),
-          ),
+    return BlocConsumer<HousePlacementBloc, HousePlacementState>(
+      listener: (context, housePlacementState) {
+        log('House Placement State: ${housePlacementState.status}');
+      },
+      builder: (context, housePlacementState) {
+        return BlocConsumer<ElementalBalanceBloc, ElementalBalanceState>(
+          listener: (context, elementalBalanceState) {},
+          builder: (context, elementalBalanceState) {
+            return _buildBody(
+              context,
+              elementalBalanceState,
+              housePlacementState,
+            );
+          },
         );
       },
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context,
+    ElementalBalanceState elementalBalanceState,
+    HousePlacementState housePlacementState,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: RefreshIndicator(
+        onRefresh: () async {
+          context.read<ElementalBalanceBloc>().add(GetElementalBalanceEvent());
+        },
+        child: CustomScrollView(
+          slivers: [
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(child: _buildSpace()),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: Row(
+                children: [
+                  for (int i = 0; i < natalCharts.length; i++) ...[
+                    _buildChartCard(natalCharts[i]),
+                    if (i != natalCharts.length - 1) const SizedBox(width: 16),
+                  ],
+                ],
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: HousePlacement(
+                housePlacement: housePlacementState.housePlacement,
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: ElementalBalance(state: elementalBalanceState),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          ],
+        ),
+      ),
     );
   }
 

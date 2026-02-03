@@ -10,6 +10,8 @@ import 'package:flutter_application/features/profile/presentation/widgets/profil
 import 'package:flutter_application/features/profile/presentation/widgets/custom_tab_bar_delegate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../bloc/house_placement/house_placement_bloc.dart';
+import '../bloc/house_placement/house_placement_event.dart';
 import '../widgets/user_details_edit.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -37,9 +39,17 @@ class _ProfilePageState extends State<ProfilePage>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          getIt<ElementalBalanceBloc>()..add(GetElementalBalanceEvent()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              getIt<ElementalBalanceBloc>()..add(GetElementalBalanceEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<HousePlacementBloc>()..add(GetHousePlacementEvent()),
+        ),
+      ],
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: SafeArea(child: _buildBody(context)),

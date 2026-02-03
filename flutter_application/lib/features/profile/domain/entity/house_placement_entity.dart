@@ -1,18 +1,22 @@
 import 'package:equatable/equatable.dart';
 
 class HousePlacementEntity extends Equatable {
-  final int houseNumber;
+  final int number;
+  final String roman;
+  final String name;
+  final String theme;
   final String sign;
   final List<String> planets;
-  final String status;
 
   const HousePlacementEntity({
-    required this.houseNumber,
+    required this.number,
+    required this.roman,
+    required this.name,
+    required this.theme,
     required this.sign,
     required this.planets,
-    required this.status,
   });
 
   @override
-  List<Object?> get props => [houseNumber, sign, planets, status];
+  List<Object?> get props => [number, roman, name, theme, sign, planets];
 }

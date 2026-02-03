@@ -20,5 +20,6 @@ class ApiConstants {
 
   // -------------------------- PROFILE -------------------------- //
   static const String getElementalBalance = 'chart/v1/elemental-balance';
+  static const String getHousePlacement = 'house/v1/placements';
 }
 
