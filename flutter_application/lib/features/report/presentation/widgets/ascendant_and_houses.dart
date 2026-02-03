@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -161,18 +163,23 @@ class AscendantAndHouses extends StatelessWidget {
   }
 
   Widget _buildViewAllHousesButton() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
-      ),
-      child: Center(
-        child: Text(
-          "View All 12 Houses",
-          style: AppTextStyles.bodySemiBold.copyWith(
-            color: AppColors.textSecondary,
+    return InkWell(
+      onTap: () {
+        log('View All 12 Houses tapped');
+      },
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.borderLight),
+        ),
+        child: Center(
+          child: Text(
+            "View All 12 Houses",
+            style: AppTextStyles.bodySemiBold.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
         ),
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_state.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -79,7 +80,7 @@ class MainTheme extends StatelessWidget {
             runSpacing: 12,
             children:
                 state.mainThemeEntity?.tags
-                    .map((tag) => _buildStatus(tag))
+                    .map((status) => _buildStatus(status))
                     .toList() ??
                 [],
           ),
@@ -93,11 +94,13 @@ class MainTheme extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(500),
-        color: Colors.blue.shade50,
+        color: StringColorUtil.getColor(status).withValues(alpha: 0.05),
       ),
       child: Text(
         status,
-        style: AppTextStyles.captionSemiBold.copyWith(color: Colors.blue),
+        style: AppTextStyles.captionSemiBold.copyWith(
+          color: StringColorUtil.getColor(status),
+        ),
       ),
     );
   }

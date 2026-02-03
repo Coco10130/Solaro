@@ -4,7 +4,7 @@ import 'package:flutter_application/config/theme/app_text_styles.dart';
 
 class PrimaryButton extends StatefulWidget {
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Icon? icon;
 
   const PrimaryButton({

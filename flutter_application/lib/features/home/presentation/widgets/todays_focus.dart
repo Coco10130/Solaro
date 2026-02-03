@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_state.dart';
 import 'package:flutter_application/features/home/presentation/widgets/soft_gradient_card.dart';
@@ -116,7 +117,9 @@ class TodaysFocus extends StatelessWidget {
       ),
       child: Text(
         tag.capitalize(),
-        style: AppTextStyles.bodyMedium.copyWith(color: AppColors.primary),
+        style: AppTextStyles.bodyMedium.copyWith(
+          color: StringColorUtil.getColor(tag),
+        ),
       ),
     );
   }
