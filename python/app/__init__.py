@@ -52,6 +52,7 @@ def create_app():
     from app.routes.lunar_event_route import lunar_event_bp
     from app.routes.compatibility_route import compatibility_calculation_bp
     from app.routes.house_routes import house_bp
+    from app.routes.retrograde_route import retrograde_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(daily_bp)
@@ -64,5 +65,6 @@ def create_app():
     app.register_blueprint(lunar_event_bp)
     app.register_blueprint(compatibility_calculation_bp)
     app.register_blueprint(house_bp)
+    app.register_blueprint(retrograde_bp)
 
     return app

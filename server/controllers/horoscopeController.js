@@ -218,11 +218,16 @@ const calculateNumerology = async (req, res) => {
     const birthMonth = birthDate.getMonth() + 1;
     const birthDay = birthDate.getDate();
     const birthYear = birthDate.getFullYear();
+    const userTimezone = userDetail.birth_place.timezone;
 
     const lifePath = numerologyService.calculateLifePath(
       birthMonth,
       birthDay,
       birthYear,
+    );
+
+    const activeRetrograde = await astrologyService.planetaryRetrograde(
+      getTimezoneOffset(userTimezone),
     );
 
     const destiny = numerologyService.calculateDestiny(fullName);
@@ -238,6 +243,7 @@ const calculateNumerology = async (req, res) => {
       personality,
       maturity,
       balance,
+      active_retrograde: activeRetrograde.planet,
     };
 
     return res.status(200).json({ data });

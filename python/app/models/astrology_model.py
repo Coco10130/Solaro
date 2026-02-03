@@ -148,3 +148,29 @@ def assign_planets_to_houses(cusps, planets):
         }
 
     return houses
+
+
+def get_active_retrogrades(jd):
+    """Check which planets are currently in retrograde based on speed."""
+    RETROGRADE_PLANETS = {
+        "mercury": swe.MERCURY,
+        "venus": swe.VENUS,
+        "mars": swe.MARS,
+        "jupiter": swe.JUPITER,
+        "saturn": swe.SATURN,
+    }
+
+    retrogrades = []
+
+    for name, pid in RETROGRADE_PLANETS.items():
+        xx, _ = swe.calc_ut(jd, pid, swe.FLG_SPEED)
+        speed = float(xx[3])  # negative speed = retrograde
+
+        if speed < 0:
+            retrogrades.append({
+                "planet": name,
+                "speed": round(speed, 6),
+                "sign": get_sign(float(xx[0])),
+            })
+
+    return retrogrades
