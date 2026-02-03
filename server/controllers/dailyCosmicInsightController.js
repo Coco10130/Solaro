@@ -101,7 +101,6 @@ const getDailyChallenges = async (req, res) => {
 
 module.exports = {
   getDailyCosmicInsight,
-  // getPersonalizedDailyCosmicInsight,
   getCustomDailyCosmicInsight,
   getDailyChallenges,
 };
