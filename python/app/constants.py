@@ -252,3 +252,14 @@ HOUSE_LABELS = {
     11: {"roman": "XI",   "name": "11th House", "theme": "Hopes"},
     12: {"roman": "XII",  "name": "12th House", "theme": "Soul"},
 }
+
+OUTER_PLANETS = {
+    "uranus": swe.URANUS,
+    "neptune": swe.NEPTUNE,
+    "pluto": swe.PLUTO,
+}
+
+CALCULATED_POINTS = {
+    "north_node": swe.TRUE_NODE,
+    "chiron": swe.CHIRON,
+}

@@ -5,7 +5,6 @@ const HttpError = require("../utils/httpErrorUtil");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
 
-// Function 1: Get Enhanced Planetary Hours (all hours)
 const getEnhancedPlanetaryHours = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);

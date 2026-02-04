@@ -1,10 +1,10 @@
 import swisseph as swe
-from app.constants import SIGNS, ASPECTS, DAILY_PLANETS
 from app.constants import (
     SIGNS,
     SIGN_ELEMENTS,
     SIGN_QUALITIES,
     SIGN_RULERS,
+    OUTER_PLANETS, CALCULATED_POINTS, SIGNS, ASPECTS, DAILY_PLANETS,
 )
 
 PLANET_ROLES = {
@@ -211,3 +211,104 @@ def get_active_retrogrades(jd):
             })
 
     return retrogrades
+
+def calculate_outer_planets(jd):
+    """Calculate positions of Uranus, Neptune, and Pluto."""
+    planets = {}
+    for name, pid in OUTER_PLANETS.items():
+        xx, _ = swe.calc_ut(jd, pid, swe.FLG_SPEED)
+        lon = float(xx[0])
+        planets[name] = sign_info(lon)
+    return planets
+
+
+def calculate_lunar_nodes(jd):
+    """
+    Calculate North and South Node positions.
+    
+    North Node (True Node): Shows life direction and growth
+    South Node: Always 180° opposite, shows past patterns
+    """
+    north_xx, _ = swe.calc_ut(jd, swe.TRUE_NODE, swe.FLG_SPEED)
+    north_lon = float(north_xx[0])
+    south_lon = (north_lon + 180) % 360
+    
+    return {
+        "north_node": sign_info(north_lon),
+        "south_node": sign_info(south_lon)
+    }
+
+
+def calculate_part_of_fortune(asc_lon, moon_lon, sun_lon, sun_house):
+    is_day_chart = 7 <= sun_house <= 12
+    
+    if is_day_chart:
+        pof_lon = (asc_lon + moon_lon - sun_lon) % 360
+    else:
+        pof_lon = (asc_lon + sun_lon - moon_lon) % 360
+    
+    return sign_info(pof_lon)
+
+
+def calculate_chiron(jd):
+    """
+    Calculate Chiron position (the 'wounded healer' asteroid).
+    
+    Chiron represents our deepest wound and our greatest healing gift.
+    """
+    chiron_xx, _ = swe.calc_ut(jd, swe.CHIRON, swe.FLG_SPEED)
+    chiron_lon = float(chiron_xx[0])
+    return sign_info(chiron_lon)
+
+
+def get_planet_house(planet_lon, house_cusps):
+    """
+    Determine which house a planet is in.
+    
+    Args:
+        planet_lon: Planet's ecliptic longitude (0-360°)
+        house_cusps: Tuple/list of 12 house cusp longitudes
+    
+    Returns:
+        House number (1-12)
+    """
+    for i in range(12):
+        cusp_start = house_cusps[i]
+        cusp_end = house_cusps[(i + 1) % 12]
+        
+        # Handle zodiac wrap-around at 360° -> 0°
+        if cusp_start < cusp_end:
+            # Normal case: cusp doesn't cross 0°
+            if cusp_start <= planet_lon < cusp_end:
+                return i + 1
+        else:
+            # Crosses 0° Aries
+            if planet_lon >= cusp_start or planet_lon < cusp_end:
+                return i + 1
+    
+    return 1  # Fallback to 1st house
+
+
+# Add to app/models/astrology_model.py if not already present
+
+def calculate_all_planets_with_outer(jd):
+    from app.constants import DAILY_PLANETS, OUTER_PLANETS
+    
+    planets = {}
+    longs = []
+    
+    # Inner planets (Sun through Saturn)
+    for name, pid in DAILY_PLANETS.items():
+        xx, _ = swe.calc_ut(jd, pid, swe.FLG_SPEED)
+        lon = float(xx[0])
+        planets[name] = sign_info(lon)
+        longs.append((name, lon))
+    
+    # Outer planets (Uranus, Neptune, Pluto)
+    for name, pid in OUTER_PLANETS.items():
+        xx, _ = swe.calc_ut(jd, pid, swe.FLG_SPEED)
+        lon = float(xx[0])
+        planets[name] = sign_info(lon)
+        longs.append((name, lon))
+    
+    return planets, longs

@@ -58,21 +58,6 @@ def jsonify_planetary_hours(meta, day_ruler, current_hour, upcoming_hours, all_h
     })
 
 
-def jsonify_natal_chart(meta, sun, moon, ascendant, natal_summary, planets, aspects, houses, elements):
-    return jsonify({
-        "meta": meta,
-        "natal_summary": natal_summary,
-        "big_three": {
-            "sun": sun,
-            "moon": moon,
-            "ascendant": ascendant,
-        },
-        "planets": planets,
-        "aspects": aspects,
-        "houses": houses,
-        "elements": elements,
-    })
-
 
 def jsonify_planet_positions(meta, positions):
     return jsonify({
@@ -146,8 +131,15 @@ def jsonify_error(message, code=500):
     return jsonify({"error": message}), code
 
 
-def jsonify_natal_chart(meta, sun, moon, ascendant, natal_summary, planets, aspects, houses, elements):
-    return jsonify({
+
+def jsonify_natal_chart(meta, sun, moon, ascendant, natal_summary, planets, aspects, houses, elements, calculated_points=None):
+    """
+    Format natal chart response.
+    
+    Args:
+        calculated_points: Optional dict of calculated points (nodes, POF, chiron)
+    """
+    payload = {
         "meta": meta,
         "natal_summary": natal_summary,
         "big_three": {
@@ -159,4 +151,18 @@ def jsonify_natal_chart(meta, sun, moon, ascendant, natal_summary, planets, aspe
         "aspects": aspects,
         "houses": houses,
         "elements": elements,
+    }
+    
+    # Add calculated points if provided
+    if calculated_points:
+        payload["calculated_points"] = calculated_points
+    
+    return jsonify(payload)
+
+
+def jsonify_aspects_and_points(meta, aspects, calculated_points):
+    return jsonify({
+        "meta": meta,
+        "aspects": aspects,
+        "calculated_points": calculated_points
     })

@@ -15,7 +15,7 @@ const formatCosmicTips = require("../utils/formatCosmicTips");
 const groupInterests = require("../utils/interestGrouping");
 const { DateTime } = require("luxon");
 
-const getPlanetaryHours = async (req, res) => {
+const getPlanetPositions = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
@@ -25,16 +25,17 @@ const getPlanetaryHours = async (req, res) => {
     if (!userDetail) throw new HttpError("User not found", 404);
 
     const userBirthPlace = userDetail.birth_place;
+    const userBirthDate = userDetail.birth_date;
 
     const planetaryHours = await astrologyService.planetaryHours(
-      userDetail.birth_date,
+      userBirthDate,
       userBirthPlace.lon,
       userBirthPlace.lat,
       getTimezoneOffset(userBirthPlace.timezone),
     );
 
     const response = {
-      data: planetaryHours.hours,
+      data: planetaryHours,
     };
 
     return res.status(200).json(response);
@@ -54,9 +55,9 @@ const getAscendantsAndHouses = async (req, res) => {
 
     if (!userDetails) throw new HttpError("User details not found.", 404);
 
-    const userBirthDate = userDetails.birth_date;
     const userBirthPlace = userDetails.birth_place;
     const userTimezone = userBirthPlace.timezone;
+    const userBirthDate = userDetails.birth_date;
 
     const astroData = await astrologyService.natalChart(
       userBirthDate,
@@ -76,7 +77,43 @@ const getAscendantsAndHouses = async (req, res) => {
   }
 };
 
+const getAspectsAndPoints = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const userDetails = await UserDetails.findOne({ user_id: userId }).lean();
+
+    if (!userDetails) throw new HttpError("User details not found.", 404);
+
+    const userBirthPlace = userDetails.birth_place;
+    const userTimezone = getTimezoneOffset(userBirthPlace.timezone);
+    const userBirthDate = userDetails.birth_date;
+
+    const astroData = await astrologyService.aspectsAndPoints(
+      userBirthDate,
+      userBirthPlace.lat,
+      userBirthPlace.lon,
+      userTimezone,
+    );
+
+    const data = {
+      aspects: astroData.aspects,
+      calculated_points: astroData.calculated_points,
+    };
+
+    return res.status(200).json({ data });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({
+      serverError: error.message,
+    });
+  }
+};
+
 module.exports = {
-  getPlanetaryHours,
+  getPlanetPositions,
   getAscendantsAndHouses,
+  getAspectsAndPoints,
 };

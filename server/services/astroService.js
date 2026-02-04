@@ -83,7 +83,7 @@ class AstrologyService {
     const hour = normalizedDate.getUTCHours();
     const minute = normalizedDate.getUTCMinutes();
 
-    const response = await axios.get(`${ASTRO_URL}/planetary-hours`, {
+    const response = await axios.get(`${ASTRO_URL}/planet-positions`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
       headers: {
         "X-API-Key": API_KEY,
@@ -264,6 +264,7 @@ class AstrologyService {
     const day = normalizedDate.getDate();
     const hour = normalizedDate.getHours();
     const minute = normalizedDate.getMinutes();
+    console.log(year, month, day, hour, minute);
 
     const response = await axios.get(`${ASTRO_URL}/natal-chart`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
@@ -284,6 +285,25 @@ class AstrologyService {
     });
 
     return response.data.active_retrogrades[0];
+  }
+
+  async aspectsAndPoints(userBirthDate, lat, lon, tz) {
+    const normalizedDate = new Date(userBirthDate);
+
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+    const hour = normalizedDate.getHours();
+    const minute = normalizedDate.getMinutes();
+
+    const response = await axios.get(`${ASTRO_URL}/aspects-points`, {
+      params: { year, month, day, hour, minute, lat, lon, tz },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
+    });
+
+    return response.data;
   }
 }
 
