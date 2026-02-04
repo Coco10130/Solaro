@@ -1,3 +1,6 @@
+import 'package:flutter_application/features/auth/domain/usecases/get_current_user_use_case.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_bloc.dart';
+
 import '../../core/network/api_client.dart';
 import '../../core/storage/secure_storage.dart';
 import '../../features/auth/data/datasource/local/auth_local_datasource.dart';
@@ -65,9 +68,9 @@ void _authUseCases() {
     () => LoginUseCase(getIt<AuthRepository>()),
   );
 
-  // getIt.registerLazySingleton<GetCurrentUserDataUseCase>(
-  //   () => GetCurrentUserDataUseCase(getIt<AuthRepository>()),
-  // );
+  getIt.registerLazySingleton<GetCurrentUserUseCase>(
+    () => GetCurrentUserUseCase(getIt<AuthRepository>()),
+  );
 
   getIt.registerLazySingleton<LogoutUseCase>(
     () => LogoutUseCase(getIt<AuthRepository>()),
@@ -83,9 +86,8 @@ void _authBlocs() {
     ),
   );
 
-  // getIt.registerFactory<GetCurrentUserDataBloc>(
-  //   () => GetCurrentUserDataBloc(
-  //     getCurrentUserDataUseCase: getIt<GetCurrentUserDataUseCase>(),
-  //   ),
-  // );
+  getIt.registerFactory<CurrentUserBloc>(
+    () =>
+        CurrentUserBloc(getCurrentUserUseCase: getIt<GetCurrentUserUseCase>()),
+  );
 }

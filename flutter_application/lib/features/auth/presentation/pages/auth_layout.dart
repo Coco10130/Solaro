@@ -90,7 +90,7 @@ class _AuthLayoutState extends State<AuthLayout>
   void _authListener(BuildContext context, AuthState state) {
     switch (state.status) {
       case AuthStateStatus.authenticated:
-        context.go('/home');
+        context.go(selectedIndex == 0 ? '/home' : '/personalization');
         break;
       case AuthStateStatus.error:
         snackBar(

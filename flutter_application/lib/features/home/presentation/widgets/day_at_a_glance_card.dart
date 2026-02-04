@@ -3,56 +3,98 @@ import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-class DayAtAGlanceCard extends StatelessWidget {
+class DayAtAGlanceCard extends StatefulWidget {
   final String category;
+  final String heading;
   final String description;
 
   const DayAtAGlanceCard({
     super.key,
+    required this.heading,
     required this.category,
     required this.description,
   });
 
   @override
-  Widget build(BuildContext context) {
-    final color = _getColor(category);
-    final icon = _getIconData(category);
+  State<DayAtAGlanceCard> createState() => _DayAtAGlanceCardState();
+}
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.textPrimary.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: color.shade50,
+class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
+  bool _isExpanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = _getColor(widget.heading);
+    final icon = _getIconData(widget.heading);
+
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _isExpanded = !_isExpanded;
+        });
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.borderLight),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.textPrimary.withValues(alpha: 0.02),
+              blurRadius: 4,
+              offset: const Offset(0, 4),
             ),
-            child: Icon(icon, color: color),
-          ),
-          const SizedBox(width: 12),
-          Expanded(child: _buildCenterData()),
-          const SizedBox(width: 12),
-          IconButton(
-            onPressed: () {},
-            icon: Icon(
-              PhosphorIcons.caretRight(PhosphorIconsStyle.regular),
-              color: AppColors.textTertiary,
+          ],
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: color.shade50,
+                  ),
+                  child: Icon(icon, color: color),
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: _buildCenterData()),
+                const SizedBox(width: 12),
+                AnimatedRotation(
+                  turns: _isExpanded ? 0.25 : 0,
+                  duration: const Duration(milliseconds: 300),
+                  child: Icon(
+                    PhosphorIcons.caretRight(PhosphorIconsStyle.regular),
+                    color: AppColors.textTertiary,
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
+            AnimatedSize(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              child: _isExpanded
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: AnimatedOpacity(
+                        opacity: _isExpanded ? 1.0 : 0.0,
+                        duration: const Duration(milliseconds: 200),
+                        child: Text(
+                          widget.description,
+                          style: AppTextStyles.bodyRegular.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -62,7 +104,7 @@ class DayAtAGlanceCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          category.toUpperCase(),
+          widget.heading.toUpperCase(),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.captionSemiBold.copyWith(
@@ -71,7 +113,7 @@ class DayAtAGlanceCard extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          description,
+          widget.category,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.bodyMedium,

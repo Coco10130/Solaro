@@ -47,8 +47,6 @@ class AppRouter {
 
     final isAuthenticated = await _checkAuthentication();
     final isGoingToAuth = _isAuthRoute(state.matchedLocation);
-    final isGoingToPersonalization =
-        state.matchedLocation == '/personalization';
 
     _hasInitializedAuth = true;
 
@@ -56,18 +54,8 @@ class AppRouter {
     if (!isAuthenticated && !isGoingToAuth) return '/welcome';
 
     // If authenticated, check for user details
-    if (isAuthenticated) {
-      final hasUserDetails = await _checkUserDetails();
-
-      // If no user details and not already going to personalization, redirect there
-      if (!hasUserDetails && !isGoingToPersonalization) {
-        return '/personalization';
-      }
-
-      // If has user details but going to auth pages, redirect to home
-      if (hasUserDetails && isGoingToAuth) {
-        return '/home';
-      }
+    if (isGoingToAuth) {
+      return '/home';
     }
 
     return null;
@@ -76,17 +64,6 @@ class AppRouter {
   Future<bool> _checkAuthentication() async {
     final tokenData = await _secureStorage.getTokenData();
     return tokenData?.accessToken?.isNotEmpty ?? false;
-  }
-
-  Future<bool> _checkUserDetails() async {
-    // TODO: Implement your logic to check if user has completed personalization
-    // This could be checking for user profile data, birth details, etc.
-    // Example:
-    // final userData = await _secureStorage.getUserData();
-    // return userData?.name?.isNotEmpty ?? false;
-
-    // For now, returning true - replace with your actual check
-    return true;
   }
 
   bool _isAuthRoute(String location) {

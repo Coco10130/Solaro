@@ -12,11 +12,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/presentation/pages/error_screen.dart';
 import '../../../../core/presentation/pages/loading_screen.dart';
 import '../bloc/daily_affirmation/daily_affirmation_bloc.dart';
+import '../bloc/daily_affirmation/daily_affirmation_event.dart';
 import '../bloc/daily_affirmation/daily_affirmation_state.dart';
 import '../bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import '../bloc/daily_horoscope/daily_horoscope_event.dart';
 import '../bloc/daily_horoscope/daily_horoscope_state.dart';
 import '../bloc/personal_number/personal_number_bloc.dart';
+import '../bloc/personal_number/personal_number_event.dart';
 import '../bloc/personal_number/personal_number_state.dart';
 
 class HomePage extends StatelessWidget {
@@ -70,9 +72,14 @@ class HomePage extends StatelessWidget {
     }
 
     if (isError) {
-      return const ErrorScreen(
+      return ErrorScreen(
         errorMessage:
             "Something went wrong while loading your daily insights. Please try again.",
+        onTap: () {
+          context.read<DailyHoroscopeBloc>().add(GetDailyHoroscopeEvent());
+          context.read<DailyAffirmationBloc>().add(GetDailyAffirmationEvent());
+          context.read<PersonalNumberBloc>().add(GetPersonalNumberEvent());
+        },
       );
     }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/gen/assets.gen.dart';
 
 class ErrorScreen extends StatelessWidget {
   final String errorMessage;
@@ -12,12 +13,29 @@ class ErrorScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(color: AppColors.background),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(errorMessage, style: AppTextStyles.bodyMedium),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Image(image: Assets.icons.error.provider()),
+                  const SizedBox(height: 24),
+                  Text(
+                    errorMessage,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.bodyMedium,
+                  ),
+                ],
+              ),
+            ),
             PrimaryButton(label: "Try again", onTap: onTap),
           ],
         ),

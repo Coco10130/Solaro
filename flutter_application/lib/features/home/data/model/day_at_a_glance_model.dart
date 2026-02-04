@@ -9,9 +9,23 @@ class DayAtAGlanceModel extends DayAtAGlanceEntity {
 
   factory DayAtAGlanceModel.fromJson(Map<String, dynamic> json) {
     return DayAtAGlanceModel(
-      love: json['love'] ?? "No Data",
-      work: json['work'] ?? "No Data",
-      self: json['self'] ?? "No Data",
+      love: DayAtAGlanceItemModel.fromJson(json['love']),
+      work: DayAtAGlanceItemModel.fromJson(json['work']),
+      self: DayAtAGlanceItemModel.fromJson(json['self']),
+    );
+  }
+}
+
+class DayAtAGlanceItemModel extends DayAtAGlanceItemEntity {
+  const DayAtAGlanceItemModel({
+    required super.heading,
+    required super.description,
+  });
+
+  factory DayAtAGlanceItemModel.fromJson(Map<String, dynamic> json) {
+    return DayAtAGlanceItemModel(
+      heading: json['heading'] ?? "No Heading",
+      description: json['description'] ?? "No Description",
     );
   }
 }

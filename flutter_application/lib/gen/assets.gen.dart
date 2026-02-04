@@ -104,6 +104,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/cancer.png
   AssetGenImage get cancer => const AssetGenImage('assets/icons/cancer.png');
 
+  /// File path: assets/icons/error.png
+  AssetGenImage get error => const AssetGenImage('assets/icons/error.png');
+
   /// File path: assets/icons/google.png
   AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
 
@@ -111,7 +114,7 @@ class $AssetsIconsGen {
   AssetGenImage get leo => const AssetGenImage('assets/icons/leo.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [apple, cancer, google, leo];
+  List<AssetGenImage> get values => [apple, cancer, error, google, leo];
 }
 
 class $AssetsImagesGen {
@@ -127,10 +130,6 @@ class $AssetsImagesGen {
   /// File path: assets/images/ask_the_stars_image.jpg
   AssetGenImage get askTheStarsImage =>
       const AssetGenImage('assets/images/ask_the_stars_image.jpg');
-
-  /// File path: assets/images/background.png
-  AssetGenImage get background =>
-      const AssetGenImage('assets/images/background.png');
 
   /// File path: assets/images/birth_chart.png
   AssetGenImage get birthChart =>
@@ -156,10 +155,6 @@ class $AssetsImagesGen {
   AssetGenImage get scorpion =>
       const AssetGenImage('assets/images/scorpion.png');
 
-  /// File path: assets/images/second_background.png
-  AssetGenImage get secondBackground =>
-      const AssetGenImage('assets/images/second_background.png');
-
   /// File path: assets/images/star_1.png
   AssetGenImage get star1 => const AssetGenImage('assets/images/star_1.png');
 
@@ -176,7 +171,6 @@ class $AssetsImagesGen {
     a404,
     a404Image,
     askTheStarsImage,
-    background,
     birthChart,
     dailyCosmicInsights,
     image1,
@@ -184,7 +178,6 @@ class $AssetsImagesGen {
     moon,
     pisces,
     scorpion,
-    secondBackground,
     star1,
     timeAndDate,
     transit,

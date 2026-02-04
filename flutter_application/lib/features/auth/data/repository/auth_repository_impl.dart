@@ -1,7 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
+import 'package:flutter_application/core/utils/repository_request.dart';
 import 'package:flutter_application/features/auth/data/datasource/remote/auth_remote_datasource.dart';
 import 'package:flutter_application/features/auth/data/model/auth_session_model.dart';
+import 'package:flutter_application/features/auth/domain/entity/user_entity.dart';
 import 'package:flutter_application/features/auth/domain/repository/auth_repository.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -78,5 +80,10 @@ class AuthRepositoryImpl extends AuthRepository {
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }
+  }
+
+  @override
+  Future<Either<Failure, UserEntity>> getCurrentUser() {
+    return repoRequest(() => authRemoteDatasource.getCurrentUser());
   }
 }

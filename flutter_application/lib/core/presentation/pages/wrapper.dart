@@ -9,6 +9,8 @@ import 'package:flutter_application/features/home/presentation/bloc/daily_horosc
 import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../features/auth/presentation/bloc/current_user/current_user_bloc.dart';
+import '../../../features/auth/presentation/bloc/current_user/current_user_event.dart';
 import '../../../features/forecast/presentation/bloc/challenge/challenge_event.dart';
 import '../../../features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_bloc.dart';
 import '../../../features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_event.dart';
@@ -52,6 +54,10 @@ class Wrapper extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => getIt<ChallengeBloc>()..add(GetChallengeEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<CurrentUserBloc>()..add(GetCurrentUserEvent()),
         ),
       ],
       child: Scaffold(

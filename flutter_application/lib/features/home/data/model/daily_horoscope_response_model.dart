@@ -6,14 +6,12 @@ class DailyHoroscopeResponseModel extends DailyHoroscopeResponseEntity {
   const DailyHoroscopeResponseModel({
     required super.todaysFocus,
     required super.dayAtAGlance,
-    required super.date,
   });
 
   factory DailyHoroscopeResponseModel.fromJson(Map<String, dynamic> json) {
     return DailyHoroscopeResponseModel(
-      todaysFocus: TodaysFocusModel.fromJson(json['today_focus']),
       dayAtAGlance: DayAtAGlanceModel.fromJson(json['day_at_glance']),
-      date: json['date'] ?? "No Date",
+      todaysFocus: TodaysFocusModel.fromJson(json['today_focus']),
     );
   }
 }

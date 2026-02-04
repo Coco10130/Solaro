@@ -43,11 +43,23 @@ class DayAtAGlance extends StatelessWidget {
 
     return Column(
       children: [
-        DayAtAGlanceCard(category: 'Love', description: dayAtGlance.love),
+        DayAtAGlanceCard(
+          heading: 'Love',
+          category: dayAtGlance.love.heading,
+          description: dayAtGlance.love.description,
+        ),
         const SizedBox(height: 12),
-        DayAtAGlanceCard(category: 'Work', description: dayAtGlance.work),
+        DayAtAGlanceCard(
+          heading: 'Work',
+          category: dayAtGlance.work.heading,
+          description: dayAtGlance.work.description,
+        ),
         const SizedBox(height: 12),
-        DayAtAGlanceCard(category: 'Self', description: dayAtGlance.self),
+        DayAtAGlanceCard(
+          heading: 'Self',
+          category: dayAtGlance.self.heading,
+          description: dayAtGlance.self.description,
+        ),
       ],
     );
   }
