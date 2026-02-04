@@ -33,6 +33,10 @@ class StringColorUtil {
         return Colors.deepPurple;
       case "saturn":
         return Colors.blueGrey;
+      case "neptune":
+        return Colors.teal;
+      case "pluto":
+        return Colors.deepOrange;
       default:
         return Colors.grey;
     }

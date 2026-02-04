@@ -1,19 +1,41 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
+import '../../../auth/presentation/bloc/current_user/current_user_state.dart';
 
 class UserDataCard extends StatelessWidget {
   const UserDataCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_buildDatePlaceTime()],
+    return BlocConsumer<CurrentUserBloc, CurrentUserState>(
+      listener: (context, currentUserState) {},
+      builder: (context, currentUserState) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [_buildDatePlaceTime(context, currentUserState)],
+        );
+      },
     );
   }
 
-  Widget _buildDatePlaceTime() {
+  Widget _buildDatePlaceTime(
+    BuildContext context,
+    CurrentUserState currentUserState,
+  ) {
+    final userDetails = currentUserState.userEntity?.userDetails;
+    final birthPlaceName = userDetails?.birthPlace.name ?? "Loading ...";
+    String initials = birthPlaceName
+        .split(' ')
+        .where((word) => word.isNotEmpty)
+        .take(2)
+        .map((word) => word[0].toUpperCase())
+        .join();
+
     return Row(
       children: [
         Container(
@@ -24,25 +46,30 @@ class UserDataCard extends StatelessWidget {
           ),
           child: Center(
             child: Text(
-              "Sc",
-              style: TextStyle(
+              initials,
+              style: AppTextStyles.subHeadingSemiBold.copyWith(
                 color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 20,
               ),
             ),
           ),
         ),
         const SizedBox(width: 12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('San Francisco, CA', style: AppTextStyles.subHeadingSemiBold),
-            Text(
-              'OCT 24, 1995 • 10:42 AM',
-              style: AppTextStyles.captionSemiBold,
-            ),
-          ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                birthPlaceName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.subHeadingSemiBold,
+              ),
+              Text(
+                "${userDetails?.birthDate.toReadableDate().toUpperCase()}",
+                style: AppTextStyles.captionSemiBold,
+              ),
+            ],
+          ),
         ),
       ],
     );

@@ -3,9 +3,12 @@ import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
+import '../../domain/entity/aspects_points_response_entity.dart';
 
 class CalculatedPoints extends StatelessWidget {
-  const CalculatedPoints({super.key});
+  final AspectsPointsResponseEntity? aspects;
+
+  const CalculatedPoints({super.key, this.aspects});
 
   @override
   Widget build(BuildContext context) {
@@ -19,14 +22,14 @@ class CalculatedPoints extends StatelessWidget {
             children: [
               _buildCalculatedPointsCard(
                 PhosphorIcons.aperture(PhosphorIconsStyle.fill),
-                "part of fortune",
-                "Leo",
+                aspects?.calculatedPoints[0].label ?? "Loading ...",
+                aspects?.calculatedPoints[0].sign ?? "Loading ...",
               ),
               const SizedBox(width: 16),
               _buildCalculatedPointsCard(
                 PhosphorIcons.magnet(PhosphorIconsStyle.fill),
-                "South Node",
-                "Aries",
+                aspects?.calculatedPoints[1].label ?? "Loading ...",
+                aspects?.calculatedPoints[1].sign ?? "Loading ...",
               ),
             ],
           ),
@@ -84,7 +87,6 @@ class CalculatedPoints extends StatelessWidget {
                 color: AppColors.textPrimary,
               ),
             ),
-            
           ],
         ),
       ),

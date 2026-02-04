@@ -27,5 +27,7 @@ class ApiConstants {
 
   // -------------------------- PROFILE -------------------------- //
   static const String getPlanetPositions = 'astrology/v1/planet-positions';
+  static const String getAscendant = 'astrology/v1/ascendants';
+  static const String getAspectPoints = 'astrology/v1/aspects-points';
 }
 

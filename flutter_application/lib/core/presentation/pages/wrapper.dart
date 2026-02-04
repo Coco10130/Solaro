@@ -7,6 +7,7 @@ import 'package:flutter_application/features/forecast/presentation/bloc/metrics/
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_event.dart';
 import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,6 +21,9 @@ import '../../../features/forecast/presentation/bloc/metrics/metrics_event.dart'
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_event.dart';
 import '../../../features/home/presentation/bloc/personal_number/personal_number_event.dart';
+import '../../../features/report/presentation/bloc/ascendant/ascendant_bloc.dart';
+import '../../../features/report/presentation/bloc/ascendant/ascendant_event.dart';
+import '../../../features/report/presentation/bloc/aspects_points/aspects_points_event.dart';
 import '../../../features/report/presentation/bloc/planet_positions/planet_positions_event.dart';
 import '../ui/bottom_navigation_bar.dart';
 
@@ -64,6 +68,13 @@ class Wrapper extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               getIt<PlanetPositionsBloc>()..add(GetPlanetPositionsEvent()),
+        ),
+        BlocProvider(
+          create: (context) => getIt<AscendantBloc>()..add(GetAscendantEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<AspectsPointsBloc>()..add(GetAspectsPointsEvent()),
         ),
       ],
       child: Scaffold(

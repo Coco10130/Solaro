@@ -18,6 +18,10 @@ class IconUtils {
         return PhosphorIcons.crown(PhosphorIconsStyle.fill);
       case "saturn":
         return PhosphorIcons.clock(PhosphorIconsStyle.fill);
+      case "neptune":
+        return PhosphorIcons.drop(PhosphorIconsStyle.fill);
+      case "pluto":
+        return PhosphorIcons.flame(PhosphorIconsStyle.fill);
       default:
         return PhosphorIcons.question(PhosphorIconsStyle.fill);
     }

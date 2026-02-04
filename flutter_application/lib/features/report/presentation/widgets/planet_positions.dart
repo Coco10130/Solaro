@@ -57,7 +57,7 @@ class PlanetPositions extends StatelessWidget {
       ),
       child: Column(
         children: [
-          for (var item in items!.planetPositions)
+          for (var item in items?.planetPositions ?? [])
             Column(
               children: [
                 _buildPlanetItemCard(item),

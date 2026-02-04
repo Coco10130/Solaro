@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/features/report/domain/entity/aspects_entity.dart';
+import 'package:flutter_application/core/utils/color_util.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
+import 'package:flutter_application/features/report/domain/entity/aspects_points_response_entity.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../../../core/utils/icon_utils.dart';
+
 class Aspects extends StatelessWidget {
-  final List<AspectsEntity> aspects;
+  final AspectsPointsResponseEntity? aspects;
 
   const Aspects({super.key, required this.aspects});
 
@@ -45,15 +49,8 @@ class Aspects extends StatelessWidget {
   Widget _buildAspectsList() {
     return Column(
       children:
-          aspects
-              .expand(
-                (aspect) => [
-                  _buildAspectCard(aspect),
-                  const SizedBox(height: 12),
-                ],
-              )
-              .toList()
-            ..removeLast(),
+          aspects?.aspects.map((aspect) => _buildAspectCard(aspect)).toList() ??
+          [],
     );
   }
 
@@ -66,31 +63,40 @@ class Aspects extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppColors.primaryDefault,
-              shape: BoxShape.circle,
-            ),
-          ),
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              shape: BoxShape.circle,
+          SizedBox(
+            width: 70,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: 30,
+                  child: _buildPlanetContainer(
+                    aspect.between[1],
+                  ), // Second planet
+                ),
+                _buildPlanetContainer(aspect.between[0]),
+              ],
             ),
           ),
           const SizedBox(width: 16),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(aspect.heading, style: AppTextStyles.bodyBold),
-              Text(aspect.subHeading, style: AppTextStyles.captionRegular),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  aspect.description,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.bodyBold,
+                ),
+                Text(
+                  "${aspect.type.capitalize()} • ${aspect.orbDisplay}",
+                  style: AppTextStyles.captionRegular,
+                ),
+              ],
+            ),
           ),
-          const Spacer(),
+          const SizedBox(width: 16),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
@@ -99,12 +105,31 @@ class Aspects extends StatelessWidget {
             ),
             child: Center(
               child: Text(
-                aspect.status.toUpperCase(),
+                aspect.aspect.toUpperCase(),
                 style: AppTextStyles.captionBold.copyWith(color: Colors.green),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildPlanetContainer(String planet) {
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: StringColorUtil.planetColor(planet).shade50,
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.background, width: 2),
+      ),
+      child: Center(
+        child: Icon(
+          IconUtils.getPlanetIcon(planet),
+          color: StringColorUtil.planetColor(planet),
+          size: 20,
+        ),
       ),
     );
   }

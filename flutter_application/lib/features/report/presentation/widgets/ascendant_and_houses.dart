@@ -2,13 +2,16 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/features/report/domain/entity/ascendant_response_entity.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 
 class AscendantAndHouses extends StatelessWidget {
-  const AscendantAndHouses({super.key});
+  final AscendantResponseEntity? item;
+
+  const AscendantAndHouses({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +66,7 @@ class AscendantAndHouses extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      "Libra",
+                      item?.ascendant.sign ?? 'Loading...',
                       style: AppTextStyles.headingSemiBold.copyWith(
                         color: Colors.white,
                         fontSize: 32,
@@ -94,14 +97,14 @@ class AscendantAndHouses extends StatelessWidget {
           Row(
             children: [
               Text(
-                '1st House Cusp',
+                item?.ascendant.label ?? 'Loading ...',
                 style: AppTextStyles.captionRegular.copyWith(
                   color: Color(0xFFA0A0B8),
                 ),
               ),
               const Spacer(),
               Text(
-                'Libra 05° 23\' 45"',
+                item?.ascendant.dms ?? 'Loading...',
                 style: AppTextStyles.captionRegular.copyWith(
                   color: Color(0xFFA0A0B8),
                 ),
@@ -122,12 +125,13 @@ class AscendantAndHouses extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 4,
       itemBuilder: (context, index) {
-        return _buildHousesCard();
+        final house = item?.houses[index];
+        return _buildHousesCard(house);
       },
     );
   }
 
-  Widget _buildHousesCard() {
+  Widget _buildHousesCard(HousesEntity? house) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -141,14 +145,14 @@ class AscendantAndHouses extends StatelessWidget {
           Row(
             children: [
               Text(
-                'II House'.toUpperCase(),
+                "${house?.roman} House".toUpperCase(),
                 style: AppTextStyles.captionBold.copyWith(
                   color: AppColors.textTertiary,
                 ),
               ),
               const Spacer(),
               Text(
-                '08°',
+                house?.dms ?? 'Loading...',
                 style: AppTextStyles.captionBold.copyWith(
                   color: AppColors.textTertiary,
                 ),
@@ -156,7 +160,10 @@ class AscendantAndHouses extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text("Scorpion", style: AppTextStyles.subHeadingSemiBold),
+          Text(
+            house?.sign ?? 'Loading...',
+            style: AppTextStyles.subHeadingSemiBold,
+          ),
         ],
       ),
     );

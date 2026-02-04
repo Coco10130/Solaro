@@ -2,8 +2,11 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/core/utils/repository_request.dart';
 import 'package:flutter_application/features/report/data/datasource/remote/report_remote_datasource.dart';
-import 'package:flutter_application/features/report/domain/entity/planet_positions_response_entity.dart';
+import 'package:flutter_application/features/report/data/model/ascendant_response_model.dart';
+import 'package:flutter_application/features/report/data/model/planet_positions_response_model.dart';
 import 'package:flutter_application/features/report/domain/repository/report_repository.dart';
+
+import '../model/aspect_points_response_model.dart';
 
 class ReportRepositoryImpl implements ReportRepository {
   final ReportRemoteDatasource reportRemoteDatasource;
@@ -11,7 +14,17 @@ class ReportRepositoryImpl implements ReportRepository {
   ReportRepositoryImpl({required this.reportRemoteDatasource});
 
   @override
-  Future<Either<Failure, PlanetPositionsResponseEntity>> getPlanetPositions() {
+  Future<Either<Failure, PlanetPositionsResponseModel>> getPlanetPositions() {
     return repoRequest(() => reportRemoteDatasource.getPlanetPositions());
+  }
+
+  @override
+  Future<Either<Failure, AscendantResponseModel>> getAscendant() {
+    return repoRequest(() => reportRemoteDatasource.getAscendant());
+  }
+
+  @override
+  Future<Either<Failure, AspectPointsResponseModel>> getAspectsPoints() {
+    return repoRequest(() => reportRemoteDatasource.getAspectPoints());
   }
 }

@@ -41,4 +41,42 @@ extension StringCasingExtension on String {
 
     return result;
   }
+
+  /// Converts ISO date → "Oct 13, 2003" or "Oct 13, 2003 · 13:45" if time exists
+  String toReadableDate() {
+    final date = DateTime.tryParse(this);
+    if (date == null) return this;
+
+    final localDate = date.toLocal(); // handle timezone correctly
+
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+
+    final month = months[localDate.month - 1];
+    final day = localDate.day;
+    final year = localDate.year;
+
+    String result = '$month $day, $year';
+
+    // Only show time if it is not 00:00
+    if (localDate.hour != 0 || localDate.minute != 0) {
+      final hour = localDate.hour.toString().padLeft(2, '0');
+      final minute = localDate.minute.toString().padLeft(2, '0');
+      result += ' · $hour:$minute';
+    }
+
+    return result;
+  }
 }
