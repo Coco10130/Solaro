@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/presentation/ui/animated_item.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
 import 'package:flutter_application/features/home/presentation/widgets/ask_the_stars.dart';
 import 'package:flutter_application/features/home/presentation/widgets/daily_affirmation_card.dart';
@@ -21,8 +22,31 @@ import '../bloc/personal_number/personal_number_bloc.dart';
 import '../bloc/personal_number/personal_number_event.dart';
 import '../bloc/personal_number/personal_number_state.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -87,6 +111,9 @@ class HomePage extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
+    // Trigger animation when content is ready
+    _animationController.forward(from: 0);
+
     return _buildBody(
       context,
       personalNumberState,
@@ -106,35 +133,79 @@ class HomePage extends StatelessWidget {
       child: RefreshIndicator(
         onRefresh: () async {
           context.read<DailyHoroscopeBloc>().add(GetDailyHoroscopeEvent());
+          context.read<DailyAffirmationBloc>().add(GetDailyAffirmationEvent());
+          context.read<PersonalNumberBloc>().add(GetPersonalNumberEvent());
         },
         child: CustomScrollView(
           slivers: [
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            const SliverToBoxAdapter(child: Header(title: 'Today')),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            SliverToBoxAdapter(child: TodaysFocus(state: dailyHoroscopeState)),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            const SliverToBoxAdapter(child: AskTheStars()),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            SliverToBoxAdapter(child: DayAtAGlance(state: dailyHoroscopeState)),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: DailyAffirmationCard(state: dailyAffirmationState),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            SliverToBoxAdapter(
-              child: YourNumberCard(state: personalNumberState),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            SliverToBoxAdapter(
-              child: Divider(
-                thickness: 1,
-                height: 1,
-                color: AppColors.borderLight,
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 0,
+                child: const Header(title: 'Today'),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            const SliverToBoxAdapter(child: NotificationBanner()),
+            SliverToBoxAdapter(
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 100,
+                child: TodaysFocus(state: dailyHoroscopeState),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 200,
+                child: const AskTheStars(),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 300,
+                child: DayAtAGlance(state: dailyHoroscopeState),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 400,
+                child: DailyAffirmationCard(state: dailyAffirmationState),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 500,
+                child: YourNumberCard(state: personalNumberState),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 600,
+                child: Divider(
+                  thickness: 1,
+                  height: 1,
+                  color: AppColors.borderLight,
+                ),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: AnimatedItem(
+                animation: _animationController,
+                delay: 700,
+                child: const NotificationBanner(),
+              ),
+            ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
           ],
         ),
