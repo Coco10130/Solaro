@@ -1,23 +1,23 @@
 from flask import Flask, request, jsonify
 import os
-import swisseph as swe
 from dotenv import load_dotenv
 
+# Load environment variables FIRST
 load_dotenv()
+
+# Import config to set ephemeris path BEFORE any calculations
+from app import config  # Import as 'config' module
 
 def create_app():
     app = Flask(__name__)
 
-    # --------------------------------------------------
-    # Swiss Ephemeris setup (ABSOLUTE PATH – Windows-safe)
-    # --------------------------------------------------
-    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    EPHE_PATH = os.getenv("EPHE_PATH", os.path.join(BASE_DIR, "ephe"))
-    EPHE_PATH = os.path.abspath(EPHE_PATH)
-
-    swe.set_ephe_path(EPHE_PATH)
-
-    print("✅ Swiss Ephemeris path set to:", EPHE_PATH)
+    # Verify the path is set (already done in config.py)
+    import swisseph as swe
+    print("=" * 70)
+    print("✅ Swiss Ephemeris Configuration (from config.py)")
+    print(f"   Path: {config.EPHE_PATH}")  # Use config.EPHE_PATH, not app.config
+    print(f"   Path exists: {os.path.exists(config.EPHE_PATH)}")
+    print("=" * 70)
 
     # --------------------------------------------------
     # Check API key (Global)
@@ -53,6 +53,7 @@ def create_app():
     from app.routes.compatibility_route import compatibility_calculation_bp
     from app.routes.house_routes import house_bp
     from app.routes.retrograde_route import retrograde_bp
+    from app.routes.aspects_points_route import aspects_points_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(daily_bp)
@@ -66,5 +67,6 @@ def create_app():
     app.register_blueprint(compatibility_calculation_bp)
     app.register_blueprint(house_bp)
     app.register_blueprint(retrograde_bp)
+    app.register_blueprint(aspects_points_bp)
 
     return app

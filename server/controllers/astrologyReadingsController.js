@@ -15,7 +15,7 @@ const formatCosmicTips = require("../utils/formatCosmicTips");
 const groupInterests = require("../utils/interestGrouping");
 const { DateTime } = require("luxon");
 
-const getPlanetaryHours = async (req, res) => {
+const getPlanetPositions = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
     const userId = userToken.id;
@@ -34,7 +34,7 @@ const getPlanetaryHours = async (req, res) => {
     );
 
     const response = {
-      data: planetaryHours.hours,
+      data: planetaryHours,
     };
 
     return res.status(200).json(response);
@@ -77,6 +77,6 @@ const getAscendantsAndHouses = async (req, res) => {
 };
 
 module.exports = {
-  getPlanetaryHours,
+  getPlanetPositions,
   getAscendantsAndHouses,
 };

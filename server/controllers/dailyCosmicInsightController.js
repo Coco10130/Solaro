@@ -56,6 +56,9 @@ const getCustomDailyCosmicInsight = async (req, res) => {
       data: insight,
     });
   } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
     return res.status(500).json({
       serverError: error.message,
     });
