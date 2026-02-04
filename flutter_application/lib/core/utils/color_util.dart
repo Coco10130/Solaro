@@ -16,4 +16,25 @@ class StringColorUtil {
     final hash = value.hashCode;
     return _colors[hash % _colors.length];
   }
+
+  static MaterialColor planetColor(String planet) {
+    switch (planet) {
+      case "sun":
+        return Colors.orange;
+      case "moon":
+        return Colors.blue;
+      case "mercury":
+        return Colors.lightGreen;
+      case "venus":
+        return Colors.pink;
+      case "mars":
+        return Colors.red;
+      case "jupiter":
+        return Colors.deepPurple;
+      case "saturn":
+        return Colors.blueGrey;
+      default:
+        return Colors.grey;
+    }
+  }
 }

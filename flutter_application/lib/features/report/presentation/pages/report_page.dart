@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
-import 'package:flutter_application/features/report/domain/aspects_entity.dart';
+import 'package:flutter_application/features/report/domain/entity/aspects_entity.dart';
 import 'package:flutter_application/features/report/presentation/widgets/ascendant_and_houses.dart';
 import 'package:flutter_application/features/report/presentation/widgets/aspects.dart';
 import 'package:flutter_application/features/report/presentation/widgets/calculated_points.dart';
 import 'package:flutter_application/features/report/presentation/widgets/introduction.dart';
 import 'package:flutter_application/features/report/presentation/widgets/planet_positions.dart';
 import 'package:flutter_application/features/report/presentation/widgets/user_data_card.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/planet_position_entity.dart';
+import '../bloc/planet_positions/planet_positions_bloc.dart';
+import '../bloc/planet_positions/planet_positions_state.dart';
 
 class ReportPage extends StatelessWidget {
   const ReportPage({super.key});
@@ -34,39 +36,18 @@ class ReportPage extends StatelessWidget {
       ),
     ];
 
-    final List<PlanetPositionEntity> items = [
-      PlanetPositionEntity(
-        planet: 'Sun',
-        keyword: 'The Self',
-        sign: "Scorpio",
-        degree: "01° 24' 10\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Moon',
-        keyword: 'Emotions',
-        sign: "Gemini",
-        degree: "01° 24' 10\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Mercury',
-        keyword: 'Communication',
-        sign: "Libra",
-        degree: "18° 45' 12\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Venus',
-        keyword: 'Love',
-        sign: "Scorpio",
-        degree: "05° 11' 09\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Mars',
-        keyword: 'Action',
-        sign: "Sagittarius",
-        degree: "22° 18' 33\"",
-      ),
-    ];
+    return BlocConsumer<PlanetPositionsBloc, PlanetPositionsState>(
+      listener: (context, planetPositionsState) {},
+      builder: (context, planetPositionsState) {
+        return _buildBody(aspects, planetPositionsState);
+      },
+    );
+  }
 
+  Widget _buildBody(
+    List<AspectsEntity> aspects,
+    PlanetPositionsState planetPositionsState,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: CustomScrollView(
@@ -75,7 +56,11 @@ class ReportPage extends StatelessWidget {
           SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(child: Introduction()),
           SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: PlanetPositions(items: items)),
+          SliverToBoxAdapter(
+            child: PlanetPositions(
+              items: planetPositionsState.planetPositionsResponseEntity,
+            ),
+          ),
           SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(child: AscendantAndHouses()),
           SliverToBoxAdapter(child: SizedBox(height: 24)),

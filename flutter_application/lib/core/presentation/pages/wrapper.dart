@@ -7,6 +7,7 @@ import 'package:flutter_application/features/forecast/presentation/bloc/metrics/
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_event.dart';
 import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../features/auth/presentation/bloc/current_user/current_user_bloc.dart';
@@ -19,6 +20,7 @@ import '../../../features/forecast/presentation/bloc/metrics/metrics_event.dart'
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import '../../../features/home/presentation/bloc/daily_affirmation/daily_affirmation_event.dart';
 import '../../../features/home/presentation/bloc/personal_number/personal_number_event.dart';
+import '../../../features/report/presentation/bloc/planet_positions/planet_positions_event.dart';
 import '../ui/bottom_navigation_bar.dart';
 
 class Wrapper extends StatelessWidget {
@@ -58,6 +60,10 @@ class Wrapper extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               getIt<CurrentUserBloc>()..add(GetCurrentUserEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<PlanetPositionsBloc>()..add(GetPlanetPositionsEvent()),
         ),
       ],
       child: Scaffold(

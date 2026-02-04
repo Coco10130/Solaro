@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/features/report/domain/planet_position_entity.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
+import 'package:flutter_application/features/report/domain/entity/planet_positions_response_entity.dart';
+
+import '../../../../core/utils/color_util.dart';
+import '../../../../core/utils/icon_utils.dart';
 
 class PlanetPositions extends StatelessWidget {
-  final List<PlanetPositionEntity> items;
+  final PlanetPositionsResponseEntity? items;
 
   const PlanetPositions({super.key, required this.items});
 
@@ -34,7 +37,7 @@ class PlanetPositions extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            'tropical • placidus'.toUpperCase(),
+            "${items?.meta.houseSystem} • ${items?.meta.system} ".toUpperCase(),
             style: AppTextStyles.captionSemiBold.copyWith(
               color: AppColors.textTertiary,
             ),
@@ -53,19 +56,21 @@ class PlanetPositions extends StatelessWidget {
         border: Border.all(color: AppColors.borderLight),
       ),
       child: Column(
-        children: List.generate(items.length * 2 - 1, (index) {
-          if (index.isEven) {
-            final itemIndex = index ~/ 2;
-            return _buildPlanetItemCard(items[itemIndex]);
-          } else {
-            return Divider(height: 24, color: AppColors.borderLight);
-          }
-        }),
+        children: [
+          for (var item in items!.planetPositions)
+            Column(
+              children: [
+                _buildPlanetItemCard(item),
+                if (item != items!.planetPositions.last)
+                  Divider(color: AppColors.borderLight, height: 24),
+              ],
+            ),
+        ],
       ),
     );
   }
 
-  Widget _buildPlanetItemCard(PlanetPositionEntity item) {
+  Widget _buildPlanetItemCard(PlanetPositionsEntity item) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -74,11 +79,11 @@ class PlanetPositions extends StatelessWidget {
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: _getColor(item.planet).shade50,
+              color: StringColorUtil.planetColor(item.planet).shade50,
             ),
             child: Icon(
-              _getPlanetIcon(item.planet),
-              color: _getColor(item.planet),
+              IconUtils.getPlanetIcon(item.planet),
+              color: StringColorUtil.planetColor(item.planet),
               size: 20,
             ),
           ),
@@ -88,16 +93,19 @@ class PlanetPositions extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(item.planet, style: AppTextStyles.subHeadingSemiBold),
+                    Text(
+                      item.planet.capitalize(),
+                      style: AppTextStyles.subHeadingSemiBold,
+                    ),
                     const Spacer(),
                     Text(item.sign, style: AppTextStyles.subHeadingRegular),
                   ],
                 ),
                 Row(
                   children: [
-                    Text(item.keyword, style: AppTextStyles.captionRegular),
+                    Text(item.role, style: AppTextStyles.captionRegular),
                     const Spacer(),
-                    Text(item.degree, style: AppTextStyles.captionRegular),
+                    Text(item.dms, style: AppTextStyles.captionRegular),
                   ],
                 ),
               ],
@@ -106,39 +114,5 @@ class PlanetPositions extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  IconData _getPlanetIcon(String planet) {
-    switch (planet) {
-      case "Sun":
-        return PhosphorIcons.sun(PhosphorIconsStyle.fill);
-      case "Moon":
-        return PhosphorIcons.moon(PhosphorIconsStyle.fill);
-      case "Mercury":
-        return PhosphorIcons.genderNeuter(PhosphorIconsStyle.regular);
-      case "Venus":
-        return PhosphorIcons.heart(PhosphorIconsStyle.fill);
-      case "Mars":
-        return PhosphorIcons.fire(PhosphorIconsStyle.fill);
-      default:
-        return PhosphorIcons.question(PhosphorIconsStyle.fill);
-    }
-  }
-
-  MaterialColor _getColor(String planet) {
-    switch (planet) {
-      case "Sun":
-        return Colors.orange;
-      case "Moon":
-        return Colors.blue;
-      case "Mercury":
-        return Colors.brown;
-      case "Venus":
-        return Colors.pink;
-      case "Mars":
-        return Colors.red;
-      default:
-        return Colors.grey;
-    }
   }
 }

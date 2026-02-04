@@ -11,6 +11,7 @@ import 'auth.dart';
 import 'home.dart';
 import 'personalization.dart';
 import 'place.dart';
+import 'report.dart';
 
 final getIt = GetIt.instance;
 
@@ -24,6 +25,7 @@ Future<void> setup(AppRouter appRouter) async {
   home();
   forecast();
   profile();
+  report();
 }
 
 // ==================== CORE ==================== //
