@@ -1,6 +1,5 @@
 from flask import jsonify
 
-
 def jsonify_daily(meta, sun, moon, moon_phase_name, planets, aspects):
     return jsonify({
         "meta": meta,
@@ -165,4 +164,11 @@ def jsonify_aspects_and_points(meta, aspects, calculated_points):
         "meta": meta,
         "aspects": aspects,
         "calculated_points": calculated_points
+    })
+
+def jsonify_transits(meta, transits):
+    """Format transits response."""
+    return jsonify({
+        "meta": meta,
+        "transits": transits
     })

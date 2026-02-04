@@ -305,6 +305,25 @@ class AstrologyService {
 
     return response.data;
   }
+
+  async transits(userBirthDate, lat, lon, tz) {
+    const normalizedDate = new Date(userBirthDate);
+
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+    const hour = normalizedDate.getHours();
+    const minute = normalizedDate.getMinutes();
+
+    const response = await axios.get(`${ASTRO_URL}/transits`, {
+      params: { year, month, day, hour, minute, lat, lon, tz },
+      headers: {
+        "X-API-Key": API_KEY,
+      },
+    });
+
+    return response.data;
+  }
 }
 
 async function enhancedPlanetaryHours(date, lon, lat, tz) {

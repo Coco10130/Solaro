@@ -4,6 +4,7 @@ const {
   getPlanetPositions,
   getAscendantsAndHouses,
   getAspectsAndPoints,
+  getUserTransits,
 } = require("../controllers/astrologyReadingsController");
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 
@@ -14,5 +15,7 @@ router.get("/v1/planet-positions", getPlanetPositions);
 router.get("/v1/ascendants", getAscendantsAndHouses);
 
 router.get("/v1/aspects-points", getAspectsAndPoints);
+
+router.get("/v1/transits", getUserTransits);
 
 module.exports = router;
