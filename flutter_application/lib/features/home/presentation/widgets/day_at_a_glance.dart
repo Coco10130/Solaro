@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -43,22 +44,31 @@ class DayAtAGlance extends StatelessWidget {
 
     return Column(
       children: [
-        DayAtAGlanceCard(
-          heading: 'Love',
-          category: dayAtGlance.love.heading,
-          description: dayAtGlance.love.description,
+        FadeInLeft(
+          delay: const Duration(milliseconds: 100),
+          child: DayAtAGlanceCard(
+            heading: 'Love',
+            category: dayAtGlance.love.heading,
+            description: dayAtGlance.love.description,
+          ),
         ),
         const SizedBox(height: 12),
-        DayAtAGlanceCard(
-          heading: 'Work',
-          category: dayAtGlance.work.heading,
-          description: dayAtGlance.work.description,
+        FadeInLeft(
+          delay: const Duration(milliseconds: 250),
+          child: DayAtAGlanceCard(
+            heading: 'Work',
+            category: dayAtGlance.work.heading,
+            description: dayAtGlance.work.description,
+          ),
         ),
         const SizedBox(height: 12),
-        DayAtAGlanceCard(
-          heading: 'Self',
-          category: dayAtGlance.self.heading,
-          description: dayAtGlance.self.description,
+        FadeInLeft(
+          delay: const Duration(milliseconds: 400),
+          child: DayAtAGlanceCard(
+            heading: 'Self',
+            category: dayAtGlance.self.heading,
+            description: dayAtGlance.self.description,
+          ),
         ),
       ],
     );

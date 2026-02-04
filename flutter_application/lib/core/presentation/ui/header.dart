@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -26,29 +27,43 @@ class Header extends StatelessWidget {
             report || explore
                 ? SizedBox.shrink()
                 : Expanded(
-                    child: Text(
-                      'SOLARO',
-                      style: AppTextStyles.captionBold.copyWith(
-                        color: AppColors.textSecondary,
-                        letterSpacing: 3,
+                    child: FadeInLeft(
+                      delay: const Duration(milliseconds: 50),
+                      child: Text(
+                        'SOLARO',
+                        style: AppTextStyles.captionBold.copyWith(
+                          color: AppColors.textSecondary,
+                          letterSpacing: 3,
+                        ),
                       ),
                     ),
                   ),
             Expanded(
               flex: 2,
-              child: Text(
-                title,
-                textAlign: report || explore
-                    ? TextAlign.start
-                    : TextAlign.center,
-                maxLines: 1,
-                style: AppTextStyles.headingSemiBold.copyWith(
-                  fontStyle: FontStyle.italic,
+              child: FadeInDown(
+                delay: const Duration(milliseconds: 50),
+                child: Text(
+                  title,
+                  textAlign: report || explore
+                      ? TextAlign.start
+                      : TextAlign.center,
+                  maxLines: 1,
+                  style: AppTextStyles.headingSemiBold.copyWith(
+                    fontStyle: FontStyle.italic,
+                  ),
                 ),
               ),
             ),
             Expanded(
-              child: _buildLeftSide(context, currentUserState, report, explore),
+              child: FadeInRight(
+                delay: const Duration(milliseconds: 50),
+                child: _buildLeftSide(
+                  context,
+                  currentUserState,
+                  report,
+                  explore,
+                ),
+              ),
             ),
           ],
         );

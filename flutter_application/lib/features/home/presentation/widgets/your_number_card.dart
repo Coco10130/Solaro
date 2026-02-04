@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -26,7 +27,7 @@ class YourNumberCard extends StatelessWidget {
               bottom: -10,
               child: Center(
                 child: Text(
-                  state.personalNumberEntity?.personalNumber.toString() ?? '5',
+                  state.personalNumberEntity?.personalNumber.toString() ?? '0',
                   style: AppTextStyles.captionBold.copyWith(
                     fontSize: 180,
                     height: 0.9,
@@ -54,12 +55,16 @@ class YourNumberCard extends StatelessWidget {
                   const SizedBox(height: 16),
                   Row(
                     children: [
-                      Text(
-                        state.personalNumberEntity?.personalNumber.toString() ??
-                            '5',
-                        style: AppTextStyles.headingBold.copyWith(
-                          fontSize: 56,
-                          height: 0.9,
+                      ElasticIn(
+                        delay: const Duration(milliseconds: 100),
+                        child: Text(
+                          state.personalNumberEntity?.personalNumber
+                                  .toString() ??
+                              '0',
+                          style: AppTextStyles.headingBold.copyWith(
+                            fontSize: 56,
+                            height: 0.9,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 16),

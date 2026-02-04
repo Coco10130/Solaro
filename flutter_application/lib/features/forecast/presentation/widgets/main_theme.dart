@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -25,21 +26,24 @@ class MainTheme extends StatelessWidget {
   Widget _buildSectionTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Icon(
-            PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-            color: AppColors.primary,
-            size: 20,
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'the main theme'.toUpperCase(),
-            style: AppTextStyles.bodyBold.copyWith(
-              color: AppColors.textSecondary,
+      child: FadeInLeft(
+        delay: const Duration(milliseconds: 100),
+        child: Row(
+          children: [
+            Icon(
+              PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+              color: AppColors.primary,
+              size: 20,
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Text(
+              'the main theme'.toUpperCase(),
+              style: AppTextStyles.bodyBold.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -63,26 +67,37 @@ class MainTheme extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            state.mainThemeEntity?.title ?? 'Loading ...',
-            style: AppTextStyles.headingRegular,
+          FadeInUp(
+            delay: const Duration(milliseconds: 200),
+            child: Text(
+              state.mainThemeEntity?.title ?? 'Loading ...',
+              style: AppTextStyles.headingRegular,
+            ),
           ),
           const SizedBox(height: 6),
-          Text(
-            state.mainThemeEntity?.description ?? 'Loading ...',
-            style: AppTextStyles.bodyRegular.copyWith(
-              color: AppColors.textSecondary,
+          FadeInUp(
+            delay: const Duration(milliseconds: 300),
+            child: Text(
+              state.mainThemeEntity?.description ?? 'Loading ...',
+              style: AppTextStyles.bodyRegular.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
           const SizedBox(height: 16),
           Wrap(
             spacing: 12,
             runSpacing: 12,
-            children:
-                state.mainThemeEntity?.tags
-                    .map((status) => _buildStatus(status))
-                    .toList() ??
-                [],
+            children: (state.mainThemeEntity?.tags ?? []).asMap().entries.map((
+              entry,
+            ) {
+              final index = entry.key;
+              final tag = entry.value;
+              return FadeInUp(
+                delay: Duration(milliseconds: 400 + (100 * index)),
+                child: _buildStatus(tag),
+              );
+            }).toList(),
           ),
         ],
       ),

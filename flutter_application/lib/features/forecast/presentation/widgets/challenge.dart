@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_state.dart';
@@ -26,21 +27,24 @@ class Challenge extends StatelessWidget {
   Widget _buildSectionTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Icon(
-            PhosphorIcons.shieldWarning(PhosphorIconsStyle.fill),
-            color: Colors.yellow,
-            size: 20,
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'challenge'.toUpperCase(),
-            style: AppTextStyles.bodyBold.copyWith(
-              color: AppColors.textSecondary,
+      child: FadeInLeft(
+        delay: const Duration(milliseconds: 100),
+        child: Row(
+          children: [
+            Icon(
+              PhosphorIcons.shieldWarning(PhosphorIconsStyle.fill),
+              color: Colors.yellow,
+              size: 20,
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Text(
+              'challenge'.toUpperCase(),
+              style: AppTextStyles.bodyBold.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -58,35 +62,48 @@ class Challenge extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
-                state.challengeEntity?.title ?? 'Loading ...',
-                style: AppTextStyles.subHeadingSemiBold,
+              FadeInLeft(
+                delay: const Duration(milliseconds: 200),
+                child: Text(
+                  state.challengeEntity?.title ?? 'Loading ...',
+                  style: AppTextStyles.subHeadingSemiBold,
+                ),
               ),
               const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: _getSeverityColor(
-                    state.challengeEntity?.severity ?? '',
-                  ).shade50,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  state.challengeEntity?.severity.capitalize() ?? 'Loading ...',
-                  style: AppTextStyles.captionBold.copyWith(
+              FadeInRight(
+                delay: const Duration(milliseconds: 200),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
                     color: _getSeverityColor(
                       state.challengeEntity?.severity ?? '',
-                    ).shade800,
+                    ).shade50,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    state.challengeEntity?.severity.capitalize() ??
+                        'Loading ...',
+                    style: AppTextStyles.captionBold.copyWith(
+                      color: _getSeverityColor(
+                        state.challengeEntity?.severity ?? '',
+                      ).shade800,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(
-            state.challengeEntity?.description ?? "Loading ...",
-            style: AppTextStyles.bodyRegular.copyWith(
-              color: AppColors.textSecondary,
+          FadeInUp(
+            delay: const Duration(milliseconds: 300),
+            child: Text(
+              state.challengeEntity?.description.capitalize() ?? "Loading ...",
+              style: AppTextStyles.bodyRegular.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -102,16 +119,22 @@ class Challenge extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text("Focus Level", style: AppTextStyles.captionMedium),
+            FadeInLeft(
+              delay: const Duration(milliseconds: 400),
+              child: Text("Focus Level", style: AppTextStyles.captionMedium),
+            ),
             const Spacer(),
-            Text(
-              "${state.challengeEntity?.focusLevel.toString()}%",
-              style: AppTextStyles.captionRegular,
+            FadeInRight(
+              delay: const Duration(milliseconds: 400),
+              child: Text(
+                "${state.challengeEntity?.focusLevel.toString()}%",
+                style: AppTextStyles.captionRegular,
+              ),
             ),
           ],
         ),
         const SizedBox(height: 6),
-        Container(  
+        Container(
           width: double.infinity,
           height: 6,
           decoration: BoxDecoration(

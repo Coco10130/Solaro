@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -29,19 +30,25 @@ class Metrics extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4),
       child: Row(
         children: [
-          Text(date, style: AppTextStyles.headingMedium),
+          FadeInLeft(
+            delay: const Duration(milliseconds: 100),
+            child: Text(date, style: AppTextStyles.headingMedium),
+          ),
           const Spacer(),
           const SizedBox(width: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(500),
-            ),
-            child: Text(
-              "${item?.activeRetrograde.capitalize()} Retrograde",
-              style: AppTextStyles.captionBold.copyWith(
-                color: AppColors.primary,
+          FadeInRight(
+            delay: const Duration(milliseconds: 100),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(500),
+              ),
+              child: Text(
+                "${item?.activeRetrograde.capitalize()} Retrograde",
+                style: AppTextStyles.captionBold.copyWith(
+                  color: AppColors.primary,
+                ),
               ),
             ),
           ),
@@ -70,32 +77,35 @@ class Metrics extends StatelessWidget {
   }
 
   Widget _buildMetricCard(BuildContext context, String heading, String value) {
-    return Container(
-      width: (MediaQuery.of(context).size.width - 32 - 32) / 3,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        children: [
-          Text(
-            heading.toUpperCase(),
-            style: AppTextStyles.captionBold.copyWith(
-              fontSize: 10,
-              color: AppColors.textTertiary,
+    return ZoomIn(
+      delay: const Duration(milliseconds: 200),
+      child: Container(
+        width: (MediaQuery.of(context).size.width - 32 - 32) / 3,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.secondaryBackground,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          children: [
+            Text(
+              heading.toUpperCase(),
+              style: AppTextStyles.captionBold.copyWith(
+                fontSize: 10,
+                color: AppColors.textTertiary,
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            value,
-            style: AppTextStyles.headingMedium.copyWith(
-              height: 0.9,
-              fontSize: 32,
-              color: _getValueColor(heading),
+            const SizedBox(height: 12),
+            Text(
+              value,
+              style: AppTextStyles.headingMedium.copyWith(
+                height: 0.9,
+                fontSize: 32,
+                color: _getValueColor(heading),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

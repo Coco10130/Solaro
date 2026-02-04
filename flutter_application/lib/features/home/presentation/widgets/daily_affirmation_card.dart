@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -44,25 +45,34 @@ class DailyAffirmationCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            'DAILY AFFIRMATION',
-            style: GoogleFonts.jetBrainsMono(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textTertiary,
-              letterSpacing: 2,
+          FadeIn(
+            delay: const Duration(milliseconds: 300),
+            child: Text(
+              'DAILY AFFIRMATION',
+              style: GoogleFonts.jetBrainsMono(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textTertiary,
+                letterSpacing: 2,
+              ),
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            "\"${state.affirmation?.affirmation}\"",
-            textAlign: TextAlign.center,
-            style: AppTextStyles.headingRegular.copyWith(
-              fontStyle: FontStyle.italic,
+          Pulse(
+            delay: const Duration(milliseconds: 100),
+            child: Text(
+              "\"${state.affirmation?.affirmation}\"",
+              textAlign: TextAlign.center,
+              style: AppTextStyles.headingRegular.copyWith(
+                fontStyle: FontStyle.italic,
+              ),
             ),
           ),
           const SizedBox(height: 16),
-          _buildActionBar(),
+          FadeInLeft(
+            delay: const Duration(milliseconds: 200),
+            child: _buildActionBar(),
+          ),
         ],
       ),
     );

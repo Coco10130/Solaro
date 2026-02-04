@@ -47,10 +47,15 @@ class Aspects extends StatelessWidget {
   }
 
   Widget _buildAspectsList() {
-    return Column(
-      children:
-          aspects?.aspects.map((aspect) => _buildAspectCard(aspect)).toList() ??
-          [],
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: aspects?.aspects.length ?? 0,
+      separatorBuilder: (_, _) => const SizedBox(height: 16),
+      itemBuilder: (context, index) {
+        final aspect = aspects!.aspects[index];
+        return _buildAspectCard(aspect);
+      },
     );
   }
 

@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -18,15 +19,21 @@ class Compatibility extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: _buildCompatibilityCard(
-                  "best match",
-                  "1 & 3",
-                  "Creative Synergy",
+                child: FadeInLeft(
+                  delay: const Duration(milliseconds: 200),
+                  child: _buildCompatibilityCard(
+                    "best match",
+                    "1 & 3",
+                    "Creative Synergy",
+                  ),
                 ),
               ),
               const SizedBox(width: 16),
               Expanded(
-                child: _buildCompatibilityCard("avoid", "4", "Too Rigid"),
+                child: FadeInRight(
+                  delay: const Duration(milliseconds: 200),
+                  child: _buildCompatibilityCard("avoid", "4", "Too Rigid"),
+                ),
               ),
             ],
           ),
@@ -38,21 +45,24 @@ class Compatibility extends StatelessWidget {
   Widget _buildSectionTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Icon(
-            PhosphorIcons.heart(PhosphorIconsStyle.fill),
-            color: Colors.pink,
-            size: 20,
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'compatibility'.toUpperCase(),
-            style: AppTextStyles.bodyBold.copyWith(
-              color: AppColors.textSecondary,
+      child: FadeInLeft(
+        delay: const Duration(milliseconds: 100),
+        child: Row(
+          children: [
+            Icon(
+              PhosphorIcons.heart(PhosphorIconsStyle.fill),
+              color: Colors.pink,
+              size: 20,
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Text(
+              'compatibility'.toUpperCase(),
+              style: AppTextStyles.bodyBold.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

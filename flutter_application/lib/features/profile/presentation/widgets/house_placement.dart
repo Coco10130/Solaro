@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/profile/domain/entity/house_placement_entity.dart';
@@ -48,33 +49,36 @@ class HousePlacement extends StatelessWidget {
   }
 
   Widget _buildHousePlacementCard(HousePlacementEntity placement, int index) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
-      ),
-      child: Row(
-        children: [
-          Text(
-            placement.roman,
-            style: AppTextStyles.captionBold.copyWith(
-              color: AppColors.textTertiary,
-              fontStyle: FontStyle.italic,
+    return FadeInLeft(
+      delay: Duration(milliseconds: 100 * index),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.borderLight),
+        ),
+        child: Row(
+          children: [
+            Text(
+              placement.roman,
+              style: AppTextStyles.captionBold.copyWith(
+                color: AppColors.textTertiary,
+                fontStyle: FontStyle.italic,
+              ),
             ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(child: _buildCardContent(placement)),
-          const SizedBox(width: 16),
-          _buildStatus(placement.theme),
-          const SizedBox(width: 16),
-          Icon(
-            PhosphorIconsRegular.caretRight,
-            color: AppColors.textTertiary,
-            size: 14,
-          ),
-        ],
+            const SizedBox(width: 16),
+            Expanded(child: _buildCardContent(placement)),
+            const SizedBox(width: 16),
+            _buildStatus(placement.theme),
+            const SizedBox(width: 16),
+            Icon(
+              PhosphorIconsRegular.caretRight,
+              color: AppColors.textTertiary,
+              size: 14,
+            ),
+          ],
+        ),
       ),
     );
   }

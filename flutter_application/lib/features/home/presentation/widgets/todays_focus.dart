@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -63,8 +64,15 @@ class TodaysFocus extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           children: (state.dailyHoroscopeResponseEntity?.todaysFocus.tags ?? [])
-              .map((tag) {
-                return _buildTags(tag);
+              .asMap()
+              .entries
+              .map((entry) {
+                final index = entry.key;
+                final tag = entry.value;
+                return FadeInUp(
+                  delay: Duration(milliseconds: 200 * index),
+                  child: _buildTags(tag),
+                );
               })
               .toList(),
         ),

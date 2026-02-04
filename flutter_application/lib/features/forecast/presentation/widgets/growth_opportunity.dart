@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/gen/assets.gen.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -26,21 +27,24 @@ class GrowthOpportunity extends StatelessWidget {
   Widget _buildSectionTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Icon(
-            PhosphorIcons.chartLine(PhosphorIconsStyle.fill),
-            color: Colors.green,
-            size: 20,
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'growth opportunity'.toUpperCase(),
-            style: AppTextStyles.bodyBold.copyWith(
-              color: AppColors.textSecondary,
+      child: FadeInLeft(
+        delay: const Duration(milliseconds: 100),
+        child: Row(
+          children: [
+            Icon(
+              PhosphorIcons.chartLine(PhosphorIconsStyle.fill),
+              color: Colors.green,
+              size: 20,
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Text(
+              'growth opportunity'.toUpperCase(),
+              style: AppTextStyles.bodyBold.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -74,15 +78,21 @@ class GrowthOpportunity extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  state.growthOpportunity?.title ?? 'Loading ...',
-                  style: AppTextStyles.subHeadingBold,
+                ElasticIn(
+                  delay: const Duration(milliseconds: 200),
+                  child: Text(
+                    state.growthOpportunity?.title ?? 'Loading ...',
+                    style: AppTextStyles.subHeadingBold,
+                  ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  state.growthOpportunity?.message ?? 'Loading ...',
-                  style: AppTextStyles.bodyRegular.copyWith(
-                    color: AppColors.textSecondary,
+                FadeInUp(
+                  delay: const Duration(milliseconds: 300),
+                  child: Text(
+                    state.growthOpportunity?.message ?? 'Loading ...',
+                    style: AppTextStyles.bodyRegular.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 ),
               ],
