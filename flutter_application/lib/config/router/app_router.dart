@@ -16,6 +16,8 @@ import '../../features/match/presentation/pages/match_page.dart';
 import '../../features/personalization/domain/entity/user_details_entity.dart';
 import '../../features/personalization/presentation/pages/create_user_details.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
+import '../../features/report/domain/entity/ascendant_response_entity.dart';
+import '../../features/report/presentation/pages/all_houses_page.dart';
 import '../../features/report/presentation/pages/report_page.dart';
 
 class AppRouter {
@@ -192,6 +194,16 @@ class AppRouter {
           return _buildPageWithFadeTransition(
             key: state.pageKey,
             child: SettingsPage(),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: '/all-house',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: AllHousesPage(item: state.extra as AscendantResponseEntity),
           );
         },
       ),
