@@ -18,7 +18,7 @@ const sendOtp = async (params) => {
     }
 
     // Generate OTP
-    const otp = optGenerator.generate(6, {
+    const otp = optGenerator.generate(4, {
       digits: true,
       lowerCaseAlphabets: false,
       upperCaseAlphabets: false,

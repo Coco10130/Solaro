@@ -15,14 +15,17 @@ const UserSchema = new mongoose.Schema(
 
     auth_provider: {
       type: String,
-      enum: ["apple", "google"],
+      enum: ["apple", "google", ""],
+      default: "",
       alias: "authProvider",
+      required: false,
     },
 
     provider_user_id: {
       type: String,
       index: true,
       alias: "providerUserId",
+      required: false,
     },
 
     email: {
@@ -52,7 +55,7 @@ const UserSchema = new mongoose.Schema(
       createdAt: "created_at",
       updatedAt: "updated_at",
     },
-  }
+  },
 );
 
 UserSchema.index({ auth_provider: 1, provider_user_id: 1 }, { unique: true });
