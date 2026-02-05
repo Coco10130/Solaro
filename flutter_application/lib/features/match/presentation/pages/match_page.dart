@@ -3,7 +3,6 @@ import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/core/presentation/ui/snackbar.dart';
 import 'package:flutter_application/features/match/presentation/bloc/image_picker/image_picker_bloc.dart';
-import 'package:flutter_application/features/match/presentation/bloc/match/match_bloc.dart';
 import 'package:flutter_application/features/match/presentation/bloc/match_details/match_details_event.dart';
 import 'package:flutter_application/features/match/presentation/widgets/partner_details.dart';
 import 'package:flutter_application/features/match/presentation/widgets/quick_add.dart';
@@ -33,7 +32,6 @@ class MatchPage extends StatelessWidget {
         BlocProvider(create: (context) => ImagePickerBloc()),
         BlocProvider(create: (context) => MatchDetailsBloc()),
         BlocProvider(create: (context) => getIt<PlaceBloc>()),
-        BlocProvider(create: (context) => MatchBloc()),
       ],
       child: BlocConsumer<PlaceBloc, PlaceState>(
         listener: (context, placeState) {},

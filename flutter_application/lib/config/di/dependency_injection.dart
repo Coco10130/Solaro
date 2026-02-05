@@ -9,6 +9,7 @@ import '../../core/storage/secure_storage.dart';
 
 import 'auth.dart';
 import 'home.dart';
+import 'match.dart';
 import 'personalization.dart';
 import 'place.dart';
 import 'report.dart';
@@ -26,6 +27,7 @@ Future<void> setup(AppRouter appRouter) async {
   forecast();
   profile();
   report();
+  match();
 }
 
 // ==================== CORE ==================== //

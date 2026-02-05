@@ -25,9 +25,12 @@ class ApiConstants {
   static const String getHousePlacement = 'house/v1/placements';
   static const String getNatalChartResponse = 'chart/v1/natal';
 
-  // -------------------------- PROFILE -------------------------- //
+  // -------------------------- REPORT -------------------------- //
   static const String getPlanetPositions = 'astrology/v1/planet-positions';
   static const String getAscendant = 'astrology/v1/ascendants';
   static const String getAspectPoints = 'astrology/v1/aspects-points';
+
+  // -------------------------- MATCH -------------------------- //
+  static const String postMatch = 'compatibility/v1/manual-check';
 }
 

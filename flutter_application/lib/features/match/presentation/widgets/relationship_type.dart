@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/match/domain/entity/relationship_type_entity.dart';
 import 'package:flutter_application/features/match/presentation/bloc/match_details/match_details_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,10 +18,10 @@ class RelationshipType extends StatelessWidget {
   const RelationshipType({super.key, required this.matchDetailsState});
 
   final List<RelationshipTypeEntity> items = const [
-    RelationshipTypeEntity(heading: "Love", subheading: "Romantic Bond"),
-    RelationshipTypeEntity(heading: "Business", subheading: "Professional"),
-    RelationshipTypeEntity(heading: "Friendship", subheading: "Platonic Vibe"),
-    RelationshipTypeEntity(heading: "Family", subheading: "Kinship"),
+    RelationshipTypeEntity(heading: "love", subheading: "Romantic Bond"),
+    RelationshipTypeEntity(heading: "business", subheading: "Professional"),
+    RelationshipTypeEntity(heading: "friendship", subheading: "Platonic Vibe"),
+    RelationshipTypeEntity(heading: "family", subheading: "Kinship"),
   ];
 
   @override
@@ -59,7 +60,9 @@ class RelationshipType extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         context.read<MatchDetailsBloc>().add(
-          SelectRelationshipTypeEvent(relationshipType: item.heading),
+          SelectRelationshipTypeEvent(
+            relationshipType: item.heading,
+          ),
         );
       },
       child: _buildCardContainer(isSelected, item.heading, item.subheading),
@@ -119,7 +122,7 @@ class RelationshipType extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Text(heading, style: AppTextStyles.bodySemiBold),
+        Text(heading.capitalize(), style: AppTextStyles.bodySemiBold),
         Text(subheading, style: AppTextStyles.captionRegular),
       ],
     );
@@ -127,13 +130,13 @@ class RelationshipType extends StatelessWidget {
 
   IconData _getIconData(String heading) {
     switch (heading) {
-      case "Love":
+      case "love":
         return PhosphorIconsRegular.heart;
-      case "Business":
+      case "business":
         return PhosphorIconsRegular.briefcase;
-      case "Friendship":
+      case "friendship":
         return PhosphorIconsRegular.smiley;
-      case "Family":
+      case "family":
         return PhosphorIconsRegular.users;
       default:
         return PhosphorIconsRegular.info;
@@ -142,13 +145,13 @@ class RelationshipType extends StatelessWidget {
 
   MaterialColor _getIconColor(String heading) {
     switch (heading) {
-      case "Love":
+      case "love":
         return Colors.red;
-      case "Business":
+      case "business":
         return Colors.blue;
-      case "Friendship":
+      case "friendship":
         return Colors.orange;
-      case "Family":
+      case "family":
         return Colors.green;
       default:
         return Colors.grey;

@@ -80,6 +80,7 @@ class MatchDetailsBloc extends Bloc<MatchDetailsEvent, MatchDetailsState> {
   void _showDataEvent(ShowDataEvent event, Emitter<MatchDetailsState> emit) {
     final entity = state.matchEntity?.personB;
 
+    log("Relationship Type: ${state.matchEntity?.relationshipType}");
     log("Partner Name: ${entity?.name}");
     log("Partner Birth Date: ${entity?.birthDate}");
     log("Partner Birth Time: ${entity?.birthTime}");
