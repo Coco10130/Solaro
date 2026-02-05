@@ -7,6 +7,8 @@ const {
   googleAndroidLogin,
   googleAndroidRegister,
   emailOtp,
+  verifyOTP,
+  register,
 } = require("../controllers/authController");
 
 // Start Google login
@@ -31,6 +33,10 @@ router.get(
 );
 
 router.post("/v1/email/otp", emailOtp);
+
+router.post("/v1/verify-otp", verifyOTP);
+
+router.post("/v1/register", register);
 
 // Apple callback
 router.post(

@@ -43,9 +43,6 @@ const manualCompatibilityCheck = async (req, res) => {
       timezone: birthPlace.timezone,
     };
 
-    console.log(personA);
-    console.log(personB);
-
     const compatibilityCalculations =
       await astroService.compatibilityCalculations(
         personA,

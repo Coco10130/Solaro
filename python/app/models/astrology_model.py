@@ -312,3 +312,27 @@ def calculate_all_planets_with_outer(jd):
         longs.append((name, lon))
     
     return planets, longs
+
+def calculate_transits(natal_longs, transit_longs, limit=5):
+    from app.constants import ASPECTS
+    
+    transits = []
+    
+    for transit_name, transit_lon in transit_longs:
+        for natal_name, natal_lon in natal_longs:
+            angle = diff180(transit_lon, natal_lon)
+            
+            for aspect_name, aspect_degree, orb in ASPECTS:
+                if abs(angle - aspect_degree) <= orb:
+                    transits.append({
+                        "transit_planet": transit_name,
+                        "natal_planet": natal_name,
+                        "aspect": aspect_name,
+                        "orb": round(abs(angle - aspect_degree), 2),
+                    })
+                    break
+    
+    # Sort by tightness (smaller orb = stronger transit)
+    transits.sort(key=lambda x: x["orb"])
+    
+    return transits[:limit]

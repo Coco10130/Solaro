@@ -1,5 +1,3 @@
-# app/helpers/compatibility_helper.py
-
 import swisseph as swe
 from app.constants import (
     COMPAT_PLANETS,

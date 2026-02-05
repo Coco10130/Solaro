@@ -4,12 +4,14 @@ const { OAuth2Client } = require("google-auth-library");
 const axios = require("axios");
 const { uploadImage } = require("../helpers/cloudinaryUploaderHelper");
 const { sendOtp, verifyOtp } = require("../helpers/otpHelper");
-
-const { comparePassword } = require("../helpers/authenticationHelper");
+const {
+  comparePassword,
+  hashPassword,
+} = require("../helpers/authenticationHelper");
+const HttpError = require("../utils/httpErrorUtil");
 
 const client = new OAuth2Client(process.env.GOOGLE_ANDROID_CLIENT_ID);
 
-// Client login for (testing purposes)
 const clientLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -171,7 +173,6 @@ const emailOtp = async (req, res) => {
   try {
     const { email } = req.body;
 
-    // Validate input
     if (!email) {
       return res.status(400).json({
         success: false,
@@ -217,10 +218,71 @@ const emailOtp = async (req, res) => {
   }
 };
 
+const verifyOTP = async (req, res) => {
+  try {
+    const { otp, hash } = req.body;
+
+    if (!otp || !hash) throw new HttpError("Otp or hash not found.", 400);
+
+    verifyOtp(req.body, (error) => {
+      if (error) throw new HttpError(error.message, 400);
+    });
+
+    return res.status(200).json({ message: "Otp verified successfully." });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
+const register = async (req, res) => {
+  try {
+    const { email, password, confirmPassword, fullName } = req.body;
+
+    if (!email) throw new HttpError("No email provided.", 400);
+    if (!fullName) throw new HttpError("No full name provided.", 400);
+    if (!password || !confirmPassword)
+      throw new HttpError("No password provided.", 400);
+
+    if (password !== confirmPassword)
+      throw new HttpError("Password not match", 400);
+
+    if (password.length < 8)
+      throw new HttpError(
+        "Password should be at least 8 characters long.",
+        400,
+      );
+
+    const user = await User.findOne({ email }).lean();
+    if (user) throw new HttpError("Email already exists.", 409);
+
+    const hashedPassword = await hashPassword(password);
+
+    const userData = {
+      fullName,
+      email,
+      password: hashedPassword,
+    };
+
+    await User.create(userData);
+
+    return res.status(200).json({ message: "User registered successfully." });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   googleAuthCallback,
   clientLogin,
   googleAndroidLogin,
   googleAndroidRegister,
   emailOtp,
+  verifyOTP,
+  register,
 };

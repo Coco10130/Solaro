@@ -317,6 +317,11 @@ class GroqService {
     return results;
   }
   async interpretCompatibilityCalculation(astroData, relationshipType) {
+    const validTypes = ["love", "business", "friendship", "family"];
+    if (!validTypes.includes(relationshipType)) {
+      throw new Error(`Invalid relationship type: ${relationshipType}`);
+    }
+
     const userPrompt = cosmicInterpretationPrompt.buildUserPrompt(
       astroData,
       relationshipType,
@@ -332,7 +337,7 @@ class GroqService {
         { role: "user", content: userPrompt },
       ],
       temperature: 0.4,
-      max_tokens: 700,
+      max_tokens: 1500,
     });
 
     const rawText = response.choices[0]?.message?.content?.trim();
