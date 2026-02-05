@@ -1,12 +1,12 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/pages/error_screen.dart';
 import 'package:flutter_application/core/presentation/pages/loading_screen.dart';
 import 'package:flutter_application/features/profile/presentation/bloc/elemental_balance/elemental_balance_event.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/big_three_card.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/elemental_balance.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/house_placement.dart';
+import 'package:flutter_application/features/profile/presentation/widgets/space_chart.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entity/natal_chart_response_entity.dart';
 import '../bloc/elemental_balance/elemental_balance_bloc.dart';
@@ -105,8 +105,8 @@ class ChartTab extends StatelessWidget {
             SliverToBoxAdapter(
               child: FadeInUp(
                 delay: const Duration(milliseconds: 100),
-                child: _buildSpace(
-                  natalChartState.natalChartResponseEntity?.label,
+                child: SpaceChart(
+                  label: natalChartState.natalChartResponseEntity?.label,
                 ),
               ),
             ),
@@ -137,61 +137,6 @@ class ChartTab extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildSpace(LabelEntity? label) {
-    return Stack(
-      children: [
-        Container(
-          height: 350,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            color: const Color(0xFF200E35),
-          ),
-        ),
-        Positioned(
-          bottom: 16,
-          left: 0,
-          right: 0,
-          child: Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: Colors.white12,
-                border: Border.all(color: Colors.white24),
-                borderRadius: BorderRadius.circular(500),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    "${label?.sunSign} Sun",
-                    style: AppTextStyles.captionSemiBold.copyWith(
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    "•",
-                    style: AppTextStyles.captionSemiBold.copyWith(
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    "${label?.dominantElement} Dominant",
-                    style: AppTextStyles.captionSemiBold.copyWith(
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 
