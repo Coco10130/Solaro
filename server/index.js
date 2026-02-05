@@ -7,10 +7,6 @@ const session = require("express-session");
 const passport = require("passport");
 const mongoose = require("mongoose");
 const { multerErrorHandler } = require("./middlewares/multerMiddleware");
-const { connectRedis } = require("./lib/redis");
-const {
-  initExpirationListener,
-} = require("./listeners/redisExpirationListener");
 require("./lib/googlePassportConfig");
 require("./lib/applePassportConfig");
 
@@ -75,9 +71,6 @@ mongoose
   .connect(process.env.MONGODB_URI)
   .then(async () => {
     console.log("Connected to MongoDB");
-
-    await connectRedis();
-    await initExpirationListener();
 
     server.listen(port, () => {
       console.log(`Server is running on port ${port}`);

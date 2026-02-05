@@ -337,7 +337,7 @@ class GroqService {
         { role: "user", content: userPrompt },
       ],
       temperature: 0.4,
-      max_tokens: 1500,
+      max_tokens: 1200,
     });
 
     const rawText = response.choices[0]?.message?.content?.trim();
