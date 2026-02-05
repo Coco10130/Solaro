@@ -53,12 +53,8 @@ class AppRouter {
     _hasInitializedAuth = true;
 
     // If not authenticated and not going to auth pages, redirect to welcome
+    if (isAuthenticated && isGoingToAuth) return '/home';
     if (!isAuthenticated && !isGoingToAuth) return '/welcome';
-
-    // If authenticated, check for user details
-    if (isGoingToAuth) {
-      return '/home';
-    }
 
     return null;
   }

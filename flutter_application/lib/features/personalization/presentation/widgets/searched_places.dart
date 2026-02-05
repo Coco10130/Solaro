@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/theme/app_colors.dart';
 import '../../domain/entity/place_entity.dart';
-import '../bloc/personalization/personalization_bloc.dart';
-import '../bloc/personalization/personalization_event.dart';
-import '../bloc/place/place_bloc.dart';
-import '../bloc/place/place_event.dart';
 import '../bloc/place/place_state.dart';
 import 'places_card.dart';
 
 class SearchedPlaces extends StatelessWidget {
   final PlaceState placeState;
+  final void Function(PlaceEntity place) onPlaceTap;
 
-  const SearchedPlaces({super.key, required this.placeState});
+  const SearchedPlaces({
+    super.key,
+    required this.placeState,
+    required this.onPlaceTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,17 +50,7 @@ class SearchedPlaces extends StatelessWidget {
 
   Widget _buildPlaceItem(BuildContext context, PlaceEntity place) {
     return InkWell(
-      onTap: () {
-        context.read<PersonalizationBloc>().add(
-          UpdatePlaceOfBirthEvent(
-            placeOfBirth: place.name,
-            lat: place.latitude,
-            lon: place.longitude,
-          ),
-        );
-        context.read<PlaceBloc>().add(ClearSearchEvent());
-        FocusScope.of(context).unfocus();
-      },
+      onTap: () => onPlaceTap(place),
       borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),

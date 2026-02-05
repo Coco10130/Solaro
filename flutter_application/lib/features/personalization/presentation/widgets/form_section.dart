@@ -81,7 +81,7 @@ class FormSection extends StatelessWidget {
               prefixIcon: PhosphorIconsRegular.genderIntersex,
               suffixIcon: PhosphorIconsRegular.genderIntersex,
               type: PersonalizationTextFormFieldType.gender,
-              value: state.gender ?? "", 
+              value: state.gender ?? "",
               onChanged: (value) {
                 context.read<PersonalizationBloc>().add(
                   UpdateGenderEvent(gender: value),
@@ -119,7 +119,21 @@ class FormSection extends StatelessWidget {
             // Show results below
             if (placeState.placesEntity != null &&
                 placeState.placesEntity!.isNotEmpty)
-              SearchedPlaces(placeState: placeState),
+              SearchedPlaces(
+                placeState: placeState,
+                onPlaceTap: (place) {
+                  context.read<PersonalizationBloc>().add(
+                    UpdatePlaceOfBirthEvent(
+                      placeOfBirth: place.name,
+                      lat: place.latitude,
+                      lon: place.longitude,
+                    ),
+                  );
+
+                  context.read<PlaceBloc>().add(ClearSearchEvent());
+                  FocusScope.of(context).unfocus();
+                },
+              ),
 
             // Show loading indicator
             if (placeState.status == PlaceStateStatus.loading)
