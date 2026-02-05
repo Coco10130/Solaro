@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/core/presentation/ui/snackbar.dart';
 import 'package:flutter_application/features/match/presentation/bloc/image_picker/image_picker_bloc.dart';
+import 'package:flutter_application/features/match/presentation/bloc/match/match_bloc.dart';
 import 'package:flutter_application/features/match/presentation/bloc/match_details/match_details_event.dart';
 import 'package:flutter_application/features/match/presentation/widgets/partner_details.dart';
 import 'package:flutter_application/features/match/presentation/widgets/quick_add.dart';
@@ -9,6 +11,7 @@ import 'package:flutter_application/features/match/presentation/widgets/relation
 import 'package:flutter_application/features/match/presentation/widgets/upload_picture.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/place/place_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
@@ -18,6 +21,7 @@ import '../bloc/image_picker/image_picker_state.dart';
 import '../bloc/match_details/match_details_bloc.dart';
 import '../bloc/match_details/match_details_state.dart';
 import '../widgets/match_header.dart';
+import '../widgets/match_validator.dart';
 
 class MatchPage extends StatelessWidget {
   const MatchPage({super.key});
@@ -29,6 +33,7 @@ class MatchPage extends StatelessWidget {
         BlocProvider(create: (context) => ImagePickerBloc()),
         BlocProvider(create: (context) => MatchDetailsBloc()),
         BlocProvider(create: (context) => getIt<PlaceBloc>()),
+        BlocProvider(create: (context) => MatchBloc()),
       ],
       child: BlocConsumer<PlaceBloc, PlaceState>(
         listener: (context, placeState) {},
@@ -40,7 +45,14 @@ class MatchPage extends StatelessWidget {
                 listener: (context, matchDetailsState) {},
                 builder: (context, matchDetailsState) {
                   return BlocConsumer<ImagePickerBloc, ImagePickerState>(
-                    listener: (context, imagePickerState) {},
+                    listener: (context, imagePickerState) {
+                      if (imagePickerState.status ==
+                          ImagePickerStateStatus.success) {
+                        context.read<MatchDetailsBloc>().add(
+                          PictureEvent(picture: imagePickerState.picture!),
+                        );
+                      }
+                    },
                     builder: (context, imagePickerState) {
                       return _buildBody(
                         context,
@@ -94,20 +106,52 @@ class MatchPage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(child: QuickAdd()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: _buildPrimaryButton(context)),
+          SliverToBoxAdapter(
+            child: _buildPrimaryButton(
+              context,
+              matchDetailsState,
+              imagePickerState,
+            ),
+          ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),
     );
   }
 
-  Widget _buildPrimaryButton(BuildContext context) {
+  Widget _buildPrimaryButton(
+    BuildContext context,
+    MatchDetailsState matchDetailsState,
+    ImagePickerState imagePickerState,
+  ) {
+    final isValid = MatchValidator.isFormValid(
+      matchDetailsState,
+      imagePickerState,
+    );
+
     return PrimaryButton(
       label: 'Calculate Synergy',
-      onTap: () {
-        context.read<MatchDetailsBloc>().add(ShowDataEvent());
-      },
+      onTap: isValid
+          ? () {
+              context.push(
+                '/match-loading',
+                extra: matchDetailsState.matchEntity,
+              );
+            }
+          : () {
+              final message = MatchValidator.getValidationMessage(
+                matchDetailsState,
+                imagePickerState,
+              );
+              if (message != null) {
+                _showValidationError(context, message);
+              }
+            },
       icon: Icon(PhosphorIconsRegular.sparkle, color: Colors.amber, size: 20),
     );
+  }
+
+  void _showValidationError(BuildContext context, String message) {
+    snackBar(context, message, type: SnackbarType.error);
   }
 }

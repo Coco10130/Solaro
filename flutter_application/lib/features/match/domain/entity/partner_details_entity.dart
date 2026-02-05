@@ -1,34 +1,52 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter_application/features/match/presentation/bloc/match_details/match_details_state.dart';
 
 class PartnerDetailsEntity extends Equatable {
-  final String name;
-  final String birthDate;
+  final String? name;
+  final String? birthDate;
   final String? birthTime;
-  final String birthPlace;
+  final String? birthPlace;
   final double? lon;
   final double? lat;
+  final String? timezone;
 
   const PartnerDetailsEntity({
-    required this.name,
-    required this.birthDate,
+    this.name,
+    this.birthDate,
     this.birthTime,
-    required this.birthPlace,
+    this.birthPlace,
     this.lon,
     this.lat,
+    this.timezone,
   });
 
-  factory PartnerDetailsEntity.fromState(MatchDetailsState state) {
+  PartnerDetailsEntity copyWith({
+    String? name,
+    String? birthDate,
+    String? birthTime,
+    String? birthPlace,
+    double? lon,
+    double? lat,
+    String? timezone,
+  }) {
     return PartnerDetailsEntity(
-      name: state.name ?? '',
-      birthDate: state.birthDate ?? '',
-      birthTime: state.birthTime,
-      birthPlace: state.birthPlace ?? '',
-      lon: state.lon,
-      lat: state.lat,
+      name: name ?? this.name,
+      birthDate: birthDate ?? this.birthDate,
+      birthTime: birthTime ?? this.birthTime,
+      birthPlace: birthPlace ?? this.birthPlace,
+      lon: lon ?? this.lon,
+      lat: lat ?? this.lat,
+      timezone: timezone ?? this.timezone,
     );
   }
 
   @override
-  List<Object?> get props => [name, birthDate, birthTime, birthPlace, lon, lat];
+  List<Object?> get props => [
+    name,
+    birthDate,
+    birthTime,
+    birthPlace,
+    lon,
+    lat,
+    timezone,
+  ];
 }

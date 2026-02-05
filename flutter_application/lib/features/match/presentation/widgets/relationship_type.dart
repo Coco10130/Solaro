@@ -53,7 +53,8 @@ class RelationshipType extends StatelessWidget {
     BuildContext context,
     RelationshipTypeEntity item,
   ) {
-    final isSelected = matchDetailsState.relationshipType == item.heading;
+    final isSelected =
+        matchDetailsState.matchEntity?.relationshipType == item.heading;
 
     return GestureDetector(
       onTap: () {

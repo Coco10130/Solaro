@@ -2,6 +2,12 @@ abstract class MatchDetailsEvent {}
 
 class MatchPersonEvent extends MatchDetailsEvent {}
 
+class PictureEvent extends MatchDetailsEvent {
+  final String picture;
+
+  PictureEvent({required this.picture});
+}
+
 class SelectRelationshipTypeEvent extends MatchDetailsEvent {
   final String relationshipType;
 

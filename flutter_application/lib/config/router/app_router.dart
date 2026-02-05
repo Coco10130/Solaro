@@ -12,6 +12,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/storage/secure_storage.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
+import '../../features/match/domain/entity/match_entity.dart';
+import '../../features/match/presentation/pages/match_loading_page.dart';
 import '../../features/match/presentation/pages/match_page.dart';
 import '../../features/personalization/domain/entity/user_details_entity.dart';
 import '../../features/personalization/presentation/pages/create_user_details.dart';
@@ -200,6 +202,16 @@ class AppRouter {
           return _buildPageWithSlideTransition(
             key: state.pageKey,
             child: AllHousesPage(item: state.extra as AscendantResponseEntity),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: '/match-loading',
+        pageBuilder: (context, state) {
+          return _buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: MatchLoadingPage(matchEntity: state.extra as MatchEntity),
           );
         },
       ),

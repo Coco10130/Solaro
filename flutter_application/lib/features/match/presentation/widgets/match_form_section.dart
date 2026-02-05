@@ -39,7 +39,7 @@ class _MatchFormSectionState extends State<MatchFormSection> {
           prefixIcon: PhosphorIconsRegular.userCircle,
           hintText: "Partner's Name",
           type: PersonalizationTextFormFieldType.text,
-          value: widget.matchDetailsState.name ?? "",
+          value: widget.matchDetailsState.matchEntity?.personB.name ?? "",
           onChanged: (value) {
             context.read<MatchDetailsBloc>().add(NameEvent(name: value));
           },
@@ -50,7 +50,7 @@ class _MatchFormSectionState extends State<MatchFormSection> {
           suffixIcon: PhosphorIconsRegular.calendarBlank,
           hintText: "Partner's Birth Date",
           type: PersonalizationTextFormFieldType.date,
-          value: widget.matchDetailsState.birthDate ?? "",
+          value: widget.matchDetailsState.matchEntity?.personB.birthDate ?? "",
           onChanged: (value) {
             context.read<MatchDetailsBloc>().add(
               BirthDateEvent(birthDate: value),
@@ -63,7 +63,7 @@ class _MatchFormSectionState extends State<MatchFormSection> {
           suffixIcon: PhosphorIconsRegular.clock,
           hintText: "Partner's Birth Time",
           type: PersonalizationTextFormFieldType.time,
-          value: widget.matchDetailsState.birthTime ?? "",
+          value: widget.matchDetailsState.matchEntity?.personB.birthTime ?? "",
           onChanged: (value) {
             context.read<MatchDetailsBloc>().add(
               BirthTimeEvent(birthTime: value),
@@ -95,7 +95,7 @@ class _MatchFormSectionState extends State<MatchFormSection> {
           suffixIcon: PhosphorIconsRegular.mapPin,
           hintText: "Partner's Birth Place",
           type: PersonalizationTextFormFieldType.text,
-          value: widget.matchDetailsState.birthPlace ?? "",
+          value: widget.matchDetailsState.matchEntity?.personB.birthPlace ?? "",
           onChanged: (value) {
             context.read<PlaceBloc>().add(SearchEvent(query: value));
           },

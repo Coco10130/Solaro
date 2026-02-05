@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:bloc/bloc.dart';
 
 import 'match_event.dart';
@@ -5,24 +7,14 @@ import 'match_state.dart';
 
 class MatchBloc extends Bloc<MatchEvent, MatchState> {
   MatchBloc() : super(const MatchState()) {
-    on<MatchStartEvent>(_matchStartEvent);
+    on<MatchPartnerEvent>(_matchPartnerEvent);
   }
 
-  Future<void> _matchStartEvent(
-    MatchStartEvent event,
+  Future<void> _matchPartnerEvent(
+    MatchPartnerEvent event,
     Emitter<MatchState> emit,
   ) async {
     emit(state.copyWith(status: MatchStateStatus.loading));
-    try {
-      await Future.delayed(const Duration(seconds: 2));
-      emit(state.copyWith(status: MatchStateStatus.success));
-    } catch (e) {
-      emit(
-        state.copyWith(
-          status: MatchStateStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
-    }
+    log("Partner details in match bloc: ${state.matchEntity?.personB.name}");
   }
 }
