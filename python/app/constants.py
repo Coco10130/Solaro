@@ -109,7 +109,6 @@ SIGN_RULERS = {
     "Pisces": "Neptune",
 }
 
-
 COMPAT_PLANETS = {
     "sun": swe.SUN,
     "moon": swe.MOON,
@@ -139,40 +138,7 @@ ASPECT_HARMONY_WEIGHT = {
     "opposition": -1.0,
 }
 
-SECTION_RULES = {
-    "love_emotional": {
-        ("moon", "moon"): 3.0,
-        ("moon", "sun"): 2.0,
-        ("venus", "moon"): 2.5,
-        ("venus", "sun"): 1.5,
-    },
-    "communication": {
-        ("mercury", "mercury"): 3.0,
-        ("mercury", "moon"): 1.5,
-        ("mercury", "sun"): 1.2,
-    },
-    "chemistry": {
-        ("venus", "mars"): 4.0,
-        ("mars", "moon"): 2.0,
-        ("venus", "moon"): 1.5,
-    },
-    "long_term": {
-        ("saturn", "sun"): 2.5,
-        ("saturn", "moon"): 2.0,
-        ("saturn", "venus"): 1.6,
-        ("saturn", "mars"): 1.6,
-        ("jupiter", "sun"): 1.2,
-        ("jupiter", "moon"): 1.2,
-    },
-}
-
-TOTAL_SECTION_WEIGHTS = {
-    "love_emotional": 0.30,
-    "communication": 0.20,
-    "chemistry": 0.25,
-    "long_term": 0.25,
-}
-
+# Relationship-specific weights for total score calculation
 RELATIONSHIP_WEIGHTS = {
     "love": {
         "love_emotional": 0.35,
@@ -203,38 +169,148 @@ RELATIONSHIP_WEIGHTS = {
 RELATIONSHIP_SECTION_RULES = {
     "love": {
         "love_emotional": {
-            ("Sun", "Moon"): 1.0,
-            ("Moon", "Moon"): 1.0,
-            ("Venus", "Mars"): 1.0,
-            ("Moon", "Venus"): 0.8,
+            ("moon", "moon"): 3.0,
+            ("moon", "sun"): 2.0,
+            ("sun", "moon"): 2.0, 
+            ("venus", "moon"): 2.5,
+            ("moon", "venus"): 2.5, 
+            ("venus", "sun"): 1.5,
+            ("sun", "venus"): 1.5, 
+            ("moon", "mars"): 1.2,
+            ("mars", "moon"): 1.2, 
+        },
+        "communication": {
+            ("mercury", "mercury"): 3.0,
+            ("mercury", "moon"): 1.5,
+            ("moon", "mercury"): 1.5, 
+            ("mercury", "sun"): 1.2,
+            ("sun", "mercury"): 1.2, 
+            ("mercury", "venus"): 1.0,
+            ("venus", "mercury"): 1.0, 
         },
         "chemistry": {
-            ("Mars", "Venus"): 1.0,
-            ("Mars", "Mars"): 0.7,
+            ("venus", "mars"): 4.0,
+            ("mars", "venus"): 4.0, 
+            ("mars", "moon"): 2.0,
+            ("moon", "mars"): 2.0, 
+            ("venus", "moon"): 1.5,
+            ("moon", "venus"): 1.5, 
+            ("mars", "mars"): 1.8,
+            ("venus", "venus"): 1.3,
+        },
+        "long_term": {
+            ("saturn", "sun"): 2.5,
+            ("sun", "saturn"): 2.5, 
+            ("saturn", "moon"): 2.0,
+            ("moon", "saturn"): 2.0, 
+            ("saturn", "venus"): 1.6,
+            ("venus", "saturn"): 1.6, 
+            ("saturn", "mars"): 1.6,
+            ("mars", "saturn"): 1.6, 
+            ("jupiter", "sun"): 1.2,
+            ("sun", "jupiter"): 1.2, 
+            ("jupiter", "moon"): 1.2,
+            ("moon", "jupiter"): 1.2, 
+            ("saturn", "saturn"): 1.0,
         },
     },
     "business": {
+        "love_emotional": {
+            ("moon", "moon"): 1.5,
+            ("moon", "sun"): 1.0,
+            ("sun", "moon"): 1.0,
+        },
         "communication": {
-            ("Mercury", "Mercury"): 1.0,
-            ("Sun", "Mercury"): 0.8,
+            ("mercury", "mercury"): 4.0,
+            ("mercury", "sun"): 2.5,
+            ("sun", "mercury"): 2.5,
+            ("mercury", "mars"): 1.8,
+            ("mars", "mercury"): 1.8,
+            ("mercury", "jupiter"): 1.5,
+            ("jupiter", "mercury"): 1.5,
+        },
+        "chemistry": {
+            ("mars", "mars"): 2.0,
+            ("sun", "sun"): 1.5,
+            ("mars", "sun"): 1.2,
+            ("sun", "mars"): 1.2,
         },
         "long_term": {
-            ("Saturn", "Sun"): 0.9,
-            ("Jupiter", "Saturn"): 0.8,
+            ("saturn", "sun"): 3.5,
+            ("sun", "saturn"): 3.5,
+            ("saturn", "saturn"): 3.0,
+            ("jupiter", "saturn"): 2.5,
+            ("saturn", "jupiter"): 2.5,
+            ("saturn", "mars"): 2.0,
+            ("mars", "saturn"): 2.0,
+            ("jupiter", "sun"): 1.8,
+            ("sun", "jupiter"): 1.8,
+            ("jupiter", "jupiter"): 1.5,
         },
     },
     "friendship": {
+        "love_emotional": {
+            ("moon", "moon"): 2.5,
+            ("moon", "sun"): 1.8,
+            ("sun", "moon"): 1.8,
+            ("venus", "moon"): 1.5,
+            ("moon", "venus"): 1.5,
+        },
         "communication": {
-            ("Mercury", "Mercury"): 1.0,
-            ("Sun", "Sun"): 0.8,
+            ("mercury", "mercury"): 4.0,
+            ("mercury", "sun"): 2.0,
+            ("sun", "mercury"): 2.0,
+            ("mercury", "moon"): 1.8,
+            ("moon", "mercury"): 1.8,
+            ("sun", "sun"): 1.5,
+        },
+        "chemistry": {
+            ("venus", "venus"): 2.0,
+            ("mars", "mars"): 1.5,
+            ("sun", "sun"): 1.3,
+            ("jupiter", "jupiter"): 1.2,
+        },
+        "long_term": {
+            ("saturn", "saturn"): 2.5,
+            ("saturn", "sun"): 2.0,
+            ("sun", "saturn"): 2.0,
+            ("jupiter", "jupiter"): 1.8,
+            ("saturn", "moon"): 1.5,
+            ("moon", "saturn"): 1.5,
         },
     },
     "family": {
         "love_emotional": {
-            ("Moon", "Moon"): 1.0,
-            ("Sun", "Moon"): 0.9,
+            ("moon", "moon"): 4.0,
+            ("moon", "sun"): 3.0,
+            ("sun", "moon"): 3.0,
+            ("venus", "moon"): 2.0,
+            ("moon", "venus"): 2.0,
+            ("sun", "sun"): 1.8,
         },
-      
+        "communication": {
+            ("mercury", "mercury"): 3.5,
+            ("mercury", "moon"): 2.5,
+            ("moon", "mercury"): 2.5,
+            ("mercury", "sun"): 2.0,
+            ("sun", "mercury"): 2.0,
+        },
+        "chemistry": {
+            ("venus", "venus"): 1.5,
+            ("moon", "venus"): 1.2,
+            ("venus", "moon"): 1.2,
+        },
+        "long_term": {
+            ("saturn", "sun"): 3.5,
+            ("sun", "saturn"): 3.5,
+            ("saturn", "moon"): 3.0,
+            ("moon", "saturn"): 3.0,
+            ("saturn", "saturn"): 2.5,
+            ("jupiter", "moon"): 2.0,
+            ("moon", "jupiter"): 2.0,
+            ("jupiter", "sun"): 1.8,
+            ("sun", "jupiter"): 1.8,
+        },
     },
 }
 
