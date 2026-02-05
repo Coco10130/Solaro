@@ -134,31 +134,6 @@ OUTPUT FORMAT (EXACT STRUCTURE):
   "cosmic_tip": {
     "text": "<20-30 words of specific, actionable advice for improving this ${config.tip_context} based on the astrological aspects>"
   },
-  "unlock_full_potential": {
-    "text": "<20-25 words teaser about deeper insights available, mentioning how understanding the ${config.unlock_context} can help them grow together>"
-  },
-  "scores": {
-    "chemistry": {
-      "value": <COPY scores.chemistry exactly from input>,
-      "description": "<20-30 words describing ${relationshipType === "love" ? "physical attraction and passion" : relationshipType === "business" ? "professional energy and collaboration style" : relationshipType === "friendship" ? "social chemistry and fun factor" : "family warmth and connection"}>"
-    },
-    "communication": {
-      "value": <COPY scores.communication exactly from input>,
-      "description": "<20-30 words describing communication quality and understanding in ${relationshipType}>"
-    },
-    "long_term": {
-      "value": <COPY scores.long_term exactly from input>,
-      "description": "<20-30 words describing sustainability and future potential of this ${relationshipType}>"
-    },
-    "love_emotional": {
-      "value": <COPY scores.love_emotional exactly from input>,
-      "description": "<20-30 words describing emotional depth and ${relationshipType === "love" ? "intimacy" : relationshipType === "business" ? "trust and respect" : relationshipType === "friendship" ? "loyalty and support" : "family bond and acceptance"}>"
-    },
-    "total": {
-      "value": <COPY scores.total exactly from input>,
-      "description": "<20-30 words overall ${relationshipType} compatibility summary>"
-    }
-  }
 }
 
 CRITICAL REQUIREMENTS:
@@ -169,7 +144,7 @@ CRITICAL REQUIREMENTS:
 5. Be specific about which planetary aspects you're referencing (e.g., "Sun-Venus harmony" or "Moon-Mars tension")
 6. Make insights actionable and relationship-focused
 7. Maintain warm, supportive tone while being honest about challenges
-8. All scores.* values MUST be copied exactly from input data
+8. The total_score value MUST be copied exactly from input data
 9. Consider the relationship_type context in every section
 
 RESPOND WITH ONLY THE JSON OBJECT NOW:`;

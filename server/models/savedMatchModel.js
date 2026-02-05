@@ -1,52 +1,8 @@
 const mongoose = require("mongoose");
 
-const ScoreValueSchema = mongoose.Schema(
-  {
-    value: {
-      type: Number,
-      required: true,
-    },
-
-    description: {
-      type: String,
-      required: true,
-    },
-  },
-  {
-    _id: false,
-  }
-);
-
-const ScoreSchema = mongoose.Schema(
-  {
-    love_emotional: {
-      type: ScoreValueSchema,
-      required: true,
-    },
-
-    communication: {
-      type: ScoreValueSchema,
-      required: true,
-    },
-
-    chemistry: {
-      type: ScoreValueSchema,
-      required: true,
-    },
-
-    long_term: {
-      type: ScoreValueSchema,
-      required: true,
-    },
-  },
-  {
-    _id: false,
-  }
-);
-
 const SummarySchema = mongoose.Schema(
   {
-    zodiac_pairing: {
+    relationship_type: {
       type: String,
       required: true,
     },
@@ -65,27 +21,49 @@ const SummarySchema = mongoose.Schema(
       type: String,
       required: true,
     },
+
+    zodiac_pairing: {
+      type: String,
+      required: true,
+    },
   },
   {
     _id: false,
-  }
+  },
 );
 
-const KeyHighlightSchema = mongoose.Schema(
+const KeyInsightsValueSchema = mongoose.Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+    },
+
+    bullets: {
+      type: [String],
+      required: true,
+    },
+  },
+  {
+    _id: false,
+  },
+);
+
+const KeyInsightsSchema = mongoose.Schema(
   {
     strengths: {
-      type: [String],
+      type: KeyInsightsValueSchema,
       required: true,
     },
 
     challenges: {
-      type: [String],
+      type: KeyInsightsValueSchema,
       required: true,
     },
   },
   {
     _id: false,
-  }
+  },
 );
 
 const PersonSchema = mongoose.Schema(
@@ -102,7 +80,31 @@ const PersonSchema = mongoose.Schema(
   },
   {
     _id: false,
-  }
+  },
+);
+
+const CompatibilityDataSchema = mongoose.Schema(
+  {
+    summary: {
+      type: SummarySchema,
+      required: true,
+    },
+
+    key_insights: {
+      type: KeyInsightsSchema,
+      required: true,
+    },
+
+    cosmic_tip: {
+      text: {
+        type: String,
+        required: true,
+      },
+    },
+  },
+  {
+    _id: false,
+  },
 );
 
 const SavedMatchSchema = new mongoose.Schema(
@@ -113,33 +115,12 @@ const SavedMatchSchema = new mongoose.Schema(
       required: true,
     },
 
-    personA: {
-      type: PersonSchema,
-      required: true,
+    compatibility_data: {
+      type: CompatibilityDataSchema,
     },
 
     personB: {
       type: PersonSchema,
-      required: true,
-    },
-
-    summary: {
-      type: SummarySchema,
-      required: true,
-    },
-
-    scores: {
-      type: ScoreSchema,
-      required: true,
-    },
-
-    key_highlights: {
-      type: KeyHighlightSchema,
-      required: true,
-    },
-
-    cosmic_tip: {
-      type: String,
       required: true,
     },
   },
@@ -148,7 +129,7 @@ const SavedMatchSchema = new mongoose.Schema(
       createdAt: "created_at",
       updatedAt: "updated_at",
     },
-  }
+  },
 );
 
 const SavedMatch = mongoose.model("SavedMatch", SavedMatchSchema);

@@ -1,16 +1,16 @@
 const SavedMatch = require("../models/savedMatchModel");
+const MatchHistory = require("../models/matchHistoryModel");
 const User = require("../models/userModel");
 const UserDetails = require("../models/userDetailsModel");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
 const HttpError = require("../utils/httpErrorUtil");
 const astroService = require("../services/astroService");
 const groqService = require("../services/groqService");
-const {
-  cacheCompatibilityResult,
-  getCachedCompatibility,
-  deleteCachedCompatibility,
-} = require("../services/compatibilityCache");
 const { uploadImage } = require("../helpers/cloudinaryUploaderHelper");
+const {
+  findBestMatch,
+  findWorstMatch,
+} = require("../helpers/compatibilityHelper");
 
 const manualCompatibilityCheck = async (req, res) => {
   try {
@@ -64,22 +64,31 @@ const manualCompatibilityCheck = async (req, res) => {
       "images",
     );
 
-    const result = {
+    const saveMatchData = {
+      user_id: userId,
       compatibility_data: interpretedCompatibility,
-      personA: {
-        name: personA.name,
-        image: user.user_image,
-      },
       personB: {
         name: personB.name,
         image: personBUploadResult.url,
-        public_id: personBUploadResult.public_id,
       },
     };
 
-    const cachedResultId = await cacheCompatibilityResult(userId, result);
+    const savedMatch = await MatchHistory.create(saveMatchData);
+    const populatedMatch = await MatchHistory.findById(savedMatch._id)
+      .populate("user_id", "user_name user_image")
+      .lean();
 
-    return res.status(200).json({ data: result, cachedResultId });
+    const responseData = {
+      _id: populatedMatch._id,
+      compatibility_data: populatedMatch.compatibility_data,
+      personA: {
+        name: populatedMatch.user_id.user_name,
+        image: populatedMatch.user_id.user_image,
+      },
+      personB: populatedMatch.personB,
+    };
+
+    return res.status(200).json({ data: responseData });
   } catch (error) {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
@@ -91,29 +100,17 @@ const manualCompatibilityCheck = async (req, res) => {
 
 const saveCompatibilityResult = async (req, res) => {
   try {
-    const userToken = tokenDecode(req.headers.authorization);
-    const userId = userToken.id;
-    const { cachedResultId } = req.body;
+    const { matchId } = req.params;
 
-    const cached = await getCachedCompatibility(userId, cachedResultId);
+    const matchHistory = await MatchHistory.findById(matchId)
+      .select("-is_saved")
+      .lean();
 
-    if (!cached) {
-      return res
-        .status(404)
-        .json({ errorMessage: "Compatibility result not found" });
-    }
+    await SavedMatch.create(matchHistory);
 
-    await SavedMatch.create({
-      user_id: userId,
-      summary: cached.compatibility_data.summary,
-      scores: cached.compatibility_data.scores,
-      key_highlights: cached.compatibility_data.key_highlights,
-      cosmic_tip: cached.compatibility_data.cosmic_tip,
-      personA: cached.personA,
-      personB: cached.personB,
+    await MatchHistory.findByIdAndUpdate(matchId, {
+      is_saved: true,
     });
-
-    await deleteCachedCompatibility(userId, cachedResultId);
 
     return res.status(201).json({ message: "Compatibility result saved" });
   } catch (error) {
@@ -134,8 +131,56 @@ const getSavedCompatibility = async (req, res) => {
   }
 };
 
+const getCompatibilityInsights = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const savedMatches = await SavedMatch.find({ user_id: userId })
+      .select("compatibility_data.summary")
+      .lean();
+
+    if (!savedMatches || savedMatches.length === 0) {
+      return res.status(200).json({
+        data: {
+          best_match: null,
+          avoid: null,
+          total_matches: 0,
+        },
+      });
+    }
+
+    const bestMatch = findBestMatch(savedMatches);
+    const worstMatch = findWorstMatch(savedMatches);
+
+    const responseData = {
+      best_match: bestMatch
+        ? {
+            life_path_numbers: bestMatch.numbers,
+            description: bestMatch.description,
+          }
+        : null,
+      avoid: worstMatch
+        ? {
+            life_path_number: worstMatch.number,
+            description: worstMatch.description,
+          }
+        : null,
+      total_matches: savedMatches.length,
+    };
+
+    return res.status(200).json({ data: responseData });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 module.exports = {
   manualCompatibilityCheck,
   saveCompatibilityResult,
   getSavedCompatibility,
+  getCompatibilityInsights,
 };

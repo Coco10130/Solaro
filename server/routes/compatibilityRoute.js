@@ -3,6 +3,7 @@ const {
   manualCompatibilityCheck,
   saveCompatibilityResult,
   getSavedCompatibility,
+  getCompatibilityInsights,
 } = require("../controllers/compatibilityController");
 const router = express.Router();
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
@@ -20,11 +21,13 @@ router.post(
     { name: "personBImage", maxCount: 1 },
   ]),
   enforceFileSizeByType,
-  manualCompatibilityCheck
+  manualCompatibilityCheck,
 );
 
-router.post("/v1/save", saveCompatibilityResult);
+router.post("/v1/save/:matchId", saveCompatibilityResult);
 
 router.get("/v1/get/saves", getSavedCompatibility);
+
+router.get("/v1/insights", getCompatibilityInsights);
 
 module.exports = router;
