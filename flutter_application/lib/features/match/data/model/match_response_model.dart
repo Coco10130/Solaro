@@ -4,6 +4,7 @@ import 'compatibility_data_model.dart';
 
 class MatchResponseModel extends MatchResponseEntity {
   const MatchResponseModel({
+    required super.id,
     required super.compatibilityData,
     required super.personA,
     required super.personB,
@@ -11,6 +12,7 @@ class MatchResponseModel extends MatchResponseEntity {
 
   factory MatchResponseModel.fromJson(Map<String, dynamic> json) {
     return MatchResponseModel(
+      id: json['_id'] as String,
       compatibilityData: CompatibilityDataModel.fromJson(
         json['compatibility_data'],
       ),

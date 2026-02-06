@@ -41,4 +41,19 @@ class StringColorUtil {
         return Colors.grey;
     }
   }
+
+  static MaterialColor getRelationshipTypeColor(String heading) {
+    switch (heading) {
+      case "love":
+        return Colors.red;
+      case "business":
+        return Colors.blue;
+      case "friendship":
+        return Colors.orange;
+      case "family":
+        return Colors.green;
+      default:
+        return Colors.grey;
+    }
+  }
 }

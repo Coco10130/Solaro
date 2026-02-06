@@ -15,7 +15,8 @@ class ApiConstants {
   static const String getPersonalNumber = 'horoscope/v1/personal-number';
 
   // -------------------------- FORECAST -------------------------- //
-  static const String getMainTheme = 'horoscope/v1/personal-number/interpretation';
+  static const String getMainTheme =
+      'horoscope/v1/personal-number/interpretation';
   static const String getMetrics = 'horoscope/v1/calculate/numerology';
   static const String getGrowthOpportunity = 'cosmic-insight/v1/daily';
   static const String getChallenge = 'cosmic-insight/v1/daily/challenges';
@@ -32,5 +33,5 @@ class ApiConstants {
 
   // -------------------------- MATCH -------------------------- //
   static const String postMatch = 'compatibility/v1/manual-check';
+  static String saveMatch(String id) => 'compatibility/v1/save/$id';
 }
-

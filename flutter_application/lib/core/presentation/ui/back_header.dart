@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:go_router/go_router.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+
+class BackHeader extends StatelessWidget {
+  final String title;
+
+  const BackHeader({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: GestureDetector(
+              onTap: () {
+                context.pop();
+              },
+              child: Icon(PhosphorIconsRegular.caretLeft),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Center(
+            child: Text(
+              title,
+              style: AppTextStyles.headingSemiBold.copyWith(
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+          ),
+        ),
+        Expanded(child: Container()),
+      ],
+    );
+  }
+}

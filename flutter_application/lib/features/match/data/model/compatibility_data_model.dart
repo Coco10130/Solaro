@@ -1,28 +1,19 @@
 import 'package:flutter_application/features/match/domain/entity/compatibility_data_entity.dart';
 
 import 'key_insights_model.dart';
-import 'scores_model.dart';
 
 class CompatibilityDataModel extends CompatibilityDataEntity {
   const CompatibilityDataModel({
     required super.summary,
-    required super.mainSection,
     required super.keyInsights,
     required super.cosmicTip,
-    required super.unlockFullPotential,
-    required super.scores,
   });
 
   factory CompatibilityDataModel.fromJson(Map<String, dynamic> json) {
     return CompatibilityDataModel(
       summary: SummaryModel.fromJson(json['summary']),
-      mainSection: MainSectionModel.fromJson(json['main_section']),
       keyInsights: KeyInsightsModel.fromJson(json['key_insights']),
-      cosmicTip: TextDataModel.fromJson(json['cosmic_tip']),
-      unlockFullPotential: TextDataModel.fromJson(
-        json['unlock_full_potential'] as Map<String, dynamic>,
-      ),
-      scores: ScoresModel.fromJson(json['scores'] as Map<String, dynamic>),
+      cosmicTip: CosmicTipModel.fromJson(json['cosmic_tip']),
     );
   }
 }
@@ -47,21 +38,10 @@ class SummaryModel extends SummaryEntity {
   }
 }
 
-class MainSectionModel extends MainSectionEntity {
-  const MainSectionModel({required super.title, required super.description});
+class CosmicTipModel extends CosmicTipEntity {
+  const CosmicTipModel({required super.text});
 
-  factory MainSectionModel.fromJson(Map<String, dynamic> json) {
-    return MainSectionModel(
-      title: json['title'] as String,
-      description: json['description'] as String,
-    );
-  }
-}
-
-class TextDataModel extends TextDataEntity {
-  const TextDataModel({required super.text});
-
-  factory TextDataModel.fromJson(Map<String, dynamic> json) {
-    return TextDataModel(text: json['text'] as String);
+  factory CosmicTipModel.fromJson(Map<String, dynamic> json) {
+    return CosmicTipModel(text: json['text'] as String);
   }
 }

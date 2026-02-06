@@ -26,4 +26,24 @@ class IconUtils {
         return PhosphorIcons.question(PhosphorIconsStyle.fill);
     }
   }
+
+  static IconData getRelationshipTypeIcon(
+    String heading, {
+    bool isFill = false,
+  }) {
+    switch (heading) {
+      case "love":
+        return isFill ? PhosphorIconsFill.heart : PhosphorIconsRegular.heart;
+      case "business":
+        return isFill
+            ? PhosphorIconsFill.briefcase
+            : PhosphorIconsRegular.briefcase;
+      case "friendship":
+        return isFill ? PhosphorIconsFill.smiley : PhosphorIconsRegular.smiley;
+      case "family":
+        return isFill ? PhosphorIconsFill.users : PhosphorIconsRegular.users;
+      default:
+        return isFill ? PhosphorIconsFill.info : PhosphorIconsRegular.info;
+    }
+  }
 }
