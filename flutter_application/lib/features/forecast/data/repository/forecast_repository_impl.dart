@@ -4,6 +4,7 @@ import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/core/utils/repository_request.dart';
 import 'package:flutter_application/features/forecast/data/datasource/remote/forecast_remote_data_source.dart';
 import 'package:flutter_application/features/forecast/data/model/challenge_model.dart';
+import 'package:flutter_application/features/forecast/data/model/compatibility_insights_model.dart';
 import 'package:flutter_application/features/forecast/data/model/growth_opportunity_model.dart';
 import 'package:flutter_application/features/forecast/data/model/main_theme_model.dart';
 
@@ -33,5 +34,13 @@ class ForecastRepositoryImpl implements ForecastRepository {
   @override
   Future<Either<Failure, ChallengeModel>> getChallenge() {
     return repoRequest(() => forecastRemoteDataSource.getChallenge());
+  }
+
+  @override
+  Future<Either<Failure, CompatibilityInsightsModel>>
+  getCompatibilityInsights() {
+    return repoRequest(
+      () => forecastRemoteDataSource.getCompatibilityInsights(),
+    );
   }
 }

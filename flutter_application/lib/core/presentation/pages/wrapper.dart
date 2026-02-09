@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_bloc.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/compatibility_insights/compatibility_insights_bloc.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_bloc.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/metrics/metrics_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_bloc.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../features/auth/presentation/bloc/current_user/current_user_bloc.dart';
 import '../../../features/auth/presentation/bloc/current_user/current_user_event.dart';
 import '../../../features/forecast/presentation/bloc/challenge/challenge_event.dart';
+import '../../../features/forecast/presentation/bloc/compatibility_insights/compatibility_insights_event.dart';
 import '../../../features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_bloc.dart';
 import '../../../features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_event.dart';
 import '../../../features/forecast/presentation/bloc/main_theme/main_theme_event.dart';
@@ -75,6 +77,11 @@ class Wrapper extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               getIt<AspectsPointsBloc>()..add(GetAspectsPointsEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<CompatibilityInsightsBloc>()
+                ..add(GetCompatibilityInsightsEvent()),
         ),
       ],
       child: Scaffold(

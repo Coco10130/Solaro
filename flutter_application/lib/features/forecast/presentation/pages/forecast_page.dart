@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/animated_item.dart';
 import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
@@ -16,6 +18,9 @@ import '../../../../core/presentation/pages/loading_screen.dart';
 import '../../../../core/presentation/ui/header.dart';
 import '../bloc/challenge/challenge_bloc.dart';
 import '../bloc/challenge/challenge_state.dart';
+import '../bloc/compatibility_insights/compatibility_insights_bloc.dart';
+import '../bloc/compatibility_insights/compatibility_insights_event.dart';
+import '../bloc/compatibility_insights/compatibility_insights_state.dart';
 import '../bloc/growth_opportunity/growth_opportunity_bloc.dart';
 import '../bloc/growth_opportunity/growth_opportunity_state.dart';
 import '../bloc/main_theme/main_theme_bloc.dart';
@@ -52,20 +57,33 @@ class _ForecastPageState extends State<ForecastPage>
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ChallengeBloc, ChallengeState>(
-      builder: (context, challengeState) {
-        return BlocBuilder<GrowthOpportunityBloc, GrowthOpportunityState>(
-          builder: (context, growthOpportunityState) {
-            return BlocBuilder<MetricsBloc, MetricsState>(
-              builder: (context, metricsState) {
-                return BlocBuilder<MainThemeBloc, MainThemeState>(
-                  builder: (context, mainThemeState) {
-                    return _buildContent(
-                      context,
-                      metricsState,
-                      mainThemeState,
-                      growthOpportunityState,
-                      challengeState,
+    return BlocConsumer<CompatibilityInsightsBloc, CompatibilityInsightsState>(
+      listener: (context, compatibilityInsightsState) {
+        if (compatibilityInsightsState.status ==
+            CompatibilityInsightsStateStatus.failure) {
+          log(
+            "Compatibility Insights Error: ${compatibilityInsightsState.errorMessage}",
+          );
+        }
+      },
+      builder: (context, compatibilityInsightsState) {
+        return BlocBuilder<ChallengeBloc, ChallengeState>(
+          builder: (context, challengeState) {
+            return BlocBuilder<GrowthOpportunityBloc, GrowthOpportunityState>(
+              builder: (context, growthOpportunityState) {
+                return BlocBuilder<MetricsBloc, MetricsState>(
+                  builder: (context, metricsState) {
+                    return BlocBuilder<MainThemeBloc, MainThemeState>(
+                      builder: (context, mainThemeState) {
+                        return _buildContent(
+                          context,
+                          metricsState,
+                          mainThemeState,
+                          growthOpportunityState,
+                          challengeState,
+                          compatibilityInsightsState,
+                        );
+                      },
                     );
                   },
                 );
@@ -83,24 +101,31 @@ class _ForecastPageState extends State<ForecastPage>
     MainThemeState mainThemeState,
     GrowthOpportunityState growthOpportunityState,
     ChallengeState challengeState,
+    CompatibilityInsightsState compatibilityInsightsState,
   ) {
     final isLoading =
         metricsState.status == MetricsStateStatus.loading ||
         mainThemeState.status == MainThemeStateStatus.loading ||
         growthOpportunityState.status == GrowthOpportunityStateStatus.loading ||
-        challengeState.status == ChallengeStateStatus.loading;
+        challengeState.status == ChallengeStateStatus.loading ||
+        compatibilityInsightsState.status ==
+            CompatibilityInsightsStateStatus.loading;
 
     final isError =
         metricsState.status == MetricsStateStatus.failure ||
         mainThemeState.status == MainThemeStateStatus.error ||
         growthOpportunityState.status == GrowthOpportunityStateStatus.error ||
-        challengeState.status == ChallengeStateStatus.error;
+        challengeState.status == ChallengeStateStatus.error ||
+        compatibilityInsightsState.status ==
+            CompatibilityInsightsStateStatus.failure;
 
     final isSuccess =
         metricsState.status == MetricsStateStatus.success &&
         mainThemeState.status == MainThemeStateStatus.success &&
         growthOpportunityState.status == GrowthOpportunityStateStatus.success &&
-        challengeState.status == ChallengeStateStatus.success;
+        challengeState.status == ChallengeStateStatus.success &&
+        compatibilityInsightsState.status ==
+            CompatibilityInsightsStateStatus.success;
 
     if (isLoading) {
       return const LoadingScreen();
@@ -117,6 +142,9 @@ class _ForecastPageState extends State<ForecastPage>
           );
           context.read<ChallengeBloc>().add(GetChallengeEvent());
           context.read<MainThemeBloc>().add(GetMainThemeEvent());
+          context.read<CompatibilityInsightsBloc>().add(
+            GetCompatibilityInsightsEvent(),
+          );
         },
       );
     }
@@ -132,6 +160,7 @@ class _ForecastPageState extends State<ForecastPage>
       mainThemeState,
       growthOpportunityState,
       challengeState,
+      compatibilityInsightsState,
     );
   }
 
@@ -141,6 +170,7 @@ class _ForecastPageState extends State<ForecastPage>
     MainThemeState mainThemeState,
     GrowthOpportunityState growthOpportunityState,
     ChallengeState challengeState,
+    CompatibilityInsightsState compatibilityInsightsState,
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -152,6 +182,9 @@ class _ForecastPageState extends State<ForecastPage>
           );
           context.read<ChallengeBloc>().add(GetChallengeEvent());
           context.read<MainThemeBloc>().add(GetMainThemeEvent());
+          context.read<CompatibilityInsightsBloc>().add(
+            GetCompatibilityInsightsEvent(),
+          );
         },
         child: CustomScrollView(
           slivers: [
@@ -200,7 +233,7 @@ class _ForecastPageState extends State<ForecastPage>
               child: AnimatedItem(
                 animation: _animationController,
                 delay: 500,
-                child: const Compatibility(),
+                child: Compatibility(state: compatibilityInsightsState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),

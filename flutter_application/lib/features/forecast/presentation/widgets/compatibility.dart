@@ -1,12 +1,15 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/forecast/presentation/bloc/compatibility_insights/compatibility_insights_state.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class Compatibility extends StatelessWidget {
-  const Compatibility({super.key});
+  final CompatibilityInsightsState state;
+
+  const Compatibility({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +26,13 @@ class Compatibility extends StatelessWidget {
                   delay: const Duration(milliseconds: 200),
                   child: _buildCompatibilityCard(
                     "best match",
-                    "1 & 3",
-                    "Creative Synergy",
+                    state
+                            .compatibilityInsightsEntity
+                            ?.bestMatch
+                            .lifePathNumber ??
+                        '',
+                    state.compatibilityInsightsEntity?.bestMatch.description ??
+                        '',
                   ),
                 ),
               ),
@@ -32,7 +40,12 @@ class Compatibility extends StatelessWidget {
               Expanded(
                 child: FadeInRight(
                   delay: const Duration(milliseconds: 200),
-                  child: _buildCompatibilityCard("avoid", "4", "Too Rigid"),
+                  child: _buildCompatibilityCard(
+                    "avoid",
+                    state.compatibilityInsightsEntity?.avoid.lifePathNumber ??
+                        '',
+                    state.compatibilityInsightsEntity?.avoid.description ?? '',
+                  ),
                 ),
               ),
             ],

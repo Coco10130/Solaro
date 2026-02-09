@@ -152,12 +152,11 @@ const getCompatibilityInsights = async (req, res) => {
 
     const bestMatch = findBestMatch(savedMatches);
     const worstMatch = findWorstMatch(savedMatches);
-    console.log(responseData)
 
     const responseData = {
       best_match: bestMatch
         ? {
-            life_path_numbers: bestMatch.numbers,
+            life_path_number: bestMatch.numbers,
             description: bestMatch.description,
           }
         : null,
