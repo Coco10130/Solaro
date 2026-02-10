@@ -7,4 +7,5 @@ abstract class MatchRepository {
   Future<Either<Failure, MatchResponseEntity>> postMatch(
     MatchEntity matchEntity,
   );
+  Future<Either<Failure, void>> saveMatch(String id);
 }

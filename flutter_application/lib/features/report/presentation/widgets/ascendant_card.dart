@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -53,16 +54,19 @@ class AscendantCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white10,
-                  borderRadius: BorderRadius.circular(500),
-                  border: Border.all(color: Colors.white24),
-                ),
-                child: Icon(
-                  PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-                  color: AppColors.background,
+              BounceIn(
+                delay: const Duration(milliseconds: 200),
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.white10,
+                    borderRadius: BorderRadius.circular(500),
+                    border: Border.all(color: Colors.white24),
+                  ),
+                  child: Icon(
+                    PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+                    color: AppColors.background,
+                  ),
                 ),
               ),
             ],

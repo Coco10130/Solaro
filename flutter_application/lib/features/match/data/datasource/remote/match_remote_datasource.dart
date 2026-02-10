@@ -31,4 +31,8 @@ class MatchRemoteDatasource {
     final json = response.data['data'];
     return MatchResponseModel.fromJson(json);
   }
+
+  Future<void> saveMatch(String id) async {
+    await apiClient.post(ApiConstants.saveMatch(id), auth: true);
+  }
 }

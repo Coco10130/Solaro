@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -29,17 +30,24 @@ class PlanetPositions extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
-          Text(
-            'Planet Positions',
-            style: AppTextStyles.headingSemiBold.copyWith(
-              fontStyle: FontStyle.italic,
+          FadeInLeft(
+            delay: const Duration(milliseconds: 100),
+            child: Text(
+              'Planet Positions',
+              style: AppTextStyles.headingSemiBold.copyWith(
+                fontStyle: FontStyle.italic,
+              ),
             ),
           ),
           const Spacer(),
-          Text(
-            "${items?.meta.houseSystem} • ${items?.meta.system} ".toUpperCase(),
-            style: AppTextStyles.captionSemiBold.copyWith(
-              color: AppColors.textTertiary,
+          FadeInRight(
+            delay: const Duration(milliseconds: 100),
+            child: Text(
+              "${items?.meta.houseSystem} • ${items?.meta.system} "
+                  .toUpperCase(),
+              style: AppTextStyles.captionSemiBold.copyWith(
+                color: AppColors.textTertiary,
+              ),
             ),
           ),
         ],
@@ -57,13 +65,16 @@ class PlanetPositions extends StatelessWidget {
       ),
       child: Column(
         children: [
-          for (var item in items?.planetPositions ?? [])
-            Column(
-              children: [
-                _buildPlanetItemCard(item),
-                if (item != items!.planetPositions.last)
-                  Divider(color: AppColors.borderLight, height: 24),
-              ],
+          for (int i = 0; i < (items?.planetPositions.length ?? 0); i++)
+            FadeInLeft(
+              delay: Duration(milliseconds: i * 100),
+              child: Column(
+                children: [
+                  _buildPlanetItemCard(items!.planetPositions[i]),
+                  if (i != items!.planetPositions.length - 1)
+                    Divider(color: AppColors.borderLight, height: 24),
+                ],
+              ),
             ),
         ],
       ),

@@ -70,14 +70,22 @@ class _MatchFormSectionState extends State<MatchFormSection> {
             );
           },
         ),
+        const SizedBox(height: 12),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+          child: Text(
+            "Exact birth time can provide more accurate compatibility insights, but it's optional. If unknown, we'll use a default time for calculations.",
+            style: AppTextStyles.captionRegular.copyWith(
+              color: AppColors.textSecondary.withValues(alpha: 0.5),
+            ),
+          ),
+        ),
         const SizedBox(height: 16),
         _buildPlaceOfBirthSection(
           context,
           widget.matchDetailsState,
           widget.placeState,
         ),
-        const SizedBox(height: 16),
-        _buildSwitchTimeUnknown(),
       ],
     );
   }
@@ -160,57 +168,57 @@ class _MatchFormSectionState extends State<MatchFormSection> {
     );
   }
 
-  Widget _buildSwitchTimeUnknown() {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      padding: EdgeInsets.all(timeUnknown == false ? 0 : 12),
-      decoration: BoxDecoration(
-        color: timeUnknown
-            ? AppColors.primary.withValues(alpha: 0.1)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: timeUnknown
-              ? AppColors.primary.withValues(alpha: 0.3)
-              : Colors.transparent,
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Icon(
-                PhosphorIconsRegular.clockCountdown,
-                size: 20,
-                color: timeUnknown ? AppColors.primary : AppColors.textTertiary,
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'Time Unknown',
-                style: AppTextStyles.bodySemiBold.copyWith(
-                  color: timeUnknown
-                      ? AppColors.primary
-                      : AppColors.textSecondary,
-                ),
-              ),
-            ],
-          ),
-          Transform.scale(
-            scale: 0.85,
-            child: Switch(
-              value: timeUnknown,
-              onChanged: (bool value) {
-                setState(() => timeUnknown = value);
-              },
-              activeThumbColor: AppColors.primary,
-              activeTrackColor: AppColors.primary.withValues(alpha: 0.5),
-              inactiveThumbColor: AppColors.textTertiary,
-              inactiveTrackColor: AppColors.borderLight,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  // Widget _buildSwitchTimeUnknown() {
+  //   return AnimatedContainer(
+  //     duration: const Duration(milliseconds: 300),
+  //     padding: EdgeInsets.all(timeUnknown == false ? 0 : 12),
+  //     decoration: BoxDecoration(
+  //       color: timeUnknown
+  //           ? AppColors.primary.withValues(alpha: 0.1)
+  //           : Colors.transparent,
+  //       borderRadius: BorderRadius.circular(12),
+  //       border: Border.all(
+  //         color: timeUnknown
+  //             ? AppColors.primary.withValues(alpha: 0.3)
+  //             : Colors.transparent,
+  //       ),
+  //     ),
+  //     child: Row(
+  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //       children: [
+  //         Row(
+  //           children: [
+  //             Icon(
+  //               PhosphorIconsRegular.clockCountdown,
+  //               size: 20,
+  //               color: timeUnknown ? AppColors.primary : AppColors.textTertiary,
+  //             ),
+  //             const SizedBox(width: 12),
+  //             Text(
+  //               'Time Unknown',
+  //               style: AppTextStyles.bodySemiBold.copyWith(
+  //                 color: timeUnknown
+  //                     ? AppColors.primary
+  //                     : AppColors.textSecondary,
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //         Transform.scale(
+  //           scale: 0.85,
+  //           child: Switch(
+  //             value: timeUnknown,
+  //             onChanged: (bool value) {
+  //               setState(() => timeUnknown = value);
+  //             },
+  //             activeThumbColor: AppColors.primary,
+  //             activeTrackColor: AppColors.primary.withValues(alpha: 0.5),
+  //             inactiveThumbColor: AppColors.textTertiary,
+  //             inactiveTrackColor: AppColors.borderLight,
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
 }

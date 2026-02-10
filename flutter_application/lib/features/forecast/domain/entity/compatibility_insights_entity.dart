@@ -1,13 +1,13 @@
 import 'package:equatable/equatable.dart';
 
 class CompatibilityInsightsEntity extends Equatable {
-  final CompatibilityDataInsightsDataEntity bestMatch;
-  final CompatibilityDataInsightsDataEntity avoid;
+  final CompatibilityDataInsightsDataEntity? bestMatch;
+  final CompatibilityDataInsightsDataEntity? avoid;
   final int totalMatches;
 
   const CompatibilityInsightsEntity({
-    required this.bestMatch,
-    required this.avoid,
+    this.bestMatch,
+    this.avoid,
     required this.totalMatches,
   });
 

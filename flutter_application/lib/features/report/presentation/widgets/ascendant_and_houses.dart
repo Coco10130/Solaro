@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/report/domain/entity/ascendant_response_entity.dart';
@@ -36,10 +37,13 @@ class AscendantAndHouses extends StatelessWidget {
   Widget _buildSectionTitle() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text(
-        'Ascendant & Houses',
-        style: AppTextStyles.headingSemiBold.copyWith(
-          fontStyle: FontStyle.italic,
+      child: FadeInLeft(
+        delay: const Duration(milliseconds: 100),
+        child: Text(
+          'Ascendant & Houses',
+          style: AppTextStyles.headingSemiBold.copyWith(
+            fontStyle: FontStyle.italic,
+          ),
         ),
       ),
     );

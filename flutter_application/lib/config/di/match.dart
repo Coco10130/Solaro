@@ -5,6 +5,8 @@ import 'package:flutter_application/features/match/domain/repository/match_repos
 import 'package:flutter_application/features/match/domain/usecase/post_match_use_case.dart';
 import 'package:flutter_application/features/match/presentation/bloc/match/match_bloc.dart';
 
+import '../../features/match/domain/usecase/save_match_use_case.dart';
+
 void match() {
   _matchDatasource();
   _matchRepository();
@@ -30,10 +32,17 @@ void _matchUseCase() {
   getIt.registerLazySingleton<PostMatchUseCase>(
     () => PostMatchUseCase(getIt<MatchRepository>()),
   );
+
+  getIt.registerLazySingleton<SaveMatchUseCase>(
+    () => SaveMatchUseCase(getIt<MatchRepository>()),
+  );
 }
 
 void _matchBloc() {
   getIt.registerFactory<MatchBloc>(
-    () => MatchBloc(postMatchUseCase: getIt<PostMatchUseCase>()),
+    () => MatchBloc(
+      postMatchUseCase: getIt<PostMatchUseCase>(),
+      saveMatchUseCase: getIt<SaveMatchUseCase>(),
+    ),
   );
 }

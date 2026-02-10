@@ -7,3 +7,9 @@ class MatchPartnerEvent extends MatchEvent {
 
   MatchPartnerEvent({required this.matchEntity});
 }
+
+class SaveMatchEvent extends MatchEvent {
+  final String id;
+
+  SaveMatchEvent({required this.id});
+}

@@ -78,7 +78,7 @@ class MatchLoadingPage extends StatelessWidget {
           "Compatibility check completed successfully",
           type: SnackbarType.success,
         );
-        context.go('/match-result', extra: state.matchResponseEntity);
+        context.push('/match-result', extra: state.matchResponseEntity);
         break;
       case MatchStateStatus.failure:
         snackBar(

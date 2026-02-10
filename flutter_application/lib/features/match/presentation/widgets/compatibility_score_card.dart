@@ -46,6 +46,7 @@ class CompatibilityScoreCard extends StatelessWidget {
       child: Stack(
         children: [
           Container(
+            width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/pages/not_found_page.dart';
 import 'package:flutter_application/core/presentation/pages/wrapper.dart';
+import 'package:flutter_application/core/utils/navigation_utils.dart';
 import 'package:flutter_application/features/auth/presentation/pages/auth_layout.dart';
 import 'package:flutter_application/features/auth/presentation/pages/forgot_password.dart';
 import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
@@ -79,7 +80,7 @@ class AppRouter {
       GoRoute(
         path: '/auth-layout',
         pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
+          return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: AuthLayout(),
           );
@@ -88,7 +89,7 @@ class AppRouter {
       GoRoute(
         path: '/forgot-password',
         pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
+          return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: ForgotPassword(),
           );
@@ -97,7 +98,7 @@ class AppRouter {
       GoRoute(
         path: '/welcome',
         pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
+          return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: WelcomePage(),
           );
@@ -108,7 +109,7 @@ class AppRouter {
       GoRoute(
         path: '/personalization',
         pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
+          return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: PersonalizationLayout(),
           );
@@ -122,7 +123,7 @@ class AppRouter {
           GoRoute(
             path: '/home',
             pageBuilder: (context, state) {
-              return _buildPageWithFadeTransition(
+              return NavigationUtils.buildPageWithFadeTransition(
                 key: state.pageKey,
                 child: HomePage(),
               );
@@ -131,7 +132,7 @@ class AppRouter {
           GoRoute(
             path: '/forecast',
             pageBuilder: (context, state) {
-              return _buildPageWithFadeTransition(
+              return NavigationUtils.buildPageWithFadeTransition(
                 key: state.pageKey,
                 child: ForecastPage(),
               );
@@ -140,7 +141,7 @@ class AppRouter {
           GoRoute(
             path: '/report',
             pageBuilder: (context, state) {
-              return _buildPageWithFadeTransition(
+              return NavigationUtils.buildPageWithFadeTransition(
                 key: state.pageKey,
                 child: ReportPage(),
               );
@@ -149,7 +150,7 @@ class AppRouter {
           GoRoute(
             path: '/match',
             pageBuilder: (context, state) {
-              return _buildPageWithFadeTransition(
+              return NavigationUtils.buildPageWithFadeTransition(
                 key: state.pageKey,
                 child: MatchPage(),
               );
@@ -158,7 +159,7 @@ class AppRouter {
           GoRoute(
             path: '/explore',
             pageBuilder: (context, state) {
-              return _buildPageWithFadeTransition(
+              return NavigationUtils.buildPageWithFadeTransition(
                 key: state.pageKey,
                 child: ExplorePage(),
               );
@@ -170,7 +171,7 @@ class AppRouter {
       GoRoute(
         path: '/profile',
         pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
+          return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: ProfilePage(),
           );
@@ -181,7 +182,7 @@ class AppRouter {
         path: '/create-user-details',
         pageBuilder: (context, state) {
           final userDetails = state.extra as UserDetailsEntity;
-          return _buildPageWithFadeTransition(
+          return NavigationUtils.buildPageWithFadeTransition(
             key: state.pageKey,
             child: CreateUserDetails(userDetails: userDetails),
           );
@@ -191,7 +192,7 @@ class AppRouter {
       GoRoute(
         path: '/settings',
         pageBuilder: (context, state) {
-          return _buildPageWithFadeTransition(
+          return NavigationUtils.buildPageWithFadeTransition(
             key: state.pageKey,
             child: SettingsPage(),
           );
@@ -201,7 +202,7 @@ class AppRouter {
       GoRoute(
         path: '/all-house',
         pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
+          return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: AllHousesPage(item: state.extra as AscendantResponseEntity),
           );
@@ -211,7 +212,7 @@ class AppRouter {
       GoRoute(
         path: '/match-loading',
         pageBuilder: (context, state) {
-          return _buildPageWithSlideTransition(
+          return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: MatchLoadingPage(matchEntity: state.extra as MatchEntity),
           );
@@ -221,7 +222,7 @@ class AppRouter {
       GoRoute(
         path: '/match-result',
         pageBuilder: (context, state) {
-          return _buildPageWithFadeTransition(
+          return NavigationUtils.buildPageWithFadeTransition(
             key: state.pageKey,
             child: MatchResultPage(
               matchResponseEntity: state.extra as MatchResponseEntity,
@@ -233,41 +234,9 @@ class AppRouter {
   }
 
   static Page _buildErrorPage(BuildContext context, GoRouterState state) {
-    return _buildPageWithSlideTransition(
+    return NavigationUtils.buildPageWithSlideTransition(
       key: state.pageKey,
       child: const NotFoundPage(),
-    );
-  }
-
-  static CustomTransitionPage _buildPageWithFadeTransition({
-    required LocalKey key,
-    required Widget child,
-  }) {
-    return CustomTransitionPage(
-      key: key,
-      child: child,
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(opacity: animation, child: child);
-      },
-    );
-  }
-
-  static CustomTransitionPage _buildPageWithSlideTransition({
-    required LocalKey key,
-    required Widget child,
-  }) {
-    return CustomTransitionPage(
-      key: key,
-      child: child,
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(1.0, 0.0),
-            end: Offset.zero,
-          ).animate(animation),
-          child: child,
-        );
-      },
     );
   }
 }

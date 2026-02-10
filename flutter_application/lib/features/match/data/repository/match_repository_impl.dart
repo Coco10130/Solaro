@@ -18,4 +18,9 @@ class MatchRepositoryImpl implements MatchRepository {
     final model = MatchModel.fromEntity(request);
     return repoRequest(() => matchRemoteDatasource.postMatch(model));
   }
+
+  @override
+  Future<Either<Failure, void>> saveMatch(String id) {
+    return repoRequest(() => matchRemoteDatasource.saveMatch(id));
+  }
 }
