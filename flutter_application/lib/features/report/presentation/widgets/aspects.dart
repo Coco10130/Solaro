@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
@@ -54,7 +55,10 @@ class Aspects extends StatelessWidget {
       separatorBuilder: (_, _) => const SizedBox(height: 16),
       itemBuilder: (context, index) {
         final aspect = aspects!.aspects[index];
-        return _buildAspectCard(aspect);
+        return FadeInLeft(
+          delay: Duration(milliseconds: 100 + 100 * index),
+          child: _buildAspectCard(aspect),
+        );
       },
     );
   }

@@ -69,7 +69,7 @@ class DailyAffirmationCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          FadeInLeft(
+          Pulse(
             delay: const Duration(milliseconds: 200),
             child: _buildActionBar(),
           ),

@@ -27,7 +27,10 @@ class HousePlacement extends StatelessWidget {
   Widget _buildSectionTitle() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text("House Placements", style: AppTextStyles.headingMedium),
+      child: FadeInLeft(
+        delay: const Duration(milliseconds: 100),
+        child: Text("House Placements", style: AppTextStyles.headingMedium),
+      ),
     );
   }
 

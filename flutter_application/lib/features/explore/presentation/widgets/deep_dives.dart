@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/explore/domain/entity/deep_dives_entity.dart';
@@ -37,7 +38,10 @@ class DeepDives extends StatelessWidget {
           children: List.generate(items.length * 2 - 1, (index) {
             if (index.isEven) {
               final itemIndex = index ~/ 2;
-              return _buildDeepDivesCard(items[itemIndex]);
+              return FadeInLeft(
+                delay: Duration(milliseconds: 100 + 100 * itemIndex),
+                child: _buildDeepDivesCard(items[itemIndex]),
+              );
             } else {
               return SizedBox(height: 16);
             }

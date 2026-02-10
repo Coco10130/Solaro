@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/presentation/ui/animated_item.dart';
+import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_event.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/growth_opportunity/growth_opportunity_event.dart';
@@ -36,25 +36,7 @@ class ForecastPage extends StatefulWidget {
   State<ForecastPage> createState() => _ForecastPageState();
 }
 
-class _ForecastPageState extends State<ForecastPage>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 800),
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
-
+class _ForecastPageState extends State<ForecastPage> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<CompatibilityInsightsBloc, CompatibilityInsightsState>(
@@ -151,9 +133,6 @@ class _ForecastPageState extends State<ForecastPage>
 
     if (!isSuccess) return const SizedBox.shrink();
 
-    // Trigger animation when content is ready
-    _animationController.forward(from: 0);
-
     return _buildBody(
       context,
       metricsState.metricsEntity,
@@ -190,49 +169,47 @@ class _ForecastPageState extends State<ForecastPage>
           slivers: [
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 0,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'forecast_header',
+                animationType: ScrollAnimationType.fadeInDown,
                 child: const Header(title: 'Daily Reading'),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 100,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'forecast_metrics',
                 child: Metrics(item: metrics),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 200,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'forecast_main_theme',
+                animationType: ScrollAnimationType.fadeInLeft,
                 child: MainTheme(state: mainThemeState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 300,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'forecast_growth_opportunity',
+                animationType: ScrollAnimationType.fadeInRight,
                 child: GrowthOpportunity(state: growthOpportunityState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 400,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'forecast_challenge',
+                animationType: ScrollAnimationType.zoomIn,
                 child: Challenge(state: challengeState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 500,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'forecast_compatibility',
                 child: Compatibility(state: compatibilityInsightsState),
               ),
             ),

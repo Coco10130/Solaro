@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -22,13 +23,19 @@ class ChartSectionTitle extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
-          Text(title, style: AppTextStyles.headingMedium),
+          FadeInLeft(
+            delay: const Duration(milliseconds: 100),
+            child: Text(title, style: AppTextStyles.headingMedium),
+          ),
           const Spacer(),
           showIcon
-              ? Icon(
-                  PhosphorIconsRegular.chartBar,
-                  color: AppColors.textSecondary,
-                  size: 16,
+              ? FadeInRight(
+                  delay: const Duration(milliseconds: 100),
+                  child: Icon(
+                    PhosphorIconsRegular.chartBar,
+                    color: AppColors.textSecondary,
+                    size: 16,
+                  ),
                 )
               : SizedBox.shrink(),
         ],

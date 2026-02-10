@@ -19,10 +19,7 @@ class ElementalBalance extends StatelessWidget {
 
     return Column(
       children: [
-        FadeInLeft(
-          delay: const Duration(milliseconds: 100),
-          child: ChartSectionTitle(title: 'Elemental Balance', showIcon: true),
-        ),
+        ChartSectionTitle(title: 'Elemental Balance', showIcon: true),
         const SizedBox(height: 16),
         FadeInLeft(
           delay: const Duration(milliseconds: 200),

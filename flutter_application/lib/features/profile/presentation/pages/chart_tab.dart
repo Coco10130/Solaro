@@ -1,7 +1,7 @@
-import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/pages/error_screen.dart';
 import 'package:flutter_application/core/presentation/pages/loading_screen.dart';
+import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/features/profile/presentation/bloc/elemental_balance/elemental_balance_event.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/big_three_card.dart';
 import 'package:flutter_application/features/profile/presentation/widgets/elemental_balance.dart';
@@ -103,8 +103,9 @@ class ChartTab extends StatelessWidget {
           slivers: [
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: FadeInUp(
-                delay: const Duration(milliseconds: 100),
+              child: ScrollAnimatedItem(
+                uniqueKey: 'chart_tab_space_chart',
+                animationType: ScrollAnimationType.fadeInUp,
                 child: SpaceChart(
                   label: natalChartState.natalChartResponseEntity?.label,
                 ),
@@ -112,15 +113,16 @@ class ChartTab extends StatelessWidget {
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: FadeInUp(
-                delay: const Duration(milliseconds: 200),
+              child: ScrollAnimatedItem(
+                uniqueKey: 'chart_tab_big_three',
+                animationType: ScrollAnimationType.zoomIn,
                 child: _buildBigThreeCard(bigThree),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: FadeInUp(
-                delay: const Duration(milliseconds: 300),
+              child: ScrollAnimatedItem(
+                uniqueKey: 'chart_tab_house_placement',
                 child: HousePlacement(
                   housePlacement: housePlacementState.housePlacement,
                 ),
@@ -128,8 +130,8 @@ class ChartTab extends StatelessWidget {
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: FadeInUp(
-                delay: const Duration(milliseconds: 400),
+              child: ScrollAnimatedItem(
+                uniqueKey: 'chart_tab_elemental_balance',
                 child: ElementalBalance(state: elementalBalanceState),
               ),
             ),
@@ -144,24 +146,15 @@ class ChartTab extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: ZoomIn(
-            delay: const Duration(milliseconds: 100),
-            child: BigThreeCard(planet: "sun", sign: bigThree?.sun ?? ""),
-          ),
+          child: BigThreeCard(planet: "sun", sign: bigThree?.sun ?? ""),
         ),
         const SizedBox(width: 16),
         Expanded(
-          child: ZoomIn(
-            delay: const Duration(milliseconds: 200),
-            child: BigThreeCard(planet: "moon", sign: bigThree?.moon ?? ""),
-          ),
+          child: BigThreeCard(planet: "moon", sign: bigThree?.moon ?? ""),
         ),
         const SizedBox(width: 16),
         Expanded(
-          child: ZoomIn(
-            delay: const Duration(milliseconds: 300),
-            child: BigThreeCard(planet: "rising", sign: bigThree?.rising ?? ""),
-          ),
+          child: BigThreeCard(planet: "rising", sign: bigThree?.rising ?? ""),
         ),
       ],
     );

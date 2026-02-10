@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/presentation/ui/animated_item.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
+import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/features/home/presentation/widgets/ask_the_stars.dart';
 import 'package:flutter_application/features/home/presentation/widgets/daily_affirmation_card.dart';
 import 'package:flutter_application/features/home/presentation/widgets/day_at_a_glance.dart';
@@ -29,25 +29,7 @@ class HomePage extends StatefulWidget {
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 800),
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
-
+class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PersonalNumberBloc, PersonalNumberState>(
@@ -111,9 +93,6 @@ class _HomePageState extends State<HomePage>
       return const SizedBox.shrink();
     }
 
-    // Trigger animation when content is ready
-    _animationController.forward(from: 0);
-
     return _buildBody(
       context,
       personalNumberState,
@@ -140,57 +119,54 @@ class _HomePageState extends State<HomePage>
           slivers: [
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 0,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_header',
+                animationType: ScrollAnimationType.fadeInDown,
                 child: const Header(title: 'Today'),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 100,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_todays_focus',
                 child: TodaysFocus(state: dailyHoroscopeState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 200,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_ask_the_stars',
+                animationType: ScrollAnimationType.fadeInLeft,
                 child: const AskTheStars(),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 300,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_day_at_a_glance',
                 child: DayAtAGlance(state: dailyHoroscopeState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 400,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_daily_affirmation',
+                animationType: ScrollAnimationType.zoomIn,
                 child: DailyAffirmationCard(state: dailyAffirmationState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 500,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_your_number',
                 child: YourNumberCard(state: personalNumberState),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 600,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_divider',
+                animationType: ScrollAnimationType.fadeIn,
                 child: Divider(
                   thickness: 1,
                   height: 1,
@@ -200,9 +176,9 @@ class _HomePageState extends State<HomePage>
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 700,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_notification_banner',
+                animationType: ScrollAnimationType.bounceInUp,
                 child: const NotificationBanner(),
               ),
             ),

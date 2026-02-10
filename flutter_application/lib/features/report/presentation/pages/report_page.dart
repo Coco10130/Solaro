@@ -1,6 +1,8 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
+import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_event.dart';
 import 'package:flutter_application/features/report/presentation/widgets/ascendant_and_houses.dart';
 import 'package:flutter_application/features/report/presentation/widgets/aspects.dart';
@@ -12,7 +14,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/presentation/pages/error_screen.dart';
 import '../../../../core/presentation/pages/loading_screen.dart';
-import '../../../../core/presentation/ui/animated_item.dart';
 import '../bloc/ascendant/ascendant_bloc.dart';
 import '../bloc/ascendant/ascendant_event.dart';
 import '../bloc/ascendant/ascendant_state.dart';
@@ -29,25 +30,7 @@ class ReportPage extends StatefulWidget {
   State<ReportPage> createState() => _ReportPageState();
 }
 
-class _ReportPageState extends State<ReportPage>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _animationController;
-
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1000),
-    );
-  }
-
-  @override
-  void dispose() {
-    _animationController.dispose();
-    super.dispose();
-  }
-
+class _ReportPageState extends State<ReportPage> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AspectsPointsBloc, AspectsPointsState>(
@@ -112,9 +95,6 @@ class _ReportPageState extends State<ReportPage>
 
     if (!isSuccess) return const SizedBox.shrink();
 
-    // Trigger animation when content is ready
-    _animationController.forward(from: 0);
-
     return _buildBody(
       context,
       aspectsPointsState,
@@ -142,17 +122,15 @@ class _ReportPageState extends State<ReportPage>
             _buildAppBar(),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 100,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_introduction',
                 child: const Introduction(),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 200,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_planet_positions',
                 child: PlanetPositions(
                   items: planetPositionsState.planetPositionsResponseEntity,
                 ),
@@ -160,9 +138,9 @@ class _ReportPageState extends State<ReportPage>
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 300,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_ascendant',
+                animationType: ScrollAnimationType.fadeInLeft,
                 child: AscendantAndHouses(
                   item: ascendantState.ascendantResponseEntity,
                 ),
@@ -170,9 +148,8 @@ class _ReportPageState extends State<ReportPage>
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 400,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_aspects',
                 child: Aspects(
                   aspects: aspectsPointsState.aspectsPointsResponseEntity,
                 ),
@@ -180,9 +157,9 @@ class _ReportPageState extends State<ReportPage>
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
-              child: AnimatedItem(
-                animation: _animationController,
-                delay: 500,
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_calculated_points',
+                animationType: ScrollAnimationType.zoomIn,
                 child: CalculatedPoints(
                   aspects: aspectsPointsState.aspectsPointsResponseEntity,
                 ),
@@ -204,9 +181,8 @@ class _ReportPageState extends State<ReportPage>
       elevation: 0,
       scrolledUnderElevation: 0,
       automaticallyImplyLeading: false,
-      flexibleSpace: AnimatedItem(
-        animation: _animationController,
-        delay: 0,
+      flexibleSpace: FadeInDown(
+        duration: const Duration(milliseconds: 600),
         child: Container(
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: AppColors.borderLight)),
@@ -216,7 +192,10 @@ class _ReportPageState extends State<ReportPage>
               const SizedBox(height: 24),
               Header(title: "Natal Chart Report"),
               const SizedBox(height: 16),
-              UserDataCard(),
+              FadeInLeft(
+                delay: const Duration(milliseconds: 200),
+                child: UserDataCard(),
+              ),
             ],
           ),
         ),

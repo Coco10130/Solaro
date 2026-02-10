@@ -67,7 +67,7 @@ class PlanetPositions extends StatelessWidget {
         children: [
           for (int i = 0; i < (items?.planetPositions.length ?? 0); i++)
             FadeInLeft(
-              delay: Duration(milliseconds: i * 100),
+              delay: Duration(milliseconds: 100 + 100 * i),
               child: Column(
                 children: [
                   _buildPlanetItemCard(items!.planetPositions[i]),

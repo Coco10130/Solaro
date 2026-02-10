@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/explore/domain/entity/charts_entity.dart';
 import 'package:flutter_application/features/explore/presentation/widgets/explore_section_title.dart';
@@ -31,7 +32,10 @@ class Charts extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           itemCount: 4,
           itemBuilder: (context, index) {
-            return _buildChartsCard(items[index]);
+            return ZoomIn(
+              delay: Duration(milliseconds: 100 + 100 * index),
+              child: _buildChartsCard(items[index]),
+            );
           },
         ),
       ],
