@@ -32,6 +32,16 @@ class ServicesSection extends StatelessWidget {
                 icon: PhosphorIconsFill.moon,
                 title: 'Karma and Destiny',
               ),
+              const SizedBox(height: 16),
+              Divider(
+                height: 1,
+                color: AppColors.borderLight.withValues(alpha: 0.5),
+              ),
+              const SizedBox(height: 16),
+              SectionCard(
+                icon: PhosphorIconsFill.heart,
+                title: 'Saved Matches',
+              ),
             ],
           ),
         ),

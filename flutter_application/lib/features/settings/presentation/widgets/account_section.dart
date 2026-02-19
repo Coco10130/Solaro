@@ -20,7 +20,7 @@ class AccountSection extends StatelessWidget {
             children: [
               SectionCard(
                 icon: PhosphorIconsFill.minusCircle,
-                title: 'Logout Account',
+                title: 'Logout',
                 showArrow: false,
               ),
             ],

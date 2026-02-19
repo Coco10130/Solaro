@@ -14,7 +14,7 @@ import '../bloc/house_placement/house_placement_bloc.dart';
 import '../bloc/house_placement/house_placement_event.dart';
 import '../bloc/natal_chart/natal_chart_bloc.dart';
 import '../bloc/natal_chart/natal_chart_event.dart';
-import '../widgets/user_details_edit.dart';
+import '../widgets/user_details.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -97,7 +97,7 @@ class _ProfilePageState extends State<ProfilePage>
     return const SliverToBoxAdapter(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16),
-        child: UserDetailsEdit(),
+        child: UserDetails(),
       ),
     );
   }
