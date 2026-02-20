@@ -15,31 +15,31 @@ class DayAtAGlance extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        _buildSectionTitle(context),
         const SizedBox(height: 16),
-        _buildContent(),
+        _buildContent(context),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
+  Widget _buildSectionTitle(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text('Day at a glance', style: AppTextStyles.headingMedium),
+      child: Text('Day at a glance', style: AppTextStyles.headingMedium(context)),
     );
   }
 
-  Widget _buildContent() {
+  Widget _buildContent(BuildContext context) {
     if (state.status == DailyHoroscopeStateStatus.success &&
         state.dailyHoroscopeResponseEntity != null) {
-      return _buildDayAtAGlanceCards();
+      return _buildDayAtAGlanceCards(context);
     }
 
     // Initial or unknown state
     return const SizedBox.shrink();
   }
 
-  Widget _buildDayAtAGlanceCards() {
+  Widget _buildDayAtAGlanceCards(BuildContext context) {
     final dayAtGlance = state.dailyHoroscopeResponseEntity!.dayAtAGlance;
 
     return Column(

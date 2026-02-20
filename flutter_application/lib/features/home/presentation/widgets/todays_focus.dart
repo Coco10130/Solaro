@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
@@ -20,7 +19,9 @@ class TodaysFocus extends StatelessWidget {
         WaveConfig(
           bottomPosition: 0,
           height: 200,
-          color: const Color(0xFFF1E3DA),
+          color: Theme.of(context).brightness == Brightness.light
+              ? Color(0xFFF3E8E0)
+              : Color(0xFF957EFF),
           waveHeight: 18.0,
           frequency: 2.0,
           phase: 0.0,
@@ -28,7 +29,9 @@ class TodaysFocus extends StatelessWidget {
         WaveConfig(
           bottomPosition: 0,
           height: 180,
-          color: const Color(0xFFF3E8E0),
+          color: Theme.of(context).brightness == Brightness.light
+              ? Color(0xFFF3E8E0)
+              : Color(0xFFA991FF),
           waveHeight: 16.0,
           frequency: 1.5,
           phase: 0.5,
@@ -36,28 +39,30 @@ class TodaysFocus extends StatelessWidget {
         WaveConfig(
           bottomPosition: 0,
           height: 160,
-          color: const Color(0xFFF5ECE6),
+          color: Theme.of(context).brightness == Brightness.light
+              ? Color(0xFFF5ECE6)
+              : Color(0xFFB5A8FF),
           waveHeight: 12.0,
           frequency: 1.8,
           phase: 1.0,
         ),
       ],
-      child: _buildBody(),
+      child: _buildBody(context),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildHeader(),
+        _buildHeader(context),
         const SizedBox(height: 24),
         Text(
           state.dailyHoroscopeResponseEntity?.todaysFocus.horoscope ??
               "Loading ..",
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.bodyRegular,
+          style: AppTextStyles.bodyRegular(context),
         ),
         const SizedBox(height: 24),
         Wrap(
@@ -71,7 +76,7 @@ class TodaysFocus extends StatelessWidget {
                 final tag = entry.value;
                 return FadeInUp(
                   delay: Duration(milliseconds: 200 * index),
-                  child: _buildTags(tag),
+                  child: _buildTags(context, tag),
                 );
               })
               .toList(),
@@ -80,21 +85,21 @@ class TodaysFocus extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("TODAY'S FOCUS", style: AppTextStyles.captionBold),
+              Text("TODAY'S FOCUS", style: AppTextStyles.captionBold(context)),
               const SizedBox(height: 8),
               Text(
                 state.dailyHoroscopeResponseEntity?.todaysFocus.heading ??
                     "Loading ...",
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.headingSemiBold,
+                style: AppTextStyles.headingSemiBold(context),
               ),
             ],
           ),
@@ -102,13 +107,13 @@ class TodaysFocus extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: AppColors.background,
+            color: Theme.of(context).scaffoldBackgroundColor,
             shape: BoxShape.circle,
           ),
           child: Center(
             child: Icon(
               PhosphorIcons.info(PhosphorIconsStyle.regular),
-              color: AppColors.textSecondary,
+              color: Theme.of(context).colorScheme.onSecondary,
             ),
           ),
         ),
@@ -116,18 +121,18 @@ class TodaysFocus extends StatelessWidget {
     );
   }
 
-  Widget _buildTags(String tag) {
+  Widget _buildTags(BuildContext context, String tag) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(500),
       ),
       child: Text(
         tag.capitalize(),
-        style: AppTextStyles.bodyMedium.copyWith(
-          color: StringColorUtil.getColor(tag),
-        ),
+        style: AppTextStyles.bodyMedium(
+          context,
+        ).copyWith(color: StringColorUtil.getColor(tag)),
       ),
     );
   }

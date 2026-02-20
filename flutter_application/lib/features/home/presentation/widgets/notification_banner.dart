@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/gen/assets.gen.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -24,10 +23,10 @@ class NotificationBanner extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('TRANSIT', style: AppTextStyles.captionMedium),
+            Text('TRANSIT', style: AppTextStyles.captionMedium(context)),
             Text(
               'Mercury enters Pisces today',
-              style: AppTextStyles.bodyMedium,
+              style: AppTextStyles.bodyMedium(context),
             ),
           ],
         ),
@@ -36,8 +35,8 @@ class NotificationBanner extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: AppColors.card,
-            border: Border.all(color: AppColors.borderLight),
+            color: Theme.of(context).cardColor,
+            border: Border.all(color: Theme.of(context).dividerColor),
             borderRadius: BorderRadius.circular(500),
           ),
           child: Center(

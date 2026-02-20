@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_state.dart';
 
@@ -13,8 +12,8 @@ class YourNumberCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
-        border: Border.all(color: AppColors.borderLight),
+        color: Theme.of(context).colorScheme.surface,
+        border: Border.all(color: Theme.of(context).dividerColor),
         borderRadius: BorderRadius.circular(16),
       ),
       child: ClipRRect(
@@ -28,10 +27,10 @@ class YourNumberCard extends StatelessWidget {
               child: Center(
                 child: Text(
                   state.personalNumberEntity?.personalNumber.toString() ?? '0',
-                  style: AppTextStyles.captionBold.copyWith(
+                  style: AppTextStyles.captionBold(context).copyWith(
                     fontSize: 180,
                     height: 0.9,
-                    color: AppColors.textMuted,
+                    color: Theme.of(context).disabledColor,
                   ),
                 ),
               ),
@@ -42,12 +41,15 @@ class YourNumberCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text('Your Number', style: AppTextStyles.bodyMedium),
+                      Text(
+                        'Your Number',
+                        style: AppTextStyles.bodyMedium(context),
+                      ),
                       const Spacer(),
                       Text(
                         '#',
-                        style: AppTextStyles.bodyMedium.copyWith(
-                          color: AppColors.textTertiary,
+                        style: AppTextStyles.bodyMedium(context).copyWith(
+                          color: Theme.of(context).colorScheme.onTertiary,
                         ),
                       ),
                     ],
@@ -61,7 +63,7 @@ class YourNumberCard extends StatelessWidget {
                           state.personalNumberEntity?.personalNumber
                                   .toString() ??
                               '0',
-                          style: AppTextStyles.headingBold.copyWith(
+                          style: AppTextStyles.headingBold(context).copyWith(
                             fontSize: 56,
                             height: 0.9,
                           ),
@@ -73,16 +75,16 @@ class YourNumberCard extends StatelessWidget {
                         children: [
                           Text(
                             state.personalNumberEntity?.title ?? 'Loading ...',
-                            style: AppTextStyles.bodyMedium.copyWith(
-                              color: AppColors.textSecondary,
+                            style: AppTextStyles.bodyMedium(context).copyWith(
+                              color: Theme.of(context).colorScheme.onSecondary,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             state.personalNumberEntity?.summary ??
                                 'Loading ..  .',
-                            style: AppTextStyles.bodyMedium.copyWith(
-                              color: AppColors.textSecondary,
+                            style: AppTextStyles.bodyMedium(context).copyWith(
+                              color: Theme.of(context).colorScheme.onSecondary,
                             ),
                           ),
                         ],

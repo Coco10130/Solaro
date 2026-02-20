@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
 import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/features/home/presentation/widgets/ask_the_stars.dart';
@@ -170,7 +169,7 @@ class _HomePageState extends State<HomePage> {
                 child: Divider(
                   thickness: 1,
                   height: 1,
-                  color: AppColors.borderLight,
+                  color: Theme.of(context).dividerColor,
                 ),
               ),
             ),
