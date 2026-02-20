@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -13,14 +12,14 @@ class ExploreSearchBar extends StatelessWidget {
         prefixIcon: Icon(
           PhosphorIconsRegular.magnifyingGlass,
           size: 20,
-          color: AppColors.textTertiary,
+          color: Theme.of(context).colorScheme.onTertiary,
         ),
         hintText: "Search ...",
-        hintStyle: AppTextStyles.subHeadingRegular(context).copyWith(
-          color: AppColors.textTertiary,
-        ),
+        hintStyle: AppTextStyles.subHeadingRegular(
+          context,
+        ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
         filled: true,
-        fillColor: AppColors.secondaryBackground,
+        fillColor: Theme.of(context).colorScheme.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide.none,

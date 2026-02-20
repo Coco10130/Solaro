@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/explore/domain/entity/deep_dives_entity.dart';
 import 'package:flutter_application/features/explore/presentation/widgets/explore_section_title.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -55,7 +54,7 @@ class DeepDives extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -85,7 +84,7 @@ class DeepDives extends StatelessWidget {
                   item.description,
                   style: AppTextStyles.captionRegular(
                     context,
-                  ).copyWith(color: AppColors.textSecondary),
+                  ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
                 ),
               ],
             ),
@@ -93,7 +92,7 @@ class DeepDives extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
@@ -107,7 +106,7 @@ class DeepDives extends StatelessWidget {
           Icon(
             PhosphorIconsRegular.caretRight,
             size: 16,
-            color: AppColors.textTertiary,
+            color: Theme.of(context).colorScheme.onTertiary,
           ),
         ],
       ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/profile/presentation/bloc/elemental_balance/elemental_balance_bloc.dart';
 import 'package:flutter_application/features/profile/presentation/bloc/elemental_balance/elemental_balance_event.dart';
 import 'package:flutter_application/features/profile/presentation/pages/aspects_tab.dart';
@@ -57,7 +56,6 @@ class _ProfilePageState extends State<ProfilePage>
         ),
       ],
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: SafeArea(child: _buildBody(context)),
       ),
     );

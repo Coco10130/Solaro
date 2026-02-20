@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 
 class SettingsSectionTitle extends StatelessWidget {
@@ -14,7 +13,7 @@ class SettingsSectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: AppTextStyles.bodyRegular(context).copyWith(
-          color: AppColors.textSecondary,
+          color: Theme.of(context).colorScheme.onSecondary,
         ),
       ),
     );

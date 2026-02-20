@@ -3,7 +3,6 @@ import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../core/presentation/ui/primary_button.dart';
 import '../../../auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth/auth_event.dart';
@@ -29,7 +28,7 @@ class LogoutModal extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(24),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
@@ -44,13 +43,13 @@ class LogoutModal extends StatelessWidget {
       children: [
         Text('Logout', style: AppTextStyles.headingSemiBold(context)),
         const SizedBox(height: 24),
-        Divider(color: AppColors.borderLight.withValues(alpha: 0.5)),
+        Divider(color: Theme.of(context).dividerColor),
         const SizedBox(height: 24),
         Text(
           'Are you sure you want to logout?',
-          style: AppTextStyles.bodyRegular(context).copyWith(
-            color: AppColors.textSecondary,
-          ),
+          style: AppTextStyles.bodyRegular(
+            context,
+          ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
         ),
         const SizedBox(height: 32),
         IntrinsicHeight(
@@ -63,14 +62,14 @@ class LogoutModal extends StatelessWidget {
                   },
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.secondaryBackground,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Center(
                       child: Text(
                         'CANCEL',
                         style: AppTextStyles.bodySemiBold(context).copyWith(
-                          color: AppColors.textSecondary,
+                          color: Theme.of(context).colorScheme.onSecondary,
                         ),
                       ),
                     ),

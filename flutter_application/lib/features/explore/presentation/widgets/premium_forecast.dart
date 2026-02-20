@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -119,7 +118,9 @@ class PremiumForecast extends StatelessWidget {
             children: [
               Text(
                 "\$29.99",
-                // style: AppTextStyles.headingBold.copyWith(color: Colors.white),
+                style: AppTextStyles.headingBold(
+                  context,
+                ).copyWith(color: Colors.white),
               ),
               const Spacer(),
               Container(
@@ -128,14 +129,15 @@ class PremiumForecast extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.card,
+                  color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Text(
                   "View Report",
-                  style: AppTextStyles.captionBold(
-                    context,
-                  ).copyWith(color: AppColors.textPrimary, height: 0.9),
+                  style: AppTextStyles.captionBold(context).copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    height: 0.9,
+                  ),
                 ),
               ),
             ],

@@ -2,7 +2,6 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class ChartSectionTitle extends StatelessWidget {
@@ -33,7 +32,7 @@ class ChartSectionTitle extends StatelessWidget {
                   delay: const Duration(milliseconds: 100),
                   child: Icon(
                     PhosphorIconsRegular.chartBar,
-                    color: AppColors.textSecondary,
+                    color: Theme.of(context).colorScheme.onSecondary,
                     size: 16,
                   ),
                 )

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/section_card.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/settings_card_background.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/settings_section_title.dart';
@@ -25,7 +24,7 @@ class ServicesSection extends StatelessWidget {
               const SizedBox(height: 16),
               Divider(
                 height: 1,
-                color: AppColors.borderLight.withValues(alpha: 0.5),
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.5),
               ),
               const SizedBox(height: 16),
               SectionCard(
@@ -35,7 +34,7 @@ class ServicesSection extends StatelessWidget {
               const SizedBox(height: 16),
               Divider(
                 height: 1,
-                color: AppColors.borderLight.withValues(alpha: 0.5),
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.5),
               ),
               const SizedBox(height: 16),
               SectionCard(

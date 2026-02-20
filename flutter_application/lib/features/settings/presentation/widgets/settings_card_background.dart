@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../config/theme/app_colors.dart';
-
 class SettingsCardBackground extends StatelessWidget {
   final Widget child;
 
@@ -14,8 +12,8 @@ class SettingsCardBackground extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: AppColors.card,
-        border: Border.all(color: AppColors.borderLight.withValues(alpha: 0.5)),
+        color: Theme.of(context).cardColor,
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.5)),
       ),
       child: child,
     );

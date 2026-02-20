@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/back_header.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_event.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/account_section.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/feedback_section.dart';
-import 'package:flutter_application/features/settings/presentation/widgets/logout_modal.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/support_section.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/user_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -69,9 +67,7 @@ class SettingsPage extends StatelessWidget {
                 right: 0,
                 child: Container(
                   alignment: Alignment.center,
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: 0.5),
+                  color: Colors.black.withValues(alpha: 0.5),
                   child: const CustomLoadingIndicator(),
                 ),
               ),
@@ -88,7 +84,6 @@ class SettingsPage extends StatelessWidget {
     CurrentUserState currentUserState,
   ) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(child: _builder(context, currentUserState, authState)),
     );
   }
@@ -115,22 +110,7 @@ class SettingsPage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           const SliverToBoxAdapter(child: SupportSection()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(
-            child: GestureDetector(
-              onTap: () {
-                showModalBottomSheet(
-                  context: context,
-                  builder: (modalContext) {
-                    return BlocProvider.value(
-                      value: context.read<AuthBloc>(),
-                      child: LogoutModal(),
-                    );
-                  },
-                );
-              },
-              child: AccountSection(),
-            ),
-          ),
+          const SliverToBoxAdapter(child: AccountSection()),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../config/theme/app_colors.dart';
-
 class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
   final TabController tabController;
   final Function(int) onTabTap;
@@ -27,7 +25,9 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
   ) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      decoration: BoxDecoration(color: AppColors.background),
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+      ),
       padding: EdgeInsets.only(
         left: isScrolled ? 0 : 16,
         right: isScrolled ? 0 : 16,
@@ -40,7 +40,7 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
             duration: const Duration(milliseconds: 300),
             height: 48,
             decoration: BoxDecoration(
-              color: AppColors.secondaryBackground,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(isScrolled ? 0 : 12),
             ),
             padding: EdgeInsets.symmetric(
@@ -49,9 +49,9 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
             ),
             child: Row(
               children: [
-                _buildTab(0, 'Chart'),
-                _buildTab(1, 'Table'),
-                _buildTab(2, 'Aspects'),
+                _buildTab(context, 0, 'Chart'),
+                _buildTab(context, 1, 'Table'),
+                _buildTab(context, 2, 'Aspects'),
               ],
             ),
           );
@@ -60,7 +60,7 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
     );
   }
 
-  Widget _buildTab(int index, String text) {
+  Widget _buildTab(BuildContext context, int index, String text) {
     final isSelected = tabController.index == index;
 
     return Expanded(
@@ -70,7 +70,9 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeInOut,
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.card : AppColors.secondaryBackground,
+            color: isSelected
+                ? Theme.of(context).cardColor
+                : Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(8),
           ),
           alignment: Alignment.center,
@@ -80,8 +82,8 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
               fontSize: 14,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
               color: isSelected
-                  ? AppColors.textPrimary
-                  : AppColors.textSecondary,
+                  ? Theme.of(context).colorScheme.onPrimary
+                  : Theme.of(context).colorScheme.onSecondary,
             ),
           ),
         ),

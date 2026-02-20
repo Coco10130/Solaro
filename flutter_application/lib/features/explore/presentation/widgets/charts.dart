@@ -5,7 +5,6 @@ import 'package:flutter_application/features/explore/presentation/widgets/explor
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class Charts extends StatelessWidget {
@@ -43,10 +42,13 @@ class Charts extends StatelessWidget {
   }
 
   Widget _buildChartsCard(BuildContext context, ChartsEntity item) {
+    final iconColor = _getIconColor(item.heading);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -55,14 +57,12 @@ class Charts extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: _getIconColor(item.heading).shade50,
+              color: isDark
+                  ? iconColor.withValues(alpha: 0.2)
+                  : iconColor.shade50,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              _getIconData(item.heading),
-              size: 20,
-              color: _getIconColor(item.heading),
-            ),
+            child: Icon(_getIconData(item.heading), size: 20, color: iconColor),
           ),
           const SizedBox(height: 12),
           Text(item.heading, style: AppTextStyles.bodySemiBold(context)),

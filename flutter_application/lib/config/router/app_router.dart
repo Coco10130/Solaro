@@ -8,6 +8,7 @@ import 'package:flutter_application/features/auth/presentation/pages/forgot_pass
 import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_layout.dart';
+import 'package:flutter_application/features/settings/presentation/pages/appearance_page.dart';
 import 'package:flutter_application/features/settings/presentation/pages/settings_page.dart';
 import 'package:go_router/go_router.dart';
 
@@ -248,6 +249,16 @@ class AppRouter {
             child: MatchResultPage(
               matchResponseEntity: state.extra as MatchResponseEntity,
             ),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: '/appearance',
+        pageBuilder: (context, state) {
+          return NavigationUtils.buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: AppearancePage(),
           );
         },
       ),

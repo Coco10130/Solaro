@@ -52,10 +52,12 @@ class TodaysFocus extends StatelessWidget {
   }
 
   Widget _buildBody(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildHeader(context),
+        _buildHeader(context, isDark),
         const SizedBox(height: 24),
         Text(
           state.dailyHoroscopeResponseEntity?.todaysFocus.horoscope ??
@@ -76,7 +78,7 @@ class TodaysFocus extends StatelessWidget {
                 final tag = entry.value;
                 return FadeInUp(
                   delay: Duration(milliseconds: 200 * index),
-                  child: _buildTags(context, tag),
+                  child: _buildTags(context, tag, isDark),
                 );
               })
               .toList(),
@@ -85,7 +87,7 @@ class TodaysFocus extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  Widget _buildHeader(BuildContext context, bool isDark) {
     return Row(
       children: [
         Expanded(
@@ -107,13 +109,17 @@ class TodaysFocus extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: Theme.of(context).scaffoldBackgroundColor,
+            color: isDark
+                ? Colors.white38
+                : Theme.of(context).scaffoldBackgroundColor,
             shape: BoxShape.circle,
           ),
           child: Center(
             child: Icon(
               PhosphorIcons.info(PhosphorIconsStyle.regular),
-              color: Theme.of(context).colorScheme.onSecondary,
+              color: isDark
+                  ? Colors.white
+                  : Theme.of(context).colorScheme.onSecondary,
             ),
           ),
         ),
@@ -121,8 +127,7 @@ class TodaysFocus extends StatelessWidget {
     );
   }
 
-  Widget _buildTags(BuildContext context, String tag) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+  Widget _buildTags(BuildContext context, String tag, bool isDark) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(

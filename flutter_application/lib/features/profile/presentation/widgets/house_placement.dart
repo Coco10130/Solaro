@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/profile/domain/entity/house_placement_entity.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -64,16 +63,16 @@ class HousePlacement extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: AppColors.background,
+          color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.borderLight),
+          border: Border.all(color: Theme.of(context).dividerColor),
         ),
         child: Row(
           children: [
             Text(
               placement.roman,
               style: AppTextStyles.captionBold(context).copyWith(
-                color: AppColors.textTertiary,
+                color: Theme.of(context).colorScheme.onTertiary,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -84,7 +83,7 @@ class HousePlacement extends StatelessWidget {
             const SizedBox(width: 16),
             Icon(
               PhosphorIconsRegular.caretRight,
-              color: AppColors.textTertiary,
+              color: Theme.of(context).colorScheme.onTertiary,
               size: 14,
             ),
           ],
@@ -115,7 +114,7 @@ class HousePlacement extends StatelessWidget {
               "•",
               style: AppTextStyles.bodyRegular(
                 context,
-              ).copyWith(color: AppColors.textTertiary),
+              ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
             ),
             const SizedBox(width: 8),
             Text(
@@ -124,7 +123,7 @@ class HousePlacement extends StatelessWidget {
                   : "Empty House",
               style: AppTextStyles.bodyRegular(
                 context,
-              ).copyWith(color: AppColors.textTertiary),
+              ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
             ),
           ],
         ),
@@ -137,14 +136,14 @@ class HousePlacement extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(4),
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
       ),
       child: Center(
         child: Text(
           theme.toUpperCase(),
           style: AppTextStyles.captionBold(
             context,
-          ).copyWith(color: AppColors.textSecondary),
+          ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
         ),
       ),
     );
