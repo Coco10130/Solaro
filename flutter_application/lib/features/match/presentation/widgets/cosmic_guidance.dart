@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/match/domain/entity/compatibility_data_entity.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class CosmicGuidance extends StatelessWidget {
@@ -17,14 +16,16 @@ class CosmicGuidance extends StatelessWidget {
       children: [
         Text(
           'COSMIC GUIDANCE',
-          style: AppTextStyles.bodyBold.copyWith(color: AppColors.textTertiary),
+          style: AppTextStyles.bodyBold(
+            context,
+          ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
         ),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            color: AppColors.card,
+            color: Theme.of(context).cardColor,
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,13 +47,13 @@ class CosmicGuidance extends StatelessWidget {
                   children: [
                     Text(
                       'Tip for Success',
-                      style: AppTextStyles.subHeadingSemiBold,
+                      style: AppTextStyles.subHeadingSemiBold(context),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       cosmicTip.text,
-                      style: AppTextStyles.bodyRegular.copyWith(
-                        color: AppColors.textSecondary,
+                      style: AppTextStyles.bodyRegular(context).copyWith(
+                        color: Theme.of(context).colorScheme.onSecondary,
                       ),
                     ),
                   ],

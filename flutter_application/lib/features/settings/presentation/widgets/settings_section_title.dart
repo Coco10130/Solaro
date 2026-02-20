@@ -13,7 +13,7 @@ class SettingsSectionTitle extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4.0),
       child: Text(
         title,
-        style: AppTextStyles.bodyRegular.copyWith(
+        style: AppTextStyles.bodyRegular(context).copyWith(
           color: AppColors.textSecondary,
         ),
       ),

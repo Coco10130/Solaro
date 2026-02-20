@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 
 class PrimaryButton extends StatefulWidget {
@@ -39,8 +38,8 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(500),
             color: _isPressed
-                ? AppColors.primaryDefault.withValues(alpha: 0.8)
-                : AppColors.primaryDefault,
+                ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.8)
+                : Theme.of(context).colorScheme.primary,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -52,7 +51,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
               Text(
                 widget.label,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.bodySemiBold.copyWith(color: Colors.white),
+                style: AppTextStyles.bodySemiBold(context).copyWith(color: Colors.white),
               ),
             ],
           ),

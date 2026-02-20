@@ -69,7 +69,9 @@ class SettingsPage extends StatelessWidget {
                 right: 0,
                 child: Container(
                   alignment: Alignment.center,
-                  color: AppColors.primaryDefault.withValues(alpha: 0.5),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.primary.withValues(alpha: 0.5),
                   child: const CustomLoadingIndicator(),
                 ),
               ),

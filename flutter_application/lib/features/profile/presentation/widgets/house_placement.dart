@@ -17,24 +17,27 @@ class HousePlacement extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        _buildSectionTitle(context),
         const SizedBox(height: 16),
-        _buildHousePlacementList(),
+        _buildHousePlacementList(context),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
+  Widget _buildSectionTitle(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: FadeInLeft(
         delay: const Duration(milliseconds: 100),
-        child: Text("House Placements", style: AppTextStyles.headingMedium),
+        child: Text(
+          "House Placements",
+          style: AppTextStyles.headingMedium(context),
+        ),
       ),
     );
   }
 
-  Widget _buildHousePlacementList() {
+  Widget _buildHousePlacementList(BuildContext context) {
     final list = housePlacement ?? [];
     final itemCount = list.length > 3 ? 3 : list.length;
 
@@ -43,7 +46,7 @@ class HousePlacement extends StatelessWidget {
         itemCount,
         (index) => Column(
           children: [
-            _buildHousePlacementCard(list[index], index),
+            _buildHousePlacementCard(context, list[index], index),
             if (index != itemCount - 1) const SizedBox(height: 12),
           ],
         ),
@@ -51,7 +54,11 @@ class HousePlacement extends StatelessWidget {
     );
   }
 
-  Widget _buildHousePlacementCard(HousePlacementEntity placement, int index) {
+  Widget _buildHousePlacementCard(
+    BuildContext context,
+    HousePlacementEntity placement,
+    int index,
+  ) {
     return FadeInLeft(
       delay: Duration(milliseconds: 100 * index),
       child: Container(
@@ -65,15 +72,15 @@ class HousePlacement extends StatelessWidget {
           children: [
             Text(
               placement.roman,
-              style: AppTextStyles.captionBold.copyWith(
+              style: AppTextStyles.captionBold(context).copyWith(
                 color: AppColors.textTertiary,
                 fontStyle: FontStyle.italic,
               ),
             ),
             const SizedBox(width: 16),
-            Expanded(child: _buildCardContent(placement)),
+            Expanded(child: _buildCardContent(context, placement)),
             const SizedBox(width: 16),
-            _buildStatus(placement.theme),
+            _buildStatus(context, placement.theme),
             const SizedBox(width: 16),
             Icon(
               PhosphorIconsRegular.caretRight,
@@ -86,35 +93,38 @@ class HousePlacement extends StatelessWidget {
     );
   }
 
-  Widget _buildCardContent(HousePlacementEntity placement) {
+  Widget _buildCardContent(
+    BuildContext context,
+    HousePlacementEntity placement,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(placement.name, style: AppTextStyles.subHeadingBold),
+        Text(placement.name, style: AppTextStyles.subHeadingBold(context)),
         const SizedBox(height: 4),
         Row(
           children: [
             Text(
               placement.sign,
-              style: AppTextStyles.bodyRegular.copyWith(
-                fontStyle: FontStyle.italic,
-              ),
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(fontStyle: FontStyle.italic),
             ),
             const SizedBox(width: 8),
             Text(
               "•",
-              style: AppTextStyles.bodyRegular.copyWith(
-                color: AppColors.textTertiary,
-              ),
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(color: AppColors.textTertiary),
             ),
             const SizedBox(width: 8),
             Text(
               placement.planets.isNotEmpty
                   ? placement.planets.map((p) => p.capitalize()).join(", ")
                   : "Empty House",
-              style: AppTextStyles.bodyRegular.copyWith(
-                color: AppColors.textTertiary,
-              ),
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(color: AppColors.textTertiary),
             ),
           ],
         ),
@@ -122,7 +132,7 @@ class HousePlacement extends StatelessWidget {
     );
   }
 
-  Widget _buildStatus(String theme) {
+  Widget _buildStatus(BuildContext context, String theme) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
@@ -132,9 +142,9 @@ class HousePlacement extends StatelessWidget {
       child: Center(
         child: Text(
           theme.toUpperCase(),
-          style: AppTextStyles.captionBold.copyWith(
-            color: AppColors.textSecondary,
-          ),
+          style: AppTextStyles.captionBold(
+            context,
+          ).copyWith(color: AppColors.textSecondary),
         ),
       ),
     );

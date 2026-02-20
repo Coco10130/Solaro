@@ -24,7 +24,7 @@ class ExploreSectionTitle extends StatelessWidget {
           Expanded(
             child: FadeInLeft(
               delay: const Duration(milliseconds: 100),
-              child: Text(title, style: AppTextStyles.headingSemiBold),
+              child: Text(title, style: AppTextStyles.headingSemiBold(context)),
             ),
           ),
           if (showSeeAll == true)
@@ -34,7 +34,7 @@ class ExploreSectionTitle extends StatelessWidget {
                 delay: const Duration(milliseconds: 100),
                 child: Text(
                   "See All",
-                  style: AppTextStyles.captionMedium.copyWith(
+                  style: AppTextStyles.captionMedium(context).copyWith(
                     color: AppColors.primary,
                   ),
                 ),

@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/report/domain/entity/planet_positions_response_entity.dart';
@@ -18,14 +17,14 @@ class PlanetPositions extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        _buildSectionTitle(context),
         const SizedBox(height: 16),
-        _buildPlanetList(),
+        _buildPlanetList(context),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
+  Widget _buildSectionTitle(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
@@ -34,9 +33,9 @@ class PlanetPositions extends StatelessWidget {
             delay: const Duration(milliseconds: 100),
             child: Text(
               'Planet Positions',
-              style: AppTextStyles.headingSemiBold.copyWith(
-                fontStyle: FontStyle.italic,
-              ),
+              style: AppTextStyles.headingSemiBold(
+                context,
+              ).copyWith(fontStyle: FontStyle.italic),
             ),
           ),
           const Spacer(),
@@ -45,9 +44,9 @@ class PlanetPositions extends StatelessWidget {
             child: Text(
               "${items?.meta.houseSystem} • ${items?.meta.system} "
                   .toUpperCase(),
-              style: AppTextStyles.captionSemiBold.copyWith(
-                color: AppColors.textTertiary,
-              ),
+              style: AppTextStyles.captionSemiBold(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
             ),
           ),
         ],
@@ -55,13 +54,13 @@ class PlanetPositions extends StatelessWidget {
     );
   }
 
-  Widget _buildPlanetList() {
+  Widget _buildPlanetList(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(0, 16, 0, 16),
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
+        border: Border.all(color: Theme.of(context).dividerColor),
       ),
       child: Column(
         children: [
@@ -70,9 +69,9 @@ class PlanetPositions extends StatelessWidget {
               delay: Duration(milliseconds: 100 + 100 * i),
               child: Column(
                 children: [
-                  _buildPlanetItemCard(items!.planetPositions[i]),
+                  _buildPlanetItemCard(context, items!.planetPositions[i]),
                   if (i != items!.planetPositions.length - 1)
-                    Divider(color: AppColors.borderLight, height: 24),
+                    Divider(color: Theme.of(context).dividerColor, height: 24),
                 ],
               ),
             ),
@@ -81,20 +80,28 @@ class PlanetPositions extends StatelessWidget {
     );
   }
 
-  Widget _buildPlanetItemCard(PlanetPositionsEntity item) {
+  Widget _buildPlanetItemCard(
+    BuildContext context,
+    PlanetPositionsEntity item,
+  ) {
+    final planetColor = StringColorUtil.planetColor(item.planet);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(6),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: StringColorUtil.planetColor(item.planet).shade50,
+              color: isDark
+                  ? planetColor.withValues(alpha: 0.2)
+                  : planetColor.shade50,
             ),
             child: Icon(
               IconUtils.getPlanetIcon(item.planet),
-              color: StringColorUtil.planetColor(item.planet),
+              color: planetColor,
               size: 20,
             ),
           ),
@@ -106,17 +113,26 @@ class PlanetPositions extends StatelessWidget {
                   children: [
                     Text(
                       item.planet.capitalize(),
-                      style: AppTextStyles.subHeadingSemiBold,
+                      style: AppTextStyles.subHeadingSemiBold(context),
                     ),
                     const Spacer(),
-                    Text(item.sign, style: AppTextStyles.subHeadingRegular),
+                    Text(
+                      item.sign,
+                      style: AppTextStyles.subHeadingRegular(context),
+                    ),
                   ],
                 ),
                 Row(
                   children: [
-                    Text(item.role, style: AppTextStyles.captionRegular),
+                    Text(
+                      item.role,
+                      style: AppTextStyles.captionRegular(context),
+                    ),
                     const Spacer(),
-                    Text(item.dms, style: AppTextStyles.captionRegular),
+                    Text(
+                      item.dms,
+                      style: AppTextStyles.captionRegular(context),
+                    ),
                   ],
                 ),
               ],

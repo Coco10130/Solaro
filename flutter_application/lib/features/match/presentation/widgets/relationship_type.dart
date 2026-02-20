@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/match/domain/entity/relationship_type_entity.dart';
@@ -64,11 +63,17 @@ class RelationshipType extends StatelessWidget {
           SelectRelationshipTypeEvent(relationshipType: item.heading),
         );
       },
-      child: _buildCardContainer(isSelected, item.heading, item.subheading),
+      child: _buildCardContainer(
+        context,
+        isSelected,
+        item.heading,
+        item.subheading,
+      ),
     );
   }
 
   Widget _buildCardContainer(
+    BuildContext context,
     bool isSelected,
     String heading,
     String subheading,
@@ -77,17 +82,19 @@ class RelationshipType extends StatelessWidget {
       duration: const Duration(milliseconds: 300),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isSelected
-              ? AppColors.primary
-              : AppColors.borderLight.withValues(alpha: 0.1),
+              ? Theme.of(context).colorScheme.primary
+              : Theme.of(context).dividerColor.withValues(alpha: 0.1),
         ),
         boxShadow: isSelected
             ? [
                 BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.2),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.primary.withValues(alpha: 0.2),
                   blurRadius: 8,
                   offset: const Offset(0, 4),
                 ),
@@ -100,29 +107,36 @@ class RelationshipType extends StatelessWidget {
                 ),
               ],
       ),
-      child: _buildCardContents(heading, subheading),
+      child: _buildCardContents(context, heading, subheading),
     );
   }
 
-  Widget _buildCardContents(String heading, String subheading) {
+  Widget _buildCardContents(
+    BuildContext context,
+    String heading,
+    String subheading,
+  ) {
+    final color = StringColorUtil.getRelationshipTypeColor(heading);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: StringColorUtil.getRelationshipTypeColor(heading).shade50,
+            color: isDark ? color.withValues(alpha: 0.2) : color.shade50,
             shape: BoxShape.circle,
           ),
           child: Icon(
             IconUtils.getRelationshipTypeIcon(heading),
             size: 20,
-            color: StringColorUtil.getRelationshipTypeColor(heading),
+            color: color,
           ),
         ),
         const SizedBox(height: 12),
-        Text(heading.capitalize(), style: AppTextStyles.bodySemiBold),
-        Text(subheading, style: AppTextStyles.captionRegular),
+        Text(heading.capitalize(), style: AppTextStyles.bodySemiBold(context)),
+        Text(subheading, style: AppTextStyles.captionRegular(context)),
       ],
     );
   }

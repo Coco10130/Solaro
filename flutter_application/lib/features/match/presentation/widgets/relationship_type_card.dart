@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/match/domain/entity/compatibility_data_entity.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/utils/color_util.dart';
@@ -6,23 +7,28 @@ import '../../../../core/utils/icon_utils.dart';
 import '../../../../core/utils/text_util.dart';
 
 class RelationshipTypeCard extends StatelessWidget {
-  final String relationshipType;
+  final SummaryEntity summaryEntity;
 
-  const RelationshipTypeCard({super.key, required this.relationshipType});
+  const RelationshipTypeCard({super.key, required this.summaryEntity});
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final relationshipColor = StringColorUtil.getRelationshipTypeColor(
+      summaryEntity.relationshipType,
+    );
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: StringColorUtil.getRelationshipTypeColor(
-          relationshipType,
-        ).shade50,
+        color: isDark
+            ? relationshipColor.withValues(alpha: 0.2)
+            : relationshipColor.shade50,
         border: Border.all(
-          color: StringColorUtil.getRelationshipTypeColor(
-            relationshipType,
-          ).shade100,
+          color: isDark
+              ? relationshipColor.withValues(alpha: 0.2)
+              : relationshipColor.shade100,
         ),
       ),
       child: Row(
@@ -30,13 +36,13 @@ class RelationshipTypeCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: StringColorUtil.getRelationshipTypeColor(relationshipType),
+              color: relationshipColor,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
               child: Icon(
                 IconUtils.getRelationshipTypeIcon(
-                  relationshipType,
+                  summaryEntity.relationshipType,
                   isFill: true,
                 ),
                 size: 24,
@@ -51,27 +57,23 @@ class RelationshipTypeCard extends StatelessWidget {
               children: [
                 Text(
                   'RELATIONSHIP TYPE',
-                  style: AppTextStyles.captionSemiBold.copyWith(
-                    color: StringColorUtil.getRelationshipTypeColor(
-                      relationshipType,
-                    ),
-                  ),
+                  style: AppTextStyles.captionSemiBold(
+                    context,
+                  ).copyWith(color: relationshipColor),
                 ),
                 Text(
-                  relationshipType.capitalize(),
-                  style: AppTextStyles.subHeadingBold,
+                  summaryEntity.relationshipType.capitalize(),
+                  style: AppTextStyles.subHeadingBold(context),
                 ),
               ],
             ),
           ),
           const SizedBox(width: 16),
           Text(
-            "Libra x Aquarius",
-            style: AppTextStyles.bodyBold.copyWith(
-              color: StringColorUtil.getRelationshipTypeColor(
-                relationshipType,
-              ).shade700,
-            ),
+            summaryEntity.zodiacPairing,
+            style: AppTextStyles.bodyBold(
+              context,
+            ).copyWith(color: relationshipColor.shade700),
           ),
         ],
       ),

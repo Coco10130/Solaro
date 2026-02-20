@@ -122,10 +122,11 @@ class TodaysFocus extends StatelessWidget {
   }
 
   Widget _buildTags(BuildContext context, String tag) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: isDark ? Colors.white38 : Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(500),
       ),
       child: Text(

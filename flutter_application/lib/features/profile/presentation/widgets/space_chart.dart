@@ -60,12 +60,12 @@ class _SpaceChartState extends State<SpaceChart>
             ),
           ),
         ),
-        _buildLabel(),
+        _buildLabel(context),
       ],
     );
   }
 
-  Widget _buildLabel() {
+  Widget _buildLabel(BuildContext context) {
     return Positioned(
       bottom: 16,
       left: 0,
@@ -83,23 +83,23 @@ class _SpaceChartState extends State<SpaceChart>
             children: [
               Text(
                 "${widget.label?.sunSign} Sun",
-                style: AppTextStyles.captionSemiBold.copyWith(
-                  color: Colors.white,
-                ),
+                style: AppTextStyles.captionSemiBold(
+                  context,
+                ).copyWith(color: Colors.white),
               ),
               const SizedBox(width: 6),
               Text(
                 "•",
-                style: AppTextStyles.captionSemiBold.copyWith(
-                  color: Colors.white,
-                ),
+                style: AppTextStyles.captionSemiBold(
+                  context,
+                ).copyWith(color: Colors.white),
               ),
               const SizedBox(width: 6),
               Text(
                 "${widget.label?.dominantElement} Dominant",
-                style: AppTextStyles.captionSemiBold.copyWith(
-                  color: Colors.white,
-                ),
+                style: AppTextStyles.captionSemiBold(
+                  context,
+                ).copyWith(color: Colors.white),
               ),
             ],
           ),

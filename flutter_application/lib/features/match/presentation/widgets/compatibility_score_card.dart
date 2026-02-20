@@ -17,11 +17,11 @@ class CompatibilityScoreCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          _buildCompatibilityScore(),
+          _buildCompatibilityScore(context),
           const SizedBox(height: 16),
           Text(
             summary.matchLabel,
-            style: AppTextStyles.headingBold.copyWith(
+            style: AppTextStyles.headingBold(context).copyWith(
               fontStyle: FontStyle.italic,
               color: Colors.white,
             ),
@@ -30,9 +30,9 @@ class CompatibilityScoreCard extends StatelessWidget {
           Text(
             summary.tagline,
             textAlign: TextAlign.center,
-            style: AppTextStyles.bodyMedium.copyWith(
-              color: Colors.white.withValues(alpha: 0.8),
-            ),
+            style: AppTextStyles.bodyMedium(
+              context,
+            ).copyWith(color: Colors.white.withValues(alpha: 0.8)),
           ),
         ],
       ),
@@ -94,7 +94,7 @@ class CompatibilityScoreCard extends StatelessWidget {
     );
   }
 
-  Widget _buildCompatibilityScore() {
+  Widget _buildCompatibilityScore(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(40),
       decoration: BoxDecoration(
@@ -105,16 +105,16 @@ class CompatibilityScoreCard extends StatelessWidget {
         children: [
           Text(
             summary.totalScore.toString(),
-            style: AppTextStyles.headingBold.copyWith(
-              color: Colors.white,
-              fontSize: 48,
-              height: 0.9,
-            ),
+            style: AppTextStyles.headingBold(
+              context,
+            ).copyWith(color: Colors.white, fontSize: 48, height: 0.9),
           ),
           const SizedBox(height: 4),
           Text(
             'SCORE',
-            style: AppTextStyles.bodyBold.copyWith(color: Colors.white70),
+            style: AppTextStyles.bodyBold(
+              context,
+            ).copyWith(color: Colors.white70),
           ),
         ],
       ),

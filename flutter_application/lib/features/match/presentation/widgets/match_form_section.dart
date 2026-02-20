@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../personalization/presentation/bloc/place/place_bloc.dart';
 import '../../../personalization/presentation/bloc/place/place_event.dart';
@@ -75,8 +74,10 @@ class _MatchFormSectionState extends State<MatchFormSection> {
           padding: const EdgeInsets.symmetric(horizontal: 4.0),
           child: Text(
             "Exact birth time can provide more accurate compatibility insights, but it's optional. If unknown, we'll use a default time for calculations.",
-            style: AppTextStyles.captionRegular.copyWith(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
+            style: AppTextStyles.captionRegular(context).copyWith(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSecondary.withValues(alpha: 0.5),
             ),
           ),
         ),
@@ -111,7 +112,8 @@ class _MatchFormSectionState extends State<MatchFormSection> {
 
         // Show results below
         if (placeState.placesEntity != null &&
-            placeState.placesEntity!.isNotEmpty)
+            placeState.placesEntity!.isNotEmpty &&
+            placeState.status != PlaceStateStatus.loading)
           SearchedPlaces(
             placeState: placeState,
             onPlaceTap: (place) {
@@ -140,7 +142,7 @@ class _MatchFormSectionState extends State<MatchFormSection> {
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Center(
@@ -152,15 +154,15 @@ class _MatchFormSectionState extends State<MatchFormSection> {
               height: 16,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: AppColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
             const SizedBox(width: 12),
             Text(
               'Searching...',
-              style: AppTextStyles.bodyRegular.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
           ],
         ),

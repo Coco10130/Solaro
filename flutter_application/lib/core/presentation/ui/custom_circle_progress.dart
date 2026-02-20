@@ -2,14 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 
-import '../../../config/theme/app_colors.dart';
-
 class CustomCircleProgress extends StatefulWidget {
   final String? navigationRoute;
   final Object? navigationExtra;
   final double percent;
   final double radius;
-  final Color card;
+  final Color? card;
   final double lineWidth;
   final double fontSize;
 
@@ -19,7 +17,7 @@ class CustomCircleProgress extends StatefulWidget {
     this.navigationExtra,
     required this.percent,
     this.radius = 100.0,
-    this.card = AppColors.secondaryBackground,
+    this.card,
     this.lineWidth = 24.0,
     this.fontSize = 24,
   });
@@ -102,13 +100,13 @@ class _CustomCircleProgressState extends State<CustomCircleProgress>
       radius: widget.radius,
       lineWidth: widget.lineWidth,
       animation: false,
-      progressColor: AppColors.primary,
-      backgroundColor: widget.card,
+      progressColor: Theme.of(context).colorScheme.primary,
+      backgroundColor: widget.card ?? Theme.of(context).colorScheme.surface,
       circularStrokeCap: CircularStrokeCap.round,
       center: Text(
         '$displayPercent%',
         style: TextStyle(
-          color: AppColors.textPrimary,
+          color: Theme.of(context).colorScheme.onPrimary,
           fontWeight: FontWeight.w600,
           fontSize: widget.fontSize,
         ),

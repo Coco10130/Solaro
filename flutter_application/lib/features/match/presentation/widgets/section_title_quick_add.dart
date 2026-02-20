@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class SectionTitleQuickAdd extends StatelessWidget {
@@ -14,8 +13,8 @@ class SectionTitleQuickAdd extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Text(
         title.toUpperCase(),
-        style: AppTextStyles.captionBold.copyWith(
-          color: AppColors.textTertiary,
+        style: AppTextStyles.captionBold(context).copyWith(
+          color: Theme.of(context).colorScheme.onTertiary,
         ),
       ),
     );

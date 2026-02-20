@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class HouseCard extends StatelessWidget {
@@ -20,8 +19,8 @@ class HouseCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderLight),
-        color: AppColors.secondaryBackground,
+        border: Border.all(color: Theme.of(context).dividerColor),
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -31,21 +30,21 @@ class HouseCard extends StatelessWidget {
             children: [
               Text(
                 "$roman House".toUpperCase(),
-                style: AppTextStyles.captionBold.copyWith(
-                  color: AppColors.textTertiary,
-                ),
+                style: AppTextStyles.captionBold(
+                  context,
+                ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
               ),
               const Spacer(),
               Text(
                 dms,
-                style: AppTextStyles.captionBold.copyWith(
-                  color: AppColors.textTertiary,
-                ),
+                style: AppTextStyles.captionBold(
+                  context,
+                ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          Text(sign, style: AppTextStyles.subHeadingSemiBold),
+          Text(sign, style: AppTextStyles.subHeadingSemiBold(context)),
         ],
       ),
     );

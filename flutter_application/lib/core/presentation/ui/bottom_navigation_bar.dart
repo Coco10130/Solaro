@@ -44,19 +44,19 @@ class MyBottomNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.borderLight)),
+        border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
       ),
       child: BottomNavigationBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         type: BottomNavigationBarType.fixed,
         currentIndex: _calculateSelectedIndex(context),
         onTap: (index) => _onItemTapped(context, index),
-        selectedItemColor: AppColors.primaryDefault,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
         unselectedItemColor: AppColors.textSecondary,
-        selectedLabelStyle: AppTextStyles.bodyBold,
-        unselectedLabelStyle: AppTextStyles.bodyRegular.copyWith(
-          color: AppColors.textSecondary,
-        ),
+        selectedLabelStyle: AppTextStyles.bodyBold(context),
+        unselectedLabelStyle: AppTextStyles.bodyRegular(
+          context,
+        ).copyWith(color: AppColors.textSecondary),
         items: [
           BottomNavigationBarItem(
             icon: Icon(PhosphorIcons.house(PhosphorIconsStyle.regular)),

@@ -21,7 +21,7 @@ class SectionCard extends StatelessWidget {
       children: [
         Icon(icon, size: 20, color: AppColors.textPrimary),
         SizedBox(width: 16),
-        Expanded(child: Text(title, style: AppTextStyles.bodyMedium)),
+        Expanded(child: Text(title, style: AppTextStyles.bodyMedium(context))),
         SizedBox(width: 16),
         if (showArrow)
           Icon(

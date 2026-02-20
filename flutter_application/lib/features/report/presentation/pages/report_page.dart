@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
 import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_event.dart';
@@ -177,7 +176,7 @@ class _ReportPageState extends State<ReportPage> {
       pinned: true,
       expandedHeight: 143,
       collapsedHeight: 143,
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       elevation: 0,
       scrolledUnderElevation: 0,
       automaticallyImplyLeading: false,
@@ -185,7 +184,9 @@ class _ReportPageState extends State<ReportPage> {
         duration: const Duration(milliseconds: 600),
         child: Container(
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: AppColors.borderLight)),
+            border: Border(
+              bottom: BorderSide(color: Theme.of(context).dividerColor),
+            ),
           ),
           child: Column(
             children: [

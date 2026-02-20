@@ -40,7 +40,7 @@ class DeepDives extends StatelessWidget {
               final itemIndex = index ~/ 2;
               return FadeInLeft(
                 delay: Duration(milliseconds: 100 + 100 * itemIndex),
-                child: _buildDeepDivesCard(items[itemIndex]),
+                child: _buildDeepDivesCard(context, items[itemIndex]),
               );
             } else {
               return SizedBox(height: 16);
@@ -51,7 +51,7 @@ class DeepDives extends StatelessWidget {
     );
   }
 
-  Widget _buildDeepDivesCard(DeepDivesEntity item) {
+  Widget _buildDeepDivesCard(BuildContext context, DeepDivesEntity item) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -79,13 +79,13 @@ class DeepDives extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.heading, style: AppTextStyles.bodySemiBold),
+                Text(item.heading, style: AppTextStyles.bodySemiBold(context)),
                 const SizedBox(height: 4),
                 Text(
                   item.description,
-                  style: AppTextStyles.captionRegular.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.captionRegular(
+                    context,
+                  ).copyWith(color: AppColors.textSecondary),
                 ),
               ],
             ),
@@ -98,7 +98,9 @@ class DeepDives extends StatelessWidget {
             ),
             child: Text(
               item.price,
-              style: AppTextStyles.captionRegular.copyWith(height: 0.9),
+              style: AppTextStyles.captionRegular(
+                context,
+              ).copyWith(height: 0.9),
             ),
           ),
           const SizedBox(width: 12),

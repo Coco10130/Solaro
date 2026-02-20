@@ -12,11 +12,11 @@ class UserDetails extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('San Francisco CA', style: AppTextStyles.subHeadingBold),
+            Text('San Francisco CA', style: AppTextStyles.subHeadingBold(context)),
             const SizedBox(height: 2),
             Text(
               "Oct 24, 1995 • 10:42 AM",
-              style: AppTextStyles.bodyRegular.copyWith(
+              style: AppTextStyles.bodyRegular(context).copyWith(
                 color: AppColors.textSecondary,
               ),
             ),

@@ -34,7 +34,7 @@ class Charts extends StatelessWidget {
           itemBuilder: (context, index) {
             return ZoomIn(
               delay: Duration(milliseconds: 100 + 100 * index),
-              child: _buildChartsCard(items[index]),
+              child: _buildChartsCard(context, items[index]),
             );
           },
         ),
@@ -42,7 +42,7 @@ class Charts extends StatelessWidget {
     );
   }
 
-  Widget _buildChartsCard(ChartsEntity item) {
+  Widget _buildChartsCard(BuildContext context, ChartsEntity item) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -65,8 +65,8 @@ class Charts extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          Text(item.heading, style: AppTextStyles.bodySemiBold),
-          Text(item.subheading, style: AppTextStyles.captionRegular),
+          Text(item.heading, style: AppTextStyles.bodySemiBold(context)),
+          Text(item.subheading, style: AppTextStyles.captionRegular(context)),
         ],
       ),
     );

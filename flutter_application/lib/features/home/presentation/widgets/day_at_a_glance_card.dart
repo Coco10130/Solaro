@@ -25,6 +25,7 @@ class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
   Widget build(BuildContext context) {
     final color = _getColor(widget.heading);
     final icon = _getIconData(widget.heading);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
       onTap: () {
@@ -42,7 +43,9 @@ class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
           border: Border.all(color: Theme.of(context).dividerColor),
           boxShadow: [
             BoxShadow(
-              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.02),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.02),
               blurRadius: 4,
               offset: const Offset(0, 4),
             ),
@@ -56,7 +59,9 @@ class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: color.shade50,
+                    color: isDark
+                        ? color.withValues(alpha: 0.2)
+                        : color.shade50,
                   ),
                   child: Icon(icon, color: color),
                 ),
@@ -84,9 +89,9 @@ class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
                         duration: const Duration(milliseconds: 200),
                         child: Text(
                           widget.description,
-                          style: AppTextStyles.bodyRegular(
-                            context,
-                          ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+                          style: AppTextStyles.bodyRegular(context).copyWith(
+                            color: Theme.of(context).colorScheme.onSecondary,
+                          ),
                         ),
                       ),
                     )
@@ -106,9 +111,9 @@ class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
           widget.heading.toUpperCase(),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppTextStyles.captionSemiBold(context).copyWith(
-            color: Theme.of(context).colorScheme.onTertiary,
-          ),
+          style: AppTextStyles.captionSemiBold(
+            context,
+          ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
         ),
         const SizedBox(height: 4),
         Text(

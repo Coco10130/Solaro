@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -31,8 +30,8 @@ class Header extends StatelessWidget {
                       delay: const Duration(milliseconds: 50),
                       child: Text(
                         'SOLARO',
-                        style: AppTextStyles.captionBold.copyWith(
-                          color: AppColors.textSecondary,
+                        style: AppTextStyles.captionBold(context).copyWith(
+                          color: Theme.of(context).colorScheme.onSecondary,
                           letterSpacing: 3,
                         ),
                       ),
@@ -48,9 +47,9 @@ class Header extends StatelessWidget {
                       ? TextAlign.start
                       : TextAlign.center,
                   maxLines: 1,
-                  style: AppTextStyles.headingSemiBold.copyWith(
-                    fontStyle: FontStyle.italic,
-                  ),
+                  style: AppTextStyles.headingSemiBold(
+                    context,
+                  ).copyWith(fontStyle: FontStyle.italic),
                 ),
               ),
             ),
@@ -82,12 +81,14 @@ class Header extends StatelessWidget {
       children: [
         report
             ? _buildContainer(
+                context,
                 PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
               )
             : SizedBox.shrink(),
 
         explore
             ? _buildContainer(
+                context,
                 PhosphorIcons.bagSimple(PhosphorIconsStyle.regular),
               )
             : SizedBox.shrink(),
@@ -102,7 +103,7 @@ class Header extends StatelessWidget {
             padding: const EdgeInsets.all(2),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.card,
+              color: Theme.of(context).cardColor,
               boxShadow: [
                 BoxShadow(
                   color: Colors.deepPurple.withValues(alpha: 0.12),
@@ -110,20 +111,23 @@ class Header extends StatelessWidget {
                 ),
               ],
             ),
-            child: _buildUserImage(currentUserState),
+            child: _buildUserImage(context, currentUserState),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildUserImage(CurrentUserState currentUserState) {
+  Widget _buildUserImage(
+    BuildContext context,
+    CurrentUserState currentUserState,
+  ) {
     return Container(
       height: 28,
       width: 28,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         image: currentUserState.userEntity?.userImage != null
             ? DecorationImage(
                 image: NetworkImage(currentUserState.userEntity!.userImage),
@@ -135,18 +139,18 @@ class Header extends StatelessWidget {
           ? Icon(
               PhosphorIcons.user(PhosphorIconsStyle.regular),
               size: 14,
-              color: AppColors.textSecondary,
+              color: Theme.of(context).colorScheme.onSecondary,
             )
           : null,
     );
   }
 
-  Widget _buildContainer(IconData icon) {
+  Widget _buildContainer(BuildContext context, IconData icon) {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
       ),
       child: Icon(icon, size: 16),
     );

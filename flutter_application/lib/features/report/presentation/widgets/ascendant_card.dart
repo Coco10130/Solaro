@@ -2,7 +2,6 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class AscendantCard extends StatelessWidget {
@@ -23,7 +22,7 @@ class AscendantCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.primaryDefault,
+        color: Theme.of(context).colorScheme.primary,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -37,14 +36,14 @@ class AscendantCard extends StatelessWidget {
                   children: [
                     Text(
                       "ascendant (rising)".toUpperCase(),
-                      style: AppTextStyles.captionBold.copyWith(
-                        color: Color(0xFFA0A0B8),
-                      ),
+                      style: AppTextStyles.captionBold(
+                        context,
+                      ).copyWith(color: Color(0xFFA0A0B8)),
                     ),
                     const SizedBox(height: 12),
                     Text(
                       sign,
-                      style: AppTextStyles.headingSemiBold.copyWith(
+                      style: AppTextStyles.headingSemiBold(context).copyWith(
                         color: Colors.white,
                         fontSize: 32,
                         height: 0.9,
@@ -65,7 +64,7 @@ class AscendantCard extends StatelessWidget {
                   ),
                   child: Icon(
                     PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-                    color: AppColors.background,
+                    color: Colors.white,
                   ),
                 ),
               ),
@@ -78,16 +77,16 @@ class AscendantCard extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: AppTextStyles.captionRegular.copyWith(
-                  color: Color(0xFFA0A0B8),
-                ),
+                style: AppTextStyles.captionRegular(
+                  context,
+                ).copyWith(color: Color(0xFFA0A0B8)),
               ),
               const Spacer(),
               Text(
                 dms,
-                style: AppTextStyles.captionRegular.copyWith(
-                  color: Color(0xFFA0A0B8),
-                ),
+                style: AppTextStyles.captionRegular(
+                  context,
+                ).copyWith(color: Color(0xFFA0A0B8)),
               ),
             ],
           ),

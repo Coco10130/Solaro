@@ -25,7 +25,7 @@ class ChartSectionTitle extends StatelessWidget {
         children: [
           FadeInLeft(
             delay: const Duration(milliseconds: 100),
-            child: Text(title, style: AppTextStyles.headingMedium),
+            child: Text(title, style: AppTextStyles.headingMedium(context)),
           ),
           const Spacer(),
           showIcon

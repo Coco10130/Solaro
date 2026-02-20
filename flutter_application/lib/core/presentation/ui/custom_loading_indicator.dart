@@ -2,8 +2,6 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import '../../../config/theme/app_colors.dart';
-
 class CustomLoadingIndicator extends StatelessWidget {
   const CustomLoadingIndicator({super.key});
 
@@ -20,12 +18,12 @@ class CustomLoadingIndicator extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
             child: Container(
               decoration: BoxDecoration(
-                color: AppColors.card,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(24),
               ),
-              child: const Center(
+              child: Center(
                 child: CircularProgressIndicator(
-                  color: AppColors.primaryDefault,
+                  color: Theme.of(context).colorScheme.primary,
                   strokeCap: StrokeCap.round,
                 ),
               ),

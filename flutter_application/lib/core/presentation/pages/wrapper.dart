@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_bloc.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/compatibility_insights/compatibility_insights_bloc.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_bloc.dart';
@@ -85,7 +84,6 @@ class Wrapper extends StatelessWidget {
         ),
       ],
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: SafeArea(child: child),
         bottomNavigationBar: MyBottomNavigationBar(),
       ),

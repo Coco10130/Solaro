@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,14 +41,14 @@ class UserDataCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.primaryDefault,
+            color: Theme.of(context).colorScheme.primary,
           ),
           child: Center(
             child: Text(
               initials,
-              style: AppTextStyles.subHeadingSemiBold.copyWith(
-                color: Colors.white,
-              ),
+              style: AppTextStyles.subHeadingSemiBold(
+                context,
+              ).copyWith(color: Colors.white),
             ),
           ),
         ),
@@ -62,11 +61,11 @@ class UserDataCard extends StatelessWidget {
                 birthPlaceName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.subHeadingSemiBold,
+                style: AppTextStyles.subHeadingSemiBold(context),
               ),
               Text(
                 "${userDetails?.birthDate.toReadableDate().toUpperCase()}",
-                style: AppTextStyles.captionSemiBold,
+                style: AppTextStyles.captionSemiBold(context),
               ),
             ],
           ),

@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
@@ -19,28 +18,28 @@ class Aspects extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        _buildSectionTitle(context),
         const SizedBox(height: 16),
         _buildAspectsList(),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
+  Widget _buildSectionTitle(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
           Text(
             'Aspects',
-            style: AppTextStyles.headingSemiBold.copyWith(
-              fontStyle: FontStyle.italic,
-            ),
+            style: AppTextStyles.headingSemiBold(
+              context,
+            ).copyWith(fontStyle: FontStyle.italic),
           ),
           const Spacer(),
           Icon(
             PhosphorIcons.funnel(PhosphorIconsStyle.regular),
-            color: AppColors.textSecondary,
+            color: Theme.of(context).colorScheme.onSecondary,
           ),
         ],
       ),
@@ -57,17 +56,19 @@ class Aspects extends StatelessWidget {
         final aspect = aspects!.aspects[index];
         return FadeInLeft(
           delay: Duration(milliseconds: 100 + 100 * index),
-          child: _buildAspectCard(aspect),
+          child: _buildAspectCard(context, aspect),
         );
       },
     );
   }
 
-  Widget _buildAspectCard(AspectsEntity aspect) {
+  Widget _buildAspectCard(BuildContext context, AspectsEntity aspect) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderLight),
+        border: Border.all(color: Theme.of(context).dividerColor),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -80,10 +81,12 @@ class Aspects extends StatelessWidget {
                 Positioned(
                   left: 30,
                   child: _buildPlanetContainer(
+                    isDark,
+                    context,
                     aspect.between[1],
                   ), // Second planet
                 ),
-                _buildPlanetContainer(aspect.between[0]),
+                _buildPlanetContainer(isDark, context, aspect.between[0]),
               ],
             ),
           ),
@@ -96,11 +99,11 @@ class Aspects extends StatelessWidget {
                   aspect.description,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodyBold,
+                  style: AppTextStyles.bodyBold(context),
                 ),
                 Text(
                   "${aspect.type.capitalize()} • ${aspect.orbDisplay}",
-                  style: AppTextStyles.captionRegular,
+                  style: AppTextStyles.captionRegular(context),
                 ),
               ],
             ),
@@ -109,13 +112,17 @@ class Aspects extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.green.shade50,
+              color: isDark
+                  ? Colors.green.withValues(alpha: 0.2)
+                  : Colors.green.shade50,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Center(
               child: Text(
                 aspect.aspect.toUpperCase(),
-                style: AppTextStyles.captionBold.copyWith(color: Colors.green),
+                style: AppTextStyles.captionBold(
+                  context,
+                ).copyWith(color: Colors.green),
               ),
             ),
           ),
@@ -124,19 +131,30 @@ class Aspects extends StatelessWidget {
     );
   }
 
-  Widget _buildPlanetContainer(String planet) {
+  Widget _buildPlanetContainer(
+    bool isDark,
+    BuildContext context,
+    String planet,
+  ) {
+    final planetColor = StringColorUtil.planetColor(planet);
+
     return Container(
       width: 40,
       height: 40,
       decoration: BoxDecoration(
-        color: StringColorUtil.planetColor(planet).shade50,
+        color: isDark
+            ? planetColor.withValues(alpha: 0.2)
+            : planetColor.shade50,
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.background, width: 2),
+        border: Border.all(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          width: 2,
+        ),
       ),
       child: Center(
         child: Icon(
           IconUtils.getPlanetIcon(planet),
-          color: StringColorUtil.planetColor(planet),
+          color: planetColor,
           size: 20,
         ),
       ),

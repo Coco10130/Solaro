@@ -7,7 +7,6 @@ import 'package:flutter_application/features/match/presentation/bloc/match/match
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_circle_progress.dart';
 import '../../../../core/presentation/ui/snackbar.dart';
@@ -30,7 +29,6 @@ class MatchLoadingPage extends StatelessWidget {
         },
         builder: (context, state) {
           return Scaffold(
-            backgroundColor: AppColors.background,
             body: SafeArea(
               child: Container(
                 width: double.infinity,
@@ -46,14 +44,14 @@ class MatchLoadingPage extends StatelessWidget {
                     Text(
                       'Checking compatibility ...',
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.headingSemiBold,
+                      style: AppTextStyles.headingSemiBold(context),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       "We're analyzing your compatibility. This will only take a moment.",
                       textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyRegular.copyWith(
-                        color: AppColors.textSecondary,
+                      style: AppTextStyles.bodyRegular(context).copyWith(
+                        color: Theme.of(context).colorScheme.onSecondary,
                       ),
                     ),
                   ],

@@ -32,13 +32,13 @@ class UserCard extends StatelessWidget {
                   user?.fullName ?? 'Unknown User',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.subHeadingBold,
+                  style: AppTextStyles.subHeadingBold(context),
                 ),
                 Text(
                   user?.email ?? 'No email available',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.bodyRegular.copyWith(
+                  style: AppTextStyles.bodyRegular(context).copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),

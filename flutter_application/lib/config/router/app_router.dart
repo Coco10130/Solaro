@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/pages/not_found_page.dart';
 import 'package:flutter_application/core/presentation/pages/wrapper.dart';
 import 'package:flutter_application/core/utils/navigation_utils.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_application/features/settings/presentation/pages/setting
 import 'package:go_router/go_router.dart';
 
 import '../../core/storage/secure_storage.dart';
+import '../../features/auth/domain/usecases/get_current_user_use_case.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/match/domain/entity/match_entity.dart';
@@ -57,11 +59,30 @@ class AppRouter {
 
     _hasInitializedAuth = true;
 
-    // If not authenticated and not going to auth pages, redirect to welcome
-    if (isAuthenticated && isGoingToAuth) return '/home';
-    if (!isAuthenticated && !isGoingToAuth) return '/welcome';
+    if (isAuthenticated && isGoingToAuth) {
+      final hasUserData = await _checkUserData();
+      if (!hasUserData) {
+        return '/personalization';
+      }
+      return '/home';
+    }
 
+    if (!isAuthenticated && !isGoingToAuth) {
+      return '/welcome';
+    }
     return null;
+  }
+
+  Future<bool> _checkUserData() async {
+    final result = await getIt<GetCurrentUserUseCase>().call();
+    return result.fold(
+      (failure) {
+        return false;
+      },
+      (userEntity) {
+        return userEntity.userDetails != null;
+      },
+    );
   }
 
   Future<bool> _checkAuthentication() async {

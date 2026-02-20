@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -17,7 +16,6 @@ class AllHousesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -38,7 +36,7 @@ class AllHousesPage extends StatelessWidget {
       pinned: true,
       expandedHeight: 56,
       collapsedHeight: 56,
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       elevation: 0,
       scrolledUnderElevation: 0,
       automaticallyImplyLeading: false,
@@ -71,7 +69,7 @@ class AllHousesPage extends StatelessWidget {
               child: Center(
                 child: Text(
                   'All Houses',
-                  style: AppTextStyles.subHeadingSemiBold,
+                  style: AppTextStyles.subHeadingSemiBold(context),
                 ),
               ),
             ),

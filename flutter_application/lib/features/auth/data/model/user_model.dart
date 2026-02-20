@@ -17,8 +17,8 @@ class UserModel extends UserEntity {
       userName: json['user_name'],
       email: json['email'],
       userImage: json['user_image'],
-      userDetails: json['userDetails'] != null
-          ? UserDetailsModel.fromJson(json['userDetails'])
+      userDetails: json['user_details'] != null
+          ? UserDetailsModel.fromJson(json['user_details'])
           : null,
     );
   }

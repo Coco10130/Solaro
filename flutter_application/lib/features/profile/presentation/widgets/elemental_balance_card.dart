@@ -24,7 +24,7 @@ class ElementalBalanceCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _buildIconCard(),
+          _buildIconCard(context),
           const SizedBox(height: 12),
           _buildProgressBar(),
         ],
@@ -32,7 +32,7 @@ class ElementalBalanceCard extends StatelessWidget {
     );
   }
 
-  Widget _buildIconCard() {
+  Widget _buildIconCard(BuildContext context) {
     return Row(
       children: [
         Container(
@@ -50,13 +50,15 @@ class ElementalBalanceCard extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 16),
-        Expanded(child: Text(element, style: AppTextStyles.bodySemiBold)),
+        Expanded(
+          child: Text(element, style: AppTextStyles.bodySemiBold(context)),
+        ),
         const SizedBox(width: 16),
         Text(
           '$percentages%',
-          style: AppTextStyles.captionBold.copyWith(
-            color: AppColors.textTertiary,
-          ),
+          style: AppTextStyles.captionBold(
+            context,
+          ).copyWith(color: AppColors.textTertiary),
         ),
       ],
     );

@@ -1,100 +1,99 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 
 class AppTextStyles {
-  static TextStyle headingBold = TextStyle(
+  static TextStyle headingBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 22,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle headingSemiBold = TextStyle(
+  static TextStyle headingSemiBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w600,
     fontSize: 22,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle headingMedium = TextStyle(
+  static TextStyle headingMedium(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 22,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle headingRegular = TextStyle(
+  static TextStyle headingRegular(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w400,
     fontSize: 22,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle subHeadingBold = TextStyle(
+  static TextStyle subHeadingBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 16,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle subHeadingSemiBold = TextStyle(
+  static TextStyle subHeadingSemiBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w600,
     fontSize: 16,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle subHeadingMedium = TextStyle(
+  static TextStyle subHeadingMedium(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 16,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle subHeadingRegular = TextStyle(
+  static TextStyle subHeadingRegular(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w400,
     fontSize: 16,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle bodyBold = TextStyle(
+  static TextStyle bodyBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 14,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle bodySemiBold = TextStyle(
+  static TextStyle bodySemiBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w600,
     fontSize: 14,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle bodyMedium = TextStyle(
+  static TextStyle bodyMedium(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 14,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle bodyRegular = TextStyle(
+  static TextStyle bodyRegular(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w400,
     fontSize: 14,
-    color: AppColors.textPrimary,
+    color: Theme.of(context).colorScheme.onPrimary,
   );
 
-  static TextStyle captionBold = TextStyle(
+  static TextStyle captionBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 12,
-    color: AppColors.textSecondary,
+    color: Theme.of(context).colorScheme.onSecondary,
   );
 
-  static TextStyle captionSemiBold = TextStyle(
+  static TextStyle captionSemiBold(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w600,
     fontSize: 12,
-    color: AppColors.textSecondary,
+    color: Theme.of(context).colorScheme.onSecondary,
   );
 
-  static TextStyle captionMedium = TextStyle(
+  static TextStyle captionMedium(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 12,
-    color: AppColors.textSecondary,
+    color: Theme.of(context).colorScheme.onSecondary,
   );
 
-  static TextStyle captionRegular = TextStyle(
+  static TextStyle captionRegular(BuildContext context) => TextStyle(
     fontWeight: FontWeight.w400,
     fontSize: 12,
-    color: AppColors.textSecondary,
+    color: Theme.of(context).colorScheme.onSecondary,
   );
 }

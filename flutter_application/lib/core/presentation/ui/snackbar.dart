@@ -41,7 +41,7 @@ void snackBar(
                 message.isNotEmpty
                     ? message[0].toUpperCase() + message.substring(1)
                     : message,
-                style: AppTextStyles.bodyMedium.copyWith(color: Colors.white),
+                style: AppTextStyles.bodyMedium(context).copyWith(color: Colors.white),
               ),
             ),
           ],

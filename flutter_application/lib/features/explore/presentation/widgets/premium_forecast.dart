@@ -16,7 +16,7 @@ class PremiumForecast extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
-        child: Stack(children: [_buildLightRadius(), _buildContents()]),
+        child: Stack(children: [_buildLightRadius(), _buildContents(context)]),
       ),
     );
   }
@@ -43,17 +43,17 @@ class PremiumForecast extends StatelessWidget {
     );
   }
 
-  Widget _buildContents() {
+  Widget _buildContents(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildContentsHeader(),
+          _buildContentsHeader(context),
           const SizedBox(height: 12),
           Text(
             "The 2026 Year Ahead",
-            style: AppTextStyles.headingMedium.copyWith(
+            style: AppTextStyles.headingMedium(context).copyWith(
               color: Colors.white,
               fontSize: 40,
               fontStyle: FontStyle.italic,
@@ -61,19 +61,21 @@ class PremiumForecast extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 80),
-          _buildContentsPrice(),
+          _buildContentsPrice(context),
         ],
       ),
     );
   }
 
-  Widget _buildContentsHeader() {
+  Widget _buildContentsHeader(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: Text(
             "Premium Forecast".toUpperCase(),
-            style: AppTextStyles.captionBold.copyWith(color: Color(0xFF99B4FC)),
+            style: AppTextStyles.captionBold(
+              context,
+            ).copyWith(color: Color(0xFF99B4FC)),
           ),
         ),
         Container(
@@ -94,7 +96,7 @@ class PremiumForecast extends StatelessWidget {
     );
   }
 
-  Widget _buildContentsPrice() {
+  Widget _buildContentsPrice(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -108,14 +110,16 @@ class PremiumForecast extends StatelessWidget {
             "A complete roadmap of your personal planetary shifts, career opportunities, and the deeper patterns influencing your decisions, timing, and growth.",
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.captionMedium.copyWith(color: Colors.white),
+            style: AppTextStyles.captionMedium(
+              context,
+            ).copyWith(color: Colors.white),
           ),
           const SizedBox(height: 32),
           Row(
             children: [
               Text(
                 "\$29.99",
-                style: AppTextStyles.headingBold.copyWith(color: Colors.white),
+                // style: AppTextStyles.headingBold.copyWith(color: Colors.white),
               ),
               const Spacer(),
               Container(
@@ -129,10 +133,9 @@ class PremiumForecast extends StatelessWidget {
                 ),
                 child: Text(
                   "View Report",
-                  style: AppTextStyles.captionBold.copyWith(
-                    color: AppColors.textPrimary,
-                    height: 0.9,
-                  ),
+                  style: AppTextStyles.captionBold(
+                    context,
+                  ).copyWith(color: AppColors.textPrimary, height: 0.9),
                 ),
               ),
             ],

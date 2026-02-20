@@ -13,7 +13,7 @@ class ProfileHeader extends StatelessWidget {
       children: [
         Text(
           'Profile',
-          style: AppTextStyles.headingSemiBold.copyWith(
+          style: AppTextStyles.headingSemiBold(context).copyWith(
             fontStyle: FontStyle.italic,
             fontSize: 32,
           ),

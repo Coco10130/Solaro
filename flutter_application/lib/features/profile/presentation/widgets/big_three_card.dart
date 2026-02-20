@@ -30,14 +30,14 @@ class BigThreeCard extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             planet.toUpperCase(),
-            style: AppTextStyles.captionSemiBold.copyWith(
+            style: AppTextStyles.captionSemiBold(context).copyWith(
               color: _getPlanetColor(planet),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             sign,
-            style: AppTextStyles.subHeadingSemiBold.copyWith(
+            style: AppTextStyles.subHeadingSemiBold(context).copyWith(
               fontStyle: FontStyle.italic,
             ),
           ),

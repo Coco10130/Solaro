@@ -27,7 +27,7 @@ class BackHeader extends StatelessWidget {
           child: Center(
             child: Text(
               title,
-              style: AppTextStyles.headingSemiBold.copyWith(
+              style: AppTextStyles.headingSemiBold(context).copyWith(
                 fontStyle: FontStyle.italic,
               ),
             ),

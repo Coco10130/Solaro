@@ -42,13 +42,13 @@ class LogoutModal extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('Logout', style: AppTextStyles.headingSemiBold),
+        Text('Logout', style: AppTextStyles.headingSemiBold(context)),
         const SizedBox(height: 24),
         Divider(color: AppColors.borderLight.withValues(alpha: 0.5)),
         const SizedBox(height: 24),
         Text(
           'Are you sure you want to logout?',
-          style: AppTextStyles.bodyRegular.copyWith(
+          style: AppTextStyles.bodyRegular(context).copyWith(
             color: AppColors.textSecondary,
           ),
         ),
@@ -69,7 +69,7 @@ class LogoutModal extends StatelessWidget {
                     child: Center(
                       child: Text(
                         'CANCEL',
-                        style: AppTextStyles.bodySemiBold.copyWith(
+                        style: AppTextStyles.bodySemiBold(context).copyWith(
                           color: AppColors.textSecondary,
                         ),
                       ),

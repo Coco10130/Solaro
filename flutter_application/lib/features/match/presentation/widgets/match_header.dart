@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -23,16 +22,15 @@ class MatchHeader extends StatelessWidget {
                 children: [
                   Text(
                     "Compatibility",
-                    style: AppTextStyles.headingSemiBold.copyWith(
-                      fontSize: 32,
-                      fontStyle: FontStyle.italic,
-                    ),
+                    style: AppTextStyles.headingSemiBold(
+                      context,
+                    ).copyWith(fontSize: 32, fontStyle: FontStyle.italic),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     "Check your synergy with others",
-                    style: AppTextStyles.subHeadingMedium.copyWith(
-                      color: AppColors.textSecondary,
+                    style: AppTextStyles.subHeadingMedium(context).copyWith(
+                      color: Theme.of(context).colorScheme.onSecondary,
                     ),
                   ),
                 ],
@@ -47,7 +45,7 @@ class MatchHeader extends StatelessWidget {
                 padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.card,
+                  color: Theme.of(context).cardColor,
                   boxShadow: [
                     BoxShadow(
                       color: Colors.deepPurple.withValues(alpha: 0.12),
@@ -55,7 +53,7 @@ class MatchHeader extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: _buildUserImage(currentUserState),
+                child: _buildUserImage(context, currentUserState),
               ),
             ),
           ],
@@ -64,13 +62,16 @@ class MatchHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildUserImage(CurrentUserState currentUserState) {
+  Widget _buildUserImage(
+    BuildContext context,
+    CurrentUserState currentUserState,
+  ) {
     return Container(
       height: 28,
       width: 28,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         image: currentUserState.userEntity?.userImage != null
             ? DecorationImage(
                 image: NetworkImage(currentUserState.userEntity!.userImage),
@@ -82,7 +83,7 @@ class MatchHeader extends StatelessWidget {
           ? Icon(
               PhosphorIcons.user(PhosphorIconsStyle.regular),
               size: 14,
-              color: AppColors.textSecondary,
+              color: Theme.of(context).colorScheme.onSecondary,
             )
           : null,
     );

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/features/match/domain/entity/key_insights_entity.dart';
@@ -32,17 +31,28 @@ class _KeyInsightsState extends State<KeyInsights> {
       children: [
         Text(
           'KEY INSIGHTS',
-          style: AppTextStyles.bodyBold.copyWith(color: AppColors.textTertiary),
+          style: AppTextStyles.bodyBold(
+            context,
+          ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
         ),
         const SizedBox(height: 16),
-        _buildKeyInsightsCard("strengths", widget.keyInsights.strengths),
+        _buildKeyInsightsCard(
+          context,
+          "strengths",
+          widget.keyInsights.strengths,
+        ),
         const SizedBox(height: 16),
-        _buildKeyInsightsCard("challenges", widget.keyInsights.challenges),
+        _buildKeyInsightsCard(
+          context,
+          "challenges",
+          widget.keyInsights.challenges,
+        ),
       ],
     );
   }
 
   Widget _buildKeyInsightsCard(
+    BuildContext context,
     String insights,
     KeyInsightsDataEntity insightsData,
   ) {
@@ -64,7 +74,7 @@ class _KeyInsightsState extends State<KeyInsights> {
           bottom: isExpanded ? 4 : 16,
         ),
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(16),
           boxShadow: isExpanded
               ? [
@@ -89,6 +99,12 @@ class _KeyInsightsState extends State<KeyInsights> {
     KeyInsightsDataEntity insightsData,
     bool isExpanded,
   ) {
+    final insightIconColor = _getInsightColor(
+      insights,
+      widget.relationshipType,
+    );
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       children: [
         Row(
@@ -97,19 +113,15 @@ class _KeyInsightsState extends State<KeyInsights> {
               duration: const Duration(milliseconds: 300),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: _getInsightColor(
-                  insights,
-                  widget.relationshipType,
-                ).shade50,
+                color: isDark
+                    ? insightIconColor.withValues(alpha: 0.2)
+                    : insightIconColor.shade50,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Center(
                 child: Icon(
                   _getIconData(insights),
-                  color: _getInsightColor(
-                    insights,
-                    widget.relationshipType,
-                  ).shade700,
+                  color: insightIconColor.shade700,
                 ),
               ),
             ),
@@ -117,7 +129,7 @@ class _KeyInsightsState extends State<KeyInsights> {
             Expanded(
               child: Text(
                 insightsData.title,
-                style: AppTextStyles.subHeadingSemiBold,
+                style: AppTextStyles.subHeadingSemiBold(context),
               ),
             ),
             AnimatedRotation(
@@ -125,7 +137,7 @@ class _KeyInsightsState extends State<KeyInsights> {
               turns: isExpanded ? 0.25 : 0,
               child: Icon(
                 PhosphorIconsRegular.caretRight,
-                color: AppColors.textTertiary,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
           ],
@@ -150,7 +162,9 @@ class _KeyInsightsState extends State<KeyInsights> {
                 const SizedBox(height: 16),
                 Container(
                   height: 1,
-                  color: AppColors.textTertiary.withValues(alpha: 0.1),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onTertiary.withValues(alpha: 0.1),
                 ),
                 const SizedBox(height: 16),
                 ...insightsData.bullets.asMap().entries.map((entry) {
@@ -199,8 +213,8 @@ class _KeyInsightsState extends State<KeyInsights> {
           Expanded(
             child: Text(
               bullet,
-              style: AppTextStyles.bodyRegular.copyWith(
-                color: AppColors.textSecondary,
+              style: AppTextStyles.bodyRegular(context).copyWith(
+                color: Theme.of(context).colorScheme.onSecondary,
                 height: 1.5,
               ),
             ),

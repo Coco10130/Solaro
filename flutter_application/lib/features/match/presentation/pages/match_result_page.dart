@@ -9,7 +9,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/back_header.dart';
 import '../../../../core/presentation/ui/custom_loading_indicator.dart';
@@ -43,7 +42,6 @@ class MatchResultPage extends StatelessWidget {
   Widget _buildScaffold(BuildContext context, MatchState matchState) {
     final isLoading = matchState.status == MatchStateStatus.loading;
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Stack(
           children: [
@@ -56,7 +54,9 @@ class MatchResultPage extends StatelessWidget {
                 right: 0,
                 child: Container(
                   alignment: Alignment.center,
-                  color: AppColors.primaryDefault.withValues(alpha: 0.5),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.primary.withValues(alpha: 0.5),
                   child: const CustomLoadingIndicator(),
                 ),
               ),
@@ -76,10 +76,9 @@ class MatchResultPage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: RelationshipTypeCard(
-              relationshipType: matchResponseEntity
+              summaryEntity: matchResponseEntity
                   .compatibilityData
                   .summary
-                  .relationshipType,
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
@@ -128,8 +127,8 @@ class MatchResultPage extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(500),
-                color: AppColors.secondaryBackground,
-                border: Border.all(color: AppColors.borderLight),
+                color: Theme.of(context).colorScheme.surface,
+                border: Border.all(color: Theme.of(context).dividerColor),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -140,7 +139,7 @@ class MatchResultPage extends StatelessWidget {
                   Text(
                     'Save Match',
                     textAlign: TextAlign.center,
-                    style: AppTextStyles.bodySemiBold,
+                    style: AppTextStyles.bodySemiBold(context),
                   ),
                 ],
               ),

@@ -16,7 +16,7 @@ class ExploreSearchBar extends StatelessWidget {
           color: AppColors.textTertiary,
         ),
         hintText: "Search ...",
-        hintStyle: AppTextStyles.subHeadingRegular.copyWith(
+        hintStyle: AppTextStyles.subHeadingRegular(context).copyWith(
           color: AppColors.textTertiary,
         ),
         filled: true,
