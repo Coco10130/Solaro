@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -64,18 +63,22 @@ class _CustomInputFieldState extends State<CustomInputField>
       obscureText: _obscureText,
       decoration: InputDecoration(
         hintText: widget.hintText,
-        hintStyle: AppTextStyles.bodySemiBold.copyWith(
-          color: AppColors.textTertiary,
+        hintStyle: AppTextStyles.bodySemiBold(
+          context,
+        ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
         ),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor),
         ),
+
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: AnimatedBuilder(
@@ -89,7 +92,8 @@ class _CustomInputFieldState extends State<CustomInputField>
                           _obscureText
                               ? PhosphorIcons.eyeClosed(PhosphorIconsStyle.bold)
                               : PhosphorIcons.eye(PhosphorIconsStyle.bold),
-                          color: AppColors.textTertiary,
+                          color: Theme.of(context).colorScheme.onTertiary,
+                          size: 20,
                         ),
                       ),
                     );

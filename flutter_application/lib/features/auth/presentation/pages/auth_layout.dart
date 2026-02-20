@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_event.dart';
@@ -106,7 +105,6 @@ class _AuthLayoutState extends State<AuthLayout>
 
   Widget _buildScaffold(BuildContext context, bool isLoading) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SizedBox(
           width: double.infinity,
@@ -125,7 +123,9 @@ class _AuthLayoutState extends State<AuthLayout>
                   right: 0,
                   child: Container(
                     alignment: Alignment.center,
-                    color: AppColors.primaryDefault.withValues(alpha: 0.5),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primary.withValues(alpha: 0.5),
                     child: const CustomLoadingIndicator(),
                   ),
                 ),
@@ -148,7 +148,7 @@ class _AuthLayoutState extends State<AuthLayout>
             },
             child: Icon(
               PhosphorIcons.caretLeft(PhosphorIconsStyle.bold),
-              color: AppColors.textPrimary,
+              color: Theme.of(context).colorScheme.onPrimary,
             ),
           ),
         ),
@@ -156,11 +156,11 @@ class _AuthLayoutState extends State<AuthLayout>
         Text.rich(
           TextSpan(
             text: 'Protected by reCAPTCHA and subject to the Solaro ',
-            style: AppTextStyles.captionRegular,
+            style: AppTextStyles.captionRegular(context),
             children: [
               TextSpan(
                 text: 'Privacy Policy',
-                style: AppTextStyles.captionSemiBold,
+                style: AppTextStyles.captionSemiBold(context),
               ),
             ],
           ),
@@ -172,15 +172,19 @@ class _AuthLayoutState extends State<AuthLayout>
           height: 72,
           width: 72,
           decoration: BoxDecoration(
-            color: AppColors.card,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.12),
-                blurRadius: 24,
-                offset: const Offset(0, 12),
-              ),
-            ],
+            boxShadow: Theme.of(context).brightness == Brightness.light
+                ? [
+                    BoxShadow(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.primary.withValues(alpha: 0.12),
+                      blurRadius: 24,
+                      offset: const Offset(0, 12),
+                    ),
+                  ]
+                : [],
           ),
         ),
         const SizedBox(height: 32),
@@ -241,16 +245,18 @@ class _AuthLayoutState extends State<AuthLayout>
         children: [
           Text(
             selectedIndex == 0 ? 'Welcome back' : 'Create Account',
-            style: AppTextStyles.headingSemiBold.copyWith(fontSize: 32),
+            style: AppTextStyles.headingSemiBold(
+              context,
+            ).copyWith(fontSize: 32),
           ),
           const SizedBox(height: 8),
           Text(
             selectedIndex == 0
                 ? 'Enter your details to sign in.'
                 : 'Enter your details to create an account.',
-            style: AppTextStyles.bodySemiBold.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: AppTextStyles.bodySemiBold(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
           ),
         ],
       ),
@@ -262,7 +268,7 @@ class _AuthLayoutState extends State<AuthLayout>
       width: double.infinity,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -303,19 +309,23 @@ class _AuthLayoutState extends State<AuthLayout>
   Widget _buildContinueDivider() {
     return Row(
       children: [
-        Expanded(child: Divider(color: AppColors.borderLight, thickness: 1)),
+        Expanded(
+          child: Divider(color: Theme.of(context).dividerColor, thickness: 1),
+        ),
         const SizedBox(width: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             'Or continue with',
-            style: AppTextStyles.captionRegular.copyWith(
-              color: AppColors.textTertiary,
-            ),
+            style: AppTextStyles.captionRegular(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
           ),
         ),
         const SizedBox(width: 16),
-        Expanded(child: Divider(color: AppColors.borderLight, thickness: 1)),
+        Expanded(
+          child: Divider(color: Theme.of(context).dividerColor, thickness: 1),
+        ),
       ],
     );
   }

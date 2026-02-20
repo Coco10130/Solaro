@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../widgets/custom_input_field.dart';
@@ -25,32 +24,35 @@ class _CreateAccountState extends State<CreateAccount> {
         CustomInputField(hintText: "Password", isPassword: true),
         const SizedBox(height: 16),
         CustomInputField(hintText: "Confirm Password", isPassword: true),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
         Row(
           children: [
-            SizedBox(
-              height: 18,
-              child: Checkbox(
-                value: isChecked,
-                onChanged: (bool? newValue) {
-                  setState(() {
-                    isChecked = newValue ?? false;
-                  });
-                },
-                activeColor: AppColors.primaryDefault,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                visualDensity: VisualDensity.compact,
-              ),
-            ),
+            SizedBox(height: 18, child: _buildCheckbox(context)),
             Expanded(
               child: Text(
                 'I agree to the Terms of Service and Privacy Policy',
-                style: AppTextStyles.captionRegular,
+                style: AppTextStyles.captionRegular(context),
               ),
             ),
           ],
         ),
       ],
+    );
+  }
+
+  Widget _buildCheckbox(BuildContext context) {
+    return Checkbox(
+      value: isChecked,
+      onChanged: (bool? newValue) {
+        setState(() {
+          isChecked = newValue ?? false;
+        });
+      },
+      activeColor: Theme.of(context).colorScheme.primary,
+      side: BorderSide(width: 1.5, color: Theme.of(context).dividerColor),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
     );
   }
 }

@@ -22,7 +22,7 @@ class SignIn extends StatelessWidget {
           },
           child: Text(
             'Forgot Password?',
-            style: AppTextStyles.captionSemiBold.copyWith(
+            style: AppTextStyles.captionSemiBold(context).copyWith(
               color: AppColors.primary,
             ),
           ),

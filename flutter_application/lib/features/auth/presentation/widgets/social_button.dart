@@ -22,16 +22,22 @@ class SocialButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.borderLight),
+          border: Border.all(color: Theme.of(context).dividerColor),
           borderRadius: BorderRadius.circular(500),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.max,
           children: [
-            icon.image(width: 16, height: 16),
+            icon.image(
+              width: 16,
+              height: 16,
+              color: label == 'Sign in using Apple'
+                  ? AppColors.darkTextPrimary
+                  : null,
+            ),
             const SizedBox(width: 12),
-            Text(label, style: AppTextStyles.bodySemiBold),
+            Text(label, style: AppTextStyles.bodySemiBold(context)),
           ],
         ),
       ),
