@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_event.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/place/place_bloc.dart';
@@ -118,7 +117,8 @@ class FormSection extends StatelessWidget {
 
             // Show results below
             if (placeState.placesEntity != null &&
-                placeState.placesEntity!.isNotEmpty)
+                placeState.placesEntity!.isNotEmpty &&
+                placeState.status != PlaceStateStatus.loading)
               SearchedPlaces(
                 placeState: placeState,
                 onPlaceTap: (place) {
@@ -137,19 +137,19 @@ class FormSection extends StatelessWidget {
 
             // Show loading indicator
             if (placeState.status == PlaceStateStatus.loading)
-              _buildLoadingIndicator(),
+              _buildLoadingIndicator(context),
           ],
         );
       },
     );
   }
 
-  Widget _buildLoadingIndicator() {
+  Widget _buildLoadingIndicator(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(top: 8),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Center(
@@ -161,15 +161,15 @@ class FormSection extends StatelessWidget {
               height: 16,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: AppColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
             const SizedBox(width: 12),
             Text(
               'Searching...',
-              style: AppTextStyles.bodyRegular.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
           ],
         ),

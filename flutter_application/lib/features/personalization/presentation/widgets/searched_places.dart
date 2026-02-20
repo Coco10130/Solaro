@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../domain/entity/place_entity.dart';
 import '../bloc/place/place_state.dart';
 import 'places_card.dart';
@@ -23,10 +22,10 @@ class SearchedPlaces extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(top: 8),
         decoration: BoxDecoration(
-          color: AppColors.secondaryBackground,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: AppColors.primary.withValues(alpha: 0.2),
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -36,7 +35,7 @@ class SearchedPlaces extends StatelessWidget {
           padding: const EdgeInsets.all(8),
           itemCount: placeState.placesEntity!.length,
           separatorBuilder: (context, index) => Divider(
-            color: AppColors.textTertiary.withValues(alpha: 0.1),
+            color: Theme.of(context).colorScheme.onTertiary.withValues(alpha: 0.1),
             height: 1,
           ),
           itemBuilder: (context, index) {

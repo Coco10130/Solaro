@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/gender_bottom_sheet.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 enum PersonalizationTextFormFieldType { text, date, time, gender }
@@ -90,7 +89,7 @@ class _PersonalizationTextFormFieldState
     } else if (widget.type == PersonalizationTextFormFieldType.gender) {
       final gender = await showModalBottomSheet<String>(
         context: context,
-        backgroundColor: AppColors.secondaryBackground,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
@@ -116,7 +115,9 @@ class _PersonalizationTextFormFieldState
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.1 * value),
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.1 * value),
                 blurRadius: 12 * value,
                 offset: Offset(0, 4 * value),
                 spreadRadius: value,
@@ -138,13 +139,13 @@ class _PersonalizationTextFormFieldState
       onChanged: widget.onChanged,
       decoration: InputDecoration(
         hintText: widget.hintText,
-        hintStyle: AppTextStyles.bodySemiBold.copyWith(
-          color: AppColors.textTertiary,
-        ),
+        hintStyle: AppTextStyles.bodySemiBold(
+          context,
+        ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
         filled: true,
         fillColor: Color.lerp(
-          AppColors.secondaryBackground,
-          AppColors.card,
+          Theme.of(context).colorScheme.surface,
+          Theme.of(context).cardColor,
           value,
         ),
         border: OutlineInputBorder(
@@ -153,15 +154,26 @@ class _PersonalizationTextFormFieldState
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: AppColors.primary, width: 1.2),
+          borderSide: BorderSide(
+            color: Theme.of(context).colorScheme.primary,
+            width: 1.2,
+          ),
         ),
         prefixIcon: Icon(
           widget.prefixIcon,
-          color: Color.lerp(AppColors.textTertiary, AppColors.primary, value),
+          color: Color.lerp(
+            Theme.of(context).colorScheme.onTertiary,
+            Theme.of(context).colorScheme.primary,
+            value,
+          ),
         ),
         suffixIcon: Icon(
           widget.suffixIcon,
-          color: Color.lerp(AppColors.textTertiary, AppColors.primary, value),
+          color: Color.lerp(
+            Theme.of(context).colorScheme.onTertiary,
+            Theme.of(context).colorScheme.primary,
+            value,
+          ),
           size: 16,
         ),
       ),

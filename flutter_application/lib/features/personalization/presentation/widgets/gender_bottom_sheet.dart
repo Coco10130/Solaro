@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class GenderData {
@@ -45,11 +44,18 @@ class GenderBottomSheet extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(24),
+          topRight: Radius.circular(24),
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Select Gender', style: AppTextStyles.subHeadingBold),
+          Text('Select Gender', style: AppTextStyles.subHeadingBold(context)),
           const SizedBox(height: 16),
           ListView.separated(
             shrinkWrap: true,
@@ -73,20 +79,28 @@ class GenderBottomSheet extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: data.color.shade50,
+              color: Theme.of(context).brightness == Brightness.light
+                  ? data.color.shade50
+                  : Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
-              child: Icon(data.icon, color: data.color.shade700, size: 24),
+              child: Icon(data.icon, color: data.color.shade700, size: 20),
             ),
           ),
           const SizedBox(width: 16),
-          Text(data.label.capitalize(), style: AppTextStyles.bodySemiBold),
+          Text(
+            data.label.capitalize(),
+            style: AppTextStyles.bodySemiBold(context),
+          ),
           const Spacer(),
           controller.text == data.label
-              ? Icon(PhosphorIconsFill.checkCircle, color: AppColors.success)
+              ? Icon(
+                  PhosphorIconsFill.checkCircle,
+                  color: Theme.of(context).colorScheme.tertiary,
+                )
               : SizedBox.shrink(),
         ],
       ),

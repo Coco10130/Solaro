@@ -6,7 +6,7 @@ class UserEntity extends Equatable {
   final String userName;
   final String email;
   final String userImage;
-  final UserDetailsEntity userDetails;
+  final UserDetailsEntity? userDetails;
 
   const UserEntity({
     required this.id,

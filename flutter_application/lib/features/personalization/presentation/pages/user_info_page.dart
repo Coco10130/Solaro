@@ -3,7 +3,6 @@ import 'package:flutter_application/features/personalization/presentation/widget
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_header.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class UserInfoPage extends StatelessWidget {
@@ -22,7 +21,7 @@ class UserInfoPage extends StatelessWidget {
                     "To map your unique chart, we need to know exactly when and where you began your journey.",
               ),
               FormSection(),
-              _buildSecurityMessage(),
+              _buildSecurityMessage(context),
               const SizedBox(height: 24),
             ],
           ),
@@ -31,11 +30,11 @@ class UserInfoPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSecurityMessage() {
+  Widget _buildSecurityMessage(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -43,16 +42,16 @@ class UserInfoPage extends StatelessWidget {
         children: [
           Icon(
             PhosphorIconsRegular.shieldCheck,
-            color: AppColors.primary,
+            color: Theme.of(context).colorScheme.primary,
             size: 20,
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               "Your birth data is kept private and is only used to calculate your astrological chart.",
-              style: AppTextStyles.bodyRegular.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
           ),
         ],

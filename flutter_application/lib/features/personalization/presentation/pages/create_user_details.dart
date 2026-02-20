@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/custom_circle_progress.dart';
 import 'package:flutter_application/core/presentation/ui/snackbar.dart';
@@ -33,39 +32,39 @@ class _CreateUserDetailsState extends State<CreateUserDetails> {
           _createUserDetailsListener(context, state);
         },
         builder: (context, state) {
-          return Scaffold(
-            backgroundColor: AppColors.background,
-            body: SafeArea(
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 24,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CustomCircleProgress(percent: state.progress),
-                    const SizedBox(height: 32),
-                    Text(
-                      'Creating your account ...',
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.headingSemiBold,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      "We're just finishing up creating your account. Please wait a moment.",
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyRegular.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
+          return _buildScaffold(state);
         },
+      ),
+    );
+  }
+
+  Widget _buildScaffold(CreateUserDetailsState state) {
+    return Scaffold(
+      body: SafeArea(
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomCircleProgress(percent: state.progress),
+              const SizedBox(height: 32),
+              Text(
+                'Creating your account ...',
+                textAlign: TextAlign.center,
+                style: AppTextStyles.headingSemiBold(context),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                "We're just finishing up creating your account. Please wait a moment.",
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodyRegular(
+                  context,
+                ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

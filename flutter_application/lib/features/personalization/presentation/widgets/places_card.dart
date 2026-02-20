@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../../domain/entity/place_entity.dart';
 
@@ -18,12 +17,12 @@ class PlacesCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.1),
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Icon(
             PhosphorIconsRegular.mapPin,
-            color: AppColors.primary,
+            color: Theme.of(context).colorScheme.primary,
             size: 16,
           ),
         ),
@@ -32,13 +31,13 @@ class PlacesCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(place.name, style: AppTextStyles.bodySemiBold),
+              Text(place.name, style: AppTextStyles.bodySemiBold(context)),
               if (place.name != '') ...[
                 const SizedBox(height: 2),
                 Text(
                   place.name,
-                  style: AppTextStyles.captionRegular.copyWith(
-                    color: AppColors.textSecondary,
+                  style: AppTextStyles.captionRegular(context).copyWith(
+                    color: Theme.of(context).colorScheme.onSecondary,
                   ),
                 ),
               ],
@@ -47,7 +46,7 @@ class PlacesCard extends StatelessWidget {
         ),
         Icon(
           PhosphorIconsRegular.caretRight,
-          color: AppColors.textTertiary,
+          color: Theme.of(context).colorScheme.onTertiary,
           size: 14,
         ),
       ],

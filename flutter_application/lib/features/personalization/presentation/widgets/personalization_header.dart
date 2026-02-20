@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class PersonalizationHeader extends StatelessWidget {
@@ -20,17 +19,16 @@ class PersonalizationHeader extends StatelessWidget {
       children: [
         Text(
           heading,
-          style: AppTextStyles.headingSemiBold.copyWith(
-            fontStyle: FontStyle.italic,
-            fontSize: 40,
-          ),
+          style: AppTextStyles.headingSemiBold(
+            context,
+          ).copyWith(fontStyle: FontStyle.italic, fontSize: 40),
         ),
         const SizedBox(height: 12),
         Text(
           subheading,
-          style: AppTextStyles.bodyRegular.copyWith(
-            color: AppColors.textSecondary,
-          ),
+          style: AppTextStyles.bodyRegular(
+            context,
+          ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
         ),
       ],
     );

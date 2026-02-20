@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import 'personalization_text_form_field.dart';
 
@@ -29,7 +28,7 @@ class PersonalizationForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel(label, showIDontKnow: label == "time of birth"),
+        _buildLabel(context, label, showIDontKnow: label == "time of birth"),
         const SizedBox(height: 8),
         PersonalizationTextFormField(
           hintText: hintText,
@@ -43,7 +42,11 @@ class PersonalizationForm extends StatelessWidget {
     );
   }
 
-  Widget _buildLabel(String label, {bool showIDontKnow = false}) {
+  Widget _buildLabel(
+    BuildContext context,
+    String label, {
+    bool showIDontKnow = false,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 2),
       child: Row(
@@ -51,9 +54,9 @@ class PersonalizationForm extends StatelessWidget {
           Expanded(
             child: Text(
               label.toUpperCase(),
-              style: AppTextStyles.captionBold.copyWith(
-                color: AppColors.textTertiary,
-              ),
+              style: AppTextStyles.captionBold(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
             ),
           ),
           GestureDetector(
@@ -62,9 +65,9 @@ class PersonalizationForm extends StatelessWidget {
             },
             child: Text(
               showIDontKnow ? "I don't know" : '',
-              style: AppTextStyles.captionMedium.copyWith(
-                color: AppColors.primary,
-              ),
+              style: AppTextStyles.captionMedium(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.primary),
             ),
           ),
         ],
