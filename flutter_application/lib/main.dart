@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application/config/router/app_router.dart';
+import 'package:flutter_application/features/settings/presentation/bloc/theme/theme_event.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'config/di/dependency_injection.dart';
 import 'config/theme/app_theme.dart';
+import 'features/settings/presentation/bloc/theme/theme_bloc.dart';
+import 'features/settings/presentation/bloc/theme/theme_state.dart';
 
 final appRouter = AppRouter();
 
@@ -17,25 +21,38 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Solaro',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      debugShowCheckedModeBanner: false,
-      routerConfig: appRouter.router,
-      builder: (context, child) {
-        final isDark = Theme.of(context).brightness == Brightness.dark;
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle(
-            statusBarColor: Theme.of(context).scaffoldBackgroundColor,
-            statusBarIconBrightness: isDark
-                ? Brightness.light
-                : Brightness.dark,
-          ),
-          child: child!,
-        );
-      },
+    return BlocProvider(
+      create: (context) => ThemeBloc()..add(ThemeStarted()),
+      child: BlocBuilder<ThemeBloc, ThemeState>(
+        builder: (context, state) {
+          final themeMode = switch (state.themeStateMode) {
+            ThemeStateMode.light => ThemeMode.light,
+            ThemeStateMode.dark => ThemeMode.dark,
+            ThemeStateMode.system => ThemeMode.system,
+          };
+
+          return MaterialApp.router(
+            title: 'Solaro',
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: themeMode,
+            debugShowCheckedModeBanner: false,
+            routerConfig: appRouter.router,
+            builder: (context, child) {
+              final isDark = Theme.of(context).brightness == Brightness.dark;
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: SystemUiOverlayStyle(
+                  statusBarColor: Theme.of(context).scaffoldBackgroundColor,
+                  statusBarIconBrightness: isDark
+                      ? Brightness.light
+                      : Brightness.dark,
+                ),
+                child: child!,
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

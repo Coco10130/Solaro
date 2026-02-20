@@ -23,10 +23,10 @@ class AccountSection extends StatelessWidget {
           child: Column(
             children: [
               SectionCard(
-                icon: PhosphorIconsFill.palette,
-                title: 'Appearance',
+                icon: PhosphorIconsFill.deviceMobileCamera,
+                title: 'Display',
                 onTap: () {
-                  context.push('/appearance');
+                  context.push('/display');
                 },
               ),
               const SizedBox(height: 16),

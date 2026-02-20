@@ -21,7 +21,6 @@ class SecureStorage {
   }
 
   // ==================== TOKEN ==================== //
-
   Future<void> saveTokenData(AuthSessionEntity authSession) async {
     await saveField('accessToken', authSession.accessToken ?? '');
   }
@@ -37,5 +36,14 @@ class SecureStorage {
 
   Future<void> deleteAuthData() async {
     await Future.wait([deleteField('accessToken')]);
+  }
+
+  // ==================== THEME ==================== //
+  Future<void> saveTheme(String theme) async {
+    await saveField('theme', theme);
+  }
+
+  Future<String?> getTheme() async {
+    return await getField('theme');
   }
 }
