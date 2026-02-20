@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
@@ -18,21 +17,21 @@ class Metrics extends StatelessWidget {
 
     return Column(
       children: [
-        _buildHeading(date),
+        _buildHeading(context, date),
         const SizedBox(height: 16),
         _buildGrid(context),
       ],
     );
   }
 
-  Widget _buildHeading(String date) {
+  Widget _buildHeading(BuildContext context, String date) {
     return Padding(
       padding: const EdgeInsets.only(left: 4),
       child: Row(
         children: [
           FadeInLeft(
             delay: const Duration(milliseconds: 100),
-            child: Text(date, style: AppTextStyles.headingMedium),
+            child: Text(date, style: AppTextStyles.headingMedium(context)),
           ),
           const Spacer(),
           const SizedBox(width: 16),
@@ -41,14 +40,16 @@ class Metrics extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(500),
               ),
               child: Text(
                 "${item?.activeRetrograde.capitalize()} Retrograde",
-                style: AppTextStyles.captionBold.copyWith(
-                  color: AppColors.primary,
-                ),
+                style: AppTextStyles.captionBold(
+                  context,
+                ).copyWith(color: Theme.of(context).colorScheme.primary),
               ),
             ),
           ),
@@ -83,22 +84,22 @@ class Metrics extends StatelessWidget {
         width: (MediaQuery.of(context).size.width - 32 - 32) / 3,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: AppColors.secondaryBackground,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
           children: [
             Text(
               heading.toUpperCase(),
-              style: AppTextStyles.captionBold.copyWith(
+              style: AppTextStyles.captionBold(context).copyWith(
                 fontSize: 10,
-                color: AppColors.textTertiary,
+                color: Theme.of(context).colorScheme.onTertiary,
               ),
             ),
             const SizedBox(height: 12),
             Text(
               value,
-              style: AppTextStyles.headingMedium.copyWith(
+              style: AppTextStyles.headingMedium(context).copyWith(
                 height: 0.9,
                 fontSize: 32,
                 color: _getValueColor(heading),

@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_state.dart';
@@ -16,14 +15,14 @@ class MainTheme extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        _buildSectionTitle(context),
         const SizedBox(height: 16),
-        _buildMainThemeCard(),
+        _buildMainThemeCard(context),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
+  Widget _buildSectionTitle(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: FadeInLeft(
@@ -32,15 +31,15 @@ class MainTheme extends StatelessWidget {
           children: [
             Icon(
               PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-              color: AppColors.primary,
+              color: Theme.of(context).colorScheme.primary,
               size: 20,
             ),
             const SizedBox(width: 12),
             Text(
               'the main theme'.toUpperCase(),
-              style: AppTextStyles.bodyBold.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodyBold(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
           ],
         ),
@@ -48,14 +47,14 @@ class MainTheme extends StatelessWidget {
     );
   }
 
-  Widget _buildMainThemeCard() {
+  Widget _buildMainThemeCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
+        border: Border.all(color: Theme.of(context).dividerColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -71,7 +70,7 @@ class MainTheme extends StatelessWidget {
             delay: const Duration(milliseconds: 200),
             child: Text(
               state.mainThemeEntity?.title ?? 'Loading ...',
-              style: AppTextStyles.headingRegular,
+              style: AppTextStyles.headingRegular(context),
             ),
           ),
           const SizedBox(height: 6),
@@ -79,9 +78,9 @@ class MainTheme extends StatelessWidget {
             delay: const Duration(milliseconds: 300),
             child: Text(
               state.mainThemeEntity?.description ?? 'Loading ...',
-              style: AppTextStyles.bodyRegular.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
           ),
           const SizedBox(height: 16),
@@ -95,7 +94,7 @@ class MainTheme extends StatelessWidget {
               final tag = entry.value;
               return FadeInUp(
                 delay: Duration(milliseconds: 400 + (100 * index)),
-                child: _buildStatus(tag),
+                child: _buildStatus(context, tag),
               );
             }).toList(),
           ),
@@ -104,7 +103,7 @@ class MainTheme extends StatelessWidget {
     );
   }
 
-  Widget _buildStatus(String status) {
+  Widget _buildStatus(BuildContext context, String status) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
@@ -113,9 +112,9 @@ class MainTheme extends StatelessWidget {
       ),
       child: Text(
         status,
-        style: AppTextStyles.captionSemiBold.copyWith(
-          color: StringColorUtil.getColor(status),
-        ),
+        style: AppTextStyles.captionSemiBold(
+          context,
+        ).copyWith(color: StringColorUtil.getColor(status)),
       ),
     );
   }

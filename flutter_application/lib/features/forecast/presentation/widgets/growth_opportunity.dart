@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/gen/assets.gen.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../bloc/growth_opportunity/growth_opportunity_state.dart';
 
@@ -17,14 +16,14 @@ class GrowthOpportunity extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        _buildSectionTitle(context),
         const SizedBox(height: 16),
-        _buildGrowthOpportunityCard(),
+        _buildGrowthOpportunityCard(context),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
+  Widget _buildSectionTitle(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: FadeInLeft(
@@ -39,9 +38,9 @@ class GrowthOpportunity extends StatelessWidget {
             const SizedBox(width: 12),
             Text(
               'growth opportunity'.toUpperCase(),
-              style: AppTextStyles.bodyBold.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodyBold(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
           ],
         ),
@@ -49,11 +48,16 @@ class GrowthOpportunity extends StatelessWidget {
     );
   }
 
-  Widget _buildGrowthOpportunityCard() {
+  Widget _buildGrowthOpportunityCard(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.green.shade50),
+        border: Border.all(
+          color: isLight
+              ? Colors.green.shade50
+              : Colors.green.shade900.withValues(alpha: 0.4),
+        ),
         color: Colors.green.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
       ),
@@ -64,7 +68,9 @@ class GrowthOpportunity extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.green.shade100,
+              color: isLight
+                  ? Colors.green.shade100
+                  : Colors.green.shade800.withValues(alpha: 0.2),
             ),
             child: Image(
               image: Assets.images.leaves.provider(),
@@ -82,7 +88,7 @@ class GrowthOpportunity extends StatelessWidget {
                   delay: const Duration(milliseconds: 200),
                   child: Text(
                     state.growthOpportunity?.title ?? 'Loading ...',
-                    style: AppTextStyles.subHeadingBold,
+                    style: AppTextStyles.subHeadingBold(context),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -90,8 +96,8 @@ class GrowthOpportunity extends StatelessWidget {
                   delay: const Duration(milliseconds: 300),
                   child: Text(
                     state.growthOpportunity?.message ?? 'Loading ...',
-                    style: AppTextStyles.bodyRegular.copyWith(
-                      color: AppColors.textSecondary,
+                    style: AppTextStyles.bodyRegular(context).copyWith(
+                      color: Theme.of(context).colorScheme.onSecondary,
                     ),
                   ),
                 ),

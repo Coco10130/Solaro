@@ -2,7 +2,6 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../config/theme/app_colors.dart';
 import '../../../../config/theme/app_text_styles.dart';
 import '../bloc/compatibility_insights/compatibility_insights_state.dart';
 
@@ -23,7 +22,7 @@ class Compatibility extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        _buildSectionTitle(context),
         const SizedBox(height: 16),
         if (hasData)
           IntrinsicHeight(
@@ -35,12 +34,13 @@ class Compatibility extends StatelessWidget {
                     delay: const Duration(milliseconds: 200),
                     child: insights.bestMatch != null
                         ? _buildCompatibilityCard(
+                            context,
                             "best match",
                             insights.bestMatch!.lifePathNumber,
                             insights.bestMatch!.description,
                             isPositive: true,
                           )
-                        : _buildEmptyCard("best match"),
+                        : _buildEmptyCard(context, "best match"),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -50,24 +50,25 @@ class Compatibility extends StatelessWidget {
                     delay: const Duration(milliseconds: 200),
                     child: insights.avoid != null
                         ? _buildCompatibilityCard(
+                            context,
                             "avoid",
                             insights.avoid!.lifePathNumber,
                             insights.avoid!.description,
                             isPositive: false,
                           )
-                        : _buildEmptyCard("avoid"),
+                        : _buildEmptyCard(context, "avoid"),
                   ),
                 ),
               ],
             ),
           )
         else
-          _buildNoDataState(),
+          _buildNoDataState(context),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
+  Widget _buildSectionTitle(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: FadeInLeft(
@@ -82,9 +83,9 @@ class Compatibility extends StatelessWidget {
             const SizedBox(width: 12),
             Text(
               'compatibility'.toUpperCase(),
-              style: AppTextStyles.bodyBold.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: AppTextStyles.bodyBold(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
           ],
         ),
@@ -93,6 +94,7 @@ class Compatibility extends StatelessWidget {
   }
 
   Widget _buildCompatibilityCard(
+    BuildContext context,
     String heading,
     String lifePathNumber,
     String description, {
@@ -101,21 +103,21 @@ class Compatibility extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderLight),
+        border: Border.all(color: Theme.of(context).dividerColor),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         children: [
           Text(
             heading.toUpperCase(),
-            style: AppTextStyles.bodyBold.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: AppTextStyles.bodyBold(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
           ),
           const SizedBox(height: 12),
           Text(
             lifePathNumber,
-            style: AppTextStyles.headingSemiBold.copyWith(
+            style: AppTextStyles.headingSemiBold(context).copyWith(
               height: 0.9,
               fontSize: 32,
               color: isPositive ? Colors.green : Colors.red.shade300,
@@ -124,7 +126,7 @@ class Compatibility extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             description,
-            style: AppTextStyles.captionRegular,
+            style: AppTextStyles.captionRegular(context),
             textAlign: TextAlign.center,
           ),
         ],
@@ -132,11 +134,11 @@ class Compatibility extends StatelessWidget {
     );
   }
 
-  Widget _buildEmptyCard(String type) {
+  Widget _buildEmptyCard(BuildContext context, String type) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderLight),
+        border: Border.all(color: Theme.of(context).dividerColor),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -144,36 +146,36 @@ class Compatibility extends StatelessWidget {
         children: [
           Text(
             type.toUpperCase(),
-            style: AppTextStyles.bodyBold.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: AppTextStyles.bodyBold(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
           ),
           const SizedBox(height: 12),
           Icon(
             PhosphorIcons.minusCircle(PhosphorIconsStyle.regular),
             size: 32,
-            color: AppColors.textSecondary.withValues(alpha: 0.3),
+            color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.3),
           ),
           const SizedBox(height: 8),
           Text(
             'No data',
-            style: AppTextStyles.captionRegular.copyWith(
-              color: AppColors.textSecondary.withValues(alpha: 0.3),
-            ),
+            style: AppTextStyles.captionRegular(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.3)),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildNoDataState() {
+  Widget _buildNoDataState(BuildContext context) {
     return FadeIn(
       delay: const Duration(milliseconds: 200),
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.borderLight),
+          border: Border.all(color: Theme.of(context).dividerColor),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -181,21 +183,21 @@ class Compatibility extends StatelessWidget {
             Icon(
               PhosphorIcons.heartBreak(PhosphorIconsStyle.regular),
               size: 48,
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
+              color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.5),
             ),
             const SizedBox(height: 16),
             Text(
               'No Compatibility Insights Yet',
-              style: AppTextStyles.bodyBold.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              style: AppTextStyles.bodyBold(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onPrimary),
             ),
             const SizedBox(height: 8),
             Text(
               'Connect with others to discover your compatibility matches',
-              style: AppTextStyles.captionRegular.copyWith(
-                color: AppColors.textSecondary.withValues(alpha: 0.5),
-              ),
+              style: AppTextStyles.captionRegular(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.5)),
               textAlign: TextAlign.center,
             ),
           ],
