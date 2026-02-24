@@ -25,8 +25,10 @@ import '../../features/personalization/domain/entity/user_details_entity.dart';
 import '../../features/personalization/presentation/pages/create_user_details.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/report/domain/entity/ascendant_response_entity.dart';
+import '../../features/report/domain/entity/saved_matches_response_entity.dart';
 import '../../features/report/presentation/pages/all_houses_page.dart';
 import '../../features/report/presentation/pages/report_page.dart';
+import '../../features/report/presentation/pages/saved_match_detail_page.dart';
 
 class AppRouter {
   static final _shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -259,6 +261,18 @@ class AppRouter {
           return NavigationUtils.buildPageWithSlideTransition(
             key: state.pageKey,
             child: DisplayPage(),
+          );
+        },
+      ),
+
+      GoRoute(
+        path: '/saved-match-detail',
+        pageBuilder: (context, state) {
+          return NavigationUtils.buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: SavedMatchDetailPage(
+              match: state.extra as SavedMatchesResponseEntity,
+            ),
           );
         },
       ),

@@ -13,6 +13,7 @@ class BackHeader extends StatelessWidget {
     return Row(
       children: [
         Expanded(
+          flex: 1,
           child: Align(
             alignment: Alignment.centerLeft,
             child: GestureDetector(
@@ -24,16 +25,18 @@ class BackHeader extends StatelessWidget {
           ),
         ),
         Expanded(
+          flex: 3,
           child: Center(
             child: Text(
               title,
-              style: AppTextStyles.headingSemiBold(context).copyWith(
-                fontStyle: FontStyle.italic,
-              ),
+              maxLines: 1,
+              style: AppTextStyles.headingSemiBold(
+                context,
+              ).copyWith(fontStyle: FontStyle.italic),
             ),
           ),
         ),
-        Expanded(child: Container()),
+        Expanded(flex: 1, child: Container()),
       ],
     );
   }

@@ -9,6 +9,7 @@ import 'package:flutter_application/features/home/presentation/bloc/daily_horosc
 import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/saved_matches/saved_matches_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../features/auth/presentation/bloc/current_user/current_user_bloc.dart';
@@ -26,6 +27,7 @@ import '../../../features/report/presentation/bloc/ascendant/ascendant_bloc.dart
 import '../../../features/report/presentation/bloc/ascendant/ascendant_event.dart';
 import '../../../features/report/presentation/bloc/aspects_points/aspects_points_event.dart';
 import '../../../features/report/presentation/bloc/planet_positions/planet_positions_event.dart';
+import '../../../features/report/presentation/bloc/saved_matches/saved_matches_event.dart';
 import '../ui/bottom_navigation_bar.dart';
 
 class Wrapper extends StatelessWidget {
@@ -81,6 +83,10 @@ class Wrapper extends StatelessWidget {
           create: (context) =>
               getIt<CompatibilityInsightsBloc>()
                 ..add(GetCompatibilityInsightsEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<SavedMatchesBloc>()..add(GetSavedMatchesEvent()),
         ),
       ],
       child: Scaffold(

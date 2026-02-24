@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
@@ -22,6 +24,9 @@ import '../bloc/aspects_points/aspects_points_state.dart';
 import '../bloc/planet_positions/planet_positions_bloc.dart';
 import '../bloc/planet_positions/planet_positions_event.dart';
 import '../bloc/planet_positions/planet_positions_state.dart';
+import '../bloc/saved_matches/saved_matches_bloc.dart';
+import '../bloc/saved_matches/saved_matches_event.dart';
+import '../bloc/saved_matches/saved_matches_state.dart';
 
 class ReportPage extends StatefulWidget {
   const ReportPage({super.key});
@@ -33,20 +38,30 @@ class ReportPage extends StatefulWidget {
 class _ReportPageState extends State<ReportPage> {
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AspectsPointsBloc, AspectsPointsState>(
-      listener: (context, aspectsPointsState) {},
-      builder: (context, aspectsPointsState) {
-        return BlocConsumer<AscendantBloc, AscendantState>(
-          listener: (context, ascendantState) {},
-          builder: (context, ascendantState) {
-            return BlocConsumer<PlanetPositionsBloc, PlanetPositionsState>(
-              listener: (context, planetPositionsState) {},
-              builder: (context, planetPositionsState) {
-                return _buildContent(
-                  context,
-                  aspectsPointsState,
-                  planetPositionsState,
-                  ascendantState,
+    return BlocConsumer<SavedMatchesBloc, SavedMatchesState>(
+      listener: (context, savedMatchesState) {
+        log(
+          "SavedMatchesState changed: ${savedMatchesState.status}, error: ${savedMatchesState.errorMessage}, matches count: ${savedMatchesState.matches?.length}",
+        );
+      },
+      builder: (context, savedMatchesState) {
+        return BlocConsumer<AspectsPointsBloc, AspectsPointsState>(
+          listener: (context, aspectsPointsState) {},
+          builder: (context, aspectsPointsState) {
+            return BlocConsumer<AscendantBloc, AscendantState>(
+              listener: (context, ascendantState) {},
+              builder: (context, ascendantState) {
+                return BlocConsumer<PlanetPositionsBloc, PlanetPositionsState>(
+                  listener: (context, planetPositionsState) {},
+                  builder: (context, planetPositionsState) {
+                    return _buildContent(
+                      context,
+                      aspectsPointsState,
+                      planetPositionsState,
+                      ascendantState,
+                      savedMatchesState,
+                    );
+                  },
                 );
               },
             );
@@ -61,21 +76,25 @@ class _ReportPageState extends State<ReportPage> {
     AspectsPointsState aspectsPointsState,
     PlanetPositionsState planetPositionsState,
     AscendantState ascendantState,
+    SavedMatchesState savedMatchesState,
   ) {
     final isLoading =
         aspectsPointsState.status == AspectsPointsStateStatus.loading ||
         planetPositionsState.status == PlanetPositionsStateStatus.loading ||
-        ascendantState.status == AscendantStateStatus.loading;
+        ascendantState.status == AscendantStateStatus.loading ||
+        savedMatchesState.status == SavedMatchesStateStatus.loading;
 
     final isError =
         aspectsPointsState.status == AspectsPointsStateStatus.error ||
         planetPositionsState.status == PlanetPositionsStateStatus.failure ||
-        ascendantState.status == AscendantStateStatus.failure;
+        ascendantState.status == AscendantStateStatus.failure ||
+        savedMatchesState.status == SavedMatchesStateStatus.failure;
 
     final isSuccess =
         aspectsPointsState.status == AspectsPointsStateStatus.success &&
         planetPositionsState.status == PlanetPositionsStateStatus.success &&
-        ascendantState.status == AscendantStateStatus.success;
+        ascendantState.status == AscendantStateStatus.success &&
+        savedMatchesState.status == SavedMatchesStateStatus.success;
 
     if (isLoading) {
       return const LoadingScreen();
@@ -89,6 +108,7 @@ class _ReportPageState extends State<ReportPage> {
           context.read<AspectsPointsBloc>().add(GetAspectsPointsEvent());
           context.read<PlanetPositionsBloc>().add(GetPlanetPositionsEvent());
           context.read<AscendantBloc>().add(GetAscendantEvent());
+          context.read<SavedMatchesBloc>().add(GetSavedMatchesEvent());
         },
       );
     }
@@ -100,6 +120,7 @@ class _ReportPageState extends State<ReportPage> {
       aspectsPointsState,
       planetPositionsState,
       ascendantState,
+      savedMatchesState,
     );
   }
 
@@ -108,6 +129,7 @@ class _ReportPageState extends State<ReportPage> {
     AspectsPointsState aspectsPointsState,
     PlanetPositionsState planetPositionsState,
     AscendantState ascendantState,
+    SavedMatchesState savedMatchesState,
   ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -116,6 +138,7 @@ class _ReportPageState extends State<ReportPage> {
           context.read<AspectsPointsBloc>().add(GetAspectsPointsEvent());
           context.read<PlanetPositionsBloc>().add(GetPlanetPositionsEvent());
           context.read<AscendantBloc>().add(GetAscendantEvent());
+          context.read<SavedMatchesBloc>().add(GetSavedMatchesEvent());
         },
         child: CustomScrollView(
           slivers: [
@@ -159,7 +182,7 @@ class _ReportPageState extends State<ReportPage> {
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'report_saved_matches',
-                child: SaveMatches(),
+                child: SaveMatches(matches: savedMatchesState.matches),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),

@@ -4,9 +4,11 @@ import 'package:flutter_application/core/error/failure.dart';
 import '../entity/ascendant_response_entity.dart';
 import '../entity/aspects_points_response_entity.dart';
 import '../entity/planet_positions_response_entity.dart';
+import '../entity/saved_matches_response_entity.dart';
 
 abstract class ReportRepository {
   Future<Either<Failure, PlanetPositionsResponseEntity>> getPlanetPositions();
   Future<Either<Failure, AscendantResponseEntity>> getAscendant();
   Future<Either<Failure, AspectsPointsResponseEntity>> getAspectsPoints();
+  Future<Either<Failure, List<SavedMatchesResponseEntity>>> getSavedMatches();
 }

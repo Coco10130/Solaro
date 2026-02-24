@@ -6,9 +6,11 @@ import 'package:flutter_application/features/report/domain/usecase/get_aspect_po
 import 'package:flutter_application/features/report/domain/usecase/get_planet_positions_use_case.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/saved_matches/saved_matches_bloc.dart';
 
 import '../../core/network/api_client.dart';
 import '../../features/report/data/repository/report_repository_impl.dart';
+import '../../features/report/domain/usecase/get_saved_matches_use_case.dart';
 import '../../features/report/presentation/bloc/ascendant/ascendant_bloc.dart';
 
 void report() {
@@ -42,6 +44,10 @@ void _reportUseCase() {
   getIt.registerLazySingleton<GetAspectPointsUseCase>(
     () => GetAspectPointsUseCase(getIt()),
   );
+
+  getIt.registerLazySingleton<GetSavedMatchesUseCase>(
+    () => GetSavedMatchesUseCase(getIt()),
+  );
 }
 
 void _reportBloc() {
@@ -55,5 +61,9 @@ void _reportBloc() {
 
   getIt.registerFactory<AspectsPointsBloc>(
     () => AspectsPointsBloc(getAspectPointsUseCase: getIt()),
+  );
+
+  getIt.registerFactory<SavedMatchesBloc>(
+    () => SavedMatchesBloc(getSavedMatchesUseCase: getIt()),
   );
 }
