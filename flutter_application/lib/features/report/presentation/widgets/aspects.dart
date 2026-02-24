@@ -4,6 +4,7 @@ import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/report/domain/entity/aspects_points_response_entity.dart';
+import 'package:flutter_application/features/report/presentation/widgets/report_section_title.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../core/utils/icon_utils.dart';
@@ -30,12 +31,7 @@ class Aspects extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
-          Text(
-            'Aspects',
-            style: AppTextStyles.headingSemiBold(
-              context,
-            ).copyWith(fontStyle: FontStyle.italic),
-          ),
+          ReportSectionTitle(title: 'Aspects'),
           const Spacer(),
           Icon(
             PhosphorIcons.funnel(PhosphorIconsStyle.regular),

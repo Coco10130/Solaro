@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/report/presentation/widgets/report_section_title.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -14,7 +15,10 @@ class CalculatedPoints extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(context),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: ReportSectionTitle(title: 'Calculated Points'),
+        ),
         const SizedBox(height: 16),
         IntrinsicHeight(
           child: Row(
@@ -36,18 +40,6 @@ class CalculatedPoints extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildSectionTitle(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text(
-        'Calculated Points',
-        style: AppTextStyles.headingSemiBold(
-          context,
-        ).copyWith(fontStyle: FontStyle.italic),
-      ),
     );
   }
 

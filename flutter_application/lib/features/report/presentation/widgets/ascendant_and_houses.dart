@@ -1,4 +1,3 @@
-import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/report/domain/entity/ascendant_response_entity.dart';
 import 'package:flutter_application/features/report/presentation/widgets/ascendant_card.dart';
@@ -7,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
+import 'report_section_title.dart';
 
 class AscendantAndHouses extends StatelessWidget {
   final AscendantResponseEntity? item;
@@ -18,7 +18,10 @@ class AscendantAndHouses extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(context),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: ReportSectionTitle(title: 'Ascendant and Houses'),
+        ),
         const SizedBox(height: 16),
         AscendantCard(
           label: item?.ascendant.label ?? 'Loading ...',
@@ -30,21 +33,6 @@ class AscendantAndHouses extends StatelessWidget {
         const SizedBox(height: 16),
         _buildViewAllHousesButton(context),
       ],
-    );
-  }
-
-  Widget _buildSectionTitle(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: FadeInLeft(
-        delay: const Duration(milliseconds: 100),
-        child: Text(
-          'Ascendant & Houses',
-          style: AppTextStyles.headingSemiBold(
-            context,
-          ).copyWith(fontStyle: FontStyle.italic),
-        ),
-      ),
     );
   }
 

@@ -8,6 +8,7 @@ import 'package:flutter_application/features/report/presentation/widgets/aspects
 import 'package:flutter_application/features/report/presentation/widgets/calculated_points.dart';
 import 'package:flutter_application/features/report/presentation/widgets/introduction.dart';
 import 'package:flutter_application/features/report/presentation/widgets/planet_positions.dart';
+import 'package:flutter_application/features/report/presentation/widgets/save_matches.dart';
 import 'package:flutter_application/features/report/presentation/widgets/user_data_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -152,6 +153,13 @@ class _ReportPageState extends State<ReportPage> {
                 child: Aspects(
                   aspects: aspectsPointsState.aspectsPointsResponseEntity,
                 ),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_saved_matches',
+                child: SaveMatches(),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),

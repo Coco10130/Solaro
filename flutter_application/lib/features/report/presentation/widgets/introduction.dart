@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/features/report/presentation/widgets/report_section_title.dart';
 
 class Introduction extends StatelessWidget {
   const Introduction({super.key});
@@ -10,14 +11,9 @@ class Introduction extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        FadeInLeft(
-          delay: const Duration(milliseconds: 100),
-          child: Text(
-            'Introduction to Your Birth Chart',
-            style: AppTextStyles.headingSemiBold(
-              context,
-            ).copyWith(fontStyle: FontStyle.italic),
-          ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+          child: ReportSectionTitle(title: 'Introduction to Your Birth Chart'),
         ),
         const SizedBox(height: 16),
         FadeInLeft(

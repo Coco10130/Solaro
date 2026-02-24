@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_application/features/report/domain/entity/planet_positions_response_entity.dart';
+import 'package:flutter_application/features/report/presentation/widgets/report_section_title.dart';
 
 import '../../../../core/utils/color_util.dart';
 import '../../../../core/utils/icon_utils.dart';
@@ -29,15 +30,7 @@ class PlanetPositions extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
-          FadeInLeft(
-            delay: const Duration(milliseconds: 100),
-            child: Text(
-              'Planet Positions',
-              style: AppTextStyles.headingSemiBold(
-                context,
-              ).copyWith(fontStyle: FontStyle.italic),
-            ),
-          ),
+          ReportSectionTitle(title: 'Planet Positions'),
           const Spacer(),
           FadeInRight(
             delay: const Duration(milliseconds: 100),
