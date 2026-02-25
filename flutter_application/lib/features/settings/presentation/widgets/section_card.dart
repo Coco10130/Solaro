@@ -22,7 +22,7 @@ class SectionCard extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(icon, size: 20, color: Theme.of(context).colorScheme.onPrimary),
+          Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
           SizedBox(width: 16),
           Expanded(
             child: Text(title, style: AppTextStyles.bodyMedium(context)),

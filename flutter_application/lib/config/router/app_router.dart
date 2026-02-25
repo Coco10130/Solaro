@@ -5,7 +5,7 @@ import 'package:flutter_application/core/presentation/pages/wrapper.dart';
 import 'package:flutter_application/core/utils/navigation_utils.dart';
 import 'package:flutter_application/features/auth/presentation/pages/auth_layout.dart';
 import 'package:flutter_application/features/auth/presentation/pages/forgot_password.dart';
-import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
+import 'package:flutter_application/features/onboarding/presentation/pages/welcome_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_layout.dart';
 import 'package:flutter_application/features/settings/presentation/pages/display_page.dart';
@@ -21,6 +21,7 @@ import '../../features/match/domain/entity/match_response_entity.dart';
 import '../../features/match/presentation/pages/match_loading_page.dart';
 import '../../features/match/presentation/pages/match_page.dart';
 import '../../features/match/presentation/pages/match_result_page.dart';
+import '../../features/onboarding/presentation/pages/onboarding_layout.dart';
 import '../../features/personalization/domain/entity/user_details_entity.dart';
 import '../../features/personalization/presentation/pages/create_user_details.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -38,7 +39,7 @@ class AppRouter {
 
   late final GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/welcome',
+    initialLocation: '/onboarding',
     redirect: _handleRedirect,
     routes: _buildRoutes(),
     errorPageBuilder: _buildErrorPage,
@@ -46,7 +47,7 @@ class AppRouter {
 
   // Add logout method
   void logout() {
-    router.go('/welcome');
+    router.go('/onboarding');
   }
 
   Future<String?> _handleRedirect(
@@ -71,7 +72,7 @@ class AppRouter {
     }
 
     if (!isAuthenticated && !isGoingToAuth) {
-      return '/welcome';
+      return '/onboarding';
     }
     return null;
   }
@@ -94,13 +95,23 @@ class AppRouter {
   }
 
   bool _isAuthRoute(String location) {
-    return location == '/welcome' ||
+    return location == '/onboarding' ||
         location == '/auth-layout' ||
         location == '/forgot-password';
   }
 
   List<RouteBase> _buildRoutes() {
     return [
+      GoRoute(
+        path: '/onboarding',
+        pageBuilder: (context, state) {
+          return NavigationUtils.buildPageWithFadeTransition(
+            key: state.pageKey,
+            child: const OnboardingLayout(),
+          );
+        },
+      ),
+
       GoRoute(
         path: '/auth-layout',
         pageBuilder: (context, state) {

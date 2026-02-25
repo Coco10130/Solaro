@@ -154,7 +154,7 @@ class MatchPage extends StatelessWidget {
       label: 'Calculate Synergy',
       onTap: isValid
           ? () {
-              context.pushReplacement(
+              context.push(
                 '/match-loading',
                 extra: matchDetailsState.matchEntity,
               );

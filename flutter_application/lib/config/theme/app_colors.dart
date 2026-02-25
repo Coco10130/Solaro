@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // ===== LIGHT MODE ===== //
-  static const primary = Color(0xFF0f172a);
-  static const primaryTeal = Color(0xff14b8a6);
-  static const secondaryTeal = Color(0xff0d9488);
+  static const primary = Color(0xFF6d59e8);
 
   static const background = Color(0xFFF8FAFC);
   static const secondaryBackground = Color(0xFFF1F5F9);

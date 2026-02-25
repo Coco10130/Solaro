@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/primary_button.dart';
@@ -36,19 +35,7 @@ class AuthLayoutBody extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 24),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: GestureDetector(
-            onTap: () {
-              context.pop();
-            },
-            child: Icon(
-              PhosphorIcons.caretLeft(PhosphorIconsStyle.bold),
-              color: Theme.of(context).colorScheme.onPrimary,
-            ),
-          ),
-        ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 48),
         Text.rich(
           TextSpan(
             text: 'Protected by reCAPTCHA and subject to the Solaro ',
