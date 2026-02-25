@@ -54,9 +54,7 @@ class MatchResultPage extends StatelessWidget {
                 right: 0,
                 child: Container(
                   alignment: Alignment.center,
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: 0.5),
+                  color: Colors.black.withValues(alpha: 0.5),
                   child: const CustomLoadingIndicator(),
                 ),
               ),
@@ -76,9 +74,7 @@ class MatchResultPage extends StatelessWidget {
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
             child: RelationshipTypeCard(
-              summaryEntity: matchResponseEntity
-                  .compatibilityData
-                  .summary
+              summaryEntity: matchResponseEntity.compatibilityData.summary,
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),

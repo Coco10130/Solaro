@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/core/presentation/ui/snackbar.dart';
 import 'package:flutter_application/features/match/presentation/bloc/image_picker/image_picker_bloc.dart';
 import 'package:flutter_application/features/match/presentation/bloc/match_details/match_details_event.dart';
@@ -82,33 +83,55 @@ class MatchPage extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: MatchHeader()),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
-            child: UploadPicture(
-              imagePickerState: imagePickerState,
-              currentUserState: currentUserState,
+            child: ScrollAnimatedItem(
+              uniqueKey: 'match_header',
+              child: MatchHeader(),
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
-            child: RelationshipType(matchDetailsState: matchDetailsState),
-          ),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(
-            child: PartnerDetails(
-              matchDetailsState: matchDetailsState,
-              placeState: placeState,
+            child: ScrollAnimatedItem(
+              uniqueKey: 'match_upload_picture',
+              child: UploadPicture(
+                imagePickerState: imagePickerState,
+                currentUserState: currentUserState,
+              ),
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: QuickAdd()),
+          SliverToBoxAdapter(
+            child: ScrollAnimatedItem(
+              uniqueKey: 'match_relationship_type',
+              child: RelationshipType(matchDetailsState: matchDetailsState),
+            ),
+          ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(
-            child: _buildPrimaryButton(
-              context,
-              matchDetailsState,
-              imagePickerState,
+            child: ScrollAnimatedItem(
+              uniqueKey: 'match_partner_details',
+              child: PartnerDetails(
+                matchDetailsState: matchDetailsState,
+                placeState: placeState,
+              ),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          SliverToBoxAdapter(
+            child: ScrollAnimatedItem(
+              uniqueKey: 'match_quick_add',
+              child: QuickAdd(),
+            ),
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          SliverToBoxAdapter(
+            child: ScrollAnimatedItem(
+              uniqueKey: 'match_primary_button',
+              child: _buildPrimaryButton(
+                context,
+                matchDetailsState,
+                imagePickerState,
+              ),
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),

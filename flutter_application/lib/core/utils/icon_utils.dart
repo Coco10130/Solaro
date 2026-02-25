@@ -22,6 +22,8 @@ class IconUtils {
         return PhosphorIcons.drop(PhosphorIconsStyle.fill);
       case "pluto":
         return PhosphorIcons.flame(PhosphorIconsStyle.fill);
+      case "uranus":
+        return PhosphorIcons.lightning(PhosphorIconsStyle.fill);
       default:
         return PhosphorIcons.question(PhosphorIconsStyle.fill);
     }

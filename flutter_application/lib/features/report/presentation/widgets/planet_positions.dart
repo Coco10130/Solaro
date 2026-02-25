@@ -89,7 +89,10 @@ class PlanetPositions extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isDark
-                  ? planetColor.withValues(alpha: 0.2)
+                  ? Color.alphaBlend(
+                      planetColor.withValues(alpha: 0.15),
+                      Theme.of(context).scaffoldBackgroundColor,
+                    )
                   : planetColor.shade50,
             ),
             child: Icon(

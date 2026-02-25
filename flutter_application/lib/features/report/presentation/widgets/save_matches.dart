@@ -18,7 +18,7 @@ class SaveMatches extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(context),
+        _buildSectionTitle(context, limitedMatches),
         const SizedBox(height: 16),
         if (limitedMatches.isEmpty)
           _buildEmptyState(context)
@@ -78,7 +78,10 @@ class SaveMatches extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionTitle(BuildContext context) {
+  Widget _buildSectionTitle(
+    BuildContext context,
+    final List<SavedMatchesResponseEntity> matches,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
@@ -86,7 +89,7 @@ class SaveMatches extends StatelessWidget {
           ReportSectionTitle(title: 'Save Matches'),
           const Spacer(),
           Text(
-            'See All',
+            matches.isEmpty ? '' : 'See All',
             style: AppTextStyles.captionMedium(
               context,
             ).copyWith(color: Theme.of(context).colorScheme.onTertiary),

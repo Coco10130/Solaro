@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -27,65 +28,80 @@ class MatchFormSection extends StatefulWidget {
 }
 
 class _MatchFormSectionState extends State<MatchFormSection> {
-  bool timeUnknown = false;
-
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        PersonalizationTextFormField(
-          suffixIcon: PhosphorIconsRegular.user,
-          prefixIcon: PhosphorIconsRegular.userCircle,
-          hintText: "Partner's Name",
-          type: PersonalizationTextFormFieldType.text,
-          value: widget.matchDetailsState.matchEntity?.personB.name ?? "",
-          onChanged: (value) {
-            context.read<MatchDetailsBloc>().add(NameEvent(name: value));
-          },
+        FadeInLeft(
+          delay: Duration(milliseconds: 100),
+          child: PersonalizationTextFormField(
+            suffixIcon: PhosphorIconsRegular.user,
+            prefixIcon: PhosphorIconsRegular.userCircle,
+            hintText: "Partner's Name",
+            type: PersonalizationTextFormFieldType.text,
+            value: widget.matchDetailsState.matchEntity?.personB.name ?? "",
+            onChanged: (value) {
+              context.read<MatchDetailsBloc>().add(NameEvent(name: value));
+            },
+          ),
         ),
         const SizedBox(height: 16),
-        PersonalizationTextFormField(
-          prefixIcon: PhosphorIconsRegular.calendar,
-          suffixIcon: PhosphorIconsRegular.calendarBlank,
-          hintText: "Partner's Birth Date",
-          type: PersonalizationTextFormFieldType.date,
-          value: widget.matchDetailsState.matchEntity?.personB.birthDate ?? "",
-          onChanged: (value) {
-            context.read<MatchDetailsBloc>().add(
-              BirthDateEvent(birthDate: value),
-            );
-          },
+        FadeInLeft(
+          delay: Duration(milliseconds: 200),
+          child: PersonalizationTextFormField(
+            prefixIcon: PhosphorIconsRegular.calendar,
+            suffixIcon: PhosphorIconsRegular.calendarBlank,
+            hintText: "Partner's Birth Date",
+            type: PersonalizationTextFormFieldType.date,
+            value:
+                widget.matchDetailsState.matchEntity?.personB.birthDate ?? "",
+            onChanged: (value) {
+              context.read<MatchDetailsBloc>().add(
+                BirthDateEvent(birthDate: value),
+              );
+            },
+          ),
         ),
         const SizedBox(height: 16),
-        PersonalizationTextFormField(
-          prefixIcon: PhosphorIconsRegular.clock,
-          suffixIcon: PhosphorIconsRegular.clock,
-          hintText: "Partner's Birth Time",
-          type: PersonalizationTextFormFieldType.time,
-          value: widget.matchDetailsState.matchEntity?.personB.birthTime ?? "",
-          onChanged: (value) {
-            context.read<MatchDetailsBloc>().add(
-              BirthTimeEvent(birthTime: value),
-            );
-          },
+        FadeInLeft(
+          delay: Duration(milliseconds: 400),
+          child: PersonalizationTextFormField(
+            prefixIcon: PhosphorIconsRegular.clock,
+            suffixIcon: PhosphorIconsRegular.clock,
+            hintText: "Partner's Birth Time",
+            type: PersonalizationTextFormFieldType.time,
+            value:
+                widget.matchDetailsState.matchEntity?.personB.birthTime ?? "",
+            onChanged: (value) {
+              context.read<MatchDetailsBloc>().add(
+                BirthTimeEvent(birthTime: value),
+              );
+            },
+          ),
         ),
         const SizedBox(height: 12),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4.0),
-          child: Text(
-            "Exact birth time can provide more accurate compatibility insights, but it's optional. If unknown, we'll use a default time for calculations.",
-            style: AppTextStyles.captionRegular(context).copyWith(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSecondary.withValues(alpha: 0.5),
+        FadeInLeft(
+          delay: Duration(milliseconds: 500),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4.0),
+            child: Text(
+              "Exact birth time can provide more accurate compatibility insights, but it's optional. If unknown, we'll use a default time for calculations.",
+              style: AppTextStyles.captionRegular(context).copyWith(
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSecondary.withValues(alpha: 0.5),
+              ),
             ),
           ),
         ),
         const SizedBox(height: 16),
-        _buildPlaceOfBirthSection(
-          context,
-          widget.matchDetailsState,
-          widget.placeState,
+        FadeInLeft(
+          delay: Duration(milliseconds: 600),
+          child: _buildPlaceOfBirthSection(
+            context,
+            widget.matchDetailsState,
+            widget.placeState,
+          ),
         ),
       ],
     );
@@ -169,58 +185,4 @@ class _MatchFormSectionState extends State<MatchFormSection> {
       ),
     );
   }
-
-  // Widget _buildSwitchTimeUnknown() {
-  //   return AnimatedContainer(
-  //     duration: const Duration(milliseconds: 300),
-  //     padding: EdgeInsets.all(timeUnknown == false ? 0 : 12),
-  //     decoration: BoxDecoration(
-  //       color: timeUnknown
-  //           ? AppColors.primary.withValues(alpha: 0.1)
-  //           : Colors.transparent,
-  //       borderRadius: BorderRadius.circular(12),
-  //       border: Border.all(
-  //         color: timeUnknown
-  //             ? AppColors.primary.withValues(alpha: 0.3)
-  //             : Colors.transparent,
-  //       ),
-  //     ),
-  //     child: Row(
-  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //       children: [
-  //         Row(
-  //           children: [
-  //             Icon(
-  //               PhosphorIconsRegular.clockCountdown,
-  //               size: 20,
-  //               color: timeUnknown ? AppColors.primary : AppColors.textTertiary,
-  //             ),
-  //             const SizedBox(width: 12),
-  //             Text(
-  //               'Time Unknown',
-  //               style: AppTextStyles.bodySemiBold.copyWith(
-  //                 color: timeUnknown
-  //                     ? AppColors.primary
-  //                     : AppColors.textSecondary,
-  //               ),
-  //             ),
-  //           ],
-  //         ),
-  //         Transform.scale(
-  //           scale: 0.85,
-  //           child: Switch(
-  //             value: timeUnknown,
-  //             onChanged: (bool value) {
-  //               setState(() => timeUnknown = value);
-  //             },
-  //             activeThumbColor: AppColors.primary,
-  //             activeTrackColor: AppColors.primary.withValues(alpha: 0.5),
-  //             inactiveThumbColor: AppColors.textTertiary,
-  //             inactiveTrackColor: AppColors.borderLight,
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 }

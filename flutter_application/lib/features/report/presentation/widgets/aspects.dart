@@ -72,7 +72,6 @@ class Aspects extends StatelessWidget {
           SizedBox(
             width: 70,
             child: Stack(
-              clipBehavior: Clip.none,
               children: [
                 Positioned(
                   left: 30,
@@ -106,19 +105,19 @@ class Aspects extends StatelessWidget {
           ),
           const SizedBox(width: 16),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: isDark
                   ? Colors.green.withValues(alpha: 0.2)
                   : Colors.green.shade50,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Center(
               child: Text(
                 aspect.aspect.toUpperCase(),
                 style: AppTextStyles.captionBold(
                   context,
-                ).copyWith(color: Colors.green),
+                ).copyWith(color: Colors.green, fontSize: 10),
               ),
             ),
           ),
@@ -139,7 +138,10 @@ class Aspects extends StatelessWidget {
       height: 40,
       decoration: BoxDecoration(
         color: isDark
-            ? planetColor.withValues(alpha: 0.2)
+            ? Color.alphaBlend(
+                planetColor.withValues(alpha: 0.15),
+                Theme.of(context).scaffoldBackgroundColor,
+              )
             : planetColor.shade50,
         shape: BoxShape.circle,
         border: Border.all(

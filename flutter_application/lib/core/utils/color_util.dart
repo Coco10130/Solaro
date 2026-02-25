@@ -37,6 +37,8 @@ class StringColorUtil {
         return Colors.teal;
       case "pluto":
         return Colors.deepOrange;
+      case "uranus":
+        return Colors.cyan;
       default:
         return Colors.grey;
     }

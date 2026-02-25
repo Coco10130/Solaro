@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_state.dart';
@@ -23,15 +24,21 @@ class UploadPicture extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildAddPicture(
-          context,
-          currentUserState.userEntity?.userImage ?? "",
-          true,
+        FadeInLeft(
+          delay: const Duration(milliseconds: 100),
+          child: _buildAddPicture(
+            context,
+            currentUserState.userEntity?.userImage ?? "",
+            true,
+          ),
         ),
         const SizedBox(width: 24),
-        Icon(
-          PhosphorIcons.plus(PhosphorIconsStyle.regular),
-          color: Theme.of(context).colorScheme.onTertiary,
+        FadeIn(
+          delay: const Duration(milliseconds: 100),
+          child: Icon(
+            PhosphorIcons.plus(PhosphorIconsStyle.regular),
+            color: Theme.of(context).colorScheme.onTertiary,
+          ),
         ),
         const SizedBox(width: 24),
         GestureDetector(
@@ -40,7 +47,10 @@ class UploadPicture extends StatelessWidget {
               OpenImagePickerEvent(picture: imagePickerState.picture ?? ""),
             );
           },
-          child: _buildAddPicture(context, imagePickerState.picture, false),
+          child: FadeInRight(
+            delay: const Duration(milliseconds: 100),
+            child: _buildAddPicture(context, imagePickerState.picture, false),
+          ),
         ),
       ],
     );

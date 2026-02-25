@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/utils/color_util.dart';
 import 'package:flutter_application/core/utils/text_util.dart';
@@ -45,7 +46,10 @@ class RelationshipType extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 4,
       itemBuilder: (context, index) {
-        return _buildRelationshipTypeCard(context, items[index]);
+        return FadeInUp(
+          delay: Duration(milliseconds: 200 + 100 * index),
+          child: _buildRelationshipTypeCard(context, items[index]),
+        );
       },
     );
   }
