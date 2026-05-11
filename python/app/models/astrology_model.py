@@ -191,10 +191,13 @@ def get_active_retrogrades(jd):
     """Check which planets are currently in retrograde based on speed."""
     RETROGRADE_PLANETS = {
         "mercury": swe.MERCURY,
-        "venus": swe.VENUS,
-        "mars": swe.MARS,
+        "venus":   swe.VENUS,
+        "mars":    swe.MARS,
         "jupiter": swe.JUPITER,
-        "saturn": swe.SATURN,
+        "saturn":  swe.SATURN,
+        "uranus":  swe.URANUS,
+        "neptune": swe.NEPTUNE,
+        "pluto":   swe.PLUTO, 
     }
 
     retrogrades = []

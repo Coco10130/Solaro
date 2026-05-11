@@ -2,7 +2,6 @@ const optGenerator = require("otp-generator");
 const crypto = require("crypto");
 const { sendEmail } = require("./emailerHelper");
 const { buildOtpEmail } = require("../config/mailerConfig");
-// require("dotenv").config(); // uncomment this if needed
 
 const key = process.env.OTP_KEY;
 

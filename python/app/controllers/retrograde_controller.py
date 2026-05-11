@@ -5,14 +5,12 @@ from app.models.astrology_model import get_active_retrogrades
 
 
 def retrograde_controller():
-    tz_offset = float(request.args["tz"])  # user's timezone offset
+    tz_offset = float(request.args.get("tz", 0))  # default to UTC if missing
 
-    # Convert to user's local "now"
     tzinfo = timezone(timedelta(hours=tz_offset))
     now_local = datetime.now(tzinfo)
-
-    # But swisseph needs UTC for the Julian Day calculation
     now_utc = now_local.astimezone(timezone.utc)
+
     jd = swe.julday(
         now_utc.year,
         now_utc.month,
@@ -23,6 +21,6 @@ def retrograde_controller():
     retrogrades = get_active_retrogrades(jd)
 
     return jsonify({
-        "date": now_local.strftime("%Y-%m-%d"), 
-        "active_retrogrades": retrogrades,
+        "date": now_local.strftime("%Y-%m-%d"),
+        "active_retrogrades": retrogrades,  # already a list, can be []
     })

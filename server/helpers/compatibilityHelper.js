@@ -57,7 +57,7 @@ const findWorstMatch = (matches) => {
   );
 
   return {
-    number: `${numbers[1] || numbers[0]}`,
+    number: (numbers[1] || numbers[0]).toString(),
     description: getAvoidDescription(
       worstMatch.compatibility_data.summary.total_score,
     ),

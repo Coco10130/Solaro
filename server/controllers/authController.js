@@ -65,6 +65,8 @@ const googleAndroidLogin = async (req, res) => {
   try {
     const { idToken } = req.body;
 
+    console.log(idToken);
+
     if (!idToken) {
       return res.status(400).json({ message: "Missing idToken" });
     }
@@ -100,7 +102,7 @@ const googleAndroidLogin = async (req, res) => {
       token,
     });
   } catch (error) {
-    console.error("Google Android Login Error (controller):", error);
+    console.error("Google Android Login Error (controller: login):", error);
     return res.status(500).json({ errorMessage: "Invalid Google token" });
   }
 };
@@ -108,6 +110,7 @@ const googleAndroidLogin = async (req, res) => {
 const googleAndroidRegister = async (req, res) => {
   try {
     const { idToken } = req.body;
+    console.log(idToken);
 
     if (!idToken) {
       return res.status(400).json({ message: "Missing idToken" });
@@ -164,7 +167,7 @@ const googleAndroidRegister = async (req, res) => {
       token,
     });
   } catch (error) {
-    console.error("Google Android Login Error:", error);
+    console.error("Google Android Login Error (controller: register):", error);
     return res.status(500).json({ message: "Invalid Google token" });
   }
 };

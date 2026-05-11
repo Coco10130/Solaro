@@ -46,6 +46,7 @@ const getCategoryQuestions = async (req, res) => {
     return res.status(200).json({
       success: true,
       data: {
+        _id: category._id,
         category: category.toLowerCase(),
         name: categoryData.name,
         description: categoryData.description,
@@ -282,7 +283,7 @@ const askQuestion = async (req, res) => {
     return res.status(200).json({
       success: true,
       data: {
-        id: savedInsight._id,
+        _id: savedInsight._id,
         category: category.toLowerCase(),
         question,
         insight: insight.message,
@@ -407,7 +408,7 @@ const getInsightHistory = async (req, res) => {
       .lean();
 
     const formattedHistory = history.map((item) => ({
-      id: item._id,
+      _id: item._id,
       category: item.category,
       question: item.question,
       insight: item.insight,
@@ -503,11 +504,6 @@ const getTodayInsights = async (req, res) => {
   }
 };
 
-/**
- * Save an insight to favorites
- * POST /api/void/v1/save
- * Body: { insight_id, timezone } OR { question, insight, category, timezone }
- */
 const saveInsight = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -540,7 +536,7 @@ const saveInsight = async (req, res) => {
           success: true,
           message: "Already saved",
           data: {
-            id: alreadySaved._id,
+            _id: alreadySaved._id,
             question: alreadySaved.question,
             insight: alreadySaved.insight,
             category: alreadySaved.category,
@@ -562,7 +558,7 @@ const saveInsight = async (req, res) => {
         success: true,
         message: "Insight saved successfully",
         data: {
-          id: saved._id,
+          _id: saved._id,
           question: saved.question,
           insight: saved.insight,
           category: saved.category,
@@ -592,7 +588,7 @@ const saveInsight = async (req, res) => {
         success: true,
         message: "Already saved",
         data: {
-          id: existing._id,
+          _id: existing._id,
           question: existing.question,
           insight: existing.insight,
           category: existing.category,
@@ -613,7 +609,7 @@ const saveInsight = async (req, res) => {
       success: true,
       message: "Insight saved successfully",
       data: {
-        id: saved._id,
+        _id: saved._id,
         question: saved.question,
         insight: saved.insight,
         category: saved.category,
@@ -682,7 +678,7 @@ const getSavedInsights = async (req, res) => {
       .lean();
 
     const formatted = saved.map((item) => ({
-      id: item._id,
+      _id: item._id,
       category: item.category,
       question: item.question,
       insight: item.insight,

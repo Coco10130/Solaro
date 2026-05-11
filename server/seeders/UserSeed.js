@@ -1,9 +1,7 @@
-// seeders/UserSeed
-
+require("dotenv").config();
 const mongoose = require("mongoose");
 const User = require("../models/userModel");
 const bcrypt = require("bcryptjs");
-require("dotenv").config();
 
 async function seedUser() {
   await mongoose.connect(process.env.MONGODB_URI);

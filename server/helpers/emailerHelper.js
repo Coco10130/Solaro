@@ -1,5 +1,4 @@
 const nodemailer = require("nodemailer");
-// require("dotenv").config(); // uncomment this if needed
 
 // Validate environment variables
 if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
