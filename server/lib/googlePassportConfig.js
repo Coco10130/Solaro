@@ -9,6 +9,7 @@ const client = new OAuth2Client(process.env.GOOGLE_ANDROID_CLIENT_ID);
 exports.googleAndroidLogin = async (req, res) => {
   try {
     const { idToken } = req.body;
+    console.log(idToken);
 
     if (!idToken) {
       return res.status(400).json({ message: "Missing idToken" });
@@ -64,7 +65,7 @@ exports.googleAndroidLogin = async (req, res) => {
       onboarding_completed: user.onboarding_completed === true,
     });
   } catch (error) {
-    console.error("Google Android Login Error:", error);
+    console.error("Google Android Login Error (Library):", error);
     return res.status(401).json({ message: "Invalid Google token" });
   }
 };
