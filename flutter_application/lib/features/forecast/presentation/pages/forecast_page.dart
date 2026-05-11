@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
 import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
@@ -39,15 +37,7 @@ class ForecastPage extends StatefulWidget {
 class _ForecastPageState extends State<ForecastPage> {
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<CompatibilityInsightsBloc, CompatibilityInsightsState>(
-      listener: (context, compatibilityInsightsState) {
-        if (compatibilityInsightsState.status ==
-            CompatibilityInsightsStateStatus.failure) {
-          log(
-            "Compatibility Insights Error: ${compatibilityInsightsState.errorMessage}",
-          );
-        }
-      },
+    return BlocBuilder<CompatibilityInsightsBloc, CompatibilityInsightsState>(
       builder: (context, compatibilityInsightsState) {
         return BlocBuilder<ChallengeBloc, ChallengeState>(
           builder: (context, challengeState) {

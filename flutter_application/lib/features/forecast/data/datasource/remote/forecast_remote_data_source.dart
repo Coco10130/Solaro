@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter_application/core/network/api_client.dart';
 import 'package:flutter_application/core/network/api_constants.dart';
 import 'package:flutter_application/features/forecast/data/model/compatibility_insights_model.dart';
@@ -43,7 +41,6 @@ class ForecastRemoteDataSource {
       auth: true,
     );
     final data = response.data['data'];
-    log("Compatibility Insights Response: $data");
     return CompatibilityInsightsModel.fromJson(data);
   }
 }
