@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/gen/assets.gen.dart';
 
@@ -33,7 +32,7 @@ class SocialButton extends StatelessWidget {
               width: 16,
               height: 16,
               color: label == 'Sign in using Apple'
-                  ? AppColors.darkTextPrimary
+                  ? Theme.of(context).colorScheme.onPrimary
                   : null,
             ),
             const SizedBox(width: 12),

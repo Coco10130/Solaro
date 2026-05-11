@@ -49,6 +49,7 @@ class _CreateAccountState extends State<CreateAccount> {
         });
       },
       activeColor: Theme.of(context).colorScheme.primary,
+      checkColor: Colors.white,
       side: BorderSide(width: 1.5, color: Theme.of(context).dividerColor),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,

@@ -28,5 +28,8 @@
     "usecase",
     "usecases"
   ],
-  "java.configuration.updateBuildConfiguration": "interactive"
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 500,
+  "dart.flutterHotReloadOnSave": "all"
 }

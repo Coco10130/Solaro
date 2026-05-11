@@ -31,7 +31,9 @@ void auth() {
 void _authDataSources() {
   getIt.registerSingletonAsync<GoogleSignIn>(() async {
     final googleSignIn = GoogleSignIn.instance;
-    await googleSignIn.initialize();
+    await googleSignIn.initialize(
+      serverClientId: "250745176142-3g2u0hveeip8cigjjs81a1q1m8mnhmg9.apps.googleusercontent.com"
+    );
     return googleSignIn;
   });
 
