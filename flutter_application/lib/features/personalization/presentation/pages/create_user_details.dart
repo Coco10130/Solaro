@@ -87,11 +87,13 @@ class _CreateUserDetailsState extends State<CreateUserDetails> {
         context.go('/home');
         break;
       case CreateUserDetailsStateStatus.failure:
-        return snackBar(
+        snackBar(
           context,
           state.errorMessage ?? "An error occurred",
           type: SnackbarType.error,
         );
+        context.pop();
+        break;
     }
   }
 }
