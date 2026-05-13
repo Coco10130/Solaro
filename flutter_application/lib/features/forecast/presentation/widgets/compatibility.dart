@@ -1,6 +1,8 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/features/forecast/presentation/widgets/section_title.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../bloc/compatibility_insights/compatibility_insights_state.dart';
@@ -12,85 +14,147 @@ class Compatibility extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final insights = state.compatibilityInsightsEntity;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionTitle(
+          title: "compatibility",
+          icon: PhosphorIcons.heart(PhosphorIconsStyle.fill),
+          color: Colors.pink,
+        ),
+        const SizedBox(height: 16),
+        _buildCards(context),
+      ],
+    );
+  }
 
+  Widget _buildCards(BuildContext context) {
+    switch (state.status) {
+      case CompatibilityInsightsStateStatus.loading:
+        return _buildLoading(context);
+      case CompatibilityInsightsStateStatus.failure:
+        return _buildError(context);
+      case CompatibilityInsightsStateStatus.success:
+        return _buildSuccess(context);
+      default:
+        return SizedBox.shrink();
+    }
+  }
+
+  Widget _buildError(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        children: [
+          Icon(
+            PhosphorIcons.cloudWarning(PhosphorIconsStyle.duotone),
+            size: 48,
+            color: Theme.of(context).colorScheme.onSecondary,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            "Unable to load theme",
+            style: AppTextStyles.bodyMedium(context),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            "Try again later",
+            style: AppTextStyles.captionRegular(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLoading(BuildContext context) {
+    final baseColor = Theme.of(context).colorScheme.surface;
+    final highlightColor = Theme.of(context).cardColor;
+
+    return Row(
+      children: [
+        Expanded(
+          child: Shimmer.fromColors(
+            baseColor: baseColor,
+            highlightColor: highlightColor,
+            child: Container(
+              height: 80,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Shimmer.fromColors(
+            baseColor: baseColor,
+            highlightColor: highlightColor,
+            child: Container(
+              height: 80,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(24),
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSuccess(BuildContext context) {
+    final insights = state.compatibilityInsightsEntity;
     final hasData =
         insights != null &&
         insights.totalMatches > 0 &&
         (insights.bestMatch != null || insights.avoid != null);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(context),
-        const SizedBox(height: 16),
-        if (hasData)
-          IntrinsicHeight(
-            child: Row(
-              children: [
-                // Best Match Card
-                Expanded(
-                  child: FadeInLeft(
-                    delay: const Duration(milliseconds: 200),
-                    child: insights.bestMatch != null
-                        ? _buildCompatibilityCard(
-                            context,
-                            "best match",
-                            insights.bestMatch!.lifePathNumber,
-                            insights.bestMatch!.description,
-                            isPositive: true,
-                          )
-                        : _buildEmptyCard(context, "best match"),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                // Avoid Card
-                Expanded(
-                  child: FadeInRight(
-                    delay: const Duration(milliseconds: 200),
-                    child: insights.avoid != null
-                        ? _buildCompatibilityCard(
-                            context,
-                            "avoid",
-                            insights.avoid!.lifePathNumber,
-                            insights.avoid!.description,
-                            isPositive: false,
-                          )
-                        : _buildEmptyCard(context, "avoid"),
-                  ),
-                ),
-              ],
-            ),
-          )
-        else
-          _buildNoDataState(context),
-      ],
-    );
-  }
-
-  Widget _buildSectionTitle(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: FadeInLeft(
-        delay: const Duration(milliseconds: 100),
+    if (hasData) {
+      return IntrinsicHeight(
         child: Row(
           children: [
-            Icon(
-              PhosphorIcons.heart(PhosphorIconsStyle.fill),
-              color: Colors.pink,
-              size: 20,
+            // Best Match Card
+            Expanded(
+              child: FadeInLeft(
+                delay: const Duration(milliseconds: 200),
+                child: insights.bestMatch != null
+                    ? _buildCompatibilityCard(
+                        context,
+                        "best match",
+                        insights.bestMatch!.lifePathNumber,
+                        insights.bestMatch!.description,
+                        isPositive: true,
+                      )
+                    : _buildEmptyCard(context, "best match"),
+              ),
             ),
-            const SizedBox(width: 12),
-            Text(
-              'compatibility'.toUpperCase(),
-              style: AppTextStyles.bodyBold(
-                context,
-              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+            const SizedBox(width: 16),
+            // Avoid Card
+            Expanded(
+              child: FadeInRight(
+                delay: const Duration(milliseconds: 200),
+                child: insights.avoid != null
+                    ? _buildCompatibilityCard(
+                        context,
+                        "avoid",
+                        insights.avoid!.lifePathNumber,
+                        insights.avoid!.description,
+                        isPositive: false,
+                      )
+                    : _buildEmptyCard(context, "avoid"),
+              ),
             ),
           ],
         ),
-      ),
-    );
+      );
+    } else {
+      return _buildNoDataState(context);
+    }
   }
 
   Widget _buildCompatibilityCard(
@@ -154,14 +218,18 @@ class Compatibility extends StatelessWidget {
           Icon(
             PhosphorIcons.minusCircle(PhosphorIconsStyle.regular),
             size: 32,
-            color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.3),
+            color: Theme.of(
+              context,
+            ).colorScheme.onSecondary.withValues(alpha: 0.3),
           ),
           const SizedBox(height: 8),
           Text(
             'No data',
-            style: AppTextStyles.captionRegular(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.3)),
+            style: AppTextStyles.captionRegular(context).copyWith(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSecondary.withValues(alpha: 0.3),
+            ),
           ),
         ],
       ),
@@ -183,7 +251,9 @@ class Compatibility extends StatelessWidget {
             Icon(
               PhosphorIcons.heartBreak(PhosphorIconsStyle.regular),
               size: 48,
-              color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.5),
+              color: Theme.of(
+                context,
+              ).colorScheme.onSecondary.withValues(alpha: 0.5),
             ),
             const SizedBox(height: 16),
             Text(
@@ -195,9 +265,11 @@ class Compatibility extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               'Connect with others to discover your compatibility matches',
-              style: AppTextStyles.captionRegular(
-                context,
-              ).copyWith(color: Theme.of(context).colorScheme.onSecondary.withValues(alpha: 0.5)),
+              style: AppTextStyles.captionRegular(context).copyWith(
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSecondary.withValues(alpha: 0.5),
+              ),
               textAlign: TextAlign.center,
             ),
           ],

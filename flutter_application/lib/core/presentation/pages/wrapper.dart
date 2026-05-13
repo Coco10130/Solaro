@@ -7,6 +7,8 @@ import 'package:flutter_application/features/forecast/presentation/bloc/metrics/
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_event.dart';
 import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_bloc.dart';
+import 'package:flutter_application/features/home/presentation/bloc/transit/transit_bloc.dart';
+import 'package:flutter_application/features/home/presentation/bloc/transit/transit_event.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/saved_matches/saved_matches_bloc.dart';
@@ -87,6 +89,9 @@ class Wrapper extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               getIt<SavedMatchesBloc>()..add(GetSavedMatchesEvent()),
+        ),
+        BlocProvider(
+          create: (context) => getIt<TransitBloc>()..add(GetTransitEvent()),
         ),
       ],
       child: Scaffold(

@@ -6,6 +6,8 @@ import 'package:flutter_application/features/forecast/domain/usecase/get_growth_
 import 'package:flutter_application/features/forecast/domain/usecase/get_main_theme_use_case.dart';
 import 'package:flutter_application/features/forecast/domain/usecase/get_metrics_use_case.dart';
 import 'package:flutter_application/features/forecast/presentation/bloc/challenge/challenge_bloc.dart';
+import 'package:flutter_application/features/home/domain/usecases/get_transit_use_case.dart';
+import 'package:flutter_application/features/home/presentation/bloc/transit/transit_bloc.dart';
 
 import '../../features/forecast/data/repository/forecast_repository_impl.dart';
 import '../../features/forecast/presentation/bloc/compatibility_insights/compatibility_insights_bloc.dart';
@@ -53,6 +55,10 @@ void _forecastUseCase() {
   getIt.registerLazySingleton<GetCompatibilityInsightsUseCase>(
     () => GetCompatibilityInsightsUseCase(getIt()),
   );
+
+  getIt.registerLazySingleton<GetTransitUseCase>(
+    () => GetTransitUseCase(getIt()),
+  );
 }
 
 void _forecastBloc() {
@@ -74,5 +80,9 @@ void _forecastBloc() {
 
   getIt.registerFactory<CompatibilityInsightsBloc>(
     () => CompatibilityInsightsBloc(getCompatibilityInsightsUseCase: getIt()),
+  );
+
+  getIt.registerFactory<TransitBloc>(
+    () => TransitBloc(getTransitUseCase: getIt()),
   );
 }

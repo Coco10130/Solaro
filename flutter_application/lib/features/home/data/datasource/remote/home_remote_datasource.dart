@@ -1,9 +1,9 @@
-import 'package:flutter_application/features/home/data/model/daily_affirmation_model.dart';
-
 import '../../../../../core/network/api_client.dart';
 import '../../../../../core/network/api_constants.dart';
+import '../../model/daily_affirmation_model.dart';
 import '../../model/daily_horoscope_response_model.dart';
 import '../../model/personal_number_model.dart';
+import '../../model/transit_model.dart';
 
 class HomeRemoteDatasource {
   final ApiClient apiClient;
@@ -32,5 +32,13 @@ class HomeRemoteDatasource {
       auth: true,
     );
     return PersonalNumberModel.fromJson(response.data);
+  }
+
+  Future<List<TransitModel>> getTransit() async {
+    final response = await apiClient.get(ApiConstants.getTransit, auth: true);
+    final data = (response.data['data'] as List)
+        .map((e) => TransitModel.fromJson(e))
+        .toList();
+    return data;
   }
 }

@@ -163,21 +163,9 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
             child: SizedBox(width: isLast ? 0 : 16),
           ),
           Expanded(
-            child: AnimatedSwitcher(
+            child: AnimatedSize(
               duration: const Duration(milliseconds: 300),
-              transitionBuilder: (child, animation) => SlideTransition(
-                position:
-                    Tween<Offset>(
-                      begin: const Offset(0.1, 0),
-                      end: Offset.zero,
-                    ).animate(
-                      CurvedAnimation(
-                        parent: animation,
-                        curve: Curves.easeInOut,
-                      ),
-                    ),
-                child: FadeTransition(opacity: animation, child: child),
-              ),
+              curve: Curves.easeInOut,
               child: PrimaryButton(
                 key: ValueKey(isLast),
                 label: isLast ? 'Get Started' : 'Continue',
