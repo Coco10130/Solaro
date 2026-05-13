@@ -226,7 +226,7 @@ class SaveMatches extends StatelessWidget {
               ),
             ),
             Text(
-              '92%',
+              "${match.compatibilityData.summary.totalScore}%",
               style: AppTextStyles.subHeadingBold(
                 context,
               ).copyWith(color: Theme.of(context).colorScheme.primary),
