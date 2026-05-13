@@ -27,6 +27,10 @@ class ForecastPage extends StatefulWidget {
 }
 
 class _ForecastPageState extends State<ForecastPage> {
+  static const _sliversSpacing = SliverToBoxAdapter(
+    child: SizedBox(height: 24),
+  );
+
   @override
   Widget build(BuildContext context) {
     final metricsState = context.watch<MetricsBloc>().state;
@@ -53,7 +57,7 @@ class _ForecastPageState extends State<ForecastPage> {
         },
         child: CustomScrollView(
           slivers: [
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            _sliversSpacing,
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'forecast_header',
@@ -61,14 +65,14 @@ class _ForecastPageState extends State<ForecastPage> {
                 child: const Header(title: 'Daily Reading'),
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            _sliversSpacing,
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'forecast_metrics',
                 child: Metrics(state: metricsState),
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            _sliversSpacing,
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'forecast_main_theme',
@@ -76,7 +80,7 @@ class _ForecastPageState extends State<ForecastPage> {
                 child: MainTheme(state: mainThemeState),
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            _sliversSpacing,
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'forecast_growth_opportunity',
@@ -92,14 +96,14 @@ class _ForecastPageState extends State<ForecastPage> {
                 child: Challenge(state: challengeState),
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            _sliversSpacing,
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'forecast_compatibility',
                 child: Compatibility(state: compatibilityInsightsState),
               ),
             ),
-            const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            _sliversSpacing,
           ],
         ),
       ),

@@ -1,49 +1,129 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/features/report/presentation/widgets/report_section_title.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../domain/entity/aspects_points_response_entity.dart';
+import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../bloc/aspects_points/aspects_points_state.dart';
+import 'report_section_title.dart';
 
 class CalculatedPoints extends StatelessWidget {
-  final AspectsPointsResponseEntity? aspects;
+  final AspectsPointsState state;
 
-  const CalculatedPoints({super.key, this.aspects});
+  const CalculatedPoints({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 4),
           child: ReportSectionTitle(title: 'Calculated Points'),
         ),
         const SizedBox(height: 16),
-        IntrinsicHeight(
-          child: Row(
-            children: [
-              _buildCalculatedPointsCard(
-                context,
-                PhosphorIcons.aperture(PhosphorIconsStyle.fill),
-                aspects?.calculatedPoints[0].label ?? "Loading ...",
-                aspects?.calculatedPoints[0].sign ?? "Loading ...",
-              ),
-              const SizedBox(width: 16),
-              _buildCalculatedPointsCard(
-                context,
-                PhosphorIcons.magnet(PhosphorIconsStyle.fill),
-                aspects?.calculatedPoints[1].label ?? "Loading ...",
-                aspects?.calculatedPoints[1].sign ?? "Loading ...",
-              ),
-            ],
-          ),
-        ),
+        switch (state.status) {
+          AspectsPointsStateStatus.loading => _buildLoading(context),
+          AspectsPointsStateStatus.error => _buildError(context),
+          AspectsPointsStateStatus.success => _buildSuccess(context),
+          _ => const SizedBox.shrink(),
+        },
       ],
     );
   }
 
-  Widget _buildCalculatedPointsCard(
+  Widget _buildLoading(BuildContext context) {
+    return Row(
+      children: [
+        _buildShimmerCard(context),
+        const SizedBox(width: 16),
+        _buildShimmerCard(context),
+      ],
+    );
+  }
+
+  Widget _buildShimmerCard(BuildContext context) {
+    final highlight = Theme.of(context).cardColor;
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: highlight,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          children: [
+            CustomShimmer(width: 36, height: 36, radius: 500),
+            const SizedBox(height: 16),
+            CustomShimmer(width: 80, height: 14, radius: 24),
+            const SizedBox(height: 8),
+            CustomShimmer(width: 60, height: 14, radius: 24),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildError(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Theme.of(context).dividerColor),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.error_outline_rounded,
+            size: 40,
+            color: Theme.of(context).colorScheme.error,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Failed to load calculated points',
+            style: AppTextStyles.subHeadingSemiBold(context),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Please try again later.',
+            style: AppTextStyles.captionRegular(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSuccess(BuildContext context) {
+    final points = state.aspectsPointsResponseEntity?.calculatedPoints ?? [];
+    if (points.length < 2) return const SizedBox.shrink();
+
+    return IntrinsicHeight(
+      child: Row(
+        children: [
+          _buildCard(
+            context,
+            PhosphorIcons.aperture(PhosphorIconsStyle.fill),
+            points[0].label,
+            points[0].sign,
+          ),
+          const SizedBox(width: 16),
+          _buildCard(
+            context,
+            PhosphorIcons.magnet(PhosphorIconsStyle.fill),
+            points[1].label,
+            points[1].sign,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCard(
     BuildContext context,
     IconData icon,
     String heading,
