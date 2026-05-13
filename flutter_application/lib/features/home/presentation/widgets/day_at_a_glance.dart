@@ -1,9 +1,9 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/custom_shimmer.dart';
 import '../bloc/daily_horoscope/daily_horoscope_state.dart';
 import 'day_at_a_glance_card.dart';
 
@@ -25,16 +25,12 @@ class DayAtAGlance extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context) {
-    switch (state.status) {
-      case DailyHoroscopeStateStatus.loading:
-        return _buildLoadingBody(context);
-      case DailyHoroscopeStateStatus.error:
-        return _buildErrorBody(context);
-      case DailyHoroscopeStateStatus.success:
-        return _buildDayAtAGlanceCards(context);
-      default:
-        return SizedBox.shrink();
-    }
+    return switch (state.status) {
+      DailyHoroscopeStateStatus.loading => _buildLoadingBody(context),
+      DailyHoroscopeStateStatus.error => _buildErrorBody(context),
+      DailyHoroscopeStateStatus.success => _buildDayAtAGlanceCards(context),
+      _ => const SizedBox.shrink(),
+    };
   }
 
   Widget _buildLoadingBody(BuildContext context) {
@@ -51,9 +47,6 @@ class DayAtAGlance extends StatelessWidget {
   }
 
   Widget _buildLoadingCard(BuildContext context) {
-    final baseColor = Theme.of(context).colorScheme.surface;
-    final highlightColor = Theme.of(context).cardColor;
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -63,48 +56,15 @@ class DayAtAGlance extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Shimmer.fromColors(
-            baseColor: baseColor,
-            highlightColor: highlightColor,
-            child: Container(
-              height: 46,
-              width: 46,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(500),
-              ),
-            ),
-          ),
+          CustomShimmer(width: 46, height: 46, radius: 500),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Shimmer.fromColors(
-                  baseColor: baseColor,
-                  highlightColor: highlightColor,
-                  child: Container(
-                    height: 14,
-                    width: 48,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
+                CustomShimmer(width: 48, height: 14, radius: 24),
                 const SizedBox(height: 8),
-                Shimmer.fromColors(
-                  baseColor: baseColor,
-                  highlightColor: highlightColor,
-                  child: Container(
-                    height: 14,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
+                CustomShimmer(width: double.infinity, height: 14, radius: 24),
               ],
             ),
           ),

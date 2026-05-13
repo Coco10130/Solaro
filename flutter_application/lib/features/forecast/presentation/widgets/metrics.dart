@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
 import 'package:intl/intl.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -71,7 +72,7 @@ class Metrics extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             isLoading
-                ? CircularProgressIndicator.adaptive()
+                ? CustomShimmer(width: 32, height: 32, radius: 500)
                 : isSuccess
                 ? Text(
                     value,
@@ -92,21 +93,13 @@ class Metrics extends StatelessWidget {
   }
 
   Widget _buildHeading(BuildContext context, String date) {
-    String? retrograde;
-    switch (state.status) {
-      case MetricsStateStatus.loading:
-        retrograde = "Loading";
-        break;
-      case MetricsStateStatus.failure:
-        retrograde = "Unknown";
-        break;
-      case MetricsStateStatus.success:
-        retrograde = "${state.metricsEntity?.activeRetrograde.capitalize()}";
-        break;
-      default:
-        break;
-    }
-
+    final retrograde = switch (state.status) {
+      MetricsStateStatus.loading => "Loading",
+      MetricsStateStatus.failure => "Unknown",
+      MetricsStateStatus.success =>
+        state.metricsEntity?.activeRetrograde.capitalize() ?? "Unknown",
+      _ => "",
+    };
     return Padding(
       padding: const EdgeInsets.only(left: 4),
       child: Row(

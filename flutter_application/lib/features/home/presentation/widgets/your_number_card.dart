@@ -1,9 +1,11 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/features/home/presentation/bloc/personal_number/personal_number_state.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../bloc/personal_number/personal_number_state.dart';
 
 class YourNumberCard extends StatelessWidget {
   final PersonalNumberState state;
@@ -52,16 +54,12 @@ class YourNumberCard extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context) {
-    switch (state.status) {
-      case PersonalNumberStateStatus.loading:
-        return _buildLoadingBody(context);
-      case PersonalNumberStateStatus.error:
-        return _buildErrorBody(context);
-      case PersonalNumberStateStatus.success:
-        return _buildSuccessBody(context);
-      default:
-        return SizedBox.shrink();
-    }
+    return switch (state.status) {
+      PersonalNumberStateStatus.loading => _buildLoadingBody(context),
+      PersonalNumberStateStatus.error => _buildErrorBody(context),
+      PersonalNumberStateStatus.success => _buildSuccessBody(context),
+      _ => SizedBox.shrink(),
+    };
   }
 
   Widget _buildErrorBody(BuildContext context) {
@@ -86,18 +84,7 @@ class YourNumberCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Shimmer.fromColors(
-            baseColor: baseColor,
-            highlightColor: highlightColor,
-            child: Container(
-              height: 12,
-              width: 48,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: 48, height: 12, radius: 24),
           const SizedBox(height: 16),
           Expanded(
             child: Row(
@@ -121,31 +108,9 @@ class YourNumberCard extends StatelessWidget {
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Shimmer.fromColors(
-                      baseColor: baseColor,
-                      highlightColor: highlightColor,
-                      child: Container(
-                        height: 16,
-                        width: 120,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24),
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
+                    CustomShimmer(width: 120, height: 16, radius: 24),
                     const SizedBox(height: 12),
-                    Shimmer.fromColors(
-                      baseColor: baseColor,
-                      highlightColor: highlightColor,
-                      child: Container(
-                        height: 16,
-                        width: 120,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24),
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
+                    CustomShimmer(width: 120, height: 16, radius: 24),
                   ],
                 ),
               ],

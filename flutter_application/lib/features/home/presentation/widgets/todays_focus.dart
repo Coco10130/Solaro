@@ -1,12 +1,13 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/core/utils/color_util.dart';
-import 'package:flutter_application/core/utils/text_util.dart';
-import 'package:flutter_application/features/home/presentation/bloc/daily_horoscope/daily_horoscope_state.dart';
-import 'package:flutter_application/features/home/presentation/widgets/soft_gradient_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:shimmer/shimmer.dart';
+
+import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/utils/color_util.dart';
+import '../../../../core/utils/text_util.dart';
+import '../bloc/daily_horoscope/daily_horoscope_state.dart';
+import 'soft_gradient_card.dart';
 
 class TodaysFocus extends StatelessWidget {
   final DailyHoroscopeState state;
@@ -15,16 +16,12 @@ class TodaysFocus extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    switch (state.status) {
-      case DailyHoroscopeStateStatus.loading:
-        return _buildLoadingBody(context);
-      case DailyHoroscopeStateStatus.error:
-        return _buildErrorBody(context);
-      case DailyHoroscopeStateStatus.success:
-        return _buildSuccessBody(context);
-      default:
-        return SizedBox.shrink();
-    }
+    return switch (state.status) {
+      DailyHoroscopeStateStatus.loading => _buildLoadingBody(context),
+      DailyHoroscopeStateStatus.error => _buildErrorBody(context),
+      DailyHoroscopeStateStatus.success => _buildSuccessBody(context),
+      _ => const SizedBox.shrink(),
+    };
   }
 
   Widget _buildErrorBody(BuildContext context) {
@@ -68,98 +65,21 @@ class TodaysFocus extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Shimmer.fromColors(
-            baseColor: Theme.of(context).colorScheme.surface,
-            highlightColor: Theme.of(context).cardColor,
-            child: Container(
-              height: 16,
-              width: 80,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(500),
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: 80, height: 16, radius: 24),
           const SizedBox(height: 24),
-          Shimmer.fromColors(
-            baseColor: Theme.of(context).colorScheme.surface,
-            highlightColor: Theme.of(context).cardColor,
-            child: Container(
-              height: 24,
-              width: 200,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(500),
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: 200, height: 24, radius: 24),
           const SizedBox(height: 24),
-          Shimmer.fromColors(
-            baseColor: Theme.of(context).colorScheme.surface,
-            highlightColor: Theme.of(context).cardColor,
-            child: Container(
-              height: 16,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(500),
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: double.infinity, height: 16, radius: 24),
           const SizedBox(height: 8),
-          Shimmer.fromColors(
-            baseColor: Theme.of(context).colorScheme.surface,
-            highlightColor: Theme.of(context).cardColor,
-            child: Container(
-              height: 16,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(500),
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: double.infinity, height: 16, radius: 24),
           const Spacer(),
           Row(
             children: [
-              Shimmer.fromColors(
-                baseColor: Theme.of(context).colorScheme.surface,
-                highlightColor: Theme.of(context).cardColor,
-                child: Container(
-                  height: 24,
-                  width: 80,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(500),
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+              CustomShimmer(width: 80, height: 24, radius: 24),
               const SizedBox(width: 12),
-              Shimmer.fromColors(
-                baseColor: Theme.of(context).colorScheme.surface,
-                highlightColor: Theme.of(context).cardColor,
-                child: Container(
-                  height: 24,
-                  width: 80,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(500),
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+              CustomShimmer(width: 80, height: 24, radius: 24),
               const SizedBox(width: 12),
-              Shimmer.fromColors(
-                baseColor: Theme.of(context).colorScheme.surface,
-                highlightColor: Theme.of(context).cardColor,
-                child: Container(
-                  height: 24,
-                  width: 80,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(500),
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+              CustomShimmer(width: 80, height: 24, radius: 24),
             ],
           ),
         ],

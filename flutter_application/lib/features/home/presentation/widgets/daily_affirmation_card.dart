@@ -1,10 +1,11 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/features/home/presentation/bloc/daily_affirmation/daily_affirmation_state.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:shimmer/shimmer.dart';
+
+import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../bloc/daily_affirmation/daily_affirmation_state.dart';
 
 class DailyAffirmationCard extends StatelessWidget {
   final DailyAffirmationState state;
@@ -25,96 +26,35 @@ class DailyAffirmationCard extends StatelessWidget {
   }
 
   Widget _buildBody(BuildContext context) {
-    switch (state.status) {
-      case DailyAffirmationStateStatus.loading:
-        return _buildLoadingBody(context);
-      case DailyAffirmationStateStatus.failure:
-        return _buildErrorBody(context);
-      case DailyAffirmationStateStatus.success:
-        return _buildSuccessBody(context);
-      default:
-        return SizedBox.shrink();
-    }
+    return switch (state.status) {
+      DailyAffirmationStateStatus.loading => _buildLoadingBody(context),
+      DailyAffirmationStateStatus.failure => _buildErrorBody(context),
+      DailyAffirmationStateStatus.success => _buildSuccessBody(context),
+      _ => SizedBox.shrink(),
+    };
   }
 
   Widget _buildLoadingBody(BuildContext context) {
-    final baseColor = Theme.of(context).colorScheme.surface;
-    final highlightColor = Theme.of(context).cardColor;
     return SizedBox(
       height: 212,
       child: Column(
         children: [
-          Shimmer.fromColors(
-            baseColor: baseColor,
-            highlightColor: highlightColor,
-            child: Container(
-              height: 42,
-              width: 42,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: 42, height: 42, radius: 500),
           const SizedBox(height: 16),
-          Shimmer.fromColors(
-            baseColor: baseColor,
-            highlightColor: highlightColor,
-            child: Container(
-              height: 14,
-              width: 120,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: 120, height: 14, radius: 24),
           const SizedBox(height: 16),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Shimmer.fromColors(
-                  baseColor: baseColor,
-                  highlightColor: highlightColor,
-                  child: Container(
-                    height: 24,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+                CustomShimmer(width: double.infinity, height: 24, radius: 24),
                 const SizedBox(height: 8),
-                Shimmer.fromColors(
-                  baseColor: baseColor,
-                  highlightColor: highlightColor,
-                  child: Container(
-                    height: 24,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+                CustomShimmer(width: double.infinity, height: 24, radius: 24),
               ],
             ),
           ),
           const SizedBox(height: 16),
-          Shimmer.fromColors(
-            baseColor: baseColor,
-            highlightColor: highlightColor,
-            child: Container(
-              height: 32,
-              width: 180,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                color: Colors.white,
-              ),
-            ),
-          ),
+          CustomShimmer(width: 100, height: 32, radius: 24),
         ],
       ),
     );

@@ -1,11 +1,12 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/core/utils/color_util.dart';
-import 'package:flutter_application/features/forecast/presentation/bloc/main_theme/main_theme_state.dart';
-import 'package:flutter_application/features/forecast/presentation/widgets/section_title.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:shimmer/shimmer.dart';
+
+import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/utils/color_util.dart';
+import '../bloc/main_theme/main_theme_state.dart';
+import 'section_title.dart';
 
 class MainTheme extends StatelessWidget {
   final MainThemeState state;
@@ -29,143 +30,37 @@ class MainTheme extends StatelessWidget {
   }
 
   Widget _buildMainThemeCardBody(BuildContext context) {
-    switch (state.status) {
-      case MainThemeStateStatus.loading:
-        return _buildLoadingBody(context);
-      case MainThemeStateStatus.error:
-        return _buildErrorBody(context);
-      case MainThemeStateStatus.success:
-        return _buildSuccessBody(context);
-      default:
-        return SizedBox.shrink();
-    }
+    return switch (state.status) {
+      MainThemeStateStatus.loading => _buildLoadingBody(context),
+      MainThemeStateStatus.error => _buildErrorBody(context),
+      MainThemeStateStatus.success => _buildSuccessBody(context),
+      _ => SizedBox.shrink(),
+    };
   }
 
   Widget _buildLoadingBody(BuildContext context) {
-    final baseColor = Theme.of(context).colorScheme.surface;
-    final highlightColor = Theme.of(context).cardColor;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Shimmer.fromColors(
-          baseColor: baseColor,
-          highlightColor: highlightColor,
-          child: Container(
-            height: 18,
-            width: 80,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: Colors.white,
-            ),
-          ),
-        ),
+        CustomShimmer(width: 80, height: 80, radius: 24),
         const SizedBox(height: 12),
-        Shimmer.fromColors(
-          baseColor: baseColor,
-          highlightColor: highlightColor,
-          child: Container(
-            height: 14,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: Colors.white,
-            ),
-          ),
-        ),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
         const SizedBox(height: 6),
-        Shimmer.fromColors(
-          baseColor: baseColor,
-          highlightColor: highlightColor,
-          child: Container(
-            height: 14,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: Colors.white,
-            ),
-          ),
-        ),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
         const SizedBox(height: 6),
-        Shimmer.fromColors(
-          baseColor: baseColor,
-          highlightColor: highlightColor,
-          child: Container(
-            height: 14,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: Colors.white,
-            ),
-          ),
-        ),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
         const SizedBox(height: 6),
-        Shimmer.fromColors(
-          baseColor: baseColor,
-          highlightColor: highlightColor,
-          child: Container(
-            height: 14,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: Colors.white,
-            ),
-          ),
-        ),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
         const SizedBox(height: 6),
-        Shimmer.fromColors(
-          baseColor: baseColor,
-          highlightColor: highlightColor,
-          child: Container(
-            height: 14,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: Colors.white,
-            ),
-          ),
-        ),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
         const SizedBox(height: 12),
         Row(
           children: [
-            Shimmer.fromColors(
-              baseColor: baseColor,
-              highlightColor: highlightColor,
-              child: Container(
-                height: 18,
-                width: 64,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  color: Colors.white,
-                ),
-              ),
-            ),
+            CustomShimmer(width: 64, height: 18, radius: 24),
             const SizedBox(width: 16),
-            Shimmer.fromColors(
-              baseColor: baseColor,
-              highlightColor: highlightColor,
-              child: Container(
-                height: 18,
-                width: 64,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  color: Colors.white,
-                ),
-              ),
-            ),
+            CustomShimmer(width: 64, height: 18, radius: 24),
             const SizedBox(width: 16),
-            Shimmer.fromColors(
-              baseColor: baseColor,
-              highlightColor: highlightColor,
-              child: Container(
-                height: 18,
-                width: 64,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  color: Colors.white,
-                ),
-              ),
-            ),
+            CustomShimmer(width: 64, height: 18, radius: 24),
           ],
         ),
       ],

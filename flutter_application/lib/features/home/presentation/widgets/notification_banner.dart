@@ -12,16 +12,12 @@ class NotificationBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    switch (state.status) {
-      case TransitStateStatus.loading:
-        return _buildLoading(context);
-      case TransitStateStatus.error:
-        return _buildError(context);
-      case TransitStateStatus.success:
-        return _buildSuccess(context);
-      default:
-        return SizedBox.shrink();
-    }
+    return switch (state.status) {
+      TransitStateStatus.loading => _buildLoading(context),
+      TransitStateStatus.error => _buildError(context),
+      TransitStateStatus.success => _buildSuccess(context),
+      _ => SizedBox.shrink(),
+    };
   }
 
   Widget _buildLoading(BuildContext context) {
