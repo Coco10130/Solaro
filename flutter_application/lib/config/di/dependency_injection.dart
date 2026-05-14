@@ -2,11 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter_application/config/di/forecast.dart';
 import 'package:flutter_application/config/di/profile.dart';
 import 'package:flutter_application/config/router/app_router.dart';
+import 'package:flutter_application/features/auth/domain/entity/user_cache_entity.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../core/network/api_client.dart';
 import '../../core/storage/secure_storage.dart';
 
+import '../../objectbox.g.dart';
 import 'auth.dart';
 import 'home.dart';
 import 'match.dart';
@@ -17,7 +19,7 @@ import 'report.dart';
 final getIt = GetIt.instance;
 
 Future<void> setup(AppRouter appRouter) async {
-  _registerCore(appRouter);
+  await _registerCore(appRouter);
 
   auth();
   place();
@@ -28,10 +30,18 @@ Future<void> setup(AppRouter appRouter) async {
   profile();
   report();
   match();
+
+  await getIt.allReady();
 }
 
 // ==================== CORE ==================== //
 Future<void> _registerCore(AppRouter appRouter) async {
+  final store = await openStore();
+  getIt.registerSingleton<Store>(store);
+
+  getIt.registerLazySingleton<Box<UserCacheEntity>>(
+    () => getIt<Store>().box<UserCacheEntity>(),
+  );
   getIt.registerLazySingleton<Dio>(() => Dio());
   getIt.registerLazySingleton<SecureStorage>(() => SecureStorage());
   getIt.registerLazySingleton<ApiClient>(
@@ -42,6 +52,4 @@ Future<void> _registerCore(AppRouter appRouter) async {
       },
     ),
   );
-
-  await getIt.allReady();
 }

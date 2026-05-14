@@ -1,5 +1,8 @@
+import 'package:flutter_application/features/auth/domain/entity/user_cache_entity.dart';
+import 'package:flutter_application/features/auth/domain/usecases/get_auth_status_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/get_current_user_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_bloc.dart';
+import 'package:objectbox/objectbox.dart';
 
 import '../../core/network/api_client.dart';
 import '../../core/storage/secure_storage.dart';
@@ -11,6 +14,7 @@ import '../../features/auth/domain/usecases/login_use_case.dart';
 import '../../features/auth/domain/usecases/logout_use_case.dart';
 import '../../features/auth/domain/usecases/register_use_case.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
+import '../../features/auth/presentation/bloc/auth_redirect/auth_redirect_bloc.dart';
 import 'dependency_injection.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -31,9 +35,7 @@ void auth() {
 void _authDataSources() {
   getIt.registerSingletonAsync<GoogleSignIn>(() async {
     final googleSignIn = GoogleSignIn.instance;
-    await googleSignIn.initialize(
-      serverClientId: "250745176142-3g2u0hveeip8cigjjs81a1q1m8mnhmg9.apps.googleusercontent.com"
-    );
+    await googleSignIn.initialize();
     return googleSignIn;
   });
 
@@ -47,7 +49,7 @@ void _authDataSources() {
   getIt.registerLazySingleton<AuthLocalDatasource>(
     () => AuthLocalDatasource(
       secureStorage: getIt<SecureStorage>(),
-      // userBox: getIt(),
+      userBox: getIt<Box<UserCacheEntity>>(),
     ),
   );
 }
@@ -77,6 +79,10 @@ void _authUseCases() {
   getIt.registerLazySingleton<LogoutUseCase>(
     () => LogoutUseCase(getIt<AuthRepository>()),
   );
+
+  getIt.registerLazySingleton<GetAuthStatusUseCase>(
+    () => GetAuthStatusUseCase(getIt<AuthRepository>()),
+  );
 }
 
 void _authBlocs() {
@@ -91,5 +97,9 @@ void _authBlocs() {
   getIt.registerFactory<CurrentUserBloc>(
     () =>
         CurrentUserBloc(getCurrentUserUseCase: getIt<GetCurrentUserUseCase>()),
+  );
+
+  getIt.registerFactory(
+    () => AuthRedirectBloc(getAuthStatusUseCase: getIt<GetAuthStatusUseCase>()),
   );
 }

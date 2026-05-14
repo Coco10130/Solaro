@@ -67,12 +67,12 @@ class _AuthLayoutState extends State<AuthLayout>
     return BlocProvider(
       create: (context) => getIt<AuthBloc>(),
       child: BlocConsumer<AuthBloc, AuthState>(
-        listener: (context, authState) {
-          _authListener(context, authState);
-        },
+        listener: _authListener,
         builder: (context, authState) {
-          final isLoading = authState.status == AuthStateStatus.loading;
-          return _buildScaffold(context, isLoading);
+          return _buildScaffold(
+            context,
+            authState.status == AuthStateStatus.loading,
+          );
         },
       ),
     );
@@ -81,8 +81,8 @@ class _AuthLayoutState extends State<AuthLayout>
   void _authListener(BuildContext context, AuthState state) {
     switch (state.status) {
       case AuthStateStatus.authenticated:
-        context.go(selectedIndex == 0 ? '/home' : '/personalization');
-        break;
+        context.go('/home'); // SplashPage already determined they have a token,
+        break; // let home handle fetching user data
       case AuthStateStatus.error:
         snackBar(
           context,

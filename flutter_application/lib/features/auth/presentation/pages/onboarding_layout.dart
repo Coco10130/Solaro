@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
-import 'package:flutter_application/features/onboarding/presentation/widgets/first_slide.dart';
-import 'package:flutter_application/features/onboarding/presentation/widgets/second_slide.dart';
-import 'package:flutter_application/features/onboarding/presentation/widgets/third_slide.dart';
+import 'package:flutter_application/features/auth/presentation/widgets/first_slide.dart';
+import 'package:flutter_application/features/auth/presentation/widgets/second_slide.dart';
+import 'package:flutter_application/features/auth/presentation/widgets/third_slide.dart';
 import 'package:go_router/go_router.dart';
 
 class OnboardingLayout extends StatefulWidget {
