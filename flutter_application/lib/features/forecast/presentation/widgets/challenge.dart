@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -58,7 +59,11 @@ class Challenge extends StatelessWidget {
   ) {
     return switch (state.status) {
       ChallengeStateStatus.loading => _buildLoadingChallengeCardBody(context),
-      ChallengeStateStatus.error => _buildErrorChallengeCardBody(context),
+      ChallengeStateStatus.error => ErrorComponent(
+        heading: "Today's challenge is still unfolding",
+        subheading: "Please check again shortly",
+        border: false,
+      ),
       ChallengeStateStatus.success => _buildSuccessChallengeCardBody(
         context,
         severityColor,
@@ -66,31 +71,6 @@ class Challenge extends StatelessWidget {
       ),
       _ => SizedBox.shrink(),
     };
-  }
-
-  Widget _buildErrorChallengeCardBody(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(
-          PhosphorIcons.mountains(PhosphorIconsStyle.duotone),
-          size: 48,
-          color: Theme.of(context).colorScheme.onSecondary,
-        ),
-        const SizedBox(height: 16),
-        Text(
-          "Today's challenge is still unfolding",
-          style: AppTextStyles.bodyMedium(context),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          "Please check again shortly",
-          style: AppTextStyles.captionRegular(
-            context,
-          ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
-        ),
-      ],
-    );
   }
 
   Widget _buildLoadingChallengeCardBody(BuildContext context) {

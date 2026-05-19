@@ -105,6 +105,7 @@ class AscendantAndHouses extends StatelessWidget {
 
   Widget _buildError(BuildContext context) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Theme.of(context).scaffoldBackgroundColor,

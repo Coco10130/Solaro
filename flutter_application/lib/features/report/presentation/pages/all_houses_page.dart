@@ -68,7 +68,7 @@ class AllHousesPage extends StatelessWidget {
               flex: 2,
               child: Center(
                 child: Text(
-                  'All Houses',
+                  'Houses',
                   style: AppTextStyles.subHeadingSemiBold(context),
                 ),
               ),

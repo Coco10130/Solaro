@@ -27,7 +27,8 @@ class UserDataCard extends StatelessWidget {
     CurrentUserState currentUserState,
   ) {
     final userDetails = currentUserState.userEntity?.userDetails;
-    final birthPlaceName = userDetails?.birthPlace.name ?? "Loading ...";
+    final birthPlaceName =
+        userDetails?.birthPlace.name ?? "Please try again later";
     String initials = birthPlaceName
         .split(' ')
         .where((word) => word.isNotEmpty)
@@ -64,7 +65,7 @@ class UserDataCard extends StatelessWidget {
                 style: AppTextStyles.subHeadingSemiBold(context),
               ),
               Text(
-                "${userDetails?.birthDate.toReadableDate().toUpperCase()}",
+                userDetails?.birthDate.toReadableDate().toUpperCase() ?? "N/A",
                 style: AppTextStyles.captionSemiBold(context),
               ),
             ],

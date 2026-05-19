@@ -9,6 +9,8 @@ import 'package:flutter_application/features/home/presentation/widgets/notificat
 import 'package:flutter_application/features/home/presentation/widgets/todays_focus.dart';
 import 'package:flutter_application/features/home/presentation/widgets/your_number_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:animations/animations.dart';
+import 'package:go_router/go_router.dart';
 
 import '../bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import '../bloc/daily_affirmation/daily_affirmation_event.dart';
@@ -16,6 +18,7 @@ import '../bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import '../bloc/daily_horoscope/daily_horoscope_event.dart';
 import '../bloc/personal_number/personal_number_bloc.dart';
 import '../bloc/personal_number/personal_number_event.dart';
+import 'ask_the_stars_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -66,9 +69,35 @@ class _HomePageState extends State<HomePage> {
               child: ScrollAnimatedItem(
                 uniqueKey: 'home_ask_the_stars',
                 animationType: ScrollAnimationType.fadeInLeft,
-                child: const AskTheStars(),
+                child: GestureDetector(
+                  onTap: () {
+                    context.push('/ask-the-stars');
+                  },
+                  child: const AskTheStars(),
+                ),
               ),
             ),
+            // SliverToBoxAdapter(
+            //   child: ScrollAnimatedItem(
+            //     uniqueKey: 'home_ask_the_stars',
+            //     animationType: ScrollAnimationType.fadeInLeft,
+            //     child: OpenContainer(
+            //       transitionDuration: const Duration(milliseconds: 500),
+            //       openBuilder: (context, _) => const AskTheStarsPage(),
+            //       closedElevation: 0,
+            //       openElevation: 0,
+            //       closedColor: Colors.transparent,
+            //       openColor: Theme.of(context).scaffoldBackgroundColor,
+            //       transitionType: ContainerTransitionType.fadeThrough,
+            //       closedBuilder: (context, openContainer) {
+            //         return GestureDetector(
+            //           onTap: openContainer,
+            //           child: const AskTheStars(),
+            //         );
+            //       },
+            //     ),
+            //   ),
+            // ),
             _sliversSpacing,
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(

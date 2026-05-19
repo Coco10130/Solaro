@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:flutter_application/core/presentation/ui/error_component.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
@@ -27,7 +27,10 @@ class DayAtAGlance extends StatelessWidget {
   Widget _buildContent(BuildContext context) {
     return switch (state.status) {
       DailyHoroscopeStateStatus.loading => _buildLoadingBody(context),
-      DailyHoroscopeStateStatus.error => _buildErrorBody(context),
+      DailyHoroscopeStateStatus.error => ErrorComponent(
+        heading: "Unable to load today's insights",
+        subheading: "Please try again in a moment",
+      ),
       DailyHoroscopeStateStatus.success => _buildDayAtAGlanceCards(context),
       _ => const SizedBox.shrink(),
     };
@@ -69,34 +72,6 @@ class DayAtAGlance extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildErrorBody(BuildContext context) {
-    return SizedBox(
-      height: 270,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            PhosphorIcons.cloudSlash(PhosphorIconsStyle.duotone),
-            size: 48,
-            color: Theme.of(context).colorScheme.onSecondary,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            "Unable to load today's insights",
-            style: AppTextStyles.bodyMedium(context),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            "Please try again in a moment",
-            style: AppTextStyles.captionRegular(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
-          ),
         ],
       ),
     );

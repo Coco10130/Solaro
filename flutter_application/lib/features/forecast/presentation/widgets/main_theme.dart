@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -32,7 +33,11 @@ class MainTheme extends StatelessWidget {
   Widget _buildMainThemeCardBody(BuildContext context) {
     return switch (state.status) {
       MainThemeStateStatus.loading => _buildLoadingBody(context),
-      MainThemeStateStatus.error => _buildErrorBody(context),
+      MainThemeStateStatus.error => ErrorComponent(
+        heading: "Unable to load theme",
+        subheading: "Try again later",
+        border: false,
+      ),
       MainThemeStateStatus.success => _buildSuccessBody(context),
       _ => SizedBox.shrink(),
     };
@@ -64,34 +69,6 @@ class MainTheme extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-
-  Widget _buildErrorBody(BuildContext context) {
-    return SizedBox(
-      height: 120,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            PhosphorIcons.cloudWarning(PhosphorIconsStyle.duotone),
-            size: 48,
-            color: Theme.of(context).colorScheme.onSecondary,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            "Unable to load theme",
-            style: AppTextStyles.bodyMedium(context),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            "Try again later",
-            style: AppTextStyles.captionRegular(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
-          ),
-        ],
-      ),
     );
   }
 

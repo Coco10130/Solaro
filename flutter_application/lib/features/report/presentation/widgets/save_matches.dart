@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
-import '../../../../core/utils/text_util.dart';
 import '../../domain/entity/saved_matches_response_entity.dart';
 import '../bloc/saved_matches/saved_matches_state.dart';
 import 'report_section_title.dart';
+import 'saved_matches_card.dart';
 
 class SaveMatches extends StatelessWidget {
   final SavedMatchesState state;
@@ -29,11 +29,16 @@ class SaveMatches extends StatelessWidget {
               const Spacer(),
               if (state.status == SavedMatchesStateStatus.success &&
                   limitedMatches.isNotEmpty)
-                Text(
-                  'See All',
-                  style: AppTextStyles.captionMedium(
-                    context,
-                  ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+                GestureDetector(
+                  onTap: () {
+                    context.push('/all-saved-matches', extra: state.matches);
+                  },
+                  child: Text(
+                    limitedMatches.length > 3 ? ' See All' : "",
+                    style: AppTextStyles.captionMedium(
+                      context,
+                    ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+                  ),
                 ),
             ],
           ),
@@ -169,71 +174,11 @@ class SaveMatches extends StatelessWidget {
         for (int i = 0; i < matches.length; i++) ...[
           GestureDetector(
             onTap: () => context.push('/saved-match-detail', extra: matches[i]),
-            child: _buildSaveMatchesCard(context, i, matches[i]),
+            child: SavedMatchesCard(index: i, match: matches[i]),
           ),
           if (i < matches.length - 1) const SizedBox(height: 16),
         ],
       ],
-    );
-  }
-
-  Widget _buildSaveMatchesCard(
-    BuildContext context,
-    int index,
-    SavedMatchesResponseEntity match,
-  ) {
-    return FadeInLeft(
-      delay: Duration(milliseconds: 100 + 100 * index),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          children: [
-            CircleAvatar(
-              backgroundImage: NetworkImage(match.personB.image),
-              onBackgroundImageError: (_, _) {},
-              child: ClipOval(
-                child: Image.network(
-                  match.personB.image,
-                  errorBuilder: (_, _, _) => const Icon(Icons.person, size: 30),
-                ),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    match.personB.name,
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                    style: AppTextStyles.subHeadingBold(context),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${match.compatibilityData.summary.zodiacPairing} • ${match.createdAt.timeAgo()}',
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                    style: AppTextStyles.bodyRegular(context).copyWith(
-                      color: Theme.of(context).colorScheme.onSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Text(
-              "${match.compatibilityData.summary.totalScore}%",
-              style: AppTextStyles.subHeadingBold(
-                context,
-              ).copyWith(color: Theme.of(context).colorScheme.primary),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

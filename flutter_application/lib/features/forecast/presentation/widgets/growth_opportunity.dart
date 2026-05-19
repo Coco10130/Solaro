@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -49,7 +50,11 @@ class GrowthOpportunity extends StatelessWidget {
 
   Widget _buildCardBody(BuildContext context, bool isLight) {
     return switch (state.status) {
-      GrowthOpportunityStateStatus.error => _buildErrorCardBody(context),
+      GrowthOpportunityStateStatus.error => ErrorComponent(
+        heading: "Unable to load theme",
+        subheading: "Try again later",
+        border: false,
+      ),
       GrowthOpportunityStateStatus.loading => _buildLoadingCardBody(context),
       GrowthOpportunityStateStatus.success => _buildSuccessCardBody(
         context,
@@ -57,34 +62,6 @@ class GrowthOpportunity extends StatelessWidget {
       ),
       _ => SizedBox.shrink(),
     };
-  }
-
-  Widget _buildErrorCardBody(BuildContext context) {
-    return SizedBox(
-      height: 120,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            PhosphorIcons.plant(PhosphorIconsStyle.duotone),
-            size: 48,
-            color: Theme.of(context).colorScheme.onSecondary,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            "Unable to load theme",
-            style: AppTextStyles.bodyMedium(context),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            "Try again later",
-            style: AppTextStyles.captionRegular(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
-          ),
-        ],
-      ),
-    );
   }
 
   Widget _buildLoadingCardBody(BuildContext context) {

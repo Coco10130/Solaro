@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -18,39 +19,13 @@ class TodaysFocus extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (state.status) {
       DailyHoroscopeStateStatus.loading => _buildLoadingBody(context),
-      DailyHoroscopeStateStatus.error => _buildErrorBody(context),
+      DailyHoroscopeStateStatus.error => ErrorComponent(
+        heading: "Unable to load today's focus",
+        subheading: "Please try again in a moment",
+      ),
       DailyHoroscopeStateStatus.success => _buildSuccessBody(context),
       _ => const SizedBox.shrink(),
     };
-  }
-
-  Widget _buildErrorBody(BuildContext context) {
-    return SizedBox(
-      height: 224,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Icon(
-            PhosphorIcons.cloudWarning(PhosphorIconsStyle.duotone),
-            size: 48,
-            color: Theme.of(context).colorScheme.onSecondary,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            "Unable to load today’s focus",
-            style: AppTextStyles.bodyMedium(context),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            "Please try again in a moment",
-            style: AppTextStyles.captionRegular(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
-          ),
-        ],
-      ),
-    );
   }
 
   Widget _buildLoadingBody(BuildContext context) {

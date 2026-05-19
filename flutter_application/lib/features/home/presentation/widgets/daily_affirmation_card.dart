@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -28,7 +29,11 @@ class DailyAffirmationCard extends StatelessWidget {
   Widget _buildBody(BuildContext context) {
     return switch (state.status) {
       DailyAffirmationStateStatus.loading => _buildLoadingBody(context),
-      DailyAffirmationStateStatus.failure => _buildErrorBody(context),
+      DailyAffirmationStateStatus.failure => ErrorComponent(
+        heading: "Unable to load your affirmation",
+        subheading: "Take a breath and try again",
+        border: false,
+      ),
       DailyAffirmationStateStatus.success => _buildSuccessBody(context),
       _ => SizedBox.shrink(),
     };
@@ -55,34 +60,6 @@ class DailyAffirmationCard extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           CustomShimmer(width: 100, height: 32, radius: 24),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildErrorBody(BuildContext context) {
-    return SizedBox(
-      height: 212,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            PhosphorIcons.warningCircle(PhosphorIconsStyle.duotone),
-            size: 48,
-            color: Theme.of(context).colorScheme.onSecondary,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            "Unable to load your affirmation",
-            style: AppTextStyles.bodyMedium(context),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            "Take a breath and try again",
-            style: AppTextStyles.captionRegular(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
-          ),
         ],
       ),
     );
