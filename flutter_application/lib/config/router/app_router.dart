@@ -72,7 +72,7 @@ class AppRouter {
       _fade('/settings', const SettingsPage()),
       _slide('/display', const DisplayPage()),
 
-      _slide('/ask-the-stars', AskTheStarsPage()),
+      _fade('/ask-the-stars', AskTheStarsPage()),
 
       // ─── Extra (with params) ───────────────────────────────────────────────
       GoRoute(
