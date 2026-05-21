@@ -25,13 +25,11 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
   ) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
-      decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
-      ),
+      decoration: BoxDecoration(color: Colors.transparent),
       padding: EdgeInsets.only(
         left: isScrolled ? 0 : 16,
         right: isScrolled ? 0 : 16,
-        top: 8,
+        bottom: 8,
       ),
       child: AnimatedBuilder(
         animation: tabController,

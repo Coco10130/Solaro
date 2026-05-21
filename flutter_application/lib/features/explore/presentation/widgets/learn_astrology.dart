@@ -80,7 +80,7 @@ class LearnAstrology extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.white24,
+              color: Colors.white12,
               shape: BoxShape.circle,
             ),
             child: Center(

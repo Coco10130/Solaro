@@ -25,16 +25,26 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
+  late final ScrollController _scrollController;
+  bool _isTabBarPinned = false;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _scrollController = ScrollController();
+    _scrollController.addListener(() {
+      final shouldPin = _scrollController.offset > 50;
+      if (shouldPin != _isTabBarPinned) {
+        setState(() => _isTabBarPinned = shouldPin);
+      }
+    });
   }
 
   @override
   void dispose() {
     _tabController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -56,13 +66,30 @@ class _ProfilePageState extends State<ProfilePage>
         ),
       ],
       child: Scaffold(
-        body: SafeArea(child: _buildBody(context)),
+        body: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 500),
+                height: MediaQuery.of(context).padding.top,
+                decoration: BoxDecoration(
+                  color: _isTabBarPinned
+                      ? Theme.of(context).colorScheme.surface
+                      : Theme.of(context).scaffoldBackgroundColor,
+                ),
+              ),
+              Expanded(child: _buildBody(context)),
+            ],
+          ),
+        ),
       ),
     );
   }
 
   Widget _buildBody(BuildContext context) {
     return NestedScrollView(
+      controller: _scrollController,
       headerSliverBuilder: _buildHeaderSlivers,
       body: _buildTabBarView(),
     );
@@ -104,7 +131,6 @@ class _ProfilePageState extends State<ProfilePage>
     return SliverLayoutBuilder(
       builder: (context, constraints) {
         final isScrolled = constraints.scrollOffset > 50;
-
         return SliverPersistentHeader(
           pinned: true,
           delegate: CustomTabBarDelegate(

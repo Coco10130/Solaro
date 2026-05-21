@@ -99,8 +99,8 @@ class PremiumForecast extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white24,
-        border: Border.all(color: Colors.white38, width: 0.5),
+        color: Colors.white10,
+        border: Border.all(color: Colors.white24, width: 0.5),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(

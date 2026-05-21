@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
@@ -150,23 +149,26 @@ class HousePlacement extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Text(
-              placement.roman,
-              style: AppTextStyles.captionBold(context).copyWith(
-                color: Theme.of(context).colorScheme.onTertiary,
-                fontStyle: FontStyle.italic,
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                placement.roman,
+                style: AppTextStyles.captionBold(context).copyWith(
+                  color: Theme.of(context).colorScheme.onTertiary,
+                  fontStyle: FontStyle.italic,
+                ),
               ),
             ),
             const SizedBox(width: 16),
             Expanded(child: _buildCardContent(context, placement)),
             const SizedBox(width: 16),
             _buildStatus(context, placement.theme),
-            const SizedBox(width: 16),
-            Icon(
-              PhosphorIconsRegular.caretRight,
-              color: Theme.of(context).colorScheme.onTertiary,
-              size: 14,
-            ),
+            // const SizedBox(width: 16),
+            // Icon(
+            //   PhosphorIconsRegular.caretRight,
+            //   color: Theme.of(context).colorScheme.onTertiary,
+            //   size: 14,
+            // ),
           ],
         ),
       ),

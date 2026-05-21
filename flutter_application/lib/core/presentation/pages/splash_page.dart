@@ -31,7 +31,9 @@ class SplashPage extends StatelessWidget {
               break;
           }
         },
-        child: const Scaffold(body: Center(child: CircularProgressIndicator())),
+        child: const Scaffold(
+          body: Center(child: CircularProgressIndicator.adaptive()),
+        ),
       ),
     );
   }
