@@ -57,6 +57,7 @@ class _KeyInsightsState extends State<KeyInsights> {
     KeyInsightsDataEntity insightsData,
   ) {
     final isExpanded = _expandedStates[insights] ?? false;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
       onTap: () {
@@ -76,7 +77,7 @@ class _KeyInsightsState extends State<KeyInsights> {
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: isExpanded
+          boxShadow: isExpanded && !isDark
               ? [
                   BoxShadow(
                     color: _getInsightColor(

@@ -37,7 +37,7 @@ class _HomePageState extends State<HomePage> {
     final dailyHoroscopeState = context.watch<DailyHoroscopeBloc>().state;
     final transitState = context.watch<TransitBloc>().state;
 
-    return Padding(
+    return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: RefreshIndicator(
         onRefresh: () async {
@@ -46,6 +46,7 @@ class _HomePageState extends State<HomePage> {
           context.read<PersonalNumberBloc>().add(GetPersonalNumberEvent());
         },
         child: CustomScrollView(
+          clipBehavior: Clip.none,
           slivers: [
             _sliversSpacing,
             SliverToBoxAdapter(
@@ -67,11 +68,10 @@ class _HomePageState extends State<HomePage> {
               child: ScrollAnimatedItem(
                 uniqueKey: 'home_ask_the_stars',
                 animationType: ScrollAnimationType.fadeInLeft,
-                child: GestureDetector(
+                child: AskTheStars(
                   onTap: () {
                     context.push('/ask-the-stars');
                   },
-                  child: const AskTheStars(),
                 ),
               ),
             ),

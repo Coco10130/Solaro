@@ -53,7 +53,7 @@ class SettingsPage extends StatelessWidget {
     switch (currentUserState.status) {
       case CurrentUserStateStatus.initial:
       case CurrentUserStateStatus.loading:
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: CircularProgressIndicator.adaptive());
       case CurrentUserStateStatus.success:
         final isLoggingOut = authState.status == AuthStateStatus.loading;
         return Stack(

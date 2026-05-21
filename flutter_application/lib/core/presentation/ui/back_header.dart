@@ -20,7 +20,11 @@ class BackHeader extends StatelessWidget {
               onTap: () {
                 context.pop();
               },
-              child: Icon(PhosphorIconsRegular.caretLeft),
+              child: Icon(
+                Theme.of(context).platform == TargetPlatform.iOS
+                    ? PhosphorIconsRegular.caretLeft
+                    : PhosphorIconsRegular.arrowLeft,
+              ),
             ),
           ),
         ),

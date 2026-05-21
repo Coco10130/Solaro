@@ -40,6 +40,15 @@ class CustomTabBarDelegate extends SliverPersistentHeaderDelegate {
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(isScrolled ? 0 : 12),
+              boxShadow: isScrolled
+                  ? [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.08),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : [],
             ),
             padding: EdgeInsets.symmetric(
               horizontal: isScrolled ? 16 : 6,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application/config/router/app_router.dart';
 import 'package:flutter_application/features/settings/presentation/bloc/theme/theme_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,18 +38,18 @@ class MyApp extends StatelessWidget {
             themeMode: themeMode,
             debugShowCheckedModeBanner: false,
             routerConfig: appRouter.router,
-            // builder: (context, child) {
-            //   final isDark = Theme.of(context).brightness == Brightness.dark;
-            //   return AnnotatedRegion<SystemUiOverlayStyle>(
-            //     value: SystemUiOverlayStyle(
-            //       statusBarColor: Theme.of(context).scaffoldBackgroundColor,
-            //       statusBarIconBrightness: isDark
-            //           ? Brightness.light
-            //           : Brightness.dark,
-            //     ),
-            //     child: child!,
-            //   );
-            // },
+            builder: (context, child) {
+              final isDark = Theme.of(context).brightness == Brightness.dark;
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: SystemUiOverlayStyle(
+                  statusBarColor: Colors.transparent,
+                  statusBarIconBrightness: isDark
+                      ? Brightness.light
+                      : Brightness.dark,
+                ),
+                child: child!,
+              );
+            },
           );
         },
       ),

@@ -38,7 +38,8 @@ class ChartTab extends StatelessWidget {
         },
         child: CustomScrollView(
           slivers: [
-            _sliversSpacing,
+            // _sliversSpacing,
+            const SliverToBoxAdapter(child: SizedBox(height: 16)),
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'chart_tab_space_chart',

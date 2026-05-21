@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/core/presentation/ui/custom_glow.dart';
+import 'package:flutter_application/core/presentation/ui/galaxy_background.dart';
 import 'package:flutter_application/features/home/presentation/widgets/ask_the_stars.dart';
-import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+
+import '../../../../core/presentation/ui/back_header.dart';
 
 class AskTheStarsPage extends StatelessWidget {
   const AskTheStarsPage({super.key});
@@ -11,13 +12,9 @@ class AskTheStarsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned(top: -150, left: -100, child: CustomGlow(size: 300)),
-            _buildBody(context),
-          ],
+      body: GalaxyBackground(
+        child: SafeArea(
+          child: Stack(clipBehavior: Clip.none, children: [_buildBody(context)]),
         ),
       ),
     );
@@ -29,12 +26,7 @@ class AskTheStarsPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
-            onTap: () {
-              context.pop();
-            },
-            child: Icon(PhosphorIcons.arrowLeft(PhosphorIconsStyle.bold)),
-          ),
+          BackHeader(title: ""),
           const SizedBox(height: 24),
           const Spacer(),
           _buildHeading(context),
@@ -47,7 +39,9 @@ class AskTheStarsPage extends StatelessWidget {
           const SizedBox(height: 16),
           _buildQuestionsCard(context, "Are you gay?"),
           const SizedBox(height: 24),
-          AskTheStars(),
+          AskTheStars(onTap: () {
+            // Handle "Ask the stars" tap
+          }),
         ],
       ),
     );
@@ -113,8 +107,17 @@ class AskTheStarsPage extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
+        boxShadow: Theme.of(context).brightness == Brightness.light
+            ? [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ]
+            : [],
       ),
       child: Text(
         question,

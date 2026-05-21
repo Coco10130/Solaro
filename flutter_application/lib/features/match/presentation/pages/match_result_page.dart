@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/core/presentation/ui/snackbar.dart';
@@ -26,6 +27,7 @@ class MatchResultPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return BlocProvider(
       create: (context) => getIt<MatchBloc>(),
       child: BlocConsumer<MatchBloc, MatchState>(
@@ -33,7 +35,15 @@ class MatchResultPage extends StatelessWidget {
           _matchListener(context, matchState);
         },
         builder: (context, matchState) {
-          return _buildScaffold(context, matchState);
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle(
+              statusBarColor: Theme.of(context).scaffoldBackgroundColor,
+              statusBarIconBrightness: isDark
+                  ? Brightness.light
+                  : Brightness.dark,
+            ),
+            child: _buildScaffold(context, matchState),
+          );
         },
       ),
     );
@@ -68,6 +78,7 @@ class MatchResultPage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: CustomScrollView(
+        clipBehavior: Clip.none,
         slivers: [
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(child: BackHeader(title: 'Match Result')),

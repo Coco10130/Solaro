@@ -119,8 +119,9 @@ class _ProfilePageState extends State<ProfilePage>
   }
 
   Widget _buildUserDetails() {
-    return const SliverToBoxAdapter(
-      child: Padding(
+    return SliverToBoxAdapter(
+      child: Container(
+        width: double.infinity,
         padding: EdgeInsets.symmetric(horizontal: 16),
         child: UserDetails(),
       ),

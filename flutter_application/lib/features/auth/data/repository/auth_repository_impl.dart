@@ -103,19 +103,16 @@ class AuthRepositoryImpl extends AuthRepository {
   Future<Either<Failure, AuthStatusModel>> getAuthStatus() async {
     try {
       final isAuthenticated = await authLocalDatasource.isAuthenticated();
-
       if (!isAuthenticated) {
         return const Right(
           AuthStatusModel(isAuthenticated: false, hasUserData: false),
         );
       }
-
       final cachedUser = authLocalDatasource.getCachedUser();
-
       return Right(
         AuthStatusModel(
           isAuthenticated: true,
-          hasUserData: cachedUser?.hasUserDetails ?? true,
+          hasUserData: cachedUser?.hasUserDetails ?? false,
         ),
       );
     } on UnauthorizedException catch (e) {
