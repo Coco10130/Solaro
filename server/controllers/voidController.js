@@ -271,6 +271,14 @@ const askQuestion = async (req, res) => {
       },
     );
 
+    // Don't save gibberish to history
+    if (!insight.valid) {
+      return res.status(422).json({
+        success: false,
+        errorMessage: insight.message,
+      });
+    }
+
     // Save to history and get the ID
     const savedInsight = await VoidInsight.create({
       user_id: userId,

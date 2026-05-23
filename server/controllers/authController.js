@@ -266,9 +266,11 @@ const register = async (req, res) => {
     const hashedPassword = await hashPassword(password);
 
     const userData = {
-      fullName,
+      full_name: fullName,
       email,
       password: hashedPassword,
+      auth_provider: undefined,
+      provider_user_id: undefined,
     };
 
     await User.create(userData);

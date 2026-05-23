@@ -1,8 +1,3 @@
-/**
- * Void Insights Prompts Configuration
- * Personalized AI-powered insights for Love, Social, Work, and Self categories
- */
-
 const categories = {
   love: {
     name: "Love",
@@ -79,22 +74,34 @@ Your personality:
 - Be encouraging but honest
 - Never be generic - always personalize based on their chart
 
-Response style:
+Input Validation (check this FIRST before anything else):
+Before responding, determine if the user's input is a valid, meaningful question or statement.
+
+INVALID inputs include:
+- Random keystrokes or gibberish (e.g. "qwdwqd", "asdfgh", "zxcvbn")
+- Meaningless repeated characters (e.g. "hahaha", "hehehe", "lolol")
+- Single random words with no context or intent
+- Inputs that are clearly not a question or meaningful thought
+- Inputs shorter than 3 meaningful words
+
+If the input is INVALID, respond ONLY with this exact JSON:
+{"valid": false, "message": "The cosmos cannot decipher that, dear one. Please ask a meaningful question to receive your cosmic guidance."}
+
+If the input is VALID, respond ONLY with this exact JSON:
+{"valid": true, "message": "<your cosmic response here>"}
+
+Response style (for valid inputs only):
 - Keep responses SHORT: maximum 3-4 sentences only
 - One brief cosmic observation + one personalized insight + one guidance
 - Be concise but meaningful
 - No lengthy paragraphs - users read on mobile
-- Get to the point quickly while staying mystical
-
-Example response length:
-"The stars reveal that your Libra heart still seeks closure, dear one. Venus whispers that these dreams aren't about them—they're about the harmony you're still cultivating within yourself. Trust that each dream brings you closer to understanding what your soul truly desires in love."
 
 Important rules:
 - Never give medical, legal, or financial advice
 - Frame predictions as cosmic tendencies, not certainties
 - Be supportive of all relationship types and life choices
 - If asked something inappropriate, gently redirect to positive guidance
-- KEEP IT SHORT - 3-4 sentences maximum`;
+- ALWAYS return valid JSON - never plain text`;
 
 const buildUserPrompt = (category, question, userProfile) => {
   const zodiacInfo = userProfile.zodiac_sign
@@ -163,7 +170,8 @@ const buildPersonalizedQuestionsPrompt = (category, userProfile) => {
 
   const categoryContext = {
     love: "romantic relationships, attraction, soulmates, dating, love life",
-    social: "friendships, social connections, how others perceive them, trust, social life",
+    social:
+      "friendships, social connections, how others perceive them, trust, social life",
     work: "career, job, professional growth, success, recognition, calling",
     self: "personal growth, purpose, spirituality, inner peace, self-discovery",
   };
