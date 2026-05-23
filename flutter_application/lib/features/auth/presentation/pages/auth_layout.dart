@@ -7,6 +7,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/presentation/ui/custom_loading_indicator.dart';
 import '../../../../core/presentation/ui/snackbar.dart';
 import '../bloc/auth/auth_state.dart';
+import '../bloc/register_user/register_user_bloc.dart';
+import '../bloc/register_user/register_user_state.dart';
 import '../widgets/auth_layout_body.dart';
 
 class AuthLayout extends StatefulWidget {
@@ -64,14 +66,23 @@ class _AuthLayoutState extends State<AuthLayout>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<AuthBloc>(),
-      child: BlocConsumer<AuthBloc, AuthState>(
-        listener: _authListener,
-        builder: (context, authState) {
-          return _buildScaffold(
-            context,
-            authState.status == AuthStateStatus.loading,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => getIt<RegisterUserBloc>()),
+        BlocProvider(create: (context) => getIt<AuthBloc>()),
+      ],
+      child: BlocConsumer<RegisterUserBloc, RegisterUserState>(
+        listener: _registerUserListener,
+        builder: (context, registerUserState) {
+          return BlocConsumer<AuthBloc, AuthState>(
+            listener: _authListener,
+            builder: (context, authState) {
+              return _buildScaffold(
+                context,
+                authState.status == AuthStateStatus.loading,
+                registerUserState.status == RegisterUserStateStatus.loading,
+              );
+            },
           );
         },
       ),
@@ -95,7 +106,33 @@ class _AuthLayoutState extends State<AuthLayout>
     }
   }
 
-  Widget _buildScaffold(BuildContext context, bool isLoading) {
+  void _registerUserListener(BuildContext context, RegisterUserState state) {
+    switch (state.status) {
+      case RegisterUserStateStatus.success:
+        snackBar(
+          context,
+          "Successfully registered",
+          type: SnackbarType.success,
+        );
+        _changeTab(0);
+        break;
+      case RegisterUserStateStatus.failure:
+        snackBar(
+          context,
+          state.errorMessage ?? 'Error',
+          type: SnackbarType.error,
+        );
+        break;
+      default:
+        break;
+    }
+  }
+
+  Widget _buildScaffold(
+    BuildContext context,
+    bool isLoadingGoogle,
+    bool registerLoading,
+  ) {
     return Scaffold(
       body: Stack(
         children: [
@@ -118,7 +155,7 @@ class _AuthLayoutState extends State<AuthLayout>
               ),
             ),
           ),
-          if (isLoading)
+          if (isLoadingGoogle || registerLoading)
             Positioned(
               top: 0,
               bottom: 0,

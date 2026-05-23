@@ -4,6 +4,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import '../../../../../core/network/api_client.dart';
 import '../../../../../core/network/api_constants.dart';
 import '../../model/auth_session_model.dart';
+import '../../model/register_user_model.dart';
 
 class AuthRemoteDatasource {
   final ApiClient apiClient;
@@ -49,7 +50,18 @@ class AuthRemoteDatasource {
     return AuthSessionModel.fromJson(response.data);
   }
 
-  Future<void> register() async {}
+  Future<void> register(RegisterModel registerModel) async {
+    final response = await apiClient.post(
+      ApiConstants.register,
+      data: {
+        'fullName': registerModel.fullName,
+        'email': registerModel.email,
+        'password': registerModel.password,
+        'confirmPassword': registerModel.confirmPassword,
+      },
+    );
+    return response.data;
+  }
 
   Future<void> logout() async {
     await googleSignIn.signOut();

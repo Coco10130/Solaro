@@ -5,11 +5,15 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 class CustomInputField extends StatefulWidget {
   final String hintText;
   final bool isPassword;
+  final Function(String)? onChanged;
+  final String? errorText;
 
   const CustomInputField({
     super.key,
     required this.hintText,
     this.isPassword = false,
+    this.onChanged,
+    this.errorText,
   });
 
   @override
@@ -60,9 +64,11 @@ class _CustomInputFieldState extends State<CustomInputField>
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: widget.onChanged,
       obscureText: _obscureText,
       decoration: InputDecoration(
         hintText: widget.hintText,
+        errorText: widget.errorText,
         hintStyle: AppTextStyles.bodySemiBold(
           context,
         ).copyWith(color: Theme.of(context).colorScheme.onTertiary),

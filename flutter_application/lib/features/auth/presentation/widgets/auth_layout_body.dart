@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/primary_button.dart';
 import '../../../../gen/assets.gen.dart';
 import '../bloc/auth/auth_event.dart';
+import '../bloc/register_user/register_user_bloc.dart';
+import '../bloc/register_user/register_user_event.dart';
 import '../pages/create_account.dart';
 import '../pages/sign_in.dart';
 import 'social_button.dart';
@@ -80,7 +81,10 @@ class AuthLayoutBody extends StatelessWidget {
         PrimaryButton(
           label: selectedIndex == 0 ? 'Sign In' : 'Create Account',
           onTap: () {
-            context.go('/home');
+            // context.go('/home');
+            selectedIndex == 0
+                ? null
+                : context.read<RegisterUserBloc>().add(RegisterUser());
           },
         ),
         const SizedBox(height: 24),

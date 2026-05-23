@@ -4,11 +4,13 @@ import 'package:flutter_application/features/auth/data/datasource/remote/auth_re
 import 'package:flutter_application/features/auth/data/model/auth_session_model.dart';
 import 'package:flutter_application/features/auth/data/model/auth_status_model.dart';
 import 'package:flutter_application/features/auth/data/model/user_model.dart';
+import 'package:flutter_application/features/auth/domain/entity/register_user_entity.dart';
 import 'package:flutter_application/features/auth/domain/repository/auth_repository.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../../core/error/exceptions.dart';
 import '../datasource/local/auth_local_datasource.dart';
+import '../model/register_user_model.dart';
 
 class AuthRepositoryImpl extends AuthRepository {
   final AuthRemoteDatasource authRemoteDatasource;
@@ -127,7 +129,23 @@ class AuthRepositoryImpl extends AuthRepository {
   }
 
   @override
-  Future<Either<Failure, void>> register() {
-    throw UnimplementedError();
+  Future<Either<Failure, void>> register(RegisterUserEntity request) async {
+    try {
+      final model = RegisterModel.fromEntity(request);
+      await authRemoteDatasource.register(model);
+      return Right(null);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NotFoundException catch (e) {
+      return Left(NotFoundFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } on GoogleSignInException catch (e) {
+      return Left(ServerFailure(e.description ?? 'Google sign-in failed'));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter_application/features/auth/domain/entity/user_cache_entit
 import 'package:flutter_application/features/auth/domain/usecases/get_auth_status_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/get_current_user_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/register_user/register_user_bloc.dart';
 import 'package:objectbox/objectbox.dart';
 
 import '../../core/network/api_client.dart';
@@ -13,6 +14,7 @@ import '../../features/auth/domain/repository/auth_repository.dart';
 import '../../features/auth/domain/usecases/google_login_use_case.dart';
 import '../../features/auth/domain/usecases/logout_use_case.dart';
 import '../../features/auth/domain/usecases/google_register_use_case.dart';
+import '../../features/auth/domain/usecases/register_use_case.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_redirect/auth_redirect_bloc.dart';
 import 'dependency_injection.dart';
@@ -83,6 +85,10 @@ void _authUseCases() {
   getIt.registerLazySingleton<GetAuthStatusUseCase>(
     () => GetAuthStatusUseCase(getIt<AuthRepository>()),
   );
+
+  getIt.registerLazySingleton<RegisterUseCase>(
+    () => RegisterUseCase(getIt<AuthRepository>()),
+  );
 }
 
 void _authBlocs() {
@@ -101,5 +107,9 @@ void _authBlocs() {
 
   getIt.registerFactory(
     () => AuthRedirectBloc(getAuthStatusUseCase: getIt<GetAuthStatusUseCase>()),
+  );
+
+  getIt.registerFactory<RegisterUserBloc>(
+    () => RegisterUserBloc(registerUseCase: getIt<RegisterUseCase>()),
   );
 }
