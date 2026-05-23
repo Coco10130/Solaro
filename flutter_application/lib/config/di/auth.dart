@@ -10,9 +10,9 @@ import '../../features/auth/data/datasource/local/auth_local_datasource.dart';
 import '../../features/auth/data/datasource/remote/auth_remote_datasource.dart';
 import '../../features/auth/data/repository/auth_repository_impl.dart';
 import '../../features/auth/domain/repository/auth_repository.dart';
-import '../../features/auth/domain/usecases/login_use_case.dart';
+import '../../features/auth/domain/usecases/google_login_use_case.dart';
 import '../../features/auth/domain/usecases/logout_use_case.dart';
-import '../../features/auth/domain/usecases/register_use_case.dart';
+import '../../features/auth/domain/usecases/google_register_use_case.dart';
 import '../../features/auth/presentation/bloc/auth/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_redirect/auth_redirect_bloc.dart';
 import 'dependency_injection.dart';
@@ -64,12 +64,12 @@ void _authRepositories() {
 }
 
 void _authUseCases() {
-  getIt.registerLazySingleton<RegisterUseCase>(
-    () => RegisterUseCase(getIt<AuthRepository>()),
+  getIt.registerLazySingleton<GoogleRegisterUseCase>(
+    () => GoogleRegisterUseCase(getIt<AuthRepository>()),
   );
 
-  getIt.registerLazySingleton<LoginUseCase>(
-    () => LoginUseCase(getIt<AuthRepository>()),
+  getIt.registerLazySingleton<GoogleLoginUseCase>(
+    () => GoogleLoginUseCase(getIt<AuthRepository>()),
   );
 
   getIt.registerLazySingleton<GetCurrentUserUseCase>(
@@ -88,8 +88,8 @@ void _authUseCases() {
 void _authBlocs() {
   getIt.registerFactory<AuthBloc>(
     () => AuthBloc(
-      registerUseCase: getIt<RegisterUseCase>(),
-      loginUseCase: getIt<LoginUseCase>(),
+      registerUseCase: getIt<GoogleRegisterUseCase>(),
+      loginUseCase: getIt<GoogleLoginUseCase>(),
       logoutUseCase: getIt<LogoutUseCase>(),
     ),
   );

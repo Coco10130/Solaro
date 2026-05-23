@@ -22,8 +22,8 @@ class BackHeader extends StatelessWidget {
               },
               child: Icon(
                 Theme.of(context).platform == TargetPlatform.iOS
-                    ? PhosphorIconsRegular.caretLeft
-                    : PhosphorIconsRegular.arrowLeft,
+                    ? PhosphorIconsBold.caretLeft
+                    : PhosphorIconsBold.arrowLeft,
               ),
             ),
           ),

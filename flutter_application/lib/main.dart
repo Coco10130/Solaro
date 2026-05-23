@@ -46,6 +46,9 @@ class MyApp extends StatelessWidget {
                   statusBarIconBrightness: isDark
                       ? Brightness.light
                       : Brightness.dark,
+                  statusBarBrightness: isDark
+                      ? Brightness.dark
+                      : Brightness.light,
                 ),
                 child: child!,
               );

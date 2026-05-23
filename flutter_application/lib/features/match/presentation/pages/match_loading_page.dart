@@ -71,12 +71,10 @@ class MatchLoadingPage extends StatelessWidget {
       case MatchStateStatus.loading:
         break;
       case MatchStateStatus.success:
-        snackBar(
-          context,
-          "Compatibility check completed successfully",
-          type: SnackbarType.success,
+        context.pushReplacement(
+          '/match-result',
+          extra: state.matchResponseEntity,
         );
-        context.pushReplacement('/match-result', extra: state.matchResponseEntity);
         break;
       case MatchStateStatus.failure:
         snackBar(
@@ -84,6 +82,8 @@ class MatchLoadingPage extends StatelessWidget {
           state.errorMessage ?? "An error occurred",
           type: SnackbarType.error,
         );
+
+        context.pop();
 
         log("Match loading failed: ${state.errorMessage}");
         break;

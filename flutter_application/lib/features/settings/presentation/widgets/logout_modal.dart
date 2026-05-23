@@ -25,6 +25,7 @@ class LogoutModal extends StatelessWidget {
 
   Widget _buildSafeArea(BuildContext context) {
     return SafeArea(
+      bottom: false,
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(

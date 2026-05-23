@@ -1,11 +1,12 @@
 class ApiConstants {
   // static const String baseUrl = 'https://3q3clsn7-8080.asse.devtunnels.ms/api/';
   // static const String baseUrl = 'https://generally-casual-killdeer.ngrok-free.app/api/';
-  // static const String baseUrl = 'https://dj2ksn6w-8080.asse.devtunnels.ms/api/';
-  static const String baseUrl = 'https://sd6wd54k-8080.asse.devtunnels.ms/api/'; // ANDROID
+  static const String baseUrl = 'https://dj2ksn6w-8080.asse.devtunnels.ms/api/';
+  // static const String baseUrl = 'https://sd6wd54k-8080.asse.devtunnels.ms/api/'; // ANDROID
 
   static const String googleAuthRegister = 'auth/v1/google/android/register';
   static const String googleAuthLogin = 'auth/v1/google/android/login';
+  static const String register = 'auth/v1/register';
 
   static const String searchLocationEndpoint = 'location/v2/search';
 

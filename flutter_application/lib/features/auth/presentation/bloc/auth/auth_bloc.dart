@@ -2,13 +2,13 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_event.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_state.dart';
 
-import '../../../domain/usecases/login_use_case.dart';
+import '../../../domain/usecases/google_login_use_case.dart';
 import '../../../domain/usecases/logout_use_case.dart';
-import '../../../domain/usecases/register_use_case.dart';
+import '../../../domain/usecases/google_register_use_case.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  final RegisterUseCase registerUseCase;
-  final LoginUseCase loginUseCase;
+  final GoogleRegisterUseCase registerUseCase;
+  final GoogleLoginUseCase loginUseCase;
   final LogoutUseCase logoutUseCase;
 
   AuthBloc({

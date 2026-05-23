@@ -41,6 +41,7 @@ class MatchResultPage extends StatelessWidget {
               statusBarIconBrightness: isDark
                   ? Brightness.light
                   : Brightness.dark,
+              statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
             ),
             child: _buildScaffold(context, matchState),
           );
@@ -52,24 +53,26 @@ class MatchResultPage extends StatelessWidget {
   Widget _buildScaffold(BuildContext context, MatchState matchState) {
     final isLoading = matchState.status == MatchStateStatus.loading;
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            _buildBody(context),
-            if (isLoading)
-              Positioned(
-                top: 0,
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  alignment: Alignment.center,
-                  color: Colors.black.withValues(alpha: 0.5),
-                  child: const CustomLoadingIndicator(),
-                ),
+      body: Stack(
+        children: [
+          SafeArea(top: false, child: _buildBody(context)),
+          Container(
+            height: MediaQuery.of(context).padding.top,
+            color: Theme.of(context).scaffoldBackgroundColor,
+          ),
+          if (isLoading)
+            Positioned(
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                alignment: Alignment.center,
+                color: Colors.black.withValues(alpha: 0.5),
+                child: const CustomLoadingIndicator(),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }
@@ -80,6 +83,9 @@ class MatchResultPage extends StatelessWidget {
       child: CustomScrollView(
         clipBehavior: Clip.none,
         slivers: [
+          SliverToBoxAdapter(
+            child: Container(height: MediaQuery.of(context).padding.top),
+          ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
           SliverToBoxAdapter(child: BackHeader(title: 'Match Result')),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),

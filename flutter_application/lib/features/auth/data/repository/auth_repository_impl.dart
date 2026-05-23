@@ -125,4 +125,9 @@ class AuthRepositoryImpl extends AuthRepository {
       return Left(ServerFailure(e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> register() {
+    throw UnimplementedError();
+  }
 }

@@ -97,13 +97,13 @@ class _AuthLayoutState extends State<AuthLayout>
 
   Widget _buildScaffold(BuildContext context, bool isLoading) {
     return Scaffold(
-      body: SafeArea(
-        child: SizedBox(
-          width: double.infinity,
-          height: double.infinity,
-          child: Stack(
-            children: [
-              Padding(
+      body: Stack(
+        children: [
+          SafeArea(
+            child: SizedBox(
+              width: double.infinity,
+              height: double.infinity,
+              child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: SingleChildScrollView(
                   child: AuthLayoutBody(
@@ -116,21 +116,21 @@ class _AuthLayoutState extends State<AuthLayout>
                   ),
                 ),
               ),
-              if (isLoading)
-                Positioned(
-                  top: 0,
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  child: Container(
-                    alignment: Alignment.center,
-                    color: Colors.black.withValues(alpha: 0.5),
-                    child: const CustomLoadingIndicator(),
-                  ),
-                ),
-            ],
+            ),
           ),
-        ),
+          if (isLoading)
+            Positioned(
+              top: 0,
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                alignment: Alignment.center,
+                color: Colors.black.withValues(alpha: 0.5),
+                child: const CustomLoadingIndicator(),
+              ),
+            ),
+        ],
       ),
     );
   }

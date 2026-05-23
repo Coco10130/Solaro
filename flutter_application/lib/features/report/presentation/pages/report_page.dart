@@ -15,7 +15,7 @@ import '../bloc/saved_matches/saved_matches_event.dart';
 import '../widgets/ascendant_and_houses.dart';
 import '../widgets/aspects.dart';
 import '../widgets/calculated_points.dart';
-import '../widgets/introduction.dart';
+import '../widgets/chart_overview/introduction.dart';
 import '../widgets/planet_positions.dart';
 import '../widgets/save_matches.dart';
 import '../widgets/user_data_card.dart';

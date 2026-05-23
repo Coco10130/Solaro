@@ -52,6 +52,7 @@ class RelationshipTypeCard extends StatelessWidget {
           ),
           const SizedBox(width: 16),
           Expanded(
+            flex: 1,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -69,11 +70,19 @@ class RelationshipTypeCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          Text(
-            summaryEntity.zodiacPairing,
-            style: AppTextStyles.bodyBold(
-              context,
-            ).copyWith(color: relationshipColor.shade700),
+          Expanded(
+            flex: 1,
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                summaryEntity.zodiacPairing,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.bodyBold(
+                  context,
+                ).copyWith(color: relationshipColor.shade700),
+              ),
+            ),
           ),
         ],
       ),
