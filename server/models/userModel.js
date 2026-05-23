@@ -58,7 +58,18 @@ const UserSchema = new mongoose.Schema(
   },
 );
 
-UserSchema.index({ auth_provider: 1, provider_user_id: 1 }, { unique: true });
+// UserSchema.index({ auth_provider: 1, provider_user_id: 1 }, { unique: true });
+
+UserSchema.index(
+  { auth_provider: 1, provider_user_id: 1 },
+  {
+    unique: true,
+    sparse: true,
+    partialFilterExpression: {
+      provider_user_id: { $type: "string" },
+    },
+  },
+);
 
 const User = mongoose.model("User", UserSchema);
 

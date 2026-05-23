@@ -214,20 +214,39 @@ class GroqService {
           { role: "user", content: userPrompt },
         ],
         temperature: 0.85,
-        max_tokens: 150, // Reduced from 500 for shorter responses
+        max_tokens: 200,
       });
 
       const rawText = response.choices[0]?.message?.content?.trim();
 
-      // Extract cosmic context (first sentence or key phrase)
-      const firstSentence = rawText.split(/[.!?]/)[0] + ".";
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch {
+        throw new HttpError(
+          "Cosmic interference detected. Please try again.",
+          500,
+        );
+      }
+
+      if (!parsed.valid) {
+        return {
+          valid: false,
+          message: parsed.message,
+          category,
+        };
+      }
+
+      const firstSentence = parsed.message.split(/[.!?]/)[0] + ".";
 
       return {
-        message: rawText,
+        valid: true,
+        message: parsed.message,
         cosmic_context: firstSentence,
         category,
       };
     } catch (err) {
+      if (err instanceof HttpError) throw err;
       console.error("Groq Void Insight Error:", err);
       throw new HttpError("Failed to generate cosmic insight", 500);
     }
