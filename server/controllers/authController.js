@@ -223,11 +223,13 @@ const emailOtp = async (req, res) => {
 
 const verifyOTP = async (req, res) => {
   try {
-    const { otp, hash } = req.body;
+    const { email, otp, hash } = req.body;
+
+    if (!email) throw new HttpError("Email not found.", 400);
 
     if (!otp || !hash) throw new HttpError("Otp or hash not found.", 400);
 
-    verifyOtp(req.body, (error) => {
+    await verifyOtp(req.body, (error) => {
       if (error) throw new HttpError(error.message, 400);
     });
 

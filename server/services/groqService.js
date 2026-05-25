@@ -199,12 +199,8 @@ class GroqService {
     }
   }
 
-  async generateVoidInsight(category, question, userProfile) {
-    const userPrompt = voidPrompts.buildUserPrompt(
-      category,
-      question,
-      userProfile,
-    );
+  async generateVoidInsight(question, userProfile) {
+    const userPrompt = voidPrompts.buildChatPrompt(question, userProfile);
 
     try {
       const response = await this.client.chat.completions.create({
@@ -233,7 +229,6 @@ class GroqService {
         return {
           valid: false,
           message: parsed.message,
-          category,
         };
       }
 
@@ -243,7 +238,6 @@ class GroqService {
         valid: true,
         message: parsed.message,
         cosmic_context: firstSentence,
-        category,
       };
     } catch (err) {
       if (err instanceof HttpError) throw err;
