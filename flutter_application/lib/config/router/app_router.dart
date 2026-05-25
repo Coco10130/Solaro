@@ -4,6 +4,7 @@ import 'package:flutter_application/core/presentation/pages/splash_page.dart';
 import 'package:flutter_application/core/presentation/pages/wrapper.dart';
 import 'package:flutter_application/core/utils/navigation_utils.dart';
 import 'package:flutter_application/features/auth/presentation/pages/auth_layout.dart';
+import 'package:flutter_application/features/auth/presentation/pages/email_otp_page.dart';
 import 'package:flutter_application/features/auth/presentation/pages/forgot_password.dart';
 import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
@@ -53,6 +54,7 @@ class AppRouter {
       _slide('/forgot-password', const ForgotPassword()),
       _slide('/welcome', const WelcomePage()),
       _slide('/personalization', const PersonalizationLayout()),
+      _slide('/email-otp', const EmailOtpPage()),
 
       // ─── Shell (bottom nav) ────────────────────────────────────────────────
       ShellRoute(

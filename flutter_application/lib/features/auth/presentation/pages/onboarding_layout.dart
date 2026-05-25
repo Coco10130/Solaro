@@ -89,7 +89,7 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
   Widget _buildPageContent() {
     return PageView(
       controller: _pageController,
-      physics: const BouncingScrollPhysics(), // 👈 nice rubber-band feel
+      physics: const BouncingScrollPhysics(),
       onPageChanged: (index) => setState(() => _currentPage = index),
       children: [FirstSlide(), SecondSlide(), ThirdSlide()],
     );
@@ -169,7 +169,8 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
               child: PrimaryButton(
                 key: ValueKey(isLast),
                 label: isLast ? 'Get Started' : 'Continue',
-                onTap: isLast ? () => context.go('/auth-layout') : _nextPage,
+                // onTap: isLast ? () => context.go('/auth-layout') : _nextPage,
+                onTap: isLast ? () => context.go('/email-otp') : _nextPage,
               ),
             ),
           ),

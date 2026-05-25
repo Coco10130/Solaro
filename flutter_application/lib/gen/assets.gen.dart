@@ -135,6 +135,14 @@ class $AssetsImagesGen {
   AssetGenImage get birthChart =>
       const AssetGenImage('assets/images/birth_chart.png');
 
+  /// File path: assets/images/check_dark_mode.png
+  AssetGenImage get checkDarkMode =>
+      const AssetGenImage('assets/images/check_dark_mode.png');
+
+  /// File path: assets/images/check_light_mode.png
+  AssetGenImage get checkLightMode =>
+      const AssetGenImage('assets/images/check_light_mode.png');
+
   /// File path: assets/images/daily_cosmic_insights.png
   AssetGenImage get dailyCosmicInsights =>
       const AssetGenImage('assets/images/daily_cosmic_insights.png');
@@ -147,6 +155,14 @@ class $AssetsImagesGen {
 
   /// File path: assets/images/moon.png
   AssetGenImage get moon => const AssetGenImage('assets/images/moon.png');
+
+  /// File path: assets/images/otp_dark_mode.png
+  AssetGenImage get otpDarkMode =>
+      const AssetGenImage('assets/images/otp_dark_mode.png');
+
+  /// File path: assets/images/otp_light_mode.png
+  AssetGenImage get otpLightMode =>
+      const AssetGenImage('assets/images/otp_light_mode.png');
 
   /// File path: assets/images/pisces.png
   AssetGenImage get pisces => const AssetGenImage('assets/images/pisces.png');
@@ -172,10 +188,14 @@ class $AssetsImagesGen {
     a404Image,
     askTheStarsImage,
     birthChart,
+    checkDarkMode,
+    checkLightMode,
     dailyCosmicInsights,
     image1,
     leaves,
     moon,
+    otpDarkMode,
+    otpLightMode,
     pisces,
     scorpion,
     star1,
