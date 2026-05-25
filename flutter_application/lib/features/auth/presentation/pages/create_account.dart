@@ -6,18 +6,15 @@ import '../bloc/register_user/register_user_bloc.dart';
 import '../bloc/register_user/register_user_event.dart';
 import '../widgets/custom_input_field.dart';
 
-class CreateAccount extends StatefulWidget {
+class CreateAccount extends StatelessWidget {
   const CreateAccount({super.key});
 
   @override
-  State<CreateAccount> createState() => _CreateAccountState();
-}
-
-class _CreateAccountState extends State<CreateAccount> {
-  bool isChecked = false;
-
-  @override
   Widget build(BuildContext context) {
+    final isChecked = context.select(
+      (RegisterUserBloc bloc) => bloc.state.isTermsAccepted,
+    );
+
     return Column(
       children: [
         CustomInputField(
@@ -72,7 +69,7 @@ class _CreateAccountState extends State<CreateAccount> {
         const SizedBox(height: 16),
         Row(
           children: [
-            SizedBox(height: 18, child: _buildCheckbox(context)),
+            SizedBox(height: 18, child: _buildCheckbox(context, isChecked)),
             Expanded(
               child: Text(
                 'I agree to the Terms of Service and Privacy Policy',
@@ -85,13 +82,13 @@ class _CreateAccountState extends State<CreateAccount> {
     );
   }
 
-  Widget _buildCheckbox(BuildContext context) {
+  Widget _buildCheckbox(BuildContext context, bool isChecked) {
     return Checkbox(
       value: isChecked,
       onChanged: (bool? newValue) {
-        setState(() {
-          isChecked = newValue ?? false;
-        });
+        context.read<RegisterUserBloc>().add(
+          RegisterUserTermsChanged(isAccepted: newValue ?? false),
+        );
       },
       activeColor: Theme.of(context).colorScheme.primary,
       checkColor: Colors.white,

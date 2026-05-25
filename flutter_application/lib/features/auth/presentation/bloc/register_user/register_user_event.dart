@@ -25,3 +25,8 @@ class RegisterUserConfirmPasswordChanged extends RegisterUserEvent {
 
   RegisterUserConfirmPasswordChanged({required this.confirmPassword});
 }
+
+class RegisterUserTermsChanged extends RegisterUserEvent {
+  final bool isAccepted;
+  RegisterUserTermsChanged({required this.isAccepted});
+}

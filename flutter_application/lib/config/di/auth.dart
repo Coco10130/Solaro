@@ -1,7 +1,9 @@
 import 'package:flutter_application/features/auth/domain/entity/user_cache_entity.dart';
 import 'package:flutter_application/features/auth/domain/usecases/get_auth_status_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/get_current_user_use_case.dart';
+import 'package:flutter_application/features/auth/domain/usecases/login_user_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/register_user/register_user_bloc.dart';
 import 'package:objectbox/objectbox.dart';
 
@@ -89,6 +91,10 @@ void _authUseCases() {
   getIt.registerLazySingleton<RegisterUseCase>(
     () => RegisterUseCase(getIt<AuthRepository>()),
   );
+
+  getIt.registerLazySingleton<LoginUserUseCase>(
+    () => LoginUserUseCase(getIt<AuthRepository>()),
+  );
 }
 
 void _authBlocs() {
@@ -111,5 +117,9 @@ void _authBlocs() {
 
   getIt.registerFactory<RegisterUserBloc>(
     () => RegisterUserBloc(registerUseCase: getIt<RegisterUseCase>()),
+  );
+
+  getIt.registerFactory<LoginUserBloc>(
+    () => LoginUserBloc(loginUserUseCase: getIt<LoginUserUseCase>()),
   );
 }

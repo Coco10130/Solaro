@@ -5,7 +5,7 @@ class UserEntity extends Equatable {
   final String fullName;
   final String userName;
   final String email;
-  final String userImage;
+  final String? userImage;
   final UserDetailsEntity? userDetails;
 
   const UserEntity({
@@ -13,7 +13,7 @@ class UserEntity extends Equatable {
     required this.fullName,
     required this.userName,
     required this.email,
-    required this.userImage,
+    this.userImage,
     required this.userDetails,
   });
 

@@ -5,12 +5,14 @@ class PrimaryButton extends StatefulWidget {
   final String label;
   final VoidCallback? onTap;
   final Icon? icon;
+  final bool isDisabled;
 
   const PrimaryButton({
     super.key,
     required this.label,
     required this.onTap,
     this.icon,
+    this.isDisabled = false, 
   });
 
   @override
@@ -22,11 +24,13 @@ class _PrimaryButtonState extends State<PrimaryButton> {
 
   @override
   Widget build(BuildContext context) {
+    final disabled = widget.isDisabled;
+
     return GestureDetector(
-      onTapDown: (_) => setState(() => _isPressed = true),
-      onTapUp: (_) => setState(() => _isPressed = false),
-      onTapCancel: () => setState(() => _isPressed = false),
-      onTap: widget.onTap,
+      onTapDown: disabled ? null : (_) => setState(() => _isPressed = true),
+      onTapUp: disabled ? null : (_) => setState(() => _isPressed = false),
+      onTapCancel: disabled ? null : () => setState(() => _isPressed = false),
+      onTap: disabled ? null : widget.onTap,
       child: AnimatedScale(
         scale: _isPressed ? 0.95 : 1.0,
         duration: const Duration(milliseconds: 100),
@@ -37,7 +41,9 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(500),
-            color: _isPressed
+            color: disabled
+                ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.4)
+                : _isPressed
                 ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.8)
                 : Theme.of(context).colorScheme.primary,
           ),
@@ -51,7 +57,9 @@ class _PrimaryButtonState extends State<PrimaryButton> {
               Text(
                 widget.label,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.bodySemiBold(context).copyWith(color: Colors.white),
+                style: AppTextStyles.bodySemiBold(context).copyWith(
+                  color: Colors.white.withValues(alpha: disabled ? 0.6 : 1.0),
+                ),
               ),
             ],
           ),

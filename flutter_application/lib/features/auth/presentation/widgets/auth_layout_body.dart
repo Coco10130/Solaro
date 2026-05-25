@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -80,10 +82,14 @@ class AuthLayoutBody extends StatelessWidget {
         const SizedBox(height: 24),
         PrimaryButton(
           label: selectedIndex == 0 ? 'Sign In' : 'Create Account',
+          isDisabled: selectedIndex == 0
+              ? context.select((LoginUserBloc b) => b.state.isSubmitDisabled)
+              : context.select(
+                  (RegisterUserBloc b) => b.state.isSubmitDisabled,
+                ),
           onTap: () {
-            // context.go('/home');
             selectedIndex == 0
-                ? null
+                ? context.read<LoginUserBloc>().add(LoginUser())
                 : context.read<RegisterUserBloc>().add(RegisterUser());
           },
         ),

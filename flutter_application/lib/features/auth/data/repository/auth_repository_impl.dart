@@ -3,7 +3,10 @@ import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/features/auth/data/datasource/remote/auth_remote_datasource.dart';
 import 'package:flutter_application/features/auth/data/model/auth_session_model.dart';
 import 'package:flutter_application/features/auth/data/model/auth_status_model.dart';
+import 'package:flutter_application/features/auth/data/model/login_user_model.dart';
 import 'package:flutter_application/features/auth/data/model/user_model.dart';
+import 'package:flutter_application/features/auth/domain/entity/auth_session_entity.dart';
+import 'package:flutter_application/features/auth/domain/entity/login_user_entity.dart';
 import 'package:flutter_application/features/auth/domain/entity/register_user_entity.dart';
 import 'package:flutter_application/features/auth/domain/repository/auth_repository.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -110,6 +113,22 @@ class AuthRepositoryImpl extends AuthRepository {
           AuthStatusModel(isAuthenticated: false, hasUserData: false),
         );
       }
+
+      final userResponse = await authRemoteDatasource.getCurrentUser();
+      authLocalDatasource.saveUser(userResponse);
+
+      return Right(
+        AuthStatusModel(
+          isAuthenticated: true,
+          hasUserData: userResponse.userDetails != null,
+        ),
+      );
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NotFoundException catch (e) {
+      await authLocalDatasource.clearCachedUser();
+      return Left(UnauthorizedFailure(e.message));
+    } on NetworkException {
       final cachedUser = authLocalDatasource.getCachedUser();
       return Right(
         AuthStatusModel(
@@ -117,10 +136,6 @@ class AuthRepositoryImpl extends AuthRepository {
           hasUserData: cachedUser?.hasUserDetails ?? false,
         ),
       );
-    } on UnauthorizedException catch (e) {
-      return Left(UnauthorizedFailure(e.message));
-    } on NetworkException catch (e) {
-      return Left(NetworkFailure(e.message));
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
@@ -134,6 +149,30 @@ class AuthRepositoryImpl extends AuthRepository {
       final model = RegisterModel.fromEntity(request);
       await authRemoteDatasource.register(model);
       return Right(null);
+    } on UnauthorizedException catch (e) {
+      return Left(UnauthorizedFailure(e.message));
+    } on NotFoundException catch (e) {
+      return Left(NotFoundFailure(e.message));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(e.message));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } on GoogleSignInException catch (e) {
+      return Left(ServerFailure(e.description ?? 'Google sign-in failed'));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AuthSessionEntity>> login(
+    LoginUserEntity request,
+  ) async {
+    try {
+      final model = LoginUserModel.fromEntity(request);
+      final authSession = await authRemoteDatasource.login(model);
+      await authLocalDatasource.saveTokenData(authSession);
+      return Right(authSession);
     } on UnauthorizedException catch (e) {
       return Left(UnauthorizedFailure(e.message));
     } on NotFoundException catch (e) {

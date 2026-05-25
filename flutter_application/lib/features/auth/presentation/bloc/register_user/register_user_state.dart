@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+const _keep = Object();
+
 enum RegisterUserStateStatus { initial, loading, success, failure }
 
 class RegisterUserState extends Equatable {
@@ -10,23 +12,19 @@ class RegisterUserState extends Equatable {
   final String? password;
   final String? confirmPassword;
 
-  final bool isNameValid;
-  final bool isEmailValid;
-  final bool isPasswordValid;
-  final bool isConfirmPasswordValid;
-  final bool isPasswordEqualToConfirmedPassword;
-
   final String? fullNameError;
   final String? emailError;
   final String? passwordError;
   final String? confirmPasswordError;
 
-  bool get isFormValid =>
-      isNameValid &&
-      isEmailValid &&
-      isPasswordValid &&
-      isConfirmPasswordValid &&
-      isPasswordEqualToConfirmedPassword;
+  final bool isTermsAccepted;
+
+  bool get isSubmitDisabled =>
+      !isTermsAccepted ||
+      fullNameError != null ||
+      emailError != null ||
+      passwordError != null ||
+      confirmPasswordError != null;
 
   const RegisterUserState({
     this.status = RegisterUserStateStatus.initial,
@@ -36,16 +34,12 @@ class RegisterUserState extends Equatable {
     this.password,
     this.confirmPassword,
 
-    this.isNameValid = false,
-    this.isEmailValid = false,
-    this.isPasswordValid = false,
-    this.isConfirmPasswordValid = false,
-    this.isPasswordEqualToConfirmedPassword = false,
-
     this.fullNameError,
     this.emailError,
     this.passwordError,
     this.confirmPasswordError,
+
+    this.isTermsAccepted = false,
   });
 
   RegisterUserState copyWith({
@@ -56,16 +50,12 @@ class RegisterUserState extends Equatable {
     String? password,
     String? confirmPassword,
 
-    bool? isNameValid,
-    bool? isEmailValid,
-    bool? isPasswordValid,
-    bool? isConfirmPasswordValid,
-    bool? isPasswordEqualToConfirmedPassword,
+    Object? fullNameError = _keep,
+    Object? emailError = _keep,
+    Object? passwordError = _keep,
+    Object? confirmPasswordError = _keep,
 
-    String? fullNameError,
-    String? emailError,
-    String? passwordError,
-    String? confirmPasswordError,
+    bool? isTermsAccepted,
   }) {
     return RegisterUserState(
       status: status ?? this.status,
@@ -74,19 +64,19 @@ class RegisterUserState extends Equatable {
       email: email ?? this.email,
       password: password ?? this.password,
       confirmPassword: confirmPassword ?? this.confirmPassword,
-      isNameValid: isNameValid ?? this.isNameValid,
-      isEmailValid: isEmailValid ?? this.isEmailValid,
-      isPasswordValid: isPasswordValid ?? this.isPasswordValid,
-      isConfirmPasswordValid:
-          isConfirmPasswordValid ?? this.isConfirmPasswordValid,
-      isPasswordEqualToConfirmedPassword:
-          isPasswordEqualToConfirmedPassword ??
-          this.isPasswordEqualToConfirmedPassword,
 
-      fullNameError: fullNameError,
-      emailError: emailError,
-      passwordError: passwordError,
-      confirmPasswordError: confirmPasswordError,
+      fullNameError: fullNameError == _keep
+          ? this.fullNameError
+          : fullNameError as String?,
+      emailError: emailError == _keep ? this.emailError : emailError as String?,
+      passwordError: passwordError == _keep
+          ? this.passwordError
+          : passwordError as String?,
+      confirmPasswordError: confirmPasswordError == _keep
+          ? this.confirmPasswordError
+          : confirmPasswordError as String?,
+
+      isTermsAccepted: isTermsAccepted ?? this.isTermsAccepted,
     );
   }
 
@@ -98,15 +88,12 @@ class RegisterUserState extends Equatable {
     email,
     password,
     confirmPassword,
-    isNameValid,
-    isEmailValid,
-    isPasswordValid,
-    isConfirmPasswordValid,
-    isPasswordEqualToConfirmedPassword,
 
     fullNameError,
     emailError,
     passwordError,
     confirmPasswordError,
+
+    isTermsAccepted,
   ];
 }

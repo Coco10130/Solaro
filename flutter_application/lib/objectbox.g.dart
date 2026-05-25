@@ -143,7 +143,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
         final fullNameOffset = fbb.writeString(object.fullName);
         final userNameOffset = fbb.writeString(object.userName);
         final emailOffset = fbb.writeString(object.email);
-        final userImageOffset = fbb.writeString(object.userImage);
+        final userImageOffset = object.userImage == null
+            ? null
+            : fbb.writeString(object.userImage!);
         fbb.startTable(8);
         fbb.addInt64(0, object.id);
         fbb.addOffset(1, userIdOffset);
@@ -178,7 +180,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         ).vTableGet(buffer, rootOffset, 12, '');
         final userImageParam = const fb.StringReader(
           asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 14, '');
+        ).vTableGetNullable(buffer, rootOffset, 14);
         final hasUserDetailsParam = const fb.BoolReader().vTableGet(
           buffer,
           rootOffset,

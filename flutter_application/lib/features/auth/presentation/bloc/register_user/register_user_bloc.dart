@@ -12,6 +12,10 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
     : super(const RegisterUserState(status: RegisterUserStateStatus.initial)) {
     on<RegisterUser>(_onRegisterUser);
 
+    on<RegisterUserTermsChanged>((event, emit) {
+      emit(state.copyWith(isTermsAccepted: event.isAccepted));
+    });
+
     on<RegisterUserFullNameChanged>((event, emit) {
       String? fullNameError;
 
@@ -20,7 +24,11 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
       }
 
       emit(
-        state.copyWith(fullName: event.fullName, fullNameError: fullNameError),
+        state.copyWith(
+          status: RegisterUserStateStatus.initial,
+          fullName: event.fullName,
+          fullNameError: fullNameError,
+        ),
       );
     });
 
@@ -37,7 +45,13 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
         }
       }
 
-      emit(state.copyWith(email: event.email, emailError: emailError));
+      emit(
+        state.copyWith(
+          status: RegisterUserStateStatus.initial,
+          email: event.email,
+          emailError: emailError,
+        ),
+      );
     });
 
     on<RegisterUserPasswordChanged>((event, emit) {
@@ -50,7 +64,11 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
       }
 
       emit(
-        state.copyWith(password: event.password, passwordError: passwordError),
+        state.copyWith(
+          status: RegisterUserStateStatus.initial,
+          password: event.password,
+          passwordError: passwordError,
+        ),
       );
     });
 
@@ -65,6 +83,7 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
 
       emit(
         state.copyWith(
+          status: RegisterUserStateStatus.initial,
           confirmPassword: event.confirmPassword,
           confirmPasswordError: confirmPasswordError,
         ),
@@ -91,6 +110,8 @@ class RegisterUserBloc extends Bloc<RegisterUserEvent, RegisterUserState> {
         state.confirmPassword == null) {
       return;
     }
+
+    if (!state.isTermsAccepted) return;
 
     emit(state.copyWith(status: RegisterUserStateStatus.loading));
 

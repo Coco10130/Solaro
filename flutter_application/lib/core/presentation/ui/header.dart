@@ -122,17 +122,15 @@ class Header extends StatelessWidget {
     BuildContext context,
     CurrentUserState currentUserState,
   ) {
+    final userImage = currentUserState.userEntity?.userImage;
     return Container(
       height: 28,
       width: 28,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Theme.of(context).colorScheme.surface,
-        image: currentUserState.userEntity?.userImage != null
-            ? DecorationImage(
-                image: NetworkImage(currentUserState.userEntity!.userImage),
-                fit: BoxFit.cover,
-              )
+        image: userImage != null
+            ? DecorationImage(image: NetworkImage(userImage), fit: BoxFit.cover)
             : null,
       ),
       child: currentUserState.userEntity?.userImage == null

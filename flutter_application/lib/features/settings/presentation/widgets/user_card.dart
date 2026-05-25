@@ -12,15 +12,21 @@ class UserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = currentUserState.userEntity;
+    final hasImage = user?.userImage != null && user!.userImage!.isNotEmpty;
 
     return SettingsCardBackground(
       child: Row(
         children: [
           CircleAvatar(
             radius: 24,
-            backgroundImage: NetworkImage(
-              user?.userImage ?? 'https://via.placeholder.com/150',
-            ),
+            backgroundImage: hasImage ? NetworkImage(user.userImage!) : null,
+            child: !hasImage
+                ? Icon(
+                    PhosphorIcons.user(PhosphorIconsStyle.bold),
+                    size: 24,
+                    color: Color(0xFFEEEEEE),
+                  )
+                : null,
           ),
           const SizedBox(width: 16),
           Expanded(

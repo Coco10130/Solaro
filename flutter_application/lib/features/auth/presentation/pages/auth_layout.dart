@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/presentation/ui/custom_loading_indicator.dart';
 import '../../../../core/presentation/ui/snackbar.dart';
 import '../bloc/auth/auth_state.dart';
+import '../bloc/login_user/login_user_state.dart';
 import '../bloc/register_user/register_user_bloc.dart';
 import '../bloc/register_user/register_user_state.dart';
 import '../widgets/auth_layout_body.dart';
@@ -69,22 +71,24 @@ class _AuthLayoutState extends State<AuthLayout>
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => getIt<RegisterUserBloc>()),
+        BlocProvider(create: (context) => getIt<LoginUserBloc>()),
         BlocProvider(create: (context) => getIt<AuthBloc>()),
       ],
-      child: BlocConsumer<RegisterUserBloc, RegisterUserState>(
-        listener: _registerUserListener,
-        builder: (context, registerUserState) {
-          return BlocConsumer<AuthBloc, AuthState>(
-            listener: _authListener,
-            builder: (context, authState) {
-              return _buildScaffold(
-                context,
-                authState.status == AuthStateStatus.loading,
-                registerUserState.status == RegisterUserStateStatus.loading,
-              );
-            },
-          );
-        },
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<AuthBloc, AuthState>(listener: _authListener),
+          BlocListener<RegisterUserBloc, RegisterUserState>(
+            listener: _registerUserListener,
+          ),
+          BlocListener<LoginUserBloc, LoginUserState>(
+            listener: _loginUserListener,
+          ),
+        ],
+        child: Builder(
+          builder: (context) {
+            return _buildScaffold(context);
+          },
+        ),
       ),
     );
   }
@@ -92,8 +96,8 @@ class _AuthLayoutState extends State<AuthLayout>
   void _authListener(BuildContext context, AuthState state) {
     switch (state.status) {
       case AuthStateStatus.authenticated:
-        context.go('/home'); // SplashPage already determined they have a token,
-        break; // let home handle fetching user data
+        context.go('/home');
+        break;
       case AuthStateStatus.error:
         snackBar(
           context,
@@ -128,11 +132,35 @@ class _AuthLayoutState extends State<AuthLayout>
     }
   }
 
-  Widget _buildScaffold(
-    BuildContext context,
-    bool isLoadingGoogle,
-    bool registerLoading,
-  ) {
+  void _loginUserListener(BuildContext context, LoginUserState state) {
+    switch (state.status) {
+      case LoginUserStateStatus.success:
+        context.go('/home');
+        break;
+      case LoginUserStateStatus.failure:
+        snackBar(
+          context,
+          state.errorMessage ?? 'Error',
+          type: SnackbarType.error,
+        );
+        break;
+      default:
+        break;
+    }
+  }
+
+  Widget _buildScaffold(BuildContext context) {
+    final isLoading =
+        context.select(
+          (AuthBloc b) => b.state.status == AuthStateStatus.loading,
+        ) ||
+        context.select(
+          (RegisterUserBloc b) =>
+              b.state.status == RegisterUserStateStatus.loading,
+        ) ||
+        context.select(
+          (LoginUserBloc b) => b.state.status == LoginUserStateStatus.loading,
+        );
     return Scaffold(
       body: Stack(
         children: [
@@ -155,7 +183,7 @@ class _AuthLayoutState extends State<AuthLayout>
               ),
             ),
           ),
-          if (isLoadingGoogle || registerLoading)
+          if (isLoading)
             Positioned(
               top: 0,
               bottom: 0,

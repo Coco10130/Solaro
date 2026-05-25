@@ -1,3 +1,4 @@
+import 'package:flutter_application/features/auth/data/model/login_user_model.dart';
 import 'package:flutter_application/features/auth/data/model/user_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -73,5 +74,16 @@ class AuthRemoteDatasource {
       auth: true,
     );
     return UserModel.fromJson(response.data['data']);
+  }
+
+  Future<AuthSessionModel> login(LoginUserModel loginUserModel) async {
+    final response = await apiClient.post(
+      ApiConstants.login,
+      data: {
+        'email': loginUserModel.email,
+        'password': loginUserModel.password,
+      },
+    );
+    return AuthSessionModel.fromJson(response.data);
   }
 }
