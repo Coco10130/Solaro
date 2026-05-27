@@ -11,6 +11,8 @@ class LoginUserState extends Equatable {
   final String? errorMessage;
   final AuthSessionEntity? token;
 
+  final bool hasUserDetails;
+
   final String? email;
   final String? password;
 
@@ -24,6 +26,8 @@ class LoginUserState extends Equatable {
     this.errorMessage,
     this.token,
 
+    this.hasUserDetails = false,
+
     this.email,
     this.password,
 
@@ -36,6 +40,8 @@ class LoginUserState extends Equatable {
     String? errorMessage,
     AuthSessionEntity? token,
 
+    bool? hasUserDetails,
+
     String? email,
     String? password,
 
@@ -46,6 +52,8 @@ class LoginUserState extends Equatable {
       status: status ?? this.status,
       errorMessage: errorMessage ?? this.errorMessage,
       token: token ?? this.token,
+
+      hasUserDetails: hasUserDetails ?? this.hasUserDetails,
 
       email: email ?? this.email,
       password: password ?? this.password,
@@ -62,6 +70,7 @@ class LoginUserState extends Equatable {
     status,
     errorMessage,
     token,
+    hasUserDetails,
     email,
     password,
     emailError,

@@ -141,7 +141,9 @@ obx_int.ModelDefinition getObjectBoxModel() {
       objectToFB: (UserCacheEntity object, fb.Builder fbb) {
         final userIdOffset = fbb.writeString(object.userId);
         final fullNameOffset = fbb.writeString(object.fullName);
-        final userNameOffset = fbb.writeString(object.userName);
+        final userNameOffset = object.userName == null
+            ? null
+            : fbb.writeString(object.userName!);
         final emailOffset = fbb.writeString(object.email);
         final userImageOffset = object.userImage == null
             ? null
@@ -174,7 +176,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
         ).vTableGet(buffer, rootOffset, 8, '');
         final userNameParam = const fb.StringReader(
           asciiOptimization: true,
-        ).vTableGet(buffer, rootOffset, 10, '');
+        ).vTableGetNullable(buffer, rootOffset, 10);
         final emailParam = const fb.StringReader(
           asciiOptimization: true,
         ).vTableGet(buffer, rootOffset, 12, '');

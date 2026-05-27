@@ -12,8 +12,10 @@ import 'package:flutter_application/features/personalization/presentation/widget
 import 'package:flutter_application/features/report/presentation/pages/all_saved_matches.dart';
 import 'package:flutter_application/features/settings/presentation/pages/display_page.dart';
 import 'package:flutter_application/features/settings/presentation/pages/settings_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/bloc/register_user/register_user_bloc.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/home/presentation/pages/ask_the_stars_page.dart';
@@ -54,7 +56,6 @@ class AppRouter {
       _slide('/forgot-password', const ForgotPassword()),
       _slide('/welcome', const WelcomePage()),
       _slide('/personalization', const PersonalizationLayout()),
-      _slide('/email-otp', const EmailOtpPage()),
 
       // ─── Shell (bottom nav) ────────────────────────────────────────────────
       ShellRoute(
@@ -134,6 +135,19 @@ class AppRouter {
                 item: state.extra as List<SavedMatchesResponseEntity>,
               ),
             ),
+      ),
+      GoRoute(
+        path: '/email-otp',
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return NavigationUtils.buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: BlocProvider.value(
+              value: extra['registerUserBloc'] as RegisterUserBloc,
+              child: EmailOtpPage(hash: extra['hash'], email: extra['email']),
+            ),
+          );
+        },
       ),
     ];
   }

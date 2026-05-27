@@ -2,9 +2,13 @@ import 'package:flutter_application/features/auth/domain/entity/user_cache_entit
 import 'package:flutter_application/features/auth/domain/usecases/get_auth_status_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/get_current_user_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/login_user_use_case.dart';
+import 'package:flutter_application/features/auth/domain/usecases/send_otp_use_case.dart';
+import 'package:flutter_application/features/auth/domain/usecases/verify_otp_use_case.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/register_user/register_user_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/send_otp/send_otp_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/verify_otp/verify_otp_bloc.dart';
 import 'package:objectbox/objectbox.dart';
 
 import '../../core/network/api_client.dart';
@@ -95,6 +99,14 @@ void _authUseCases() {
   getIt.registerLazySingleton<LoginUserUseCase>(
     () => LoginUserUseCase(getIt<AuthRepository>()),
   );
+
+  getIt.registerLazySingleton<SendOtpUseCase>(
+    () => SendOtpUseCase(getIt<AuthRepository>()),
+  );
+
+  getIt.registerLazySingleton<VerifyOtpUseCase>(
+    () => VerifyOtpUseCase(getIt<AuthRepository>()),
+  );
 }
 
 void _authBlocs() {
@@ -103,6 +115,7 @@ void _authBlocs() {
       registerUseCase: getIt<GoogleRegisterUseCase>(),
       loginUseCase: getIt<GoogleLoginUseCase>(),
       logoutUseCase: getIt<LogoutUseCase>(),
+      getCurrentUserUseCase: getIt<GetCurrentUserUseCase>(),
     ),
   );
 
@@ -120,6 +133,17 @@ void _authBlocs() {
   );
 
   getIt.registerFactory<LoginUserBloc>(
-    () => LoginUserBloc(loginUserUseCase: getIt<LoginUserUseCase>()),
+    () => LoginUserBloc(
+      loginUserUseCase: getIt<LoginUserUseCase>(),
+      getCurrentUserUseCase: getIt<GetCurrentUserUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<SendOtpBloc>(
+    () => SendOtpBloc(sendOtpUseCase: getIt<SendOtpUseCase>()),
+  );
+
+  getIt.registerFactory<VerifyOtpBloc>(
+    () => VerifyOtpBloc(verifyOtpUseCase: getIt<VerifyOtpUseCase>()),
   );
 }

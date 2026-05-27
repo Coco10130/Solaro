@@ -7,7 +7,7 @@ class UserCacheEntity {
 
   String userId;
   String fullName;
-  String userName;
+  String? userName;
   String email;
   String? userImage;
   bool hasUserDetails;

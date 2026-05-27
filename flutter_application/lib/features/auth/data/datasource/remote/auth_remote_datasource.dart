@@ -1,5 +1,6 @@
 import 'package:flutter_application/features/auth/data/model/login_user_model.dart';
 import 'package:flutter_application/features/auth/data/model/user_model.dart';
+import 'package:flutter_application/features/auth/data/model/verify_otp_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../../../core/network/api_client.dart';
@@ -64,6 +65,17 @@ class AuthRemoteDatasource {
     return response.data;
   }
 
+  Future<AuthSessionModel> login(LoginUserModel loginUserModel) async {
+    final response = await apiClient.post(
+      ApiConstants.login,
+      data: {
+        'email': loginUserModel.email,
+        'password': loginUserModel.password,
+      },
+    );
+    return AuthSessionModel.fromJson(response.data);
+  }
+
   Future<void> logout() async {
     await googleSignIn.signOut();
   }
@@ -76,14 +88,23 @@ class AuthRemoteDatasource {
     return UserModel.fromJson(response.data['data']);
   }
 
-  Future<AuthSessionModel> login(LoginUserModel loginUserModel) async {
+  Future<String> sendOtp(String email) async {
     final response = await apiClient.post(
-      ApiConstants.login,
+      ApiConstants.sendOtp,
+      data: {"email": email},
+    );
+    return response.data['hash'];
+  }
+
+  Future<void> verifyOtp(VerifyOtpModel verifyOtpModel) async {
+    final response = await apiClient.post(
+      ApiConstants.verifyOtp,
       data: {
-        'email': loginUserModel.email,
-        'password': loginUserModel.password,
+        "email": verifyOtpModel.email,
+        "otp": verifyOtpModel.otp,
+        "hash": verifyOtpModel.hash,
       },
     );
-    return AuthSessionModel.fromJson(response.data);
+    return response.data;
   }
 }

@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 class UserEntity extends Equatable {
   final String id;
   final String fullName;
-  final String userName;
+  final String? userName;
   final String email;
   final String? userImage;
   final UserDetailsEntity? userDetails;
@@ -11,7 +11,7 @@ class UserEntity extends Equatable {
   const UserEntity({
     required this.id,
     required this.fullName,
-    required this.userName,
+    this.userName,
     required this.email,
     this.userImage,
     required this.userDetails,

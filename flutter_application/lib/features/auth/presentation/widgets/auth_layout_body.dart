@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_event.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/send_otp/send_otp_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/send_otp/send_otp_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -9,7 +11,6 @@ import '../../../../core/presentation/ui/primary_button.dart';
 import '../../../../gen/assets.gen.dart';
 import '../bloc/auth/auth_event.dart';
 import '../bloc/register_user/register_user_bloc.dart';
-import '../bloc/register_user/register_user_event.dart';
 import '../pages/create_account.dart';
 import '../pages/sign_in.dart';
 import 'social_button.dart';
@@ -35,6 +36,7 @@ class AuthLayoutBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final email = context.watch<RegisterUserBloc>().state.email;
     return Column(
       children: [
         const SizedBox(height: 24),
@@ -90,7 +92,8 @@ class AuthLayoutBody extends StatelessWidget {
           onTap: () {
             selectedIndex == 0
                 ? context.read<LoginUserBloc>().add(LoginUser())
-                : context.read<RegisterUserBloc>().add(RegisterUser());
+                // : context.read<RegisterUserBloc>().add(RegisterUser());
+                : context.read<SendOtpBloc>().add(SendOtp(email: email));
           },
         ),
         const SizedBox(height: 24),

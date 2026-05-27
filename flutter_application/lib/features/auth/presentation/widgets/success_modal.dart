@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../gen/assets.gen.dart';
 
@@ -49,7 +50,12 @@ class SuccessModal extends StatelessWidget {
               ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
             ),
             const SizedBox(height: 32),
-            PrimaryButton(label: "CONTINUE", onTap: () {}),
+            PrimaryButton(
+              label: "CONTINUE",
+              onTap: () {
+                context.go('/auth-layout');
+              },
+            ),
           ],
         ),
       ),

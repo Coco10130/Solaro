@@ -169,8 +169,8 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
               child: PrimaryButton(
                 key: ValueKey(isLast),
                 label: isLast ? 'Get Started' : 'Continue',
-                // onTap: isLast ? () => context.go('/auth-layout') : _nextPage,
-                onTap: isLast ? () => context.go('/email-otp') : _nextPage,
+                onTap: isLast ? () => context.go('/auth-layout') : _nextPage,
+                // onTap: isLast ? () => context.go('/email-otp') : _nextPage,
               ),
             ),
           ),

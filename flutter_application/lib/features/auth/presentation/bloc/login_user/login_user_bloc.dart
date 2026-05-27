@@ -4,14 +4,18 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter_application/features/auth/domain/entity/login_user_entity.dart';
 import 'package:flutter_application/features/auth/domain/usecases/login_user_use_case.dart';
 
+import '../../../domain/usecases/get_current_user_use_case.dart';
 import 'login_user_event.dart';
 import 'login_user_state.dart';
 
 class LoginUserBloc extends Bloc<LoginUserEvent, LoginUserState> {
   final LoginUserUseCase loginUserUseCase;
+  final GetCurrentUserUseCase getCurrentUserUseCase;
 
-  LoginUserBloc({required this.loginUserUseCase})
-    : super(const LoginUserState(status: LoginUserStateStatus.initial)) {
+  LoginUserBloc({
+    required this.loginUserUseCase,
+    required this.getCurrentUserUseCase,
+  }) : super(const LoginUserState(status: LoginUserStateStatus.initial)) {
     on<LoginUser>(_loginUser);
     on<LoginUserEmailChanged>(_loginUserEmailChanged);
     on<LoginUserPasswordChanged>(_loginUserPasswordChanged);
@@ -21,14 +25,8 @@ class LoginUserBloc extends Bloc<LoginUserEvent, LoginUserState> {
     LoginUser event,
     Emitter<LoginUserState> emit,
   ) async {
-    if (state.emailError != null || state.passwordError != null) {
-      return;
-    }
-
-    // Empty fields safety
-    if (state.email == null || state.password == null) {
-      return;
-    }
+    if (state.emailError != null || state.passwordError != null) return;
+    if (state.email == null || state.password == null) return;
 
     emit(state.copyWith(status: LoginUserStateStatus.loading));
 
@@ -37,20 +35,35 @@ class LoginUserBloc extends Bloc<LoginUserEvent, LoginUserState> {
         params: LoginUserEntity(email: state.email!, password: state.password!),
       );
 
-      result.fold(
-        (failure) {
-          emit(
-            state.copyWith(
-              status: LoginUserStateStatus.failure,
-              errorMessage: failure.toString(),
-            ),
-          );
-        },
-        (token) {
-          emit(
-            state.copyWith(status: LoginUserStateStatus.success, token: token),
-          );
-        },
+      if (result.isLeft()) {
+        final failure = result.fold((f) => f, (_) => null)!;
+        emit(
+          state.copyWith(
+            status: LoginUserStateStatus.failure,
+            errorMessage: failure.toString(),
+          ),
+        );
+        return;
+      }
+
+      final token = result.fold((_) => null, (t) => t)!;
+
+      final userResult = await getCurrentUserUseCase();
+      userResult.fold(
+        (_) => emit(
+          state.copyWith(
+            status: LoginUserStateStatus.success,
+            token: token,
+            hasUserDetails: false,
+          ),
+        ),
+        (user) => emit(
+          state.copyWith(
+            status: LoginUserStateStatus.success,
+            token: token,
+            hasUserDetails: user.userDetails != null,
+          ),
+        ),
       );
     } catch (error) {
       emit(

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/login_user/login_user_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/send_otp/send_otp_bloc.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/send_otp/send_otp_state.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -73,6 +75,7 @@ class _AuthLayoutState extends State<AuthLayout>
         BlocProvider(create: (context) => getIt<RegisterUserBloc>()),
         BlocProvider(create: (context) => getIt<LoginUserBloc>()),
         BlocProvider(create: (context) => getIt<AuthBloc>()),
+        BlocProvider(create: (context) => getIt<SendOtpBloc>()),
       ],
       child: MultiBlocListener(
         listeners: [
@@ -83,6 +86,7 @@ class _AuthLayoutState extends State<AuthLayout>
           BlocListener<LoginUserBloc, LoginUserState>(
             listener: _loginUserListener,
           ),
+          BlocListener<SendOtpBloc, SendOtpState>(listener: _sendOtpListener),
         ],
         child: Builder(
           builder: (context) {
@@ -96,7 +100,9 @@ class _AuthLayoutState extends State<AuthLayout>
   void _authListener(BuildContext context, AuthState state) {
     switch (state.status) {
       case AuthStateStatus.authenticated:
-        context.go('/home');
+        state.hasUserDetails
+            ? context.go('/home')
+            : context.go('/personalization');
         break;
       case AuthStateStatus.error:
         snackBar(
@@ -135,9 +141,35 @@ class _AuthLayoutState extends State<AuthLayout>
   void _loginUserListener(BuildContext context, LoginUserState state) {
     switch (state.status) {
       case LoginUserStateStatus.success:
-        context.go('/home');
+        state.hasUserDetails
+            ? context.go('/home')
+            : context.go('/personalization');
         break;
       case LoginUserStateStatus.failure:
+        snackBar(
+          context,
+          state.errorMessage ?? 'Error',
+          type: SnackbarType.error,
+        );
+        break;
+      default:
+        break;
+    }
+  }
+
+  void _sendOtpListener(BuildContext context, SendOtpState state) {
+    switch (state.status) {
+      case SendOtpStateStatus.success:
+        context.push(
+          '/email-otp',
+          extra: {
+            "hash": state.hash,
+            "email": state.email,
+            'registerUserBloc': context.read<RegisterUserBloc>(),
+          },
+        );
+        break;
+      case SendOtpStateStatus.failure:
         snackBar(
           context,
           state.errorMessage ?? 'Error',
@@ -160,6 +192,9 @@ class _AuthLayoutState extends State<AuthLayout>
         ) ||
         context.select(
           (LoginUserBloc b) => b.state.status == LoginUserStateStatus.loading,
+        ) ||
+        context.select(
+          (SendOtpBloc b) => b.state.status == SendOtpStateStatus.loading,
         );
     return Scaffold(
       body: Stack(

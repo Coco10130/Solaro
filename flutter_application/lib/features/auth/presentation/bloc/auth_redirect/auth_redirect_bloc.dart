@@ -20,7 +20,9 @@ class AuthRedirectBloc extends Bloc<AuthRedirectEvent, AuthRedirectState> {
     final result = await getAuthStatusUseCase.call();
     await Future.delayed(const Duration(seconds: 5));
     result.fold(
-      (_) => emit(state.copyWith(status: AuthRedirectStateStatus.toOnboarding)),
+      (failure) {
+        emit(state.copyWith(status: AuthRedirectStateStatus.toOnboarding));
+      },
       (authStatus) {
         if (!authStatus.isAuthenticated) {
           emit(state.copyWith(status: AuthRedirectStateStatus.toOnboarding));
