@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/features/auth/presentation/bloc/auth/auth_bloc.dart';
@@ -110,6 +112,7 @@ class _AuthLayoutState extends State<AuthLayout>
           state.errorMessage ?? 'Error',
           type: SnackbarType.error,
         );
+        log('AUTH ERROR: ${state.errorMessage}');
         break;
       default:
         break;

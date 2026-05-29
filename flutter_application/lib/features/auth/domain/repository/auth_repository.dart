@@ -11,6 +11,9 @@ import '../entity/register_user_entity.dart';
 abstract class AuthRepository {
   Future<Either<Failure, AuthSessionEntity>> googleRegister();
   Future<Either<Failure, AuthSessionEntity>> googleLogin();
+
+  Future<Either<Failure, AuthSessionEntity>> appleRegister();
+
   Future<Either<Failure, void>> register(RegisterUserEntity registerUserEntity);
   Future<Either<Failure, AuthSessionEntity>> login(
     LoginUserEntity loginUserEntity,

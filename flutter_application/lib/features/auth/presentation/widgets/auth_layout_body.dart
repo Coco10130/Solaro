@@ -103,7 +103,9 @@ class AuthLayoutBody extends StatelessWidget {
           icon: Assets.icons.apple,
           label: 'Sign in using Apple',
           onTap: () {
-            // context.go('/home');
+            selectedIndex == 0
+                ? null
+                : context.read<AuthBloc>().add(AppleRegisterEvent());
           },
         ),
         const SizedBox(height: 12),

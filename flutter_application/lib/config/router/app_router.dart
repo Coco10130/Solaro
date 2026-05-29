@@ -18,7 +18,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/bloc/register_user/register_user_bloc.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
-import '../../features/home/presentation/pages/ask_the_stars_page.dart';
+import '../../features/ask_the_stars/presentation/pages/ask_the_stars_page.dart';
 import '../../features/match/domain/entity/match_entity.dart';
 import '../../features/match/domain/entity/match_response_entity.dart';
 import '../../features/match/presentation/pages/match_loading_page.dart';

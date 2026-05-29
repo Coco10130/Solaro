@@ -2,6 +2,7 @@ import 'package:flutter_application/features/auth/data/model/login_user_model.da
 import 'package:flutter_application/features/auth/data/model/user_model.dart';
 import 'package:flutter_application/features/auth/data/model/verify_otp_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../../../../core/network/api_client.dart';
 import '../../../../../core/network/api_constants.dart';
@@ -48,6 +49,29 @@ class AuthRemoteDatasource {
     final response = await apiClient.post(
       ApiConstants.googleAuthLogin,
       data: {'idToken': idToken},
+    );
+    return AuthSessionModel.fromJson(response.data);
+  }
+
+  Future<AuthSessionModel> appleRegister() async {
+    final credential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+    );
+
+    final idToken = credential.identityToken;
+    if (idToken == null) throw Exception('No identity token found');
+
+    final response = await apiClient.post(
+      ApiConstants.appleRegister,
+      data: {
+        'idToken': idToken,
+        'fullName': credential.givenName != null
+            ? '${credential.givenName} ${credential.familyName ?? ''}'.trim()
+            : null,
+      },
     );
     return AuthSessionModel.fromJson(response.data);
   }

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_application/config/di/ask_the_stars.dart';
 import 'package:flutter_application/config/di/forecast.dart';
 import 'package:flutter_application/config/di/profile.dart';
 import 'package:flutter_application/config/router/app_router.dart';
@@ -30,6 +31,8 @@ Future<void> setup(AppRouter appRouter) async {
   profile();
   report();
   match();
+
+  askTheStars();
 
   await getIt.allReady();
 }

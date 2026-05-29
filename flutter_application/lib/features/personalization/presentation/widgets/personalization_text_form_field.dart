@@ -59,7 +59,19 @@ class _PersonalizationTextFormFieldState
   }
 
   void _updateValue(String value) {
-    _controller.text = value;
+    if (widget.type == PersonalizationTextFormFieldType.gender) {
+      _controller.text = value
+          .split(' ')
+          .map(
+            (word) => word.isNotEmpty
+                ? '${word[0].toUpperCase()}${word.substring(1)}'
+                : word,
+          )
+          .join(' ');
+    } else {
+      _controller.text = value;
+    }
+
     widget.onChanged?.call(value);
   }
 

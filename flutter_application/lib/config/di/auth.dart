@@ -1,4 +1,5 @@
 import 'package:flutter_application/features/auth/domain/entity/user_cache_entity.dart';
+import 'package:flutter_application/features/auth/domain/usecases/apple_register_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/get_auth_status_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/get_current_user_use_case.dart';
 import 'package:flutter_application/features/auth/domain/usecases/login_user_use_case.dart';
@@ -107,6 +108,10 @@ void _authUseCases() {
   getIt.registerLazySingleton<VerifyOtpUseCase>(
     () => VerifyOtpUseCase(getIt<AuthRepository>()),
   );
+
+  getIt.registerLazySingleton<AppleRegisterUseCase>(
+    () => AppleRegisterUseCase(getIt<AuthRepository>()),
+  );
 }
 
 void _authBlocs() {
@@ -116,6 +121,7 @@ void _authBlocs() {
       loginUseCase: getIt<GoogleLoginUseCase>(),
       logoutUseCase: getIt<LogoutUseCase>(),
       getCurrentUserUseCase: getIt<GetCurrentUserUseCase>(),
+      appleRegisterUseCase: getIt<AppleRegisterUseCase>(),
     ),
   );
 

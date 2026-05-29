@@ -7,6 +7,9 @@ class ApiConstants {
 
   static const String googleAuthRegister = 'auth/v1/google/android/register';
   static const String googleAuthLogin = 'auth/v1/google/android/login';
+
+  static const String appleRegister = 'auth/v1/apple/login';
+
   static const String register = 'auth/v1/register';
   static const String login = 'auth/client/login';
   static const String sendOtp = 'auth/v1/email/otp';
@@ -46,4 +49,7 @@ class ApiConstants {
   static String saveMatch(String id) => 'compatibility/v1/save/$id';
   static const String getCompatibilityInsights = 'compatibility/v1/insights';
   static String savedMatch(String id) => 'compatibility/v1/save/$id';
+
+  // -------------------------- ASK THE STARS -------------------------- //
+  static const String sendMessage = 'void/v1/ask';
 }
