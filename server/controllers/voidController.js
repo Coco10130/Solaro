@@ -384,54 +384,61 @@ const askQuestion = async (req, res) => {
 //   }
 // };
 
-// const getInsightHistory = async (req, res) => {
-//   try {
-//     const userToken = tokenDecode(req.headers.authorization);
-//     const userId = userToken.id;
-//     const { category, limit = 20 } = req.query;
+const getInsightHistory = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+    const { limit = 20 } = req.query;
 
-//     const query = {
-//       user_id: userId,
-//       question: { $ne: "__quick_insight__" },
-//     };
+    const query = {
+      user_id: userId,
+      question: { $ne: "__quick_insight__" },
+    };
 
-//     if (category) {
-//       const validCategories = ["love", "social", "work", "self"];
-//       if (!validCategories.includes(category.toLowerCase())) {
-//         throw new HttpError(
-//           "Invalid category. Use: love, social, work, or self",
-//           400,
-//         );
-//       }
-//       query.category = category.toLowerCase();
-//     }
+    // if (category) {
+    //   const validCategories = ["love", "social", "work", "self"];
+    //   if (!validCategories.includes(category.toLowerCase())) {
+    //     throw new HttpError(
+    //       "Invalid category. Use: love, social, work, or self",
+    //       400,
+    //     );
+    //   }
+    //   query.category = category.toLowerCase();
+    // }
 
-//     const history = await VoidInsight.find(query)
-//       .sort({ created_at: -1 })
-//       .limit(parseInt(limit))
-//       .lean();
+    const history = await VoidInsight.find(query)
+      .sort({ created_at: -1 })
+      .limit(parseInt(limit))
+      .lean();
 
-//     const formattedHistory = history.map((item) => ({
-//       _id: item._id,
-//       category: item.category,
-//       question: item.question,
-//       insight: item.insight,
-//       date: item.local_date,
-//       created_at: item.created_at,
-//     }));
+    const formattedHistory = history.map((item) => ({
+      _id: item._id,
+      // category: item.category,
+      question: item.question,
+      insight: item.insight,
+      date: item.local_date,
+      created_at: item.created_at,
+    }));
 
-//     return res.status(200).json({
-//       success: true,
-//       data: formattedHistory,
-//       total: formattedHistory.length,
-//     });
-//   } catch (error) {
-//     if (error instanceof HttpError) {
-//       return res.status(error.statusCode).json({ errorMessage: error.message });
-//     }
-//     return res.status(500).json({ serverError: error.message });
-//   }
-// };
+    console.log(`Raw History`);
+    console.log(history);
+
+    console.log("===============================");
+    console.log(`Formatted History`);
+    console.log(formattedHistory);
+
+    return res.status(200).json({
+      success: true,
+      data: formattedHistory,
+      total: formattedHistory.length,
+    });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
 
 // const getTodayInsights = async (req, res) => {
 //   try {
@@ -737,7 +744,7 @@ module.exports = {
   // getAllPersonalizedQuestions,
   askQuestion,
   // getQuickInsight,
-  // getInsightHistory,
+  getInsightHistory,
   // getTodayInsights,
   // saveInsight,
   // unsaveInsight,
