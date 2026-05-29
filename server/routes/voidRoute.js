@@ -7,7 +7,7 @@ const {
   // getAllPersonalizedQuestions,
   askQuestion,
   // getQuickInsight,
-  // getInsightHistory,
+  getInsightHistory,
   // getTodayInsights,
   // saveInsight,
   // unsaveInsight,
@@ -41,7 +41,7 @@ router.post("/v1/ask", askQuestion);
 // router.post("/v1/today-insights", getTodayInsights);
 
 // // Get insight history (auto-deletes after 30 days)
-// router.get("/v1/history", getInsightHistory);
+router.get("/v1/history", getInsightHistory);
 
 // // ============ SAVED/FAVORITES ============
 // // Save an insight to favorites (permanent)
