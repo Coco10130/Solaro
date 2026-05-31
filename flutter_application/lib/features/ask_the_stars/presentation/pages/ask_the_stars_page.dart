@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/di/dependency_injection.dart';
-import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
 import '../../../../core/presentation/ui/galaxy_background.dart';
 import '../../../home/presentation/widgets/ask_the_stars.dart';
@@ -14,6 +12,7 @@ import '../bloc/get_history/get_history_state.dart';
 import '../bloc/send_message/send_message_bloc.dart';
 import '../bloc/send_message/send_message_event.dart';
 import '../bloc/send_message/send_message_state.dart';
+import '../widgets/ask_the_star_empty_state.dart';
 import '../widgets/ask_the_stars_header.dart';
 import '../widgets/chat_list.dart';
 
@@ -163,7 +162,19 @@ class _AskTheStarsPageState extends State<AskTheStarsPage> {
           return _buildHistoryLoading(context);
         }
         if (_messages.isEmpty && !isLoading) {
-          return _buildEmptyState(context);
+          return AskTheStarEmptyState(
+            onSubmit: (question) {
+              _addMessage(question, isUser: true);
+              context.read<SendMessageBloc>().add(
+                AskEvent(
+                  request: AskTheStarsEntity(
+                    message: question,
+                    timezone: "Asia/Manila",
+                  ),
+                ),
+              );
+            },
+          );
         }
         return ChatList(
           scrollController: _scrollController,
@@ -171,38 +182,6 @@ class _AskTheStarsPageState extends State<AskTheStarsPage> {
           isLoading: isLoading,
         );
       },
-    );
-  }
-
-  Widget _buildEmptyState(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-            size: 48,
-            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'The stars are listening...',
-            style: AppTextStyles.bodySemiBold(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Ask anything about your cosmic journey',
-            textAlign: TextAlign.center,
-            style: AppTextStyles.captionRegular(context).copyWith(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSecondary.withValues(alpha: 0.6),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
