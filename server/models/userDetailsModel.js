@@ -66,6 +66,13 @@ const UserDetailsSchema = new mongoose.Schema(
       required: true,
     },
 
+    subscription_type: {
+      type: String,
+      enum: ["paid", "free"],
+      default: "free",
+      alias: "subscriptionStatus",
+    },
+
     contact: {
       type: String,
       required: false,

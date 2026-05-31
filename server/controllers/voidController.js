@@ -420,13 +420,6 @@ const getInsightHistory = async (req, res) => {
       created_at: item.created_at,
     }));
 
-    console.log(`Raw History`);
-    console.log(history);
-
-    console.log("===============================");
-    console.log(`Formatted History`);
-    console.log(formattedHistory);
-
     return res.status(200).json({
       success: true,
       data: formattedHistory,
