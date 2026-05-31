@@ -10,6 +10,8 @@ import 'package:flutter_application/features/home/presentation/bloc/personal_num
 import 'package:flutter_application/features/home/presentation/bloc/transit/transit_bloc.dart';
 import 'package:flutter_application/features/home/presentation/bloc/transit/transit_event.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/chart_planets/chart_planet_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/chart_planets/chart_planet_event.dart';
 import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/saved_matches/saved_matches_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -92,6 +94,9 @@ class Wrapper extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => getIt<TransitBloc>()..add(GetTransitEvent()),
+        ),
+        BlocProvider(
+          create: (context) => getIt<ChartPlanetBloc>()..add(GetChartPlanet()),
         ),
       ],
       child: Scaffold(

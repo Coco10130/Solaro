@@ -43,6 +43,7 @@ class ApiConstants {
   static const String getAscendant = 'astrology/v1/ascendants';
   static const String getAspectPoints = 'astrology/v1/aspects-points';
   static const String getSavedMatches = 'compatibility/v1/get/saves';
+  static const String getChartPlanets = 'chart/v1/chart-planets';
 
   // -------------------------- MATCH -------------------------- //
   static const String postMatch = 'compatibility/v1/manual-check';

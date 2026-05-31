@@ -1,13 +1,16 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/features/report/presentation/widgets/chart_overview/chart_overview_widget.dart';
-import 'package:flutter_application/features/report/presentation/widgets/report_section_title.dart';
+import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
 
-import '../../../domain/entity/chart_planet_entity.dart';
+import '../../../../../config/theme/app_text_styles.dart';
+import '../../bloc/chart_planets/chart_planet_state.dart';
+import '../report_section_title.dart';
+import 'chart_overview_widget.dart';
 
 class Introduction extends StatelessWidget {
-  const Introduction({super.key});
+  final ChartPlanetState state;
+
+  const Introduction({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +32,51 @@ class Introduction extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        _buildChartOverview(context),
+        _buildContent(context),
       ],
+    );
+  }
+
+  Widget _buildContent(BuildContext context) {
+    return switch (state.status) {
+      ChartPlanetStateStatus.loading => _buildLoading(context),
+      ChartPlanetStateStatus.failure => _buildError(context),
+      ChartPlanetStateStatus.success => _buildChartOverview(context),
+      _ => const SizedBox.shrink(),
+    };
+  }
+
+  Widget _buildLoading(BuildContext context) {
+    return Center(child: CustomShimmer(width: 200, height: 200, radius: 500));
+  }
+
+  Widget _buildError(BuildContext context) {
+    return Container(
+      width: MediaQuery.of(context).size.width,
+      height: MediaQuery.of(context).size.width * 0.5,
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.error_outline,
+              color: Theme.of(context).colorScheme.onSecondary,
+              size: 32,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Unable to load chart',
+              style: AppTextStyles.bodyRegular(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -40,65 +86,9 @@ class Introduction extends StatelessWidget {
       child: Center(
         child: ChartOverviewWidget(
           size: MediaQuery.of(context).size.width,
-          ascendantDegree: 15.0, // from AscendantBloc
-          houseCusps: [
-            15,
-            45,
-            75,
-            105,
-            135,
-            165,
-            195,
-            225,
-            255,
-            285,
-            315,
-            345,
-          ], // from AscendantBloc
-          planets: [
-            ChartPlanetEntity(
-              symbol: '☉',
-              name: 'Sun',
-              longitude: 125.0,
-              color: Color(0xFFFDD835),
-            ),
-            ChartPlanetEntity(
-              symbol: '☽',
-              name: 'Moon',
-              longitude: 210.0,
-              color: Color(0xFFB0BEC5),
-            ),
-            ChartPlanetEntity(
-              symbol: '☿',
-              name: 'Mercury',
-              longitude: 110.0,
-              color: Color(0xFFFFB74D),
-            ),
-            ChartPlanetEntity(
-              symbol: '♀',
-              name: 'Venus',
-              longitude: 80.0,
-              color: Color(0xFFE91E63),
-            ),
-            ChartPlanetEntity(
-              symbol: '♂',
-              name: 'Mars',
-              longitude: 300.0,
-              color: Color(0xFFEF5350),
-            ),
-            ChartPlanetEntity(
-              symbol: '♃',
-              name: 'Jupiter',
-              longitude: 55.0,
-              color: Color(0xFFFF8A65),
-            ),
-            ChartPlanetEntity(
-              symbol: '♄',
-              name: 'Saturn',
-              longitude: 240.0,
-              color: Color(0xFF78909C),
-            ),
-          ],
+          ascendantDegree: 15.0,
+          houseCusps: [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345],
+          planets: state.entity ?? [],
         ),
       ),
     );

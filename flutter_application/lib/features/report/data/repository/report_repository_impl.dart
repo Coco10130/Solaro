@@ -5,6 +5,7 @@ import 'package:flutter_application/features/report/data/datasource/remote/repor
 import 'package:flutter_application/features/report/data/model/ascendant_response_model.dart';
 import 'package:flutter_application/features/report/data/model/planet_positions_response_model.dart';
 import 'package:flutter_application/features/report/data/model/saved_matches_response_model.dart';
+import 'package:flutter_application/features/report/domain/entity/chart_planet_entity.dart';
 import 'package:flutter_application/features/report/domain/repository/report_repository.dart';
 
 import '../model/aspect_points_response_model.dart';
@@ -32,5 +33,10 @@ class ReportRepositoryImpl implements ReportRepository {
   @override
   Future<Either<Failure, List<SavedMatchesResponseModel>>> getSavedMatches() {
     return repoRequest(() => reportRemoteDatasource.getSavedMatches());
+  }
+
+  @override
+  Future<Either<Failure, List<ChartPlanetEntity>>> getChartPlanets() {
+    return repoRequest(() => reportRemoteDatasource.getChartPlanets());
   }
 }

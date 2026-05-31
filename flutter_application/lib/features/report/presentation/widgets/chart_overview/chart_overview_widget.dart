@@ -135,7 +135,7 @@ class _ChartOverviewWidgetState extends State<ChartOverviewWidget>
 class _PlanetHintPainter extends CustomPainter {
   final List<ChartPlanetEntity> planets;
   final double ascendantDegree;
-  final double progress; // 0.0 → 1.0
+  final double progress;
   final double size;
 
   _PlanetHintPainter({

@@ -1,11 +1,12 @@
-
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/features/report/data/datasource/remote/report_remote_datasource.dart';
 import 'package:flutter_application/features/report/domain/repository/report_repository.dart';
 import 'package:flutter_application/features/report/domain/usecase/get_ascendant_use_case.dart';
 import 'package:flutter_application/features/report/domain/usecase/get_aspect_points_use_case.dart';
+import 'package:flutter_application/features/report/domain/usecase/get_chart_planets_use_case.dart';
 import 'package:flutter_application/features/report/domain/usecase/get_planet_positions_use_case.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/chart_planets/chart_planet_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/saved_matches/saved_matches_bloc.dart';
 
@@ -49,6 +50,10 @@ void _reportUseCase() {
   getIt.registerLazySingleton<GetSavedMatchesUseCase>(
     () => GetSavedMatchesUseCase(getIt()),
   );
+
+  getIt.registerLazySingleton<GetChartPlanetsUseCase>(
+    () => GetChartPlanetsUseCase(getIt()),
+  );
 }
 
 void _reportBloc() {
@@ -66,5 +71,9 @@ void _reportBloc() {
 
   getIt.registerFactory<SavedMatchesBloc>(
     () => SavedMatchesBloc(getSavedMatchesUseCase: getIt()),
+  );
+
+  getIt.registerFactory<ChartPlanetBloc>(
+    () => ChartPlanetBloc(getChartPlanetsUseCase: getIt()),
   );
 }
