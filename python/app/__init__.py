@@ -55,6 +55,7 @@ def create_app():
     from app.routes.retrograde_route import retrograde_bp
     from app.routes.aspects_points_route import aspects_points_bp
     from app.routes.transits_route import transits_bp
+    from app.routes.chart_planets_route import chart_planets_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(daily_bp)
@@ -70,5 +71,6 @@ def create_app():
     app.register_blueprint(retrograde_bp)
     app.register_blueprint(aspects_points_bp)
     app.register_blueprint(transits_bp)
+    app.register_blueprint(chart_planets_bp)
 
     return app

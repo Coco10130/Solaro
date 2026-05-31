@@ -324,6 +324,27 @@ class AstrologyService {
 
     return response.data;
   }
+
+  async chartPlanets(birthDate, lat, lon, tz) {
+    const normalizedDate = new Date(birthDate);
+
+    if (isNaN(normalizedDate.getTime())) {
+      throw new HttpError("Invalid birth_date format", 400);
+    }
+
+    const year = normalizedDate.getFullYear();
+    const month = normalizedDate.getMonth() + 1;
+    const day = normalizedDate.getDate();
+    const hour = normalizedDate.getHours();
+    const minute = normalizedDate.getMinutes();
+
+    const response = await axios.get(`${ASTRO_URL}/chart-planets`, {
+      params: { year, month, day, hour, minute, lat, lon, tz },
+      headers: { "X-API-Key": API_KEY },
+    });
+
+    return response.data;
+  }
 }
 
 async function enhancedPlanetaryHours(date, lon, lat, tz) {

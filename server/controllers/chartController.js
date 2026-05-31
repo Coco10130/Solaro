@@ -1,12 +1,7 @@
-const groqService = require("../services/groqService");
 const UserDetails = require("../models/userDetailsModel");
-const Goals = require("../models/goalsModel");
 const HttpError = require("../utils/httpErrorUtil");
 const AstrologyService = require("../services/astroService");
-const GroqService = require("../services/groqService");
-const tokenDecode = require("../helpers/tokenDecoderHelper.js");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
-const deriveChallengeSignals = require("../utils/deriveChallengesUtil");
 
 const getNatalChart = async (req, res) => {
   try {
@@ -104,4 +99,30 @@ const getElementalBalance = async (req, res) => {
   }
 };
 
-module.exports = { getNatalChart, getElementalBalance };
+const getChartPlanets = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const userDetails = await UserDetails.findOne({ user_id: userId }).lean();
+    if (!userDetails) throw new HttpError("User details not found.", 404);
+
+    const { birth_date, birth_place } = userDetails;
+    const tz = getTimezoneOffset(birth_place.timezone);
+
+    const { chart_planets } = await AstrologyService.chartPlanets(
+      birth_date,
+      birth_place.lat,
+      birth_place.lon,
+      tz,
+    );
+
+    return res.status(200).json({ data: chart_planets });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({ errorMessage: error.message });
+    }
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
+module.exports = { getNatalChart, getElementalBalance, getChartPlanets };
