@@ -19,7 +19,9 @@ import '../widgets/chat_list.dart';
 class ChatMessage {
   final String text;
   final bool isUser;
-  ChatMessage({required this.text, required this.isUser});
+  final bool isError;
+
+  ChatMessage({required this.text, required this.isUser, this.isError = false});
 }
 
 class AskTheStarsPage extends StatefulWidget {
@@ -51,8 +53,12 @@ class _AskTheStarsPageState extends State<AskTheStarsPage> {
     });
   }
 
-  void _addMessage(String text, {required bool isUser}) {
-    setState(() => _messages.add(ChatMessage(text: text, isUser: isUser)));
+  void _addMessage(String text, {required bool isUser, bool isError = false}) {
+    setState(
+      () => _messages.add(
+        ChatMessage(text: text, isUser: isUser, isError: isError),
+      ),
+    );
     _scrollToBottom();
   }
 
@@ -120,9 +126,15 @@ class _AskTheStarsPageState extends State<AskTheStarsPage> {
       _addMessage(state.response?.insight ?? '', isUser: false);
     }
     if (state.status == SendMessageStateStatus.failure) {
-      if (_messages.isNotEmpty && _messages.last.isUser) {
-        setState(() => _messages.removeLast());
-      }
+      // if (_messages.isNotEmpty && _messages.last.isUser) {
+      //   setState(() => _messages.removeLast());
+      // }
+      _addMessage(
+        state.errorMessage ??
+            'The cosmos could not process that. Please try a different question.',
+        isUser: false,
+        isError: true, // flag to style it differently
+      );
     }
   }
 

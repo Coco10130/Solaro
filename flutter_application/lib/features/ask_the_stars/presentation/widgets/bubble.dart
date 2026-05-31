@@ -10,6 +10,26 @@ class Bubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final bgColor = msg.isError
+        ? Theme.of(context).colorScheme.error.withValues(alpha: 0.1)
+        : msg.isUser
+        ? Theme.of(context).colorScheme.primary
+        : Theme.of(context).cardColor;
+
+    final textColor = msg.isError
+        ? Theme.of(context).colorScheme.error
+        : msg.isUser
+        ? Colors.white
+        : Theme.of(context).colorScheme.onSecondary;
+
+    final shadowColor = msg.isError
+        ? Theme.of(context).colorScheme.error.withValues(alpha: 0.2)
+        : msg.isUser
+        ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.4)
+        : Colors.black.withValues(alpha: 0.08);
+
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: MediaQuery.of(context).size.width * 0.75,
@@ -17,18 +37,19 @@ class Bubble extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: msg.isUser
-              ? Theme.of(context).colorScheme.primary
-              : Theme.of(context).cardColor,
+          color: bgColor,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: Theme.of(context).brightness == Brightness.light
+          border: msg.isError
+              ? Border.all(
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.error.withValues(alpha: 0.3),
+                )
+              : null,
+          boxShadow: !isDark
               ? [
                   BoxShadow(
-                    color: msg.isUser
-                        ? Theme.of(
-                            context,
-                          ).colorScheme.primary.withValues(alpha: 0.4)
-                        : Colors.black.withValues(alpha: 0.08),
+                    color: shadowColor,
                     blurRadius: 12,
                     spreadRadius: 2,
                     offset: const Offset(0, 4),
@@ -39,11 +60,7 @@ class Bubble extends StatelessWidget {
         child: Text(
           msg.text,
           textAlign: msg.isUser ? TextAlign.right : TextAlign.left,
-          style: AppTextStyles.bodyRegular(context).copyWith(
-            color: msg.isUser
-                ? Colors.white
-                : Theme.of(context).colorScheme.onSecondary,
-          ),
+          style: AppTextStyles.bodyRegular(context).copyWith(color: textColor),
         ),
       ),
     );
