@@ -52,4 +52,5 @@ class ApiConstants {
 
   // -------------------------- ASK THE STARS -------------------------- //
   static const String sendMessage = 'void/v1/ask';
+  static const String getHistory = 'void/v1/history';
 }

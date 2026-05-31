@@ -7,6 +7,7 @@ import '../../domain/repository/ask_the_stars_repository.dart';
 import '../datasource/remote/ask_the_stars_remote_datasource.dart';
 import '../model/ask_the_stars_model.dart';
 import '../model/ask_the_stars_response_model.dart';
+import '../model/history_model.dart';
 
 class AskTheStarsRepositoryImpl implements AskTheStarsRepository {
   final AskTheStarsRemoteDatasource askTheStarsRemoteDatasource;
@@ -19,5 +20,10 @@ class AskTheStarsRepositoryImpl implements AskTheStarsRepository {
   ) async {
     final model = AskTheStarsModel.fromEntity(request);
     return repoRequest(() => askTheStarsRemoteDatasource.sendMessage(model));
+  }
+
+  @override
+  Future<Either<Failure, List<HistoryModel>>> getHistory() {
+    return repoRequest(() => askTheStarsRemoteDatasource.getHistory());
   }
 }

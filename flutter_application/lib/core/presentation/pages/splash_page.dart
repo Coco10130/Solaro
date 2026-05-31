@@ -31,8 +31,22 @@ class SplashPage extends StatelessWidget {
               break;
           }
         },
-        child: const Scaffold(
-          body: Center(child: CircularProgressIndicator.adaptive()),
+        child: Scaffold(
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                height: 120,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Text("SOLARO"),
+            ],
+          ),
         ),
       ),
     );

@@ -131,7 +131,7 @@ class _MatchView extends StatelessWidget {
 
     return PrimaryButton(
       label: 'Calculate Synergy',
-      icon: Icon(PhosphorIconsRegular.sparkle, color: Colors.amber, size: 20),
+      icon: Icon(PhosphorIconsFill.sparkle, color: Colors.amber, size: 20),
       onTap: () {
         if (isValid) {
           context.push('/match-loading', extra: matchDetailsState.matchEntity);

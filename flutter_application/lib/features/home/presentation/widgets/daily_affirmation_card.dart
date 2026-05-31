@@ -1,5 +1,8 @@
+import 'dart:ui';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application/core/presentation/ui/coming_soon_modal.dart';
 import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -124,37 +127,54 @@ class DailyAffirmationCard extends StatelessWidget {
   }
 
   Widget _buildActionBar(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(500),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('Reflect', style: AppTextStyles.captionSemiBold(context)),
-          const SizedBox(width: 12),
-          SizedBox(
-            height: 16,
-            child: VerticalDivider(
-              color: Theme.of(context).dividerColor,
-              thickness: 1,
+    return GestureDetector(
+      onTap: () {
+        showModalBottomSheet(
+          context: context,
+          useRootNavigator: true,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          barrierColor: Colors.black.withValues(alpha: 0.5),
+          builder: (context) {
+            return BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+              child: const ComingSoonModal(),
+            );
+          },
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(500),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Reflect', style: AppTextStyles.captionSemiBold(context)),
+            const SizedBox(width: 12),
+            SizedBox(
+              height: 16,
+              child: VerticalDivider(
+                color: Theme.of(context).dividerColor,
+                thickness: 1,
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Icon(
-            PhosphorIcons.heart(PhosphorIconsStyle.regular),
-            color: Theme.of(context).colorScheme.onSecondary,
-            size: 16,
-          ),
-          const SizedBox(width: 12),
-          Icon(
-            PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
-            color: Theme.of(context).colorScheme.onSecondary,
-            size: 16,
-          ),
-        ],
+            const SizedBox(width: 12),
+            Icon(
+              PhosphorIcons.heart(PhosphorIconsStyle.regular),
+              color: Theme.of(context).colorScheme.onSecondary,
+              size: 16,
+            ),
+            const SizedBox(width: 12),
+            Icon(
+              PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
+              color: Theme.of(context).colorScheme.onSecondary,
+              size: 16,
+            ),
+          ],
+        ),
       ),
     );
   }

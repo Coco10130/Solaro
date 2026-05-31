@@ -1,254 +1,284 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/di/dependency_injection.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/core/presentation/ui/galaxy_background.dart';
-import 'package:flutter_application/features/ask_the_stars/domain/entity/ask_the_stars_entity.dart';
-import 'package:flutter_application/features/ask_the_stars/presentation/bloc/send_message/send_message_bloc.dart';
-import 'package:flutter_application/features/ask_the_stars/presentation/bloc/send_message/send_message_event.dart';
-import 'package:flutter_application/features/home/presentation/widgets/ask_the_stars.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import '../../../../core/presentation/ui/back_header.dart';
+import '../../../../config/di/dependency_injection.dart';
+import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/galaxy_background.dart';
+import '../../../home/presentation/widgets/ask_the_stars.dart';
+import '../../domain/entity/ask_the_stars_entity.dart';
+import '../bloc/get_history/get_history_bloc.dart';
+import '../bloc/get_history/get_history_event.dart';
+import '../bloc/get_history/get_history_state.dart';
+import '../bloc/send_message/send_message_bloc.dart';
+import '../bloc/send_message/send_message_event.dart';
 import '../bloc/send_message/send_message_state.dart';
+import '../widgets/ask_the_stars_header.dart';
+import '../widgets/chat_list.dart';
 
-class AskTheStarsPage extends StatelessWidget {
+class ChatMessage {
+  final String text;
+  final bool isUser;
+  ChatMessage({required this.text, required this.isUser});
+}
+
+class AskTheStarsPage extends StatefulWidget {
   const AskTheStarsPage({super.key});
 
   @override
+  State<AskTheStarsPage> createState() => _AskTheStarsPageState();
+}
+
+class _AskTheStarsPageState extends State<AskTheStarsPage> {
+  final _scrollController = ScrollController();
+  final List<ChatMessage> _messages = [];
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  void _addMessage(String text, {required bool isUser}) {
+    setState(() => _messages.add(ChatMessage(text: text, isUser: isUser)));
+    _scrollToBottom();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<SendMessageBloc>(),
-      child: BlocConsumer<SendMessageBloc, SendMessageState>(
-        listener: (context, state) {
-          if (state.status == SendMessageStateStatus.failure) {
-            log("SEND MESSAGE ERROR: ${state.errorMessage}");
-          } else if (state.status == SendMessageStateStatus.success) {
-            log("SEND MESSAGE SUCCESS: ${state.response}");
-          }
-        },
-        builder: (context, state) {
-          return Scaffold(
-            body: GalaxyBackground(
-              child: SafeArea(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => getIt<SendMessageBloc>()),
+        BlocProvider(create: (_) => getIt<GetHistoryBloc>()..add(GetHistory())),
+      ],
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<GetHistoryBloc, GetHistoryState>(
+            listener: _getHistoryListener,
+          ),
+          BlocListener<SendMessageBloc, SendMessageState>(
+            listener: _sendMessageListener,
+          ),
+        ],
+        child: BlocBuilder<SendMessageBloc, SendMessageState>(
+          builder: (context, state) {
+            final isLoading = state.status == SendMessageStateStatus.loading;
+            return Scaffold(
+              body: GalaxyBackground(
                 child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [_buildBody(context, state)],
+                  children: [
+                    SafeArea(
+                      top: false,
+                      bottom: false,
+                      child: _buildBody(context, isLoading),
+                    ),
+                    _buildAskContainer(context, isLoading),
+                  ],
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildBody(BuildContext context, SendMessageState state) {
+  void _getHistoryListener(BuildContext context, GetHistoryState state) {
+    if (state.status != GetHistoryStateStatus.success) return;
+    setState(() {
+      _messages
+        ..clear()
+        ..addAll(
+          state.entity?.reversed
+                  .expand(
+                    (h) => [
+                      ChatMessage(text: h.question ?? '', isUser: true),
+                      ChatMessage(text: h.insight ?? '', isUser: false),
+                    ],
+                  )
+                  .toList() ??
+              [],
+        );
+    });
+    _scrollToBottom();
+  }
+
+  void _sendMessageListener(BuildContext context, SendMessageState state) {
+    if (state.status == SendMessageStateStatus.success) {
+      _addMessage(state.response?.insight ?? '', isUser: false);
+    }
+    if (state.status == SendMessageStateStatus.failure) {
+      if (_messages.isNotEmpty && _messages.last.isUser) {
+        setState(() => _messages.removeLast());
+      }
+    }
+  }
+
+  Widget _buildBody(BuildContext context, bool isLoading) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(
-            top: 24,
-            left: 16,
-            right: 16,
-            bottom: 12,
-          ),
-          child: BackHeader(title: ""),
+        Container(
+          height: MediaQuery.of(context).padding.top,
+          decoration: BoxDecoration(color: Theme.of(context).cardColor),
         ),
-        Expanded(
-          child: CustomScrollView(
-            reverse: true,
-            slivers: [
-              const SliverToBoxAdapter(child: SizedBox(height: 12)),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child:
-                      state.response?.insight == "" ||
-                          state.response?.insight == null
-                      ? SizedBox.shrink()
-                      : Align(
-                          alignment: Alignment.centerLeft,
-                          child: _buildInsightCard(
-                            context,
-                            state.response?.insight ?? "",
-                          ),
-                        ),
-                ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.08),
+                blurRadius: 8,
+                offset: const Offset(0, 8),
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: 16)),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child:
-                      state.response?.insight == "" ||
-                          state.response?.insight == null
-                      ? SizedBox.shrink()
-                      : Align(
-                          alignment: Alignment.centerRight,
-                          child: _buildQuestionCard(
-                            context,
-                            state.response?.question ?? "",
-                          ),
-                        ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 16, right: 16),
-                  child: _buildHeading(context),
-                ),
-              ),
-              const SliverToBoxAdapter(child: SizedBox(height: 12)),
+            ],
+            border: Border(
+              bottom: BorderSide(color: Theme.of(context).dividerColor),
+            ),
+          ),
+          child: AskTheStarsHeader(),
+        ),
+        Expanded(child: _buildContent(context, isLoading)),
+      ],
+    );
+  }
+
+  Widget _buildContent(BuildContext context, bool isLoading) {
+    return BlocBuilder<GetHistoryBloc, GetHistoryState>(
+      builder: (context, historyState) {
+        if (historyState.status == GetHistoryStateStatus.loading) {
+          return _buildHistoryLoading(context);
+        }
+        if (_messages.isEmpty && !isLoading) {
+          return _buildEmptyState(context);
+        }
+        return ChatList(
+          scrollController: _scrollController,
+          messages: _messages,
+          isLoading: isLoading,
+        );
+      },
+    );
+  }
+
+  Widget _buildEmptyState(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+            size: 48,
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'The stars are listening...',
+            style: AppTextStyles.bodySemiBold(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Ask anything about your cosmic journey',
+            textAlign: TextAlign.center,
+            style: AppTextStyles.captionRegular(context).copyWith(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSecondary.withValues(alpha: 0.6),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHistoryLoading(BuildContext context) {
+    return ListView.separated(
+      reverse: true,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      itemCount: 6,
+      separatorBuilder: (_, _) => const SizedBox(height: 16),
+      itemBuilder: (context, index) {
+        final isUser = index.isOdd;
+        return Align(
+          alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+          child: _buildShimmerBubble(context, isUser: isUser),
+        );
+      },
+    );
+  }
+
+  Widget _buildShimmerBubble(BuildContext context, {required bool isUser}) {
+    return Container(
+      width: isUser ? 180 : 240,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomShimmer(width: isUser ? 120 : 200, height: 12, radius: 12),
+          const SizedBox(height: 8),
+          CustomShimmer(width: isUser ? 100 : 180, height: 12, radius: 12),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAskContainer(BuildContext context, bool isLoading) {
+    return Positioned(
+      bottom: 0,
+      left: 0,
+      right: 0,
+      child: Container(
+        height: 160,
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Theme.of(context).colorScheme.primary.withValues(alpha: 0),
+              Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.only(
-            left: 16,
-            right: 16,
-            bottom: 24,
-            top: 12,
-          ),
-          child: AskTheStars(
-            asInput: true,
-            isLoading: state.status == SendMessageStateStatus.loading,
-            onSubmit: (question) {
-              context.read<SendMessageBloc>().add(
-                AskEvent(
-                  request: AskTheStarsEntity(
-                    message: question,
-                    timezone: "Asia/Manila",
-                  ),
+        padding: const EdgeInsets.only(
+          top: 16,
+          left: 16,
+          right: 16,
+          bottom: 24,
+        ),
+        alignment: Alignment.bottomCenter,
+        child: AskTheStars(
+          asInput: true,
+          isLoading: isLoading,
+          onSubmit: (question) {
+            _addMessage(question, isUser: true);
+            context.read<SendMessageBloc>().add(
+              AskEvent(
+                request: AskTheStarsEntity(
+                  message: question,
+                  timezone: "Asia/Manila",
                 ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildHeading(BuildContext context) {
-    return Column(
-      children: [
-        _buildIconContainer(context),
-        const SizedBox(height: 16),
-        Text(
-          "Your Celestial Insight",
-          style: AppTextStyles.headingSemiBold(
-            context,
-          ).copyWith(fontStyle: FontStyle.italic),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          "Find clarity through cosmic insight",
-          style: AppTextStyles.bodyRegular(
-            context,
-          ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildIconContainer(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        gradient: LinearGradient(
-          colors: [
-            Theme.of(context).colorScheme.primary,
-            isDark
-                ? Colors.deepPurple.shade600
-                : Colors.deepPurpleAccent.shade400,
-          ],
-          stops: const [0.3, 0.7],
-          begin: Alignment.bottomLeft,
-          end: Alignment.topRight,
-        ),
-        boxShadow: Theme.of(context).brightness == Brightness.light
-            ? [
-                BoxShadow(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: 0.3),
-                  blurRadius: 12,
-                  spreadRadius: 4,
-                  offset: const Offset(0, 4),
-                ),
-              ]
-            : [],
-      ),
-      child: Icon(
-        PhosphorIcons.moonStars(PhosphorIconsStyle.fill),
-        size: 28,
-        color: isDark ? Colors.amber : Colors.amberAccent,
-      ),
-    );
-  }
-
-  Widget _buildInsightCard(BuildContext context, String insight) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxWidth: MediaQuery.of(context).size.width * 0.75,
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: Theme.of(context).brightness == Brightness.light
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
-              : [],
-        ),
-        child: Text(
-          insight,
-          style: AppTextStyles.bodyRegular(
-            context,
-          ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildQuestionCard(BuildContext context, String question) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxWidth: MediaQuery.of(context).size.width * 0.75,
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.primary,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: Theme.of(context).brightness == Brightness.light
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.2),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
-              : [],
-        ),
-        child: Text(
-          question,
-          textAlign: TextAlign.right,
-          style: AppTextStyles.bodyRegular(
-            context,
-          ).copyWith(color: Colors.white),
+              ),
+            );
+          },
         ),
       ),
     );

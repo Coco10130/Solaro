@@ -9,6 +9,7 @@ class AskTheStars extends StatefulWidget {
   final Function(String)? onSubmit;
   final bool asInput;
   final bool isLoading;
+  final bool hasBorder;
 
   const AskTheStars({
     super.key,
@@ -16,6 +17,7 @@ class AskTheStars extends StatefulWidget {
     this.onSubmit,
     this.asInput = false,
     this.isLoading = false,
+    this.hasBorder = false,
   });
 
   @override

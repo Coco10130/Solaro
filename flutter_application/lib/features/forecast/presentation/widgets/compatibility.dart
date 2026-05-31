@@ -1,6 +1,8 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/error_component.dart';
+import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -219,6 +221,22 @@ class Compatibility extends StatelessWidget {
                 ).colorScheme.onSecondary.withValues(alpha: 0.5),
               ),
               textAlign: TextAlign.center,
+            ),
+
+            const SizedBox(height: 24),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: PrimaryButton(
+                label: "Discover Connections",
+                icon: Icon(
+                  PhosphorIconsFill.sparkle,
+                  color: Colors.amber,
+                  size: 20,
+                ),
+                onTap: () {
+                  context.push('/match');
+                },
+              ),
             ),
           ],
         ),
