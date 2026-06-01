@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/features/explore/domain/entity/deep_dives_entity.dart';
 import 'package:flutter_application/features/explore/presentation/widgets/explore_section_title.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -14,16 +15,19 @@ class DeepDives extends StatelessWidget {
       heading: "Career & Vocation",
       description: "Mid heaven analysis",
       price: "\$39",
+      type: DeepDiveType.career,
     ),
     DeepDivesEntity(
       heading: "Karmic Lessons",
       description: "Saturn Return",
       price: "\$25",
+      type: DeepDiveType.karmic,
     ),
     DeepDivesEntity(
       heading: "Health",
       description: "Vitality & Wellness",
       price: "\$25",
+      type: DeepDiveType.health,
     ),
   ];
 
@@ -39,7 +43,12 @@ class DeepDives extends StatelessWidget {
               final itemIndex = index ~/ 2;
               return FadeInLeft(
                 delay: Duration(milliseconds: 100 + 100 * itemIndex),
-                child: _buildDeepDivesCard(context, items[itemIndex]),
+                child: GestureDetector(
+                  onTap: () {
+                    context.push('/deep-dives', extra: items[itemIndex]);
+                  },
+                  child: _buildDeepDivesCard(context, items[itemIndex]),
+                ),
               );
             } else {
               return SizedBox(height: 16);

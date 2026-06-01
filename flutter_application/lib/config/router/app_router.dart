@@ -7,6 +7,8 @@ import 'package:flutter_application/features/auth/presentation/pages/auth_layout
 import 'package:flutter_application/features/auth/presentation/pages/email_otp_page.dart';
 import 'package:flutter_application/features/auth/presentation/pages/forgot_password.dart';
 import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
+import 'package:flutter_application/features/explore/presentation/pages/deep_dives_page.dart';
+import 'package:flutter_application/features/explore/presentation/pages/premium_report_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_layout.dart';
 import 'package:flutter_application/features/report/presentation/pages/all_saved_matches.dart';
@@ -16,6 +18,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/bloc/register_user/register_user_bloc.dart';
+import '../../features/explore/domain/entity/deep_dives_entity.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/ask_the_stars/presentation/pages/ask_the_stars_page.dart';
@@ -76,6 +79,8 @@ class AppRouter {
       _slide('/display', const DisplayPage()),
 
       _fade('/ask-the-stars', AskTheStarsPage()),
+
+      _fade('/premium-report', const PremiumReportPage()),
 
       // ─── Extra (with params) ───────────────────────────────────────────────
       GoRoute(
@@ -148,6 +153,14 @@ class AppRouter {
             ),
           );
         },
+      ),
+      GoRoute(
+        path: '/deep-dives',
+        pageBuilder: (context, state) =>
+            NavigationUtils.buildPageWithSlideTransition(
+              key: state.pageKey,
+              child: DeepDivesPage(item: state.extra as DeepDivesEntity),
+            ),
       ),
     ];
   }

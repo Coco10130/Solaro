@@ -21,7 +21,7 @@ class Charts extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        ExploreSectionTitle(title: "Charts", showSeeAll: true),
+        ExploreSectionTitle(title: "Charts"),
         const SizedBox(height: 16),
         MasonryGridView.count(
           crossAxisCount: 2,

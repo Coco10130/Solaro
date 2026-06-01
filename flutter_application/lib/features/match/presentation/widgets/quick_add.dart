@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/core/presentation/ui/coming_soon_card.dart';
 import 'package:flutter_application/features/match/presentation/widgets/section_title_quick_add.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -14,9 +15,10 @@ class QuickAdd extends StatelessWidget {
       children: [
         SectionTitleQuickAdd(title: 'Quick Add'),
         const SizedBox(height: 16),
-        _buildQuickAddCard(context, 0),
-        const SizedBox(height: 16),
-        _buildQuickAddCard(context, 1),
+        // _buildQuickAddCard(context, 0),
+        // const SizedBox(height: 16),
+        // _buildQuickAddCard(context, 1),
+        ComingSoonCard(),
       ],
     );
   }

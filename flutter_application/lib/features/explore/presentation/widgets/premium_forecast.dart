@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
+import 'package:flutter_application/features/explore/presentation/widgets/light_radius.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class PremiumForecast extends StatelessWidget {
@@ -7,60 +9,58 @@ class PremiumForecast extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primary = Theme.of(context).colorScheme.primary;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      width: double.infinity,
+      clipBehavior: Clip.antiAlias,
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Color(0xFF200E35),
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: Stack(children: [_buildLightRadius(), _buildContents(context)]),
-      ),
-    );
-  }
-
-  Widget _buildLightRadius() {
-    return Positioned(
-      top: -20,
-      right: -20,
-      child: Container(
-        height: 120,
-        width: 120,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.transparent,
-          boxShadow: [
-            BoxShadow(
-              color: Color(0xFF5E53AC),
-              blurRadius: 120,
-              spreadRadius: 70,
-            ),
-          ],
+        borderRadius: BorderRadius.circular(32),
+        color: isDark ? const Color(0xFF200E35) : const Color(0xFFF3EEFF),
+        border: Border.all(
+          color: primary.withValues(alpha: isDark ? 0.2 : 0.15),
         ),
       ),
-    );
-  }
-
-  Widget _buildContents(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          _buildContentsHeader(context),
-          const SizedBox(height: 12),
-          Text(
-            "The 2026 Year Ahead",
-            style: AppTextStyles.headingMedium(context).copyWith(
-              color: Colors.white,
-              fontSize: 40,
-              fontStyle: FontStyle.italic,
-              height: 0.9,
-            ),
+          LightRadius(top: -30, right: -30, size: 140),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildContentsHeader(context),
+              const SizedBox(height: 20),
+              RichText(
+                text: TextSpan(
+                  style: AppTextStyles.headingBold(context).copyWith(
+                    fontSize: 48,
+                    fontStyle: FontStyle.italic,
+                    height: 0.9,
+                  ),
+                  children: [
+                    TextSpan(
+                      text: 'The ',
+                      style: TextStyle(
+                        color: isDark ? Colors.white : const Color(0xFF1A0A3C),
+                      ),
+                    ),
+                    TextSpan(
+                      text: '2026\n',
+                      style: TextStyle(color: primary),
+                    ),
+                    TextSpan(
+                      text: 'Year Ahead',
+                      style: TextStyle(
+                        color: isDark ? Colors.white : const Color(0xFF1A0A3C),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+              _buildContentsPrice(context),
+            ],
           ),
-          const SizedBox(height: 80),
-          _buildContentsPrice(context),
         ],
       ),
     );
@@ -123,20 +123,25 @@ class PremiumForecast extends StatelessWidget {
                 ).copyWith(color: Colors.white),
               ),
               const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surface,
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Text(
-                  "View Report",
-                  style: AppTextStyles.captionBold(context).copyWith(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                    height: 0.9,
+              GestureDetector(
+                onTap: () {
+                  context.push('/premium-report');
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surface,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Text(
+                    "View Report",
+                    style: AppTextStyles.captionBold(context).copyWith(
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      height: 0.9,
+                    ),
                   ),
                 ),
               ),

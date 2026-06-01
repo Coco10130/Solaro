@@ -86,12 +86,12 @@ class Header extends StatelessWidget {
               )
             : SizedBox.shrink(),
 
-        explore
-            ? _buildContainer(
-                context,
-                PhosphorIcons.bagSimple(PhosphorIconsStyle.regular),
-              )
-            : SizedBox.shrink(),
+        // explore
+        //     ? _buildContainer(
+        //         context,
+        //         PhosphorIcons.bagSimple(PhosphorIconsStyle.regular),
+        //       )
+        //     : SizedBox.shrink(),
 
         const SizedBox(width: 16),
 
