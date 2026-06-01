@@ -3,6 +3,7 @@ import 'package:flutter_application/core/error/failure.dart';
 import 'package:flutter_application/core/utils/repository_request.dart';
 import 'package:flutter_application/features/report/data/datasource/remote/report_remote_datasource.dart';
 import 'package:flutter_application/features/report/data/model/ascendant_response_model.dart';
+import 'package:flutter_application/features/report/data/model/natal_planet_details_model.dart';
 import 'package:flutter_application/features/report/data/model/planet_positions_response_model.dart';
 import 'package:flutter_application/features/report/data/model/saved_matches_response_model.dart';
 import 'package:flutter_application/features/report/domain/entity/chart_planet_entity.dart';
@@ -38,5 +39,14 @@ class ReportRepositoryImpl implements ReportRepository {
   @override
   Future<Either<Failure, List<ChartPlanetEntity>>> getChartPlanets() {
     return repoRequest(() => reportRemoteDatasource.getChartPlanets());
+  }
+
+  @override
+  Future<Either<Failure, NatalPlanetDetailsModel>> getNatalPlanetsDetails(
+    String planet,
+  ) {
+    return repoRequest(
+      () => reportRemoteDatasource.getNatalPlanetsDetails(planet),
+    );
   }
 }

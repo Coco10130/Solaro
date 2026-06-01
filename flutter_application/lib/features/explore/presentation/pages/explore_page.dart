@@ -61,7 +61,7 @@ class _ExplorePageState extends State<ExplorePage> {
           SliverToBoxAdapter(
             child: ScrollAnimatedItem(
               uniqueKey: 'explore_learn_astrology',
-              child: LearnAstrology(),
+              child: LearnAstrology(), 
             ),
           ),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),

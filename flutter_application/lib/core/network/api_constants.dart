@@ -25,6 +25,8 @@ class ApiConstants {
   static const String getDailyAffirmation = 'horoscope/v1/daily-affirmation';
   static const String getPersonalNumber = 'horoscope/v1/personal-number';
   static const String getTransit = 'astrology/v1/transits';
+  static String getNatalPlanetsDetails(String planet) =>
+      'astrology/v1/natal-planet/$planet';
 
   // -------------------------- FORECAST -------------------------- //
   static const String getMainTheme =
