@@ -15,6 +15,7 @@ const cosmicInterpretationPrompt = require("../config/compatibilityInterpretatio
 const personalNumberInterpretationPrompts = require("../config/personalNumberInterpretationPrompt");
 const dailyChallengePrompts = require("../config/dailyChallengePrompts");
 const houseInterpretationPrompts = require("../config/houseInterpretationPrompts");
+const natalPlanetInterpretationPrompts = require("../config/natalPlanetPrompt");
 
 class GroqService {
   constructor() {
@@ -428,6 +429,55 @@ class GroqService {
 
     const parsed = parseGroqJSON(rawText);
     return parsed;
+  }
+
+  async interpretNatalPlanet(position) {
+    if (!position) {
+      throw new HttpError("Missing planet position data", 400);
+    }
+
+    const userPrompt =
+      natalPlanetInterpretationPrompts.buildUserPrompt(position);
+
+    try {
+      const response = await this.client.chat.completions.create({
+        model: this.model,
+        messages: [
+          {
+            role: "system",
+            content: natalPlanetInterpretationPrompts.systemPrompt,
+          },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.7,
+        max_tokens: 500,
+      });
+
+      const rawText = response.choices[0]?.message?.content?.trim();
+      const parsed = parseGroqJSON(rawText);
+
+      return {
+        planet: position.planet,
+        role: position.role,
+        sign: position.sign,
+        degree: position.degree,
+        dms: position.dms,
+        element: position.element,
+        quality: position.quality,
+        house: position.house,
+        houseTheme: position.houseTheme,
+        houseDomain: position.houseDomain,
+        isRetrograde: position.isRetrograde,
+        interpretations: {
+          planetMeaning: parsed.planetMeaning || "",
+          inSign: parsed.inSign || "",
+          inHouse: parsed.inHouse || "",
+        },
+      };
+    } catch (err) {
+      console.error("Groq Natal Planet Error:", err);
+      throw new HttpError("Failed to interpret natal planet", 500);
+    }
   }
 }
 

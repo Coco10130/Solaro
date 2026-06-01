@@ -172,3 +172,18 @@ def jsonify_transits(meta, transits):
         "meta": meta,
         "transits": transits
     })
+
+def jsonify_natal_positions(meta, positions, house_cusps):
+    """Format full natal chart positions for the frontend."""
+    return jsonify({
+        "meta":        meta,
+        "positions":   positions,
+        "house_cusps": house_cusps,
+    })
+
+def jsonify_natal_planet(meta, position):
+    """Single planet response — only what the frontend needs."""
+    return jsonify({
+        "meta":     meta,
+        "position": position,
+    })

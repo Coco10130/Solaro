@@ -6,6 +6,7 @@ from app.constants import (
     SIGN_RULERS,
     OUTER_PLANETS, CALCULATED_POINTS, SIGNS, ASPECTS, DAILY_PLANETS,
 )
+from app import config 
 
 PLANET_ROLES = {
     "sun": "The Self",
@@ -339,3 +340,150 @@ def calculate_transits(natal_longs, transit_longs, limit=5):
     transits.sort(key=lambda x: x["orb"])
     
     return transits[:limit]
+
+NATAL_ROLES = {
+    "sun":        "The Self",
+    "moon":       "Emotions",
+    "mercury":    "Communication",
+    "venus":      "Love",
+    "mars":       "Action",
+    "jupiter":    "Expansion",
+    "saturn":     "Discipline",
+    "uranus":     "Awakening",
+    "neptune":    "Spirituality",
+    "pluto":      "Transformation",
+    "north_node": "Life Path",
+    "south_node": "Past Patterns",
+    "chiron":     "Healing",
+    "lilith":     "Shadow Self",
+    "ascendant":  "Rising Sign",
+    "midheaven":  "Career & Legacy",
+}
+
+_EXTRA_POINTS = {
+    "north_node": swe.TRUE_NODE,
+    "chiron":     swe.CHIRON,
+    "lilith":     swe.MEAN_APOG,
+}
+
+
+def get_natal_positions(jd, lat, lon, house_system=b"P"):
+    from app.constants import DAILY_PLANETS, OUTER_PLANETS
+    swe.set_ephe_path(config.EPHE_PATH) 
+
+    ALL_PLANETS = {**DAILY_PLANETS, **OUTER_PLANETS}
+
+    cusps, ascmc = swe.houses(jd, lat, lon, house_system)
+    cusp_list    = list(cusps)
+
+    def build_entry(name, raw_lon, speed):
+        info = sign_info(raw_lon)
+        return {
+            "planet":       name,
+            "role":         NATAL_ROLES.get(name, ""),
+            "longitude":    info["lon"],
+            "sign":         info["sign"],
+            "degree":       round(info["deg_in_sign"], 2),
+            "dms":          decimal_to_dms(info["deg_in_sign"]),
+            "element":      info["element"],
+            "quality":      info["quality"],
+            "house":        get_planet_house(info["lon"], cusp_list),
+            "isRetrograde": speed < 0,
+            "speed":        round(speed, 6),
+        }
+
+    positions = []
+
+    # ── Inner + outer planets ─────────────────────────────────────────────
+    for name, pid in ALL_PLANETS.items():
+        xx, _ = swe.calc_ut(jd, pid, swe.FLG_SPEED)
+        positions.append(build_entry(name, float(xx[0]), float(xx[3])))
+
+    # ── Calculated points (North Node, Chiron, Lilith) ────────────────────
+    for name, pid in _EXTRA_POINTS.items():
+        xx, _ = swe.calc_ut(jd, pid, swe.FLG_SPEED)
+        positions.append(build_entry(name, float(xx[0]), float(xx[3])))
+
+    # ── South Node — always 180° opposite North Node ──────────────────────
+    north     = next(p for p in positions if p["planet"] == "north_node")
+    south_lon = (north["longitude"] + 180) % 360
+    s_info    = sign_info(south_lon)
+    positions.append({
+        "planet":       "south_node",
+        "role":         NATAL_ROLES["south_node"],
+        "longitude":    s_info["lon"],
+        "sign":         s_info["sign"],
+        "degree":       round(s_info["deg_in_sign"], 2),
+        "dms":          decimal_to_dms(s_info["deg_in_sign"]),
+        "element":      s_info["element"],
+        "quality":      s_info["quality"],
+        "house":        get_planet_house(s_info["lon"], cusp_list),
+        "isRetrograde": True,
+        "speed":        0,
+    })
+
+    # ── Ascendant ─────────────────────────────────────────────────────────
+    asc_lon  = float(ascmc[0])
+    asc_info = sign_info(asc_lon)
+    positions.append({
+        "planet":       "ascendant",
+        "role":         NATAL_ROLES["ascendant"],
+        "longitude":    asc_info["lon"],
+        "sign":         asc_info["sign"],
+        "degree":       round(asc_info["deg_in_sign"], 2),
+        "dms":          decimal_to_dms(asc_info["deg_in_sign"]),
+        "element":      asc_info["element"],
+        "quality":      asc_info["quality"],
+        "house":        1,
+        "isRetrograde": False,
+        "speed":        0,
+    })
+
+    # ── Midheaven (MC) ────────────────────────────────────────────────────
+    mc_lon  = float(ascmc[1])
+    mc_info = sign_info(mc_lon)
+    positions.append({
+        "planet":       "midheaven",
+        "role":         NATAL_ROLES["midheaven"],
+        "longitude":    mc_info["lon"],
+        "sign":         mc_info["sign"],
+        "degree":       round(mc_info["deg_in_sign"], 2),
+        "dms":          decimal_to_dms(mc_info["deg_in_sign"]),
+        "element":      mc_info["element"],
+        "quality":      mc_info["quality"],
+        "house":        10,
+        "isRetrograde": False,
+        "speed":        0,
+    })
+
+    # ── House cusps ───────────────────────────────────────────────────────
+    house_cusps = []
+    for i, cusp_lon in enumerate(cusp_list):
+        c_info = sign_info(cusp_lon)
+        house_cusps.append({
+            "house":     i + 1,
+            "longitude": round(cusp_lon, 6),
+            "sign":      c_info["sign"],
+            "degree":    round(c_info["deg_in_sign"], 2),
+            "dms":       decimal_to_dms(c_info["deg_in_sign"]),
+        })
+
+    return positions, house_cusps
+
+def get_natal_planet(jd, lat, lon, planet_name, house_system=b"P"):
+    """
+    Returns position data for a single planet only.
+    Still computes all positions internally (required for house assignments)
+    but filters before returning.
+    """
+    positions, _ = get_natal_positions(jd, lat, lon, house_system)
+
+    planet = next(
+        (p for p in positions if p["planet"] == planet_name),
+        None
+    )
+
+    if planet is None:
+        raise ValueError(f"Unknown planet: '{planet_name}'")
+
+    return planet
