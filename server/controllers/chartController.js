@@ -109,14 +109,19 @@ const getChartPlanets = async (req, res) => {
     const { birth_date, birth_place } = userDetails;
     const tz = getTimezoneOffset(birth_place.timezone);
 
-    const { chart_planets } = await AstrologyService.chartPlanets(
+    const chartData = await AstrologyService.chartPlanets(
       birth_date,
       birth_place.lat,
       birth_place.lon,
       tz,
     );
 
-    return res.status(200).json({ data: chart_planets });
+    return res.status(200).json({
+      data: {
+        chartPlanets: chartData.chart_planets,
+        houseCusps: chartData.house_cusps,
+      },
+    });
   } catch (error) {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });

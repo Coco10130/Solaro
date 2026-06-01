@@ -5,7 +5,7 @@ const formatAscendantAndHouses = (natalChartData) => {
 
   const ascendant = {
     sign: big_three.ascendant.sign,
-    dms: decimalToDms(big_three.ascendant.deg_in_sign),
+    ascendantDegree: decimalToDms(big_three.ascendant.deg_in_sign),
     label: "1st House Cusp",
   };
 
@@ -15,7 +15,7 @@ const formatAscendantAndHouses = (natalChartData) => {
       number: Number(num),
       roman: data.roman,
       sign: data.sign,
-      dms: decimalToDms(data.cusp_lon % 30),
+      ascendantDegree: decimalToDms(data.cusp_lon % 30),
     }));
 
   return { ascendant, houses: houseList };
