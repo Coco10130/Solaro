@@ -1,16 +1,24 @@
+import 'dart:developer';
+
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
 
 import '../../../../../config/theme/app_text_styles.dart';
-import '../../bloc/chart_planets/chart_planet_state.dart';
+import '../../bloc/ascendant/ascendant_state.dart';
+import '../../bloc/natal_chart/natal_chart_state.dart';
 import '../report_section_title.dart';
 import 'chart_overview_widget.dart';
 
 class Introduction extends StatelessWidget {
-  final ChartPlanetState state;
+  final AscendantState ascendantState;
+  final NatalChartState state;
 
-  const Introduction({super.key, required this.state});
+  const Introduction({
+    super.key,
+    required this.state,
+    required this.ascendantState,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +47,9 @@ class Introduction extends StatelessWidget {
 
   Widget _buildContent(BuildContext context) {
     return switch (state.status) {
-      ChartPlanetStateStatus.loading => _buildLoading(context),
-      ChartPlanetStateStatus.failure => _buildError(context),
-      ChartPlanetStateStatus.success => _buildChartOverview(context),
+      NatalChartStateStatus.loading => _buildLoading(context),
+      NatalChartStateStatus.failure => _buildError(context),
+      NatalChartStateStatus.success => _buildChartOverview(context),
       _ => const SizedBox.shrink(),
     };
   }
@@ -81,14 +89,21 @@ class Introduction extends StatelessWidget {
   }
 
   Widget _buildChartOverview(BuildContext context) {
+    final houseCuspLongitudes =
+        state.entity?.houseCusp.map((e) => e.longitude).toList() ?? [];
+    final degreeString =
+        ascendantState.ascendantResponseEntity?.ascendant.ascendantDegree ?? '';
+    final ascendantDegree =
+        double.tryParse(degreeString.replaceAll('°', '')) ?? 0.0;
+    log("ASCENDANT $ascendantDegree");
     return FadeInUp(
       delay: const Duration(milliseconds: 300),
       child: Center(
         child: ChartOverviewWidget(
           size: MediaQuery.of(context).size.width,
-          ascendantDegree: 15.0,
-          houseCusps: [15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345],
-          planets: state.entity ?? [],
+          ascendantDegree: ascendantDegree,
+          houseCusps: houseCuspLongitudes,
+          planets: state.entity?.chartPlanet ?? [],
         ),
       ),
     );

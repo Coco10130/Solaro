@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/features/report/presentation/bloc/chart_planets/chart_planet_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/natal_chart/natal_chart_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/presentation/ui/header.dart';
@@ -39,7 +39,7 @@ class _ReportPageState extends State<ReportPage> {
     final aspectsPointsState = context.watch<AspectsPointsBloc>().state;
     final ascendantState = context.watch<AscendantBloc>().state;
     final planetPositionsState = context.watch<PlanetPositionsBloc>().state;
-    final chartPlanetState = context.watch<ChartPlanetBloc>().state;
+    final chartPlanetState = context.watch<NatalChartBloc>().state;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -57,7 +57,10 @@ class _ReportPageState extends State<ReportPage> {
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
                 uniqueKey: 'report_introduction',
-                child: Introduction(state: chartPlanetState),
+                child: Introduction(
+                  state: chartPlanetState,
+                  ascendantState: ascendantState,
+                ),
               ),
             ),
             _sliversSpacing,

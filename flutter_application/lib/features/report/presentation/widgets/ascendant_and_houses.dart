@@ -148,7 +148,7 @@ class AscendantAndHouses extends StatelessWidget {
         AscendantCard(
           label: ascendant?.label ?? '',
           sign: ascendant?.sign ?? '',
-          dms: ascendant?.dms ?? '',
+          dms: ascendant?.ascendantDegree ?? '',
         ),
         const SizedBox(height: 16),
         MasonryGridView.count(
@@ -160,7 +160,7 @@ class AscendantAndHouses extends StatelessWidget {
           itemCount: 4,
           itemBuilder: (_, i) => HouseCard(
             roman: houses[i].roman,
-            dms: houses[i].dms,
+            dms: houses[i].ascendantDegree,
             sign: houses[i].sign,
           ),
         ),

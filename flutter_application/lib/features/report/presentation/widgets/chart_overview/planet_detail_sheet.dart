@@ -1,10 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
-import 'package:flutter_application/features/report/domain/entity/chart_planet_entity.dart';
+import 'package:flutter_application/features/report/domain/entity/natal_chart_entity.dart';
 import 'package:flutter_application/features/report/domain/entity/natal_planet_details_entity.dart';
 import 'package:flutter_application/features/report/presentation/bloc/natal_planet_details/natal_planet_details_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/natal_planet_details/natal_planet_details_event.dart';
@@ -25,20 +23,12 @@ class PlanetDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
     return BlocProvider(
       create: (context) =>
           getIt<NatalPlanetDetailsBloc>()
             ..add(GetNatalPlanetDetails(planet: planet.name)),
       child: BlocConsumer<NatalPlanetDetailsBloc, NatalPlanetDetailsState>(
-        listener: (context, state) {
-          if (state.status == NatalPlanetDetailsStateStatus.failure) {
-            log("NATAL PLANET DETAILS ERROR: ${state.errorMessage}");
-          } else if (state.status == NatalPlanetDetailsStateStatus.success) {
-            log("NATAL PLANET DETAILS SUCCESS: ${state.entity}");
-          }
-        },
+        listener: (context, state) {},
         builder: (context, state) {
           return Container(
             width: double.infinity,
@@ -47,35 +37,21 @@ class PlanetDetailSheet extends StatelessWidget {
               color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(40),
               border: Border.all(color: Theme.of(context).dividerColor),
-              boxShadow: [
-                BoxShadow(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: isDark ? 0.09 : 0.3),
-                  blurRadius: 32,
-                  spreadRadius: 4,
-                ),
-              ],
             ),
-            child: _buildContent(context, state, isDark),
+            child: _buildContent(context, state),
           );
         },
       ),
     );
   }
 
-  Widget _buildContent(
-    BuildContext context,
-    NatalPlanetDetailsState state,
-    bool isDark,
-  ) {
+  Widget _buildContent(BuildContext context, NatalPlanetDetailsState state) {
     return switch (state.status) {
       NatalPlanetDetailsStateStatus.loading => _buildLoading(context),
       NatalPlanetDetailsStateStatus.failure => _buildError(context),
       NatalPlanetDetailsStateStatus.success => _buildSuccess(
         context,
         state.entity,
-        isDark,
       ),
       _ => const SizedBox.shrink(),
     };
@@ -181,11 +157,8 @@ class PlanetDetailSheet extends StatelessWidget {
     );
   }
 
-  Widget _buildSuccess(
-    BuildContext context,
-    NatalPlanetDetailsEntity? entity,
-    bool isDark,
-  ) {
+  Widget _buildSuccess(BuildContext context, NatalPlanetDetailsEntity? entity) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     const sliversSpacing = SliverToBoxAdapter(child: SizedBox(height: 16));
     return ConstrainedBox(
       constraints: BoxConstraints(
@@ -227,7 +200,7 @@ class PlanetDetailSheet extends StatelessWidget {
                       flexibleSpace: Column(
                         children: [
                           _buildChips(context, isDark, entity),
-                          const SizedBox(height: 16,)
+                          const SizedBox(height: 16),
                         ],
                       ),
                     );

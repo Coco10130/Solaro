@@ -15,32 +15,32 @@ class AscendantResponseEntity extends Equatable {
 
 class AscendantEntity extends Equatable {
   final String sign;
-  final String dms;
+  final String ascendantDegree;
   final String label;
 
   const AscendantEntity({
     required this.sign,
-    required this.dms,
+    required this.ascendantDegree,
     required this.label,
   });
 
   @override
-  List<Object?> get props => [sign, dms, label];
+  List<Object?> get props => [sign, ascendantDegree, label];
 }
 
 class HousesEntity extends Equatable {
   final int number;
   final String roman;
   final String sign;
-  final String dms;
+  final String ascendantDegree;
 
   const HousesEntity({
     required this.number,
     required this.roman,
     required this.sign,
-    required this.dms,
+    required this.ascendantDegree,
   });
 
   @override
-  List<Object?> get props => [number, roman, sign, dms];
+  List<Object?> get props => [number, roman, sign, ascendantDegree];
 }

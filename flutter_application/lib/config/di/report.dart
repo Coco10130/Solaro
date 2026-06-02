@@ -3,11 +3,11 @@ import 'package:flutter_application/features/report/data/datasource/remote/repor
 import 'package:flutter_application/features/report/domain/repository/report_repository.dart';
 import 'package:flutter_application/features/report/domain/usecase/get_ascendant_use_case.dart';
 import 'package:flutter_application/features/report/domain/usecase/get_aspect_points_use_case.dart';
-import 'package:flutter_application/features/report/domain/usecase/get_chart_planets_use_case.dart';
+import 'package:flutter_application/features/report/domain/usecase/get_natal_chart_use_case.dart';
 import 'package:flutter_application/features/report/domain/usecase/get_natal_planet_details_use_case.dart';
 import 'package:flutter_application/features/report/domain/usecase/get_planet_positions_use_case.dart';
 import 'package:flutter_application/features/report/presentation/bloc/aspects_points/aspects_points_bloc.dart';
-import 'package:flutter_application/features/report/presentation/bloc/chart_planets/chart_planet_bloc.dart';
+import 'package:flutter_application/features/report/presentation/bloc/natal_chart/natal_chart_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/natal_planet_details/natal_planet_details_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/planet_positions/planet_positions_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/saved_matches/saved_matches_bloc.dart';
@@ -53,8 +53,8 @@ void _reportUseCase() {
     () => GetSavedMatchesUseCase(getIt()),
   );
 
-  getIt.registerLazySingleton<GetChartPlanetsUseCase>(
-    () => GetChartPlanetsUseCase(getIt()),
+  getIt.registerLazySingleton<GetNatalChartUseCase>(
+    () => GetNatalChartUseCase(getIt()),
   );
 
   getIt.registerLazySingleton<GetNatalPlanetDetailsUseCase>(
@@ -79,8 +79,8 @@ void _reportBloc() {
     () => SavedMatchesBloc(getSavedMatchesUseCase: getIt()),
   );
 
-  getIt.registerFactory<ChartPlanetBloc>(
-    () => ChartPlanetBloc(getChartPlanetsUseCase: getIt()),
+  getIt.registerFactory<NatalChartBloc>(
+    () => NatalChartBloc(getNatalChartUseCase: getIt()),
   );
 
   getIt.registerFactory<NatalPlanetDetailsBloc>(

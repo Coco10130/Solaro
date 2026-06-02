@@ -96,10 +96,12 @@ class PremiumForecast extends StatelessWidget {
   }
 
   Widget _buildContentsPrice(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white10,
+        color: isDark ? Colors.white10 : Colors.white30,
         border: Border.all(color: Colors.white24, width: 0.5),
         borderRadius: BorderRadius.circular(16),
       ),
@@ -109,18 +111,14 @@ class PremiumForecast extends StatelessWidget {
             "A complete roadmap of your personal planetary shifts, career opportunities, and the deeper patterns influencing your decisions, timing, and growth.",
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.captionMedium(
-              context,
-            ).copyWith(color: Colors.white),
+            style: AppTextStyles.captionMedium(context).copyWith(),
           ),
           const SizedBox(height: 32),
           Row(
             children: [
               Text(
                 "\$29.99",
-                style: AppTextStyles.headingBold(
-                  context,
-                ).copyWith(color: Colors.white),
+                style: AppTextStyles.headingBold(context).copyWith(),
               ),
               const Spacer(),
               GestureDetector(
@@ -133,7 +131,9 @@ class PremiumForecast extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surface,
+                    color: isDark
+                        ? Theme.of(context).colorScheme.surface
+                        : Colors.white70,
                     borderRadius: BorderRadius.circular(24),
                   ),
                   child: Text(

@@ -19,14 +19,14 @@ class AscendantResponseModel extends AscendantResponseEntity {
 class AscendantModel extends AscendantEntity {
   const AscendantModel({
     required super.sign,
-    required super.dms,
+    required super.ascendantDegree,
     required super.label,
   });
 
   factory AscendantModel.fromJson(Map<String, dynamic> json) {
     return AscendantModel(
       sign: json['sign'],
-      dms: json['dms'],
+      ascendantDegree: json['ascendantDegree'],
       label: json['label'],
     );
   }
@@ -37,7 +37,7 @@ class HousesModel extends HousesEntity {
     required super.number,
     required super.roman,
     required super.sign,
-    required super.dms,
+    required super.ascendantDegree,
   });
 
   factory HousesModel.fromJson(Map<String, dynamic> json) {
@@ -45,7 +45,7 @@ class HousesModel extends HousesEntity {
       number: json['number'],
       roman: json['roman'],
       sign: json['sign'],
-      dms: json['dms'],
+      ascendantDegree: json['ascendantDegree'],
     );
   }
 }

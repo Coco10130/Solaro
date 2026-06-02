@@ -44,14 +44,12 @@ class ReportRemoteDatasource {
         .toList();
   }
 
-  Future<List<ChartPlanetModel>> getChartPlanets() async {
+  Future<NatalChartModel> getNatalChart() async {
     final response = await apiClient.get(
-      ApiConstants.getChartPlanets,
+      ApiConstants.getNatalChart,
       auth: true,
     );
-    return (response.data['data'] as List)
-        .map((e) => ChartPlanetModel.fromJson(e))
-        .toList();
+    return NatalChartModel.fromJson(response.data['data']);
   }
 
   Future<NatalPlanetDetailsModel> getNatalPlanetsDetails(String planet) async {

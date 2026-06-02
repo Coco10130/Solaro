@@ -76,7 +76,7 @@ class HouseRingPainter {
         ChartPaintHelpers.pointAt(center, innerR, angle),
         ChartPaintHelpers.pointAt(center, outerR, angle),
         ChartPaintHelpers.stroke(
-          foreground.withOpacity(isAngular ? 0.35 : 0.15),
+          foreground.withValues(alpha: isAngular ? 0.35 : 0.15),
           isAngular ? 1.0 : 0.5,
         ),
       );

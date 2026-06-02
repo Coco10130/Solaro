@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/features/report/domain/entity/chart_planet_entity.dart';
+import 'package:flutter_application/features/report/domain/entity/natal_chart_entity.dart';
 import 'chart_constants.dart';
 import 'chart_paint_helper.dart';
 

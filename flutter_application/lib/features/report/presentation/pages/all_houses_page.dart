@@ -89,7 +89,7 @@ class AllHousesPage extends StatelessWidget {
           child: AscendantCard(
             label: item?.ascendant.label ?? 'Loading ...',
             sign: item?.ascendant.sign ?? 'Loading...',
-            dms: item?.ascendant.dms ?? 'Loading...',
+            dms: item?.ascendant.ascendantDegree ?? 'Loading...',
           ),
         ),
       ),
@@ -108,7 +108,7 @@ class AllHousesPage extends StatelessWidget {
               delay: Duration(milliseconds: 100 * index),
               child: HouseCard(
                 roman: house?.roman ?? 'Loading...',
-                dms: house?.dms ?? 'Loading...',
+                dms: house?.ascendantDegree ?? 'Loading...',
                 sign: house?.sign ?? 'Loading...',
               ),
             ),

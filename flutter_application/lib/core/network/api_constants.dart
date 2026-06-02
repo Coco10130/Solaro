@@ -25,8 +25,6 @@ class ApiConstants {
   static const String getDailyAffirmation = 'horoscope/v1/daily-affirmation';
   static const String getPersonalNumber = 'horoscope/v1/personal-number';
   static const String getTransit = 'astrology/v1/transits';
-  static String getNatalPlanetsDetails(String planet) =>
-      'astrology/v1/natal-planet/$planet';
 
   // -------------------------- FORECAST -------------------------- //
   static const String getMainTheme =
@@ -45,7 +43,9 @@ class ApiConstants {
   static const String getAscendant = 'astrology/v1/ascendants';
   static const String getAspectPoints = 'astrology/v1/aspects-points';
   static const String getSavedMatches = 'compatibility/v1/get/saves';
-  static const String getChartPlanets = 'chart/v1/chart-planets';
+  static const String getNatalChart = 'chart/v1/chart-planets';
+  static String getNatalPlanetsDetails(String planet) =>
+      'astrology/v1/natal-planet/$planet';
 
   // -------------------------- MATCH -------------------------- //
   static const String postMatch = 'compatibility/v1/manual-check';
