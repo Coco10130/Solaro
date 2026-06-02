@@ -37,7 +37,9 @@ const manualCompatibilityCheck = async (req, res) => {
     const userDetails = await UserDetails.findOne({ user_id: userId }).lean();
     if (!userDetails) throw new HttpError("User details not found", 404);
 
-    const isFreeUser = userDetails.subscription_type === "free";
+    const isFreeUser =
+      userDetails.subscription_tier === "free" ||
+      userDetails.subscription_status !== "active";
 
     if (isFreeUser) {
       const compatibilityCount = await MatchHistory.countDocuments({

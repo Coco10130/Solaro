@@ -79,36 +79,37 @@ const UserDetailsSchema = new mongoose.Schema(
 
     subscription_tier: {
       type: String,
-      enum: ["free", "paid"],
+      enum: ["free", "premium"],
       default: "free",
+      alias: "subscriptionTier",
     },
 
-    // subscription_status: {
-    //   type: String,
-    //   enum: ["inactive", "active", "past_due", "canceled"],
-    //   default: "inactive",
-    // },
+    subscription_status: {
+      type: String,
+      enum: ["inactive", "active", "past_due", "canceled"],
+      default: "inactive",
+    },
 
-    // payment_provider: {
-    //   type: String,
-    //   enum: ["stripe", ""],
-    //   default: "",
-    // },
+    payment_provider: {
+      type: String,
+      enum: ["stripe", ""],
+      default: "",
+    },
 
-    // stripe_customer_id: {
-    //   type: String,
-    //   default: "",
-    // },
+    stripe_customer_id: {
+      type: String,
+      default: "",
+    },
 
-    // stripe_subscription_id: {
-    //   type: String,
-    //   default: "",
-    // },
+    stripe_subscription_id: {
+      type: String,
+      default: "",
+    },
 
-    // subscription_current_period_end: {
-    //   type: Date,
-    //   default: null,
-    // },
+    subscription_current_period_end: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: {

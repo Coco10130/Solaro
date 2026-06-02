@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const bodyParser = require("body-parser");
+// const bodyParser = require("body-parser");
 const cookieParser = require("cookie-parser");
 const session = require("express-session");
 const passport = require("passport");
@@ -23,6 +23,8 @@ const planetaryHourRoute = require("./routes/planetaryHourRoute");
 const voidRoute = require("./routes/voidRoute");
 const houseRoute = require("./routes/houseRoute");
 const chartRoute = require("./routes/chartRoute.js");
+const subscriptionRoutes = require("./routes/subscriptionRoute.js");
+const stripeWebhookRoutes = require("./routes/stripeWebhookRoute.js");
 
 const { app, server } = require("./lib/socket");
 
@@ -38,12 +40,16 @@ app.use(
     saveUninitialized: false,
   }),
 );
-app.use(express.json());
+
 app.use(cookieParser());
-app.use(bodyParser.json());
+// app.use(bodyParser.json());
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(cors(corsOptions));
+
+app.use("/api/stripe", stripeWebhookRoutes);
+
+app.use(express.json());
 
 app.use("/api/auth", authRoute);
 app.use("/api/compatibility", compatibilityRoute);
@@ -58,6 +64,8 @@ app.use("/api", planetaryHourRoute);
 app.use("/api/void", voidRoute);
 app.use("/api/house", houseRoute);
 app.use("/api/chart", chartRoute);
+
+app.use("/api/subscriptions", subscriptionRoutes);
 
 app.get("/", (req, res) => {
   res.send("Solaro server is running");

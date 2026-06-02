@@ -255,7 +255,9 @@ const askQuestion = async (req, res) => {
       throw new HttpError("Invalid timezone", 400);
     }
 
-    const isFreeUser = userDetails.subscription_type === "free";
+    const isFreeUser =
+      userDetails.subscription_tier === "free" ||
+      userDetails.subscription_status !== "active";
 
     if (isFreeUser) {
       const todayQuestionCount = await VoidInsight.countDocuments({
