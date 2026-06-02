@@ -66,13 +66,6 @@ const UserDetailsSchema = new mongoose.Schema(
       required: true,
     },
 
-    subscription_type: {
-      type: String,
-      enum: ["paid", "free"],
-      default: "free",
-      alias: "subscriptionStatus",
-    },
-
     contact: {
       type: String,
       required: false,
@@ -83,6 +76,39 @@ const UserDetailsSchema = new mongoose.Schema(
       required: true,
       alias: "zodiacSign",
     },
+
+    subscription_tier: {
+      type: String,
+      enum: ["free", "paid"],
+      default: "free",
+    },
+
+    // subscription_status: {
+    //   type: String,
+    //   enum: ["inactive", "active", "past_due", "canceled"],
+    //   default: "inactive",
+    // },
+
+    // payment_provider: {
+    //   type: String,
+    //   enum: ["stripe", ""],
+    //   default: "",
+    // },
+
+    // stripe_customer_id: {
+    //   type: String,
+    //   default: "",
+    // },
+
+    // stripe_subscription_id: {
+    //   type: String,
+    //   default: "",
+    // },
+
+    // subscription_current_period_end: {
+    //   type: Date,
+    //   default: null,
+    // },
   },
   {
     timestamps: {
