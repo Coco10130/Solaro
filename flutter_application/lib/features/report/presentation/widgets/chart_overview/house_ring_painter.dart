@@ -1,10 +1,11 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
+import 'chart_constants.dart';
 import 'chart_paint_helper.dart';
 
 class HouseRingPainter {
   const HouseRingPainter._();
 
+  /// Draws the house number ring between [outerR] and [innerR].
   static void draw(
     Canvas canvas,
     Offset center,
@@ -12,54 +13,64 @@ class HouseRingPainter {
     double innerR,
     double ascendantDegree,
     List<double> houseCusps,
-    Color foreground,
   ) {
     if (houseCusps.length < 12) return;
 
     for (int i = 0; i < 12; i++) {
-      final startAngle = ChartPaintHelpers.toAngle(
-        houseCusps[i],
-        ascendantDegree,
-      );
-      final nextAngle = ChartPaintHelpers.toAngle(
-        houseCusps[(i + 1) % 12],
-        ascendantDegree,
-      );
+      final startA = ChartPaintHelpers.toAngle(houseCusps[i], ascendantDegree);
+      final nextA  = ChartPaintHelpers.toAngle(houseCusps[(i + 1) % 12], ascendantDegree);
+      final sweep  = ChartPaintHelpers.normaliseSweep(nextA - startA);
 
-      // Normalise sweep to [-2π, 0] (counter-clockwise)
-      var sweep = nextAngle - startAngle;
-      while (sweep > 0) {
-        sweep -= 2 * pi;
-      }
-      while (sweep < -2 * pi) {
-        sweep += 2 * pi;
-      }
-
-      // Cusp divider
       final isAngular = i % 3 == 0;
-      canvas.drawLine(
-        ChartPaintHelpers.pointAt(center, innerR, startAngle),
-        ChartPaintHelpers.pointAt(center, outerR, startAngle),
-        ChartPaintHelpers.stroke(
-          foreground.withValues(alpha: isAngular ? 0.45 : 0.2),
-          isAngular ? 1.2 : 0.6,
-        ),
+
+      // Cusp spoke
+      ChartPaintHelpers.drawSpoke(
+        canvas, center, innerR, outerR, startA,
+        ChartConstants.goldBase.withValues(alpha: isAngular ? 0.45 : 0.18),
+        isAngular ? 1.1 : 0.5,
       );
 
-      // House number
-      final midAngle = startAngle + sweep / 2;
-      final midR = (outerR + innerR) / 2;
+      // House number label
+      final midA  = startA + sweep / 2;
+      final midR  = (outerR + innerR) / 2;
+      final fs    = (outerR - innerR) * 0.52;
       ChartPaintHelpers.drawText(
         canvas,
         '${i + 1}',
-        ChartPaintHelpers.pointAt(center, midR, midAngle),
-        foreground.withValues(alpha: 0.45),
-        (outerR - innerR) * 0.52,
+        ChartPaintHelpers.pointAt(center, midR, midA),
+        ChartConstants.goldBase.withValues(alpha: 0.42),
+        fs,
       );
     }
+
+    // AC / DC labels
+    _drawAxisLabels(canvas, center, outerR, innerR, ascendantDegree);
   }
 
-  /// Draws cusp lines from house ring down into the core circle.
+  static void _drawAxisLabels(
+    Canvas canvas,
+    Offset center,
+    double outerR,
+    double innerR,
+    double asc,
+  ) {
+    final axisR = (outerR + innerR) / 2;
+    final fs    = (outerR - innerR) * 0.44;
+    final color = ChartConstants.goldLight.withValues(alpha: 0.65);
+
+    ChartPaintHelpers.drawText(
+      canvas, 'AC',
+      ChartPaintHelpers.pointAt(center, axisR, ChartPaintHelpers.toAngle(asc, asc)),
+      color, fs, fontWeight: FontWeight.w500,
+    );
+    ChartPaintHelpers.drawText(
+      canvas, 'DC',
+      ChartPaintHelpers.pointAt(center, axisR, ChartPaintHelpers.toAngle(asc + 180, asc)),
+      color, fs, fontWeight: FontWeight.w500,
+    );
+  }
+
+  /// Draws cusp lines from the house ring inward to [innerR] (core edge).
   static void drawCuspLines(
     Canvas canvas,
     Offset center,
@@ -67,18 +78,14 @@ class HouseRingPainter {
     double innerR,
     double ascendantDegree,
     List<double> houseCusps,
-    Color foreground,
   ) {
     for (int i = 0; i < houseCusps.length; i++) {
-      final angle = ChartPaintHelpers.toAngle(houseCusps[i], ascendantDegree);
+      final a        = ChartPaintHelpers.toAngle(houseCusps[i], ascendantDegree);
       final isAngular = i % 3 == 0;
-      canvas.drawLine(
-        ChartPaintHelpers.pointAt(center, innerR, angle),
-        ChartPaintHelpers.pointAt(center, outerR, angle),
-        ChartPaintHelpers.stroke(
-          foreground.withValues(alpha: isAngular ? 0.35 : 0.15),
-          isAngular ? 1.0 : 0.5,
-        ),
+      ChartPaintHelpers.drawSpoke(
+        canvas, center, innerR, outerR, a,
+        ChartConstants.goldBase.withValues(alpha: isAngular ? 0.32 : 0.13),
+        isAngular ? 0.9 : 0.4,
       );
     }
   }

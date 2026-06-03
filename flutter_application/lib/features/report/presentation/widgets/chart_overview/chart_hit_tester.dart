@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'dart:ui';
 import 'package:flutter_application/features/report/domain/entity/natal_chart_entity.dart';
 import 'chart_constants.dart';
 import 'chart_paint_helper.dart';
@@ -14,25 +14,22 @@ class ChartHitTester {
     required double ascendantDegree,
     required double planetRingR,
     required Offset center,
-    double threshold = 20.0,
+    double threshold = 22.0,
   }) {
     if (planets.isEmpty) return null;
 
     final sorted = [...planets]
       ..sort((a, b) => a.longitude.compareTo(b.longitude));
-
     final angles = sorted
         .map((p) => ChartPaintHelpers.toAngle(p.longitude, ascendantDegree))
         .toList();
 
-    // Apply same spread logic as PlanetsPainter
+    // Same spread logic as PlanetsPainter — fixed infinite-loop guard
     for (int i = 1; i < angles.length; i++) {
       var diff = angles[i] - angles[i - 1];
-      while (diff > 0) {
+      int guard = 0;
+      while (diff > 1e-9 && guard++ < 100) {
         diff -= 2 * pi;
-      }
-      while (diff < -2 * pi) {
-        diff += 2 * pi;
       }
       if (diff.abs() < ChartConstants.minPlanetGap) {
         angles[i] = angles[i - 1] - ChartConstants.minPlanetGap;
@@ -50,45 +47,36 @@ class ChartHitTester {
         closest = sorted[i];
       }
     }
-
     return closest;
   }
 
   /// Returns the zodiac sign name for a given ecliptic longitude.
-  static String zodiacSign(double longitude) {
-    const signs = [
-      'Aries',
-      'Taurus',
-      'Gemini',
-      'Cancer',
-      'Leo',
-      'Virgo',
-      'Libra',
-      'Scorpio',
-      'Sagittarius',
-      'Capricorn',
-      'Aquarius',
-      'Pisces',
-    ];
-    final index = (longitude / 30).floor() % 12;
-    return signs[index];
-  }
+  static String zodiacSign(double longitude) =>
+      ChartConstants.zodiacSignNames[(longitude / 30).floor() % 12];
 
-  /// Returns degrees within the sign (0–29).
+  /// Returns degrees within the sign (0–29.99…).
   static double degreesInSign(double longitude) => longitude % 30;
 
+  /// Returns the element name for a given longitude.
+  static String element(double longitude) =>
+      ChartConstants.elementNames[(longitude / 30).floor() % 4];
+
   /// Returns the house number (1–12) for a given longitude.
+  /// Fixed: handles houses that straddle the 0°/360° boundary correctly.
   static int houseNumber(double longitude, List<double> houseCusps) {
     if (houseCusps.length < 12) return 1;
+
+    final lon = longitude % 360;
+
     for (int i = 0; i < 12; i++) {
       final current = houseCusps[i] % 360;
       final next = houseCusps[(i + 1) % 12] % 360;
-      final lon = longitude % 360;
-      if (next > current) {
-        if (lon >= current && lon < next) return i + 1;
-      } else {
-        if (lon >= current || lon < next) return i + 1;
-      }
+
+      final inHouse = next > current
+          ? lon >= current && lon < next
+          : lon >= current || lon < next; // straddles 0°
+
+      if (inHouse) return i + 1;
     }
     return 1;
   }

@@ -12,7 +12,6 @@ class AspectLinesPainter {
     double coreR,
     double ascendantDegree,
     List<ChartPlanetEntity> planets,
-    bool isDark,
   ) {
     if (planets.length < 2) return;
 
@@ -23,26 +22,61 @@ class AspectLinesPainter {
 
         for (final entry in ChartConstants.aspectColors.entries) {
           if ((diff - entry.key).abs() <= ChartConstants.aspectOrb) {
-            final a1 = ChartPaintHelpers.toAngle(
-              planets[i].longitude,
-              ascendantDegree,
-            );
-            final a2 = ChartPaintHelpers.toAngle(
-              planets[j].longitude,
-              ascendantDegree,
-            );
-            canvas.drawLine(
-              ChartPaintHelpers.pointAt(center, coreR * 0.98, a1),
-              ChartPaintHelpers.pointAt(center, coreR * 0.98, a2),
-              ChartPaintHelpers.stroke(
-                entry.value.withValues(alpha: isDark ? 0.5 : 0.35),
-                0.8,
-              ),
-            );
+            final a1 = ChartPaintHelpers.toAngle(planets[i].longitude, ascendantDegree);
+            final a2 = ChartPaintHelpers.toAngle(planets[j].longitude, ascendantDegree);
+
+            final paint = Paint()
+              ..color = entry.value.withValues(alpha: 0.45)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.75
+              ..strokeCap = StrokeCap.round;
+
+            // Dashed lines via path effect workaround: draw segmented
+            final dashes = ChartConstants.aspectDashes[entry.key] ?? [];
+            if (dashes.isEmpty) {
+              canvas.drawLine(
+                ChartPaintHelpers.pointAt(center, coreR * 0.97, a1),
+                ChartPaintHelpers.pointAt(center, coreR * 0.97, a2),
+                paint,
+              );
+            } else {
+              _drawDashedLine(
+                canvas,
+                ChartPaintHelpers.pointAt(center, coreR * 0.97, a1),
+                ChartPaintHelpers.pointAt(center, coreR * 0.97, a2),
+                paint,
+                dashes[0],
+                dashes[1],
+              );
+            }
             break;
           }
         }
       }
+    }
+  }
+
+  static void _drawDashedLine(
+    Canvas canvas,
+    Offset p1,
+    Offset p2,
+    Paint paint,
+    double dashLen,
+    double gapLen,
+  ) {
+    final total = (p2 - p1).distance;
+    final dir   = (p2 - p1) / total;
+    double traveled = 0;
+    bool drawing = true;
+
+    while (traveled < total) {
+      final seg = drawing ? dashLen : gapLen;
+      final end = (traveled + seg).clamp(0.0, total);
+      if (drawing) {
+        canvas.drawLine(p1 + dir * traveled, p1 + dir * end, paint);
+      }
+      traveled = end;
+      drawing = !drawing;
     }
   }
 }
