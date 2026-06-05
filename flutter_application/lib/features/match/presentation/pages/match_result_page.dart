@@ -12,7 +12,7 @@ import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/back_header.dart';
-import '../../../../core/presentation/ui/custom_loading_indicator.dart';
+import '../../../../core/presentation/ui/loading/custom_loading_indicator.dart';
 import '../../domain/entity/match_response_entity.dart';
 import '../bloc/match/match_bloc.dart';
 import '../bloc/match/match_event.dart';

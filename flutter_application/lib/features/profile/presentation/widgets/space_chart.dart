@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../bloc/natal_chart/natal_chart_state.dart';
 import 'space_chart_painter.dart'; // Import your painter
 

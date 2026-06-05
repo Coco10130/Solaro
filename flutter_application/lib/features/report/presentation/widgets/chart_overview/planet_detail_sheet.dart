@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
+import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
 import 'package:flutter_application/features/report/domain/entity/natal_chart_entity.dart';
 import 'package:flutter_application/features/report/domain/entity/natal_planet_details_entity.dart';
 import 'package:flutter_application/features/report/presentation/bloc/natal_planet_details/natal_planet_details_bloc.dart';

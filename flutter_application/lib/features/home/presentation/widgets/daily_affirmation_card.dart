@@ -8,7 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../bloc/daily_affirmation/daily_affirmation_state.dart';
 
 class DailyAffirmationCard extends StatelessWidget {

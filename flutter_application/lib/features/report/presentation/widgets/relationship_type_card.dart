@@ -75,7 +75,9 @@ class RelationshipTypeCard extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerRight,
               child: Text(
-                summaryEntity.zodiacPairing,
+                summaryEntity.zodiacPairing == "Not Provided x Not Provided"
+                    ? "Compatibility Report"
+                    : summaryEntity.zodiacPairing,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.bodyBold(

@@ -13,6 +13,9 @@ class SavedMatchesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final zodiacPairing = match.compatibilityData.summary.zodiacPairing;
+    final hasValidPairing = zodiacPairing != 'Not Provided x Not Provided';
+
     return FadeInLeft(
       delay: Duration(milliseconds: 100 + 100 * index),
       child: Container(
@@ -46,7 +49,9 @@ class SavedMatchesCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${match.compatibilityData.summary.zodiacPairing} • ${match.createdAt.timeAgo()}',
+                    hasValidPairing
+                        ? '$zodiacPairing • ${match.createdAt.timeAgo()}'
+                        : 'Compatibility Report • ${match.createdAt.timeAgo()}',
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style: AppTextStyles.bodyRegular(context).copyWith(

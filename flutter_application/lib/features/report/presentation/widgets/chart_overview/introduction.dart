@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
+import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
 
 import '../../../../../config/theme/app_text_styles.dart';
 import '../../bloc/ascendant/ascendant_state.dart';

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/di/dependency_injection.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/core/presentation/ui/custom_circle_progress.dart';
 import 'package:flutter_application/core/presentation/ui/snackbar.dart';
 import 'package:flutter_application/features/personalization/domain/entity/user_details_entity.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/create_user_details/create_user_details_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/presentation/ui/loading/custom_loading_page.dart';
 import '../bloc/create_user_details/create_user_details_event.dart';
 import '../bloc/create_user_details/create_user_details_state.dart';
 
@@ -40,30 +39,12 @@ class _CreateUserDetailsState extends State<CreateUserDetails> {
 
   Widget _buildScaffold(CreateUserDetailsState state) {
     return Scaffold(
-      body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CustomCircleProgress(percent: state.progress),
-              const SizedBox(height: 32),
-              Text(
-                'Creating your account ...',
-                textAlign: TextAlign.center,
-                style: AppTextStyles.headingSemiBold(context),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                "We're just finishing up creating your account. Please wait a moment.",
-                textAlign: TextAlign.center,
-                style: AppTextStyles.bodyRegular(
-                  context,
-                ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
-              ),
-            ],
-          ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: CustomLoadingPage(
+          label: 'Creating your account ...',
+          subLabel:
+              "We're just finishing up creating your account. Please wait a moment.",
         ),
       ),
     );

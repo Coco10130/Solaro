@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
+import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
 import 'package:intl/intl.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 

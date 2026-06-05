@@ -9,7 +9,7 @@ import 'package:flutter_application/features/auth/presentation/bloc/send_otp/sen
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/presentation/ui/custom_loading_indicator.dart';
+import '../../../../core/presentation/ui/loading/custom_loading_indicator.dart';
 import '../../../../core/presentation/ui/snackbar.dart';
 import '../bloc/auth/auth_state.dart';
 import '../bloc/login_user/login_user_state.dart';

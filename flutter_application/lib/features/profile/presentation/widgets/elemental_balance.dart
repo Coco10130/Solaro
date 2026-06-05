@@ -2,7 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../../domain/entity/elemental_balance_entity.dart';
 import '../bloc/elemental_balance/elemental_balance_state.dart';
 import 'chart_section_title.dart';

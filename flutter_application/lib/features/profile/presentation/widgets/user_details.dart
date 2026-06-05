@@ -5,7 +5,7 @@ import 'package:flutter_application/core/utils/text_util.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/di/dependency_injection.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../../../auth/domain/entity/user_entity.dart';
 import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
 import '../../../auth/presentation/bloc/current_user/current_user_event.dart';

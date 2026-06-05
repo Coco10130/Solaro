@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/error_component.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../bloc/daily_horoscope/daily_horoscope_state.dart';
 import 'day_at_a_glance_card.dart';
 

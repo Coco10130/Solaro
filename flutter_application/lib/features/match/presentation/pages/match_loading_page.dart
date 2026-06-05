@@ -7,8 +7,7 @@ import 'package:flutter_application/features/match/presentation/bloc/match/match
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_circle_progress.dart';
+import '../../../../core/presentation/ui/loading/custom_loading_page.dart';
 import '../../../../core/presentation/ui/snackbar.dart';
 import '../bloc/match/match_event.dart';
 import '../bloc/match/match_state.dart';
@@ -29,33 +28,12 @@ class MatchLoadingPage extends StatelessWidget {
         },
         builder: (context, state) {
           return Scaffold(
-            body: SafeArea(
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 24,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CustomCircleProgress(percent: state.progress),
-                    const SizedBox(height: 32),
-                    Text(
-                      'Checking compatibility ...',
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.headingSemiBold(context),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      "We're analyzing your compatibility. This will only take a moment.",
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyRegular(context).copyWith(
-                        color: Theme.of(context).colorScheme.onSecondary,
-                      ),
-                    ),
-                  ],
-                ),
+            body: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: CustomLoadingPage(
+                label: 'Checking compatibility ...',
+                subLabel:
+                    "We're analyzing your compatibility. This will only take a moment.",
               ),
             ),
           );

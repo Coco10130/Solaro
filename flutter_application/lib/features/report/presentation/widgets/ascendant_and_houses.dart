@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/core/presentation/ui/custom_shimmer.dart';
+import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 

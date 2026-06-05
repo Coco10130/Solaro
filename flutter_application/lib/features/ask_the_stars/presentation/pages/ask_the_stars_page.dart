@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/di/dependency_injection.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../../../../core/presentation/ui/galaxy_background.dart';
 import '../../../home/presentation/widgets/ask_the_stars.dart';
 import '../../domain/entity/ask_the_stars_entity.dart';

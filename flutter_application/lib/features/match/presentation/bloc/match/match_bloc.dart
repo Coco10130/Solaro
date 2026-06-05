@@ -19,23 +19,12 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
     MatchPartnerEvent event,
     Emitter<MatchState> emit,
   ) async {
-    emit(state.copyWith(status: MatchStateStatus.loading, progress: 0.0));
-
-    emit(state.copyWith(progress: 0.2));
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    emit(state.copyWith(progress: 0.4));
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    emit(state.copyWith(progress: 0.6));
-    await Future.delayed(const Duration(milliseconds: 500));
-
-    emit(state.copyWith(progress: 0.75));
-
+    emit(state.copyWith(status: MatchStateStatus.loading));
+    await Future.delayed(const Duration(seconds: 10)); 
     final result = await postMatchUseCase.call(params: event.matchEntity);
 
-    await result.fold(
-      (failure) async {
+    result.fold(
+      (failure) {
         emit(
           state.copyWith(
             status: MatchStateStatus.failure,
@@ -43,13 +32,7 @@ class MatchBloc extends Bloc<MatchEvent, MatchState> {
           ),
         );
       },
-      (matchResponseEntity) async {
-        emit(state.copyWith(progress: 0.8));
-        await Future.delayed(const Duration(milliseconds: 500));
-
-        emit(state.copyWith(progress: 0.95));
-        await Future.delayed(const Duration(milliseconds: 300));
-
+      (matchResponseEntity) {
         emit(
           state.copyWith(
             status: MatchStateStatus.success,

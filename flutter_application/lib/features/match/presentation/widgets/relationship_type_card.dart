@@ -70,7 +70,9 @@ class RelationshipTypeCard extends StatelessWidget {
           ),
           const SizedBox(width: 16),
           Text(
-            summaryEntity.zodiacPairing,
+            summaryEntity.zodiacPairing == "Not Provided x Not Provided"
+                ? "Compatibility Report"
+                : summaryEntity.zodiacPairing,
             style: AppTextStyles.bodyBold(
               context,
             ).copyWith(color: relationshipColor.shade700),

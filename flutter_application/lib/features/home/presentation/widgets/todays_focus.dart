@@ -4,7 +4,7 @@ import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../../../../core/utils/color_util.dart';
 import '../../../../core/utils/text_util.dart';
 import '../bloc/daily_horoscope/daily_horoscope_state.dart';

@@ -2,7 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../../../../core/utils/text_util.dart';
 import '../../domain/entity/house_placement_entity.dart';
 import '../bloc/house_placement/house_placement_state.dart';

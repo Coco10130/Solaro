@@ -13,7 +13,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/back_header.dart';
-import '../../../../core/presentation/ui/custom_loading_indicator.dart';
+import '../../../../core/presentation/ui/loading/custom_loading_indicator.dart';
 import '../../../../core/presentation/ui/snackbar.dart';
 import '../bloc/register_user/register_user_bloc.dart';
 import '../bloc/register_user/register_user_event.dart';

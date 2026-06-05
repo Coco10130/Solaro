@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../core/presentation/ui/custom_shimmer.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../bloc/compatibility_insights/compatibility_insights_state.dart';
 import 'section_title.dart';
 
@@ -35,7 +35,7 @@ class Compatibility extends StatelessWidget {
     return switch (state.status) {
       CompatibilityInsightsStateStatus.loading => _buildLoading(context),
       CompatibilityInsightsStateStatus.failure => ErrorComponent(
-        heading: "Unable to load theme",
+        heading: "Unable to load compatibility",
         subheading: "Try again later",
       ),
       CompatibilityInsightsStateStatus.success => _buildSuccess(context),

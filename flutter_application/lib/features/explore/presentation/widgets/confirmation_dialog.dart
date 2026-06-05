@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/secondary_button.dart';
 
 class ConfirmationDialog extends StatelessWidget {
   const ConfirmationDialog({super.key});
@@ -143,10 +144,7 @@ class ConfirmationDialog extends StatelessWidget {
 
             PrimaryButton(
               label: "Confirm and Pay",
-              icon: Icon(
-                PhosphorIcons.arrowRightBold,
-                size: 16,
-              ),
+              icon: Icon(PhosphorIcons.arrowRightBold, size: 16),
               isIconRight: true,
               onTap: () {
                 context.push('/processing');
@@ -156,22 +154,7 @@ class ConfirmationDialog extends StatelessWidget {
 
             const SizedBox(height: 12),
 
-            GestureDetector(
-              onTap: () => context.pop(),
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Theme.of(context).dividerColor),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  "Cancel",
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.bodySemiBold(context),
-                ),
-              ),
-            ),
+            SecondaryButton(onTap: () => context.pop(), radius: 12),
           ],
         ),
       ),

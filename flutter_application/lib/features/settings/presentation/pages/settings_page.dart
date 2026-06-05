@@ -10,7 +10,7 @@ import 'package:flutter_application/features/settings/presentation/widgets/user_
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/presentation/ui/custom_loading_indicator.dart';
+import '../../../../core/presentation/ui/loading/custom_loading_indicator.dart';
 import '../../../../core/presentation/ui/snackbar.dart';
 import '../../../auth/presentation/bloc/auth/auth_state.dart';
 import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';

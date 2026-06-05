@@ -1,9 +1,10 @@
 class ApiConstants {
   // static const String baseUrl = 'https://3q3clsn7-8080.asse.devtunnels.ms/api/';
   // static const String baseUrl = 'https://generally-casual-killdeer.ngrok-free.app/api/';
+  // static const String baseUrl =
+  //     'https://dj2ksn6w-8080.asse.devtunnels.ms/api/'; // IOS
   static const String baseUrl =
-      'https://dj2ksn6w-8080.asse.devtunnels.ms/api/'; // IOS
-  // static const String baseUrl = 'https://sd6wd54k-8080.asse.devtunnels.ms/api/';     // ANDROID
+      'https://sd6wd54k-8080.asse.devtunnels.ms/api/'; // ANDROID
 
   static const String googleAuthRegister = 'auth/v1/google/android/register';
   static const String googleAuthLogin = 'auth/v1/google/android/login';
@@ -32,6 +33,7 @@ class ApiConstants {
   static const String getMetrics = 'horoscope/v1/calculate/numerology';
   static const String getGrowthOpportunity = 'cosmic-insight/v1/daily';
   static const String getChallenge = 'cosmic-insight/v1/daily/challenges';
+  static const String getCompatibilityInsights = 'compatibility/v1/insights';
 
   // -------------------------- PROFILE -------------------------- //
   static const String getElementalBalance = 'chart/v1/elemental-balance';
@@ -50,7 +52,6 @@ class ApiConstants {
   // -------------------------- MATCH -------------------------- //
   static const String postMatch = 'compatibility/v1/manual-check';
   static String saveMatch(String id) => 'compatibility/v1/save/$id';
-  static const String getCompatibilityInsights = 'compatibility/v1/insights';
   static String savedMatch(String id) => 'compatibility/v1/save/$id';
 
   // -------------------------- ASK THE STARS -------------------------- //
