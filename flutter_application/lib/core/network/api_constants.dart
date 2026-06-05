@@ -52,9 +52,11 @@ class ApiConstants {
   // -------------------------- MATCH -------------------------- //
   static const String postMatch = 'compatibility/v1/manual-check';
   static String saveMatch(String id) => 'compatibility/v1/save/$id';
-  static String savedMatch(String id) => 'compatibility/v1/save/$id';
 
   // -------------------------- ASK THE STARS -------------------------- //
   static const String sendMessage = 'void/v1/ask';
   static const String getHistory = 'void/v1/history';
+
+  // -------------------------- PAYMENT -------------------------- //
+  static const String checkoutSession = 'subscriptions/v1/checkout-session';
 }

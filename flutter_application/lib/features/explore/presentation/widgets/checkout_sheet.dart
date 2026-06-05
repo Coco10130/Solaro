@@ -1,16 +1,63 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
-import 'package:flutter_application/features/explore/presentation/widgets/confirmation_dialog.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../../../../config/di/dependency_injection.dart';
+import '../../../../core/presentation/ui/loading/custom_loading_indicator.dart';
+import '../../../../core/presentation/ui/snackbar.dart';
+import '../bloc/checkout_session/checkout_session_bloc.dart';
+import '../bloc/checkout_session/checkout_session_event.dart';
+import '../bloc/checkout_session/checkout_session_state.dart';
 
 class CheckoutSheet extends StatelessWidget {
   const CheckoutSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
+    return BlocProvider(
+      create: (context) => getIt<CheckoutSessionBloc>(),
+      child: BlocConsumer<CheckoutSessionBloc, CheckoutSessionState>(
+        listener: _postCheckoutSessionListener,
+        builder: (context, state) {
+          return Stack(
+            children: [
+              _body(context, state),
+              if (state.status == CheckoutSessionStateStatus.loading)
+                Positioned(
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Container(
+                    alignment: Alignment.center,
+                    color: Colors.black.withValues(alpha: 0.5),
+                    child: const CustomLoadingIndicator(),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 
+  void _postCheckoutSessionListener(
+    BuildContext context,
+    CheckoutSessionState state,
+  ) {
+    if (state.status == CheckoutSessionStateStatus.failure) {
+      snackBar(context, "${state.errorMessage}");
+    } else if (state.status == CheckoutSessionStateStatus.success) {
+      context.read<CheckoutSessionBloc>().add(
+        InitStripeEvent(clientSecret: state.clientSecret!),
+      );
+    }
+  }
+
+  Widget _body(BuildContext context, CheckoutSessionState state) {
+    final primaryColor = Theme.of(context).colorScheme.primary;
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height * 0.90,
@@ -208,12 +255,15 @@ class CheckoutSheet extends StatelessWidget {
             const SizedBox(height: 24),
             PrimaryButton(
               label: "Continue to Payment",
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    return ConfirmationDialog();
-                  },
+              onTap: () async {
+                // showDialog(
+                //   context: context,
+                //   builder: (context) {
+                //     return ConfirmationDialog();
+                //   },
+                // );
+                context.read<CheckoutSessionBloc>().add(
+                  PostCheckoutSessionEvent(),
                 );
               },
             ),

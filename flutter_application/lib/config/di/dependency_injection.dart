@@ -4,13 +4,16 @@ import 'package:flutter_application/config/di/forecast.dart';
 import 'package:flutter_application/config/di/profile.dart';
 import 'package:flutter_application/config/router/app_router.dart';
 import 'package:flutter_application/features/auth/domain/entity/user_cache_entity.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../core/network/api_client.dart';
 import '../../core/storage/secure_storage.dart';
 
 import '../../objectbox.g.dart';
+import '../env/app_env.dart';
 import 'auth.dart';
+import 'explore.dart';
 import 'home.dart';
 import 'match.dart';
 import 'personalization.dart';
@@ -31,6 +34,7 @@ Future<void> setup(AppRouter appRouter) async {
   profile();
   report();
   match();
+  explore();
 
   askTheStars();
 
@@ -39,6 +43,9 @@ Future<void> setup(AppRouter appRouter) async {
 
 // ==================== CORE ==================== //
 Future<void> _registerCore(AppRouter appRouter) async {
+  Stripe.publishableKey = AppEnv.stripePublishableKey;
+  await Stripe.instance.applySettings();
+
   final store = await openStore();
   getIt.registerSingleton<Store>(store);
 
