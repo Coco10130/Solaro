@@ -85,7 +85,7 @@ const createCheckoutSession = async (req, res) => {
       data: {
         id: invoice.id,
         checkoutUrl: invoice?.hosted_invoice_url || null,
-        client_secret: clientSecret,
+        clientSecret: clientSecret,
       },
     });
   } catch (error) {
