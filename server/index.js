@@ -7,6 +7,7 @@ const session = require("express-session");
 const passport = require("passport");
 const mongoose = require("mongoose");
 const { multerErrorHandler } = require("./middlewares/multerMiddleware");
+const { apiRateLimiter } = require("./middlewares/rateLimiterMiddleware");
 require("./lib/googlePassportConfig");
 require("./lib/applePassportConfig");
 
@@ -46,6 +47,7 @@ app.use(cookieParser());
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(cors(corsOptions));
+app.use(apiRateLimiter);
 
 app.use("/api/stripe", stripeWebhookRoutes);
 

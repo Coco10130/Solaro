@@ -11,6 +11,11 @@ const {
   findBestMatch,
   findWorstMatch,
 } = require("../helpers/compatibilityHelper");
+const {
+  buildZodiacPairing,
+  getZodiacSignFromBirthDate,
+  normalizeZodiacSign,
+} = require("../helpers/zodiacSignHelper");
 
 const FREE_COMPATIBILITY_LIMIT = 3;
 
@@ -63,6 +68,19 @@ const manualCompatibilityCheck = async (req, res) => {
       lon: birthPlace.lon,
       timezone: birthPlace.timezone,
     };
+    const personAZodiacSign =
+      normalizeZodiacSign(userDetails.zodiac_sign) ||
+      getZodiacSignFromBirthDate(personA.birthDay);
+    const personBZodiacSign =
+      normalizeZodiacSign(personB.zodiacSign) ||
+      getZodiacSignFromBirthDate(personB.birthDay);
+    const zodiacPairing = buildZodiacPairing(
+      personAZodiacSign,
+      personBZodiacSign,
+    );
+
+    personA.zodiacSign = personAZodiacSign;
+    personB.zodiacSign = personBZodiacSign;
 
     const compatibilityCalculations =
       await astroService.compatibilityCalculations(
@@ -75,11 +93,37 @@ const manualCompatibilityCheck = async (req, res) => {
       throw new HttpError("Missing compatibility calculations", 404);
     }
 
+    const compatibilityContext = {
+      ...compatibilityCalculations,
+      summary: {
+        ...(compatibilityCalculations.summary || {}),
+        zodiac_pairing: zodiacPairing,
+      },
+      meta: {
+        ...(compatibilityCalculations.meta || {}),
+        personA: {
+          ...(compatibilityCalculations.meta?.personA || {}),
+          zodiac_sign: personAZodiacSign,
+        },
+        personB: {
+          ...(compatibilityCalculations.meta?.personB || {}),
+          zodiac_sign: personBZodiacSign,
+        },
+      },
+    };
+
     const interpretedCompatibility =
       await groqService.interpretCompatibilityCalculation(
-        compatibilityCalculations,
+        compatibilityContext,
         relationshipType,
       );
+
+    if (zodiacPairing) {
+      interpretedCompatibility.summary = {
+        ...(interpretedCompatibility.summary || {}),
+        zodiac_pairing: zodiacPairing,
+      };
+    }
 
     const personBUploadResult = await uploadImage(
       personBImage.buffer,

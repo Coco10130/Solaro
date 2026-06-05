@@ -7,9 +7,11 @@ load_dotenv()
 
 # Import config to set ephemeris path BEFORE any calculations
 from app import config  # Import as 'config' module
+from app.middlewares.rate_limiter import register_rate_limiter
 
 def create_app():
     app = Flask(__name__)
+    register_rate_limiter(app)
 
     # Verify the path is set (already done in config.py)
     import swisseph as swe

@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const passport = require("passport");
+const { authRateLimiter } = require("../middlewares/rateLimiterMiddleware");
 const {
   googleAuthCallback,
   clientLogin,
@@ -10,6 +11,8 @@ const {
   verifyOTP,
   register,
 } = require("../controllers/authController");
+
+router.use(authRateLimiter);
 
 // Start Google login
 router.get(
