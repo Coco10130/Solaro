@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
-import 'package:flutter_stripe/flutter_stripe.dart';
 
 import '../../../domain/usecase/post_checkout_session_use_case.dart';
 import 'checkout_session_event.dart';
@@ -16,7 +15,6 @@ class CheckoutSessionBloc
         const CheckoutSessionState(status: CheckoutSessionStateStatus.initial),
       ) {
     on<PostCheckoutSessionEvent>(_onPostCheckoutSession);
-    on<InitStripeEvent>(_initStripeEvent);
   }
 
   FutureOr<void> _onPostCheckoutSession(
@@ -27,6 +25,7 @@ class CheckoutSessionBloc
 
     try {
       final result = await postCheckoutSessionUseCase.call();
+      await Future.delayed(const Duration(seconds: 3));
       result.fold(
         (failure) {
           emit(
@@ -37,38 +36,14 @@ class CheckoutSessionBloc
           );
         },
         (clientSecret) async {
-          emit(state.copyWith(status: CheckoutSessionStateStatus.success));
-          await Stripe.instance.initPaymentSheet(
-            paymentSheetParameters: SetupPaymentSheetParameters(
-              paymentIntentClientSecret: clientSecret,
-              merchantDisplayName: 'Solaro',
+          emit(
+            state.copyWith(
+              status: CheckoutSessionStateStatus.success,
+              clientSecret: clientSecret,
             ),
           );
         },
       );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          status: CheckoutSessionStateStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
-    }
-  }
-
-  FutureOr<void> _initStripeEvent(
-    InitStripeEvent event,
-    Emitter<CheckoutSessionState> emit,
-  ) async {
-    emit(state.copyWith(status: CheckoutSessionStateStatus.loading));
-    try {
-      await Stripe.instance.initPaymentSheet(
-        paymentSheetParameters: SetupPaymentSheetParameters(
-          paymentIntentClientSecret: event.clientSecret,
-          merchantDisplayName: 'Solaro',
-        ),
-      );
-      emit(state.copyWith(status: CheckoutSessionStateStatus.success));
     } catch (e) {
       emit(
         state.copyWith(
