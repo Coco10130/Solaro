@@ -2,7 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/gen/assets.gen.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class AskTheStars extends StatefulWidget {
   final VoidCallback? onTap;
@@ -86,7 +86,7 @@ class _AskTheStarsState extends State<AskTheStars> {
           FadeInRight(
             delay: const Duration(milliseconds: 100),
             child: Icon(
-              PhosphorIcons.sparkle(PhosphorIconsStyle.regular),
+              PhosphorIcons.sparkle,
               color: Theme.of(context).colorScheme.primary,
             ),
           ),
@@ -133,7 +133,7 @@ class _AskTheStarsState extends State<AskTheStars> {
           child: widget.isLoading
               ? CircularProgressIndicator.adaptive(strokeWidth: 2)
               : Icon(
-                  PhosphorIcons.paperPlaneRight(PhosphorIconsStyle.fill),
+                  PhosphorIcons.paperPlaneRightFill,
                   color: Theme.of(context).colorScheme.primary,
                 ),
         ),

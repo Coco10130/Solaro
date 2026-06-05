@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
@@ -22,7 +22,7 @@ class Compatibility extends StatelessWidget {
       children: [
         SectionTitle(
           title: "compatibility",
-          icon: PhosphorIcons.heart(PhosphorIconsStyle.fill),
+          icon: PhosphorIcons.heartFill,
           color: Colors.pink,
         ),
         const SizedBox(height: 16),
@@ -166,7 +166,7 @@ class Compatibility extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Icon(
-            PhosphorIcons.minusCircle(PhosphorIconsStyle.regular),
+            PhosphorIcons.minusCircle,
             size: 32,
             color: Theme.of(
               context,
@@ -199,7 +199,7 @@ class Compatibility extends StatelessWidget {
         child: Column(
           children: [
             Icon(
-              PhosphorIcons.heartBreak(PhosphorIconsStyle.regular),
+              PhosphorIcons.heartBreak,
               size: 48,
               color: Theme.of(
                 context,

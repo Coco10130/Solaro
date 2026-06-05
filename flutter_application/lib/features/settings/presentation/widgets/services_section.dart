@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/section_card.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/settings_card_background.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/settings_section_title.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class ServicesSection extends StatelessWidget {
   const ServicesSection({super.key});

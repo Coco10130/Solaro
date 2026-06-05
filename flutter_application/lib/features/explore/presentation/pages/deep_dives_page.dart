@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/primary_button.dart';
@@ -296,7 +296,7 @@ class DeepDivesPage extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
-                          PhosphorIcons.lockSimple(),
+                          PhosphorIcons.lockSimple,
                           color: Theme.of(context).colorScheme.primary,
                           size: 22,
                         ),
@@ -367,7 +367,7 @@ class DeepDivesPage extends StatelessWidget {
       case DeepDiveType.career:
         return _DeepDivePageData(
           title: 'Career & Vocation',
-          icon: PhosphorIcons.briefcase(),
+          icon: PhosphorIcons.briefcase,
           description:
               'Discover your natural talents, ideal career paths, and long-term professional potential written in the stars.',
           preview:
@@ -387,7 +387,7 @@ class DeepDivesPage extends StatelessWidget {
       case DeepDiveType.karmic:
         return _DeepDivePageData(
           title: 'Karmic Lessons',
-          icon: PhosphorIcons.arrowClockwise(),
+          icon: PhosphorIcons.arrowClockwise,
           description:
               'Explore the deep soul patterns, recurring lessons, and the purpose your chart suggests you came here to fulfill.',
           preview:
@@ -407,7 +407,7 @@ class DeepDivesPage extends StatelessWidget {
       case DeepDiveType.health:
         return _DeepDivePageData(
           title: 'Vitality & Wellness',
-          icon: PhosphorIcons.heartbeat(),
+          icon: PhosphorIcons.heartbeat,
           description:
               'Explore your energetic strengths, stress patterns, and wellness themes through the lens of your birth chart.',
           preview:

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../config/theme/app_text_styles.dart';
 
@@ -30,7 +30,7 @@ class ComingSoonCard extends StatelessWidget {
               border: Border.all(color: Theme.of(context).dividerColor),
             ),
             child: Icon(
-              PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+              PhosphorIcons.sparkleFill,
               size: 24,
               color: Theme.of(context).colorScheme.primary,
             ),

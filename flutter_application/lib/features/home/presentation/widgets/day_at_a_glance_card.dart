@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class DayAtAGlanceCard extends StatefulWidget {
   final String category;
@@ -72,7 +72,7 @@ class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
                   turns: _isExpanded ? 0.25 : 0,
                   duration: const Duration(milliseconds: 300),
                   child: Icon(
-                    PhosphorIcons.caretRight(PhosphorIconsStyle.regular),
+                    PhosphorIcons.caretRight,
                     color: Theme.of(context).colorScheme.onTertiary,
                   ),
                 ),
@@ -129,13 +129,13 @@ class _DayAtAGlanceCardState extends State<DayAtAGlanceCard> {
   IconData _getIconData(String status) {
     switch (status) {
       case 'Love':
-        return PhosphorIcons.heart(PhosphorIconsStyle.light);
+        return PhosphorIcons.heartLight;
       case 'Work':
-        return PhosphorIcons.briefcase(PhosphorIconsStyle.light);
+        return PhosphorIcons.briefcaseLight;
       case 'Self':
-        return PhosphorIcons.person(PhosphorIconsStyle.light);
+        return PhosphorIcons.personLight;
       default:
-        return PhosphorIcons.question(PhosphorIconsStyle.light);
+        return PhosphorIcons.questionLight;
     }
   }
 

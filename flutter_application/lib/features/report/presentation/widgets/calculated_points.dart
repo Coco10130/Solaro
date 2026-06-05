@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
@@ -107,14 +107,14 @@ class CalculatedPoints extends StatelessWidget {
         children: [
           _buildCard(
             context,
-            PhosphorIcons.aperture(PhosphorIconsStyle.fill),
+            PhosphorIcons.apertureFill,
             points[0].label,
             points[0].sign,
           ),
           const SizedBox(width: 16),
           _buildCard(
             context,
-            PhosphorIcons.magnet(PhosphorIconsStyle.fill),
+            PhosphorIcons.magnetFill,
             points[1].label,
             points[1].sign,
           ),

@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class IconUtils {
   static IconData getPlanetIcon(String planet) {
     switch (planet) {
       case "sun":
-        return PhosphorIcons.sun(PhosphorIconsStyle.fill);
+        return PhosphorIcons.sunFill;
       case "moon":
-        return PhosphorIcons.moon(PhosphorIconsStyle.fill);
+        return PhosphorIcons.moonFill;
       case "mercury":
-        return PhosphorIcons.chatCircleText(PhosphorIconsStyle.fill);
+        return PhosphorIcons.chatCircleTextFill;
       case "venus":
-        return PhosphorIcons.heart(PhosphorIconsStyle.fill);
+        return PhosphorIcons.heartFill;
       case "mars":
-        return PhosphorIcons.fire(PhosphorIconsStyle.fill);
+        return PhosphorIcons.fireFill;
       case "jupiter":
-        return PhosphorIcons.crown(PhosphorIconsStyle.fill);
+        return PhosphorIcons.crownFill;
       case "saturn":
-        return PhosphorIcons.clock(PhosphorIconsStyle.fill);
+        return PhosphorIcons.clockFill;
       case "neptune":
-        return PhosphorIcons.drop(PhosphorIconsStyle.fill);
+        return PhosphorIcons.dropFill;
       case "pluto":
-        return PhosphorIcons.flame(PhosphorIconsStyle.fill);
+        return PhosphorIcons.flameFill;
       case "uranus":
-        return PhosphorIcons.lightning(PhosphorIconsStyle.fill);
+        return PhosphorIcons.lightningFill;
       default:
-        return PhosphorIcons.question(PhosphorIconsStyle.fill);
+        return PhosphorIcons.questionFill;
     }
   }
 

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
-
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../../config/theme/app_text_styles.dart';
 
 class AskTheStarsHeader extends StatelessWidget {
@@ -49,7 +48,7 @@ class AskTheStarsHeader extends StatelessWidget {
                 : [],
           ),
           child: Icon(
-            PhosphorIcons.moonStars(PhosphorIconsStyle.fill),
+            PhosphorIcons.moonStarsFill,
             size: 20,
             color: isDark ? Colors.amber : Colors.amberAccent,
           ),

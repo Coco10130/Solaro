@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../config/theme/app_colors.dart';
 import '../../../config/theme/app_text_styles.dart';
@@ -59,30 +59,28 @@ class MyBottomNavigationBar extends StatelessWidget {
         ).copyWith(color: AppColors.textSecondary),
         items: [
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.house(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.house(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.house),
+            activeIcon: Icon(PhosphorIcons.houseFill),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.calendarBlank(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(
-              PhosphorIcons.calendarBlank(PhosphorIconsStyle.fill),
-            ),
+            icon: Icon(PhosphorIcons.calendarBlank),
+            activeIcon: Icon(PhosphorIcons.calendarBlankFill),
             label: 'Forecast',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.userCircle(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.userCircle(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.userCircle),
+            activeIcon: Icon(PhosphorIcons.userCircleFill),
             label: 'Report',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.heart(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.heart(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.heart),
+            activeIcon: Icon(PhosphorIcons.heartFill),
             label: 'Match',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.compass(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.compass(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.compass),
+            activeIcon: Icon(PhosphorIcons.compassFill),
             label: 'Explore',
           ),
         ],

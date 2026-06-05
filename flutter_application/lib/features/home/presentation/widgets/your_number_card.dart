@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -67,7 +67,7 @@ class YourNumberCard extends StatelessWidget {
       height: 86,
       child: Center(
         child: Icon(
-          PhosphorIcons.warningCircle(PhosphorIconsStyle.duotone),
+          PhosphorIcons.warningCircle,
           size: 48,
           color: Theme.of(context).colorScheme.onSecondary,
         ),

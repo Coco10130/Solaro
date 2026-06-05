@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class TableTab extends StatelessWidget {
   const TableTab({super.key});
@@ -26,7 +26,7 @@ class TableTab extends StatelessWidget {
                 border: Border.all(color: Theme.of(context).dividerColor),
               ),
               child: Icon(
-                PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+                PhosphorIcons.sparkleFill,
                 size: 40,
                 color: Theme.of(context).colorScheme.primary,
               ),

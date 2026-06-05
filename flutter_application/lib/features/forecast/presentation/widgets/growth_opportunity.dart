@@ -1,7 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/error_component.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
@@ -21,7 +21,7 @@ class GrowthOpportunity extends StatelessWidget {
       children: [
         SectionTitle(
           title: "growth opportunity",
-          icon: PhosphorIcons.chartLine(PhosphorIconsStyle.fill),
+          icon: PhosphorIcons.chartLineFill,
           color: Colors.green,
         ),
         const SizedBox(height: 16),

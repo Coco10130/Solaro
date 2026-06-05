@@ -8,7 +8,7 @@ import 'package:flutter_application/features/match/presentation/widgets/key_insi
 import 'package:flutter_application/features/match/presentation/widgets/share_result.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/back_header.dart';

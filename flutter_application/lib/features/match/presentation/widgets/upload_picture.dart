@@ -7,7 +7,7 @@ import 'package:flutter_application/features/match/presentation/bloc/image_picke
 import 'package:flutter_application/features/match/presentation/bloc/image_picker/image_picker_event.dart';
 import 'package:flutter_application/features/match/presentation/bloc/image_picker/image_picker_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class UploadPicture extends StatelessWidget {
   final ImagePickerState imagePickerState;
@@ -36,7 +36,7 @@ class UploadPicture extends StatelessWidget {
         FadeIn(
           delay: const Duration(milliseconds: 100),
           child: Icon(
-            PhosphorIcons.plus(PhosphorIconsStyle.regular),
+            PhosphorIcons.plus,
             color: Theme.of(context).colorScheme.onTertiary,
           ),
         ),

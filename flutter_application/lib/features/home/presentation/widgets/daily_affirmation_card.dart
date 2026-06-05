@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/coming_soon_modal.dart';
 import 'package:flutter_application/core/presentation/ui/error_component.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/custom_shimmer.dart';
@@ -163,13 +163,13 @@ class DailyAffirmationCard extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Icon(
-              PhosphorIcons.heart(PhosphorIconsStyle.regular),
+              PhosphorIcons.heart,
               color: Theme.of(context).colorScheme.onSecondary,
               size: 16,
             ),
             const SizedBox(width: 12),
             Icon(
-              PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
+              PhosphorIcons.shareNetwork,
               color: Theme.of(context).colorScheme.onSecondary,
               size: 16,
             ),

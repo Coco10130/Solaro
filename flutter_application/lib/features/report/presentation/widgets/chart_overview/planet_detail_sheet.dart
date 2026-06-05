@@ -7,7 +7,7 @@ import 'package:flutter_application/features/report/domain/entity/natal_planet_d
 import 'package:flutter_application/features/report/presentation/bloc/natal_planet_details/natal_planet_details_bloc.dart';
 import 'package:flutter_application/features/report/presentation/bloc/natal_planet_details/natal_planet_details_event.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../bloc/natal_planet_details/natal_planet_details_state.dart';
 
@@ -63,7 +63,7 @@ class PlanetDetailSheet extends StatelessWidget {
       children: [
         const SizedBox(height: 24),
         Icon(
-          PhosphorIcons.warningCircle(PhosphorIconsStyle.regular),
+          PhosphorIcons.warningCircle,
           size: 56,
           color: Theme.of(context).colorScheme.error,
         ),

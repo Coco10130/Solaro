@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../config/theme/app_text_styles.dart';
 
@@ -45,7 +45,7 @@ class ComingSoonModal extends StatelessWidget {
                 ).colorScheme.primary.withValues(alpha: 0.1),
               ),
               child: Icon(
-                PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+                PhosphorIcons.sparkleFill,
                 size: 36,
                 color: Theme.of(context).colorScheme.primary,
               ),
@@ -82,7 +82,7 @@ class ComingSoonModal extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
-                    PhosphorIcons.clockCountdown(PhosphorIconsStyle.regular),
+                    PhosphorIcons.clockCountdown,
                     size: 18,
                     color: Theme.of(context).colorScheme.primary,
                   ),

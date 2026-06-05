@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/di/dependency_injection.dart';
 import '../../../../core/presentation/ui/primary_button.dart';
@@ -131,7 +131,7 @@ class _MatchView extends StatelessWidget {
 
     return PrimaryButton(
       label: 'Calculate Synergy',
-      icon: Icon(PhosphorIconsFill.sparkle, color: Colors.amber, size: 20),
+      icon: Icon(PhosphorIcons.sparkleFill, color: Colors.amber, size: 20),
       onTap: () {
         if (isValid) {
           context.push('/match-loading', extra: matchDetailsState.matchEntity);

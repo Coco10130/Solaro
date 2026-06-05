@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
 import 'package:flutter_application/features/explore/presentation/widgets/confirmation_dialog.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class CheckoutSheet extends StatelessWidget {
   const CheckoutSheet({super.key});
@@ -54,7 +54,7 @@ class CheckoutSheet extends StatelessWidget {
                             color: primaryColor.withValues(alpha: 0.12),
                           ),
                           child: Icon(
-                            PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
+                            PhosphorIcons.sparkleFill,
                             color: primaryColor,
                             size: 32,
                           ),

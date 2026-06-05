@@ -5,7 +5,7 @@ import 'package:flutter_application/features/personalization/presentation/bloc/p
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_event.dart';
 import 'package:flutter_application/features/personalization/presentation/bloc/personalization/personalization_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../widgets/personalization_header.dart';
 

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
 import '../../../auth/presentation/bloc/current_user/current_user_state.dart';
@@ -86,7 +86,7 @@ class MatchHeader extends StatelessWidget {
       ),
       child: currentUserState.userEntity?.userImage == null
           ? Icon(
-              PhosphorIcons.user(PhosphorIconsStyle.regular),
+              PhosphorIcons.user,
               size: 14,
               color: Theme.of(context).colorScheme.onSecondary,
             )

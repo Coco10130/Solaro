@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class CustomInputField extends StatefulWidget {
   final String hintText;
@@ -96,8 +96,8 @@ class _CustomInputFieldState extends State<CustomInputField>
                         angle: _rotationAnimation.value * 3.14159,
                         child: Icon(
                           _obscureText
-                              ? PhosphorIcons.eyeClosed(PhosphorIconsStyle.bold)
-                              : PhosphorIcons.eye(PhosphorIconsStyle.bold),
+                              ? PhosphorIcons.eyeClosedBold
+                              : PhosphorIcons.eyeBold,
                           color: Theme.of(context).colorScheme.onTertiary,
                           size: 20,
                         ),

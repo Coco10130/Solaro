@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../features/auth/presentation/bloc/current_user/current_user_bloc.dart';
 import '../../../features/auth/presentation/bloc/current_user/current_user_state.dart';
@@ -80,10 +80,7 @@ class Header extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         report
-            ? _buildContainer(
-                context,
-                PhosphorIcons.shareNetwork(PhosphorIconsStyle.regular),
-              )
+            ? _buildContainer(context, PhosphorIcons.shareNetwork)
             : SizedBox.shrink(),
 
         // explore
@@ -92,7 +89,6 @@ class Header extends StatelessWidget {
         //         PhosphorIcons.bagSimple(PhosphorIconsStyle.regular),
         //       )
         //     : SizedBox.shrink(),
-
         const SizedBox(width: 16),
 
         GestureDetector(
@@ -135,7 +131,7 @@ class Header extends StatelessWidget {
       ),
       child: currentUserState.userEntity?.userImage == null
           ? Icon(
-              PhosphorIcons.user(PhosphorIconsStyle.regular),
+              PhosphorIcons.user,
               size: 14,
               color: Theme.of(context).colorScheme.onSecondary,
             )

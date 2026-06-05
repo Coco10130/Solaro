@@ -8,7 +8,7 @@ import 'package:flutter_application/features/personalization/presentation/widget
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_text_form_field.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/searched_places.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../bloc/personalization/personalization_bloc.dart';
 import '../bloc/personalization/personalization_state.dart';
