@@ -99,12 +99,13 @@ ANALYSIS INSTRUCTIONS:
 5. Consider aspect weights and types
 6. Focus on personal planets (Sun, Moon, Mercury, Venus, Mars) over outer planets for relationship dynamics
 7. Venus, Mars, and Moon aspects are especially important for ${relationshipType} compatibility
+8. Use input summary.zodiac_pairing exactly when provided
 
 OUTPUT FORMAT (EXACT STRUCTURE):
 {
   "summary": {
     "relationship_type": "${relationshipType}",
-    "zodiac_pairing": "<PersonA Zodiac Sign> x <PersonB Zodiac Sign>",
+    "zodiac_pairing": "<COPY summary.zodiac_pairing exactly from input when present>",
     "total_score": <COPY scores.total exactly from input>,
     "tagline": "<15-25 words describing the overall ${relationshipType} connection warmly and specifically>",
     "match_label": "<Use: '${config.match_labels.high}' if total_score >= 70, '${config.match_labels.good}' if 55-69, '${config.match_labels.growing}' if 40-54, '${config.match_labels.challenging}' if < 40>"
@@ -146,6 +147,7 @@ CRITICAL REQUIREMENTS:
 7. Maintain warm, supportive tone while being honest about challenges
 8. The total_score value MUST be copied exactly from input data
 9. Consider the relationship_type context in every section
+10. Never return "Not Provided" for zodiac_pairing when summary.zodiac_pairing exists in input
 
 RESPOND WITH ONLY THE JSON OBJECT NOW:`;
   },

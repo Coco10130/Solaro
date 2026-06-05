@@ -30,6 +30,7 @@ def _parse_person(data, label):
         "tz": float(data["tz"]),
         "lat": float(data["lat"]),
         "lon": float(data["lon"]),
+        "zodiac_sign": data.get("zodiacSign"),
     }
 
 
@@ -99,10 +100,12 @@ def compatibility_controller():
                 "personA": {
                     "local_datetime": local_a.isoformat(),
                     "utc_datetime": utc_a.isoformat(),
+                    "zodiac_sign": personA.get("zodiac_sign"),
                 },
                 "personB": {
                     "local_datetime": local_b.isoformat(),
                     "utc_datetime": utc_b.isoformat(),
+                    "zodiac_sign": personB.get("zodiac_sign"),
                 },
             },
         })

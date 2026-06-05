@@ -9,9 +9,11 @@ function parseBirthData(person) {
 
   let hour = 12;
   let minute = 0;
+  const hasBirthTime =
+    typeof person.birthTime === "string" && person.birthTime.trim().length > 0;
 
-  if (person.birthTime) {
-    const timeParts = person.birthTime.split(":").map(Number);
+  if (hasBirthTime) {
+    const timeParts = person.birthTime.trim().split(":").map(Number);
     hour = timeParts[0];
     minute = timeParts[1] || 0;
   }
@@ -25,7 +27,8 @@ function parseBirthData(person) {
     lat: person.lat,
     lon: person.lon,
     tz: getTimezoneOffset(person.timezone),
-    hasBirthTime: !!person.birthTime,
+    hasBirthTime,
+    zodiacSign: person.zodiacSign || null,
   };
 }
 
