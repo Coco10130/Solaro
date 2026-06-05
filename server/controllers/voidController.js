@@ -8,6 +8,8 @@ const tokenDecode = require("../helpers/tokenDecoderHelper");
 // const voidPrompts = require("../config/voidPrompts");
 const { DateTime } = require("luxon");
 
+const FREE_DAILY_QUESTION_LIMIT = 3;
+
 // const getCategories = async (req, res) => {
 //   try {
 //     const categories = Object.entries(voidPrompts.categories).map(
@@ -235,17 +237,8 @@ const askQuestion = async (req, res) => {
     const userId = userToken.id;
     const { question, timezone } = req.body;
 
-    // if (!category) throw new HttpError("Category is required", 400);
     if (!question) throw new HttpError("Question is required", 400);
     if (!timezone) throw new HttpError("Timezone is required", 400);
-
-    // const validCategories = ["love", "social", "work", "self"];
-    // if (!validCategories.includes(category.toLowerCase())) {
-    //   throw new HttpError(
-    //     "Invalid category. Use: love, social, work, or self",
-    //     400,
-    //   );
-    // }
 
     const userDetails = await UserDetails.findOne({ user_id: userId });
 
@@ -257,7 +250,28 @@ const askQuestion = async (req, res) => {
     }
 
     const localDate = DateTime.now().setZone(timezone).toISODate();
-    if (!localDate) throw new HttpError("Invalid timezone", 400);
+
+    if (!localDate) {
+      throw new HttpError("Invalid timezone", 400);
+    }
+
+    const isFreeUser =
+      userDetails.subscription_tier === "free" ||
+      userDetails.subscription_status !== "active";
+
+    if (isFreeUser) {
+      const todayQuestionCount = await VoidInsight.countDocuments({
+        user_id: userId,
+        local_date: localDate,
+      });
+
+      if (todayQuestionCount >= FREE_DAILY_QUESTION_LIMIT) {
+        throw new HttpError(
+          "You have reached your free daily question limit. Please upgrade to continue asking questions.",
+          403,
+        );
+      }
+    }
 
     const insight = await groqService.generateVoidInsight(question, {
       zodiac_sign: userDetails.zodiac_sign,
@@ -275,10 +289,8 @@ const askQuestion = async (req, res) => {
       });
     }
 
-    // Save to history and get the ID
     const savedInsight = await VoidInsight.create({
       user_id: userId,
-      // category: category.toLowerCase(),
       question,
       insight: insight.message,
       local_date: localDate,
@@ -288,7 +300,6 @@ const askQuestion = async (req, res) => {
       success: true,
       data: {
         _id: savedInsight._id,
-        // category: category.toLowerCase(),
         question,
         insight: insight.message,
         cosmic_context: insight.cosmic_context,
@@ -297,9 +308,16 @@ const askQuestion = async (req, res) => {
     });
   } catch (error) {
     if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
+      return res.status(error.statusCode).json({
+        success: false,
+        errorMessage: error.message,
+      });
     }
-    return res.status(500).json({ serverError: error.message });
+
+    return res.status(500).json({
+      success: false,
+      serverError: error.message,
+    });
   }
 };
 

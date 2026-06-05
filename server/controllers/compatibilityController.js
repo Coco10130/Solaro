@@ -12,6 +12,8 @@ const {
   findWorstMatch,
 } = require("../helpers/compatibilityHelper");
 
+const FREE_COMPATIBILITY_LIMIT = 3;
+
 const manualCompatibilityCheck = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -22,16 +24,35 @@ const manualCompatibilityCheck = async (req, res) => {
     const personBImage = req.files.personBImage?.[0];
 
     if (!personB) {
-      throw new HttpError("personA and personB data are required", 400);
+      throw new HttpError("Person B data is required", 400);
     }
 
-    if (!personBImage) throw new HttpError("Person B Image is required", 400);
+    if (!personBImage) {
+      throw new HttpError("Person B Image is required", 400);
+    }
 
     const user = await User.findById(userId).lean();
     if (!user) throw new HttpError("User not found", 404);
 
     const userDetails = await UserDetails.findOne({ user_id: userId }).lean();
     if (!userDetails) throw new HttpError("User details not found", 404);
+
+    const isFreeUser =
+      userDetails.subscription_tier === "free" ||
+      userDetails.subscription_status !== "active";
+
+    if (isFreeUser) {
+      const compatibilityCount = await MatchHistory.countDocuments({
+        user_id: userId,
+      });
+
+      if (compatibilityCount >= FREE_COMPATIBILITY_LIMIT) {
+        throw new HttpError(
+          "You have reached your free compatibility check limit. Please upgrade to continue.",
+          403,
+        );
+      }
+    }
 
     const birthPlace = userDetails.birth_place;
 
@@ -50,8 +71,9 @@ const manualCompatibilityCheck = async (req, res) => {
         relationshipType,
       );
 
-    if (!compatibilityCalculations)
+    if (!compatibilityCalculations) {
       throw new HttpError("Missing compatibility calculations", 404);
+    }
 
     const interpretedCompatibility =
       await groqService.interpretCompatibilityCalculation(
@@ -74,27 +96,38 @@ const manualCompatibilityCheck = async (req, res) => {
     };
 
     const savedMatch = await MatchHistory.create(saveMatchData);
+
     const populatedMatch = await MatchHistory.findById(savedMatch._id)
-      .populate("user_id", "user_name user_image")
+      .populate("user_id", "user_name user_image full_name")
       .lean();
 
     const responseData = {
       _id: populatedMatch._id,
       compatibility_data: populatedMatch.compatibility_data,
       personA: {
-        name: populatedMatch.user_id.user_name,
+        name:
+          populatedMatch.user_id.user_name || populatedMatch.user_id.full_name,
         image: populatedMatch.user_id.user_image,
       },
       personB: populatedMatch.personB,
     };
 
-    return res.status(200).json({ data: responseData });
+    return res.status(200).json({
+      success: true,
+      data: responseData,
+    });
   } catch (error) {
     if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
+      return res.status(error.statusCode).json({
+        success: false,
+        errorMessage: error.message,
+      });
     }
 
-    return res.status(500).json({ serverError: error.message });
+    return res.status(500).json({
+      success: false,
+      serverError: error.message,
+    });
   }
 };
 
