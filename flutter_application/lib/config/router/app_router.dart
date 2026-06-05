@@ -9,6 +9,7 @@ import 'package:flutter_application/features/auth/presentation/pages/forgot_pass
 import 'package:flutter_application/core/presentation/pages/welcome_page.dart';
 import 'package:flutter_application/features/explore/presentation/pages/deep_dives_page.dart';
 import 'package:flutter_application/features/explore/presentation/pages/premium_report_page.dart';
+import 'package:flutter_application/features/explore/presentation/widgets/processing_page.dart';
 import 'package:flutter_application/features/home/presentation/pages/home_page.dart';
 import 'package:flutter_application/features/personalization/presentation/widgets/personalization_layout.dart';
 import 'package:flutter_application/features/report/presentation/pages/all_saved_matches.dart';
@@ -81,6 +82,7 @@ class AppRouter {
       _fade('/ask-the-stars', AskTheStarsPage()),
 
       _fade('/premium-report', const PremiumReportPage()),
+      _slide('/processing', const ProcessingPage()),
 
       // ─── Extra (with params) ───────────────────────────────────────────────
       GoRoute(

@@ -26,7 +26,7 @@ class HouseRingPainter {
       // Cusp spoke
       ChartPaintHelpers.drawSpoke(
         canvas, center, innerR, outerR, startA,
-        ChartConstants.goldBase.withValues(alpha: isAngular ? 0.45 : 0.18),
+        ChartConstants.accentBase.withValues(alpha: isAngular ? 0.45 : 0.18),
         isAngular ? 1.1 : 0.5,
       );
 
@@ -38,7 +38,7 @@ class HouseRingPainter {
         canvas,
         '${i + 1}',
         ChartPaintHelpers.pointAt(center, midR, midA),
-        ChartConstants.goldBase.withValues(alpha: 0.42),
+        ChartConstants.accentBase.withValues(alpha: 0.42),
         fs,
       );
     }
@@ -56,7 +56,7 @@ class HouseRingPainter {
   ) {
     final axisR = (outerR + innerR) / 2;
     final fs    = (outerR - innerR) * 0.44;
-    final color = ChartConstants.goldLight.withValues(alpha: 0.65);
+    final color = ChartConstants.accentLight.withValues(alpha: 0.65);
 
     ChartPaintHelpers.drawText(
       canvas, 'AC',
@@ -84,7 +84,7 @@ class HouseRingPainter {
       final isAngular = i % 3 == 0;
       ChartPaintHelpers.drawSpoke(
         canvas, center, innerR, outerR, a,
-        ChartConstants.goldBase.withValues(alpha: isAngular ? 0.32 : 0.13),
+        ChartConstants.accentBase.withValues(alpha: isAngular ? 0.32 : 0.13),
         isAngular ? 0.9 : 0.4,
       );
     }

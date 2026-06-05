@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/features/explore/presentation/widgets/checkout_sheet.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -723,7 +724,19 @@ class PremiumReportPage extends StatelessWidget {
                 Expanded(
                   child: PrimaryButton(
                     label: 'Unlock Full Report',
-                    onTap: () {},
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        useRootNavigator: true,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        barrierColor: Colors.black.withValues(alpha: 0.6),
+                        builder: (context) => BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                          child: CheckoutSheet(),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ],

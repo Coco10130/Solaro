@@ -35,9 +35,6 @@ class ChartConstants {
   static const Color labelSecondary = Color(0xFF94A3C4); // darkTextSecondary
   static const Color strokeBase = Color(0xFF334155); // darkBorder
 
-  static const Color goldBase = Color(0xFFFFFFFF);
-  static const Color goldLight = Color(0xFFFFFFFF);
-
   // Fire / Earth / Air / Water — purple-family palette
   static const List<Color> elementColors = [
     Color(0xFFB06BFF), // Fire   – warm violet-rose

@@ -5,14 +5,18 @@ class PrimaryButton extends StatefulWidget {
   final String label;
   final VoidCallback? onTap;
   final Icon? icon;
+  final bool isIconRight;
   final bool isDisabled;
+  final double radius;
 
   const PrimaryButton({
     super.key,
     required this.label,
     required this.onTap,
     this.icon,
-    this.isDisabled = false, 
+    this.isDisabled = false,
+    this.radius = 500,
+    this.isIconRight = false,
   });
 
   @override
@@ -40,7 +44,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(500),
+            borderRadius: BorderRadius.circular(widget.radius),
             color: disabled
                 ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.4)
                 : _isPressed
@@ -50,7 +54,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (widget.icon != null) ...[
+              if (widget.icon != null && !widget.isIconRight) ...[
                 widget.icon!,
                 const SizedBox(width: 8),
               ],
@@ -61,6 +65,10 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                   color: Colors.white.withValues(alpha: disabled ? 0.6 : 1.0),
                 ),
               ),
+              if (widget.isIconRight) ...[
+                const SizedBox(width: 8),
+                widget.icon!,
+              ],
             ],
           ),
         ),

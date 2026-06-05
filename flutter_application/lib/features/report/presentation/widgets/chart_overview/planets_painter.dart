@@ -28,7 +28,9 @@ class PlanetsPainter {
       var diff = angles[i] - angles[i - 1];
       // Normalise to [-2π, 0]
       int guard = 0;
-      while (diff > 1e-9 && guard++ < 100) diff -= 2 * pi;
+      while (diff > 1e-9 && guard++ < 100) {
+        diff -= 2 * pi;
+      }
       if (diff.abs() < ChartConstants.minPlanetGap) {
         angles[i] = angles[i - 1] - ChartConstants.minPlanetGap;
       }
@@ -45,7 +47,7 @@ class PlanetsPainter {
       canvas.drawLine(
         ChartPaintHelpers.pointAt(center, constInnerR * 0.99, trueAngle),
         ChartPaintHelpers.pointAt(center, ringR + 10, trueAngle),
-        ChartPaintHelpers.stroke(ChartConstants.goldBase.withValues(alpha: 0.25), 0.6),
+        ChartPaintHelpers.stroke(ChartConstants.accentBase.withValues(alpha: 0.25), 0.6),
       );
 
       if (isSel) {
@@ -66,7 +68,7 @@ class PlanetsPainter {
       } else {
         canvas.drawCircle(
           pos, 9,
-          ChartPaintHelpers.fill(ChartConstants.goldBase.withValues(alpha: 0.07)),
+          ChartPaintHelpers.fill(ChartConstants.accentBase.withValues(alpha: 0.07)),
         );
       }
 
@@ -75,7 +77,7 @@ class PlanetsPainter {
         canvas,
         planet.symbol,
         pos,
-        isSel ? planet.color : ChartConstants.goldBase.withValues(alpha: 0.72),
+        isSel ? planet.color : ChartConstants.accentBase.withValues(alpha: 0.72),
         isSel ? 15.0 : 13.0,
       );
     }
