@@ -3,6 +3,10 @@ const User = require("../models/userModel");
 const UserDetails = require("../models/userDetailsModel");
 const HttpError = require("../utils/httpErrorUtil");
 const tokenDecode = require("../helpers/tokenDecoderHelper");
+const {
+  getInvoiceClientSecret,
+  getInvoiceId,
+} = require("../helpers/stripeInvoiceHelper");
 
 const createCheckoutSession = async (req, res) => {
   try {
@@ -40,31 +44,48 @@ const createCheckoutSession = async (req, res) => {
       await userDetails.save();
     }
 
-    const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
+    const subscription = await stripe.subscriptions.create({
       customer: stripeCustomerId,
-      line_items: [
+      items: [
         {
           price: process.env.STRIPE_PRICE_ID,
-          quantity: 1,
         },
       ],
-      success_url: `${process.env.SERVER_URL}api/stripe/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.SERVER_URL}api/stripe/cancel`,
+      payment_behavior: "default_incomplete",
+      payment_settings: {
+        save_default_payment_method: "on_subscription",
+      },
       metadata: {
         userId: userId.toString(),
       },
-      subscription_data: {
-        metadata: {
-          userId: userId.toString(),
-        },
-      },
+      expand: ["latest_invoice"],
     });
+
+    const invoiceId = getInvoiceId(subscription.latest_invoice);
+    const invoice = invoiceId
+      ? await stripe.invoices.retrieve(invoiceId, {
+          expand: [
+            "confirmation_secret",
+            "payments.data.payment.payment_intent",
+          ],
+        })
+      : subscription.latest_invoice;
+
+    const clientSecret = getInvoiceClientSecret(invoice);
+
+    if (!clientSecret) {
+      throw new HttpError(
+        "Unable to create payment intent client secret.",
+        500,
+      );
+    }
 
     return res.status(200).json({
       success: true,
       data: {
-        checkoutUrl: session.url,
+        id: invoice.id,
+        checkoutUrl: invoice?.hosted_invoice_url || null,
+        client_secret: clientSecret,
       },
     });
   } catch (error) {
