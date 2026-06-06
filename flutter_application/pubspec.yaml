@@ -67,6 +67,28 @@ dev_dependencies:
     sdk: flutter
   objectbox_generator: ^5.3.2
 
+flutter_native_splash:
+  color: "#F8F7FC"
+  image: assets/logo/logo_light_mode.png
+  color_dark: "#0F1626"
+  image_dark: assets/logo/logo_dark_mode.png
+
+  android_12:
+    image: assets/logo/logo_light_mode.png
+    image_dark: assets/logo/logo_dark_mode.png
+
+  android: true
+  ios: true
+  web: false
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/logo/logo_light_mode.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#F8F7FC"
+  adaptive_icon_foreground: "assets/logo/logo_light_mode.png"
+
 flutter:
   uses-material-design: true
 
@@ -74,6 +96,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/fonts/
+    - assets/logo/
 
   fonts:
     - family: Inter

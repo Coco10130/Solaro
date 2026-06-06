@@ -16,16 +16,17 @@ class TransitBloc extends Bloc<TransitEvent, TransitState> {
     Emitter<TransitState> emit,
   ) async {
     emit(state.copyWith(status: TransitStateStatus.loading));
-    await Future.delayed(const Duration(seconds: 5));
     try {
       final result = await getTransitUseCase.call();
       result.fold(
-        (failure) => emit(
-          state.copyWith(
-            status: TransitStateStatus.error,
-            errorMessage: failure.message,
-          ),
-        ),
+        (failure) {
+          emit(
+            state.copyWith(
+              status: TransitStateStatus.error,
+              errorMessage: failure.message,
+            ),
+          );
+        },
         (data) => emit(
           state.copyWith(
             status: TransitStateStatus.success,

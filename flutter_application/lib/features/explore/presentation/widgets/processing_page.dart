@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/dependency_injection.dart';
 import '../../../../core/presentation/ui/loading/custom_loading_page.dart';
@@ -42,7 +43,8 @@ class ProcessingPage extends StatelessWidget {
     CheckoutSessionState state,
   ) async {
     if (state.status == CheckoutSessionStateStatus.failure) {
-      snackBar(context, "${state.errorMessage}");
+      context.pop();
+      snackBar(context, "${state.errorMessage}", type: SnackbarType.error);
     } else if (state.status == CheckoutSessionStateStatus.success) {
       final isDark = Theme.of(context).brightness == Brightness.dark;
       try {
@@ -80,7 +82,7 @@ class ProcessingPage extends StatelessWidget {
             barrierColor: Colors.black.withValues(alpha: 0.5),
             builder: (context) {
               return BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
                 child: const SuccessSheet(
                   label: "Purchase Successful",
                   subLabel:
@@ -92,10 +94,20 @@ class ProcessingPage extends StatelessWidget {
         }
       } on StripeException catch (e) {
         if (!context.mounted) return;
-        snackBar(context, "Payment failed: ${e.error.localizedMessage}");
+        context.pop();
+        snackBar(
+          context,
+          "Payment failed: ${e.error.localizedMessage}",
+          type: SnackbarType.error,
+        );
       } catch (e) {
         if (!context.mounted) return;
-        snackBar(context, "An unexpected error occurred: $e");
+        context.pop();
+        snackBar(
+          context,
+          "An unexpected error occurred: $e",
+          type: SnackbarType.error,
+        );
       }
     }
   }

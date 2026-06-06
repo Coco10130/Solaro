@@ -141,15 +141,8 @@ class CheckoutSheet extends StatelessWidget {
 
                         _paymentMethodCard(
                           context,
-                          "Apple Pay",
-                          Icons.apple,
-                          false,
-                        ),
-                        const SizedBox(height: 6),
-                        _paymentMethodCard(
-                          context,
-                          "G-CASH",
-                          Icons.money,
+                          "Stripe",
+                          PhosphorIcons.stripeLogoFill,
                           true,
                         ),
 
@@ -266,7 +259,12 @@ class CheckoutSheet extends StatelessWidget {
         children: [
           Icon(icon),
           const SizedBox(width: 12),
-          Expanded(child: Text(paymentMethod)),
+          Expanded(
+            child: Text(
+              paymentMethod,
+              style: AppTextStyles.bodySemiBold(context),
+            ),
+          ),
           Icon(
             isCheck ? Icons.check_circle : Icons.check_circle_outline,
             color: Theme.of(context).colorScheme.primary,

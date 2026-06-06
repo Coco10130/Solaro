@@ -17,6 +17,7 @@ import '../bloc/daily_horoscope/daily_horoscope_bloc.dart';
 import '../bloc/daily_horoscope/daily_horoscope_event.dart';
 import '../bloc/personal_number/personal_number_bloc.dart';
 import '../bloc/personal_number/personal_number_event.dart';
+import '../bloc/transit/transit_event.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -44,6 +45,7 @@ class _HomePageState extends State<HomePage> {
           context.read<DailyHoroscopeBloc>().add(GetDailyHoroscopeEvent());
           context.read<DailyAffirmationBloc>().add(GetDailyAffirmationEvent());
           context.read<PersonalNumberBloc>().add(GetPersonalNumberEvent());
+          context.read<TransitBloc>().add(GetTransitEvent());
         },
         child: CustomScrollView(
           clipBehavior: Clip.none,

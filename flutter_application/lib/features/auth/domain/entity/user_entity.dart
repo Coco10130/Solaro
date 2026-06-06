@@ -34,6 +34,8 @@ class UserDetailsEntity extends Equatable {
   final String relationshipStatus;
   final BirthPlaceEntity birthPlace;
   final String zodiacSign;
+  final String subscriptionTier;
+  final String subscriptionStatus;
 
   const UserDetailsEntity({
     required this.birthDate,
@@ -41,6 +43,8 @@ class UserDetailsEntity extends Equatable {
     required this.relationshipStatus,
     required this.birthPlace,
     required this.zodiacSign,
+    required this.subscriptionTier,
+    required this.subscriptionStatus,
   });
 
   @override
@@ -50,6 +54,8 @@ class UserDetailsEntity extends Equatable {
     relationshipStatus,
     birthPlace,
     zodiacSign,
+    subscriptionTier,
+    subscriptionStatus,
   ];
 }
 

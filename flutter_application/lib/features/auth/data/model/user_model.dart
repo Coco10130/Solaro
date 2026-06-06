@@ -31,6 +31,8 @@ class UserDetailsModel extends UserDetailsEntity {
     required super.relationshipStatus,
     required super.birthPlace,
     required super.zodiacSign,
+    required super.subscriptionTier,
+    required super.subscriptionStatus,
   });
 
   factory UserDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -40,6 +42,8 @@ class UserDetailsModel extends UserDetailsEntity {
       relationshipStatus: json['relationship_status'],
       birthPlace: BirthPlaceModel.fromJson(json['birth_place']),
       zodiacSign: json['zodiac_sign'],
+      subscriptionTier: json['subscription_tier'],
+      subscriptionStatus: json['subscription_status'],
     );
   }
 }

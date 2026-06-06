@@ -34,14 +34,14 @@ class NotificationBanner extends StatelessWidget {
     if (transits == null || transits.isEmpty) {
       return const SizedBox.shrink();
     }
-    // return Column(
-    //   spacing: 16,
-    //   children: transits
-    //       .map((item) => _buildCard(context, item.aspect, item.description))
-    //       .toList(),
-    // );
-    final item = transits.first;
-    return _buildCard(context, item.aspect, item.description);
+    return Column(
+      spacing: 16,
+      children: transits
+          .map((item) => _buildCard(context, item.aspect, item.description))
+          .toList(),
+    );
+    // final item = transits.first;
+    // return _buildCard(context, item.aspect, item.description);
   }
 
   Widget _buildCard(BuildContext context, String aspect, String description) {
@@ -76,12 +76,7 @@ class NotificationBanner extends StatelessWidget {
             border: Border.all(color: Theme.of(context).dividerColor),
             borderRadius: BorderRadius.circular(500),
           ),
-          child: Center(
-            child: Icon(
-              PhosphorIcons.caretDown,
-              size: 16,
-            ),
-          ),
+          child: Center(child: Icon(PhosphorIcons.caretDown, size: 16)),
         ),
       ],
     );

@@ -16,7 +16,7 @@ class TransitModel extends TransitEntity {
       aspect: json['aspect'],
       description: json['description'],
       natalPlanet: json['natal_planet'],
-      orb: json['orb'],
+      orb: (json['orb'] as num).toDouble(),
       orbDisplay: json['orb_display'],
       transitPlanet: json['transit_planet'],
       type: json['type'],
