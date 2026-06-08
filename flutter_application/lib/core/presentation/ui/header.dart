@@ -28,11 +28,28 @@ class Header extends StatelessWidget {
                 : Expanded(
                     child: FadeInLeft(
                       delay: const Duration(milliseconds: 50),
-                      child: Text(
-                        'SOLARO',
-                        style: AppTextStyles.captionBold(context).copyWith(
-                          color: Theme.of(context).colorScheme.onSecondary,
-                          letterSpacing: 3,
+                      child: GestureDetector(
+                        onTap: () {
+                          context.push('/profile');
+                        },
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Container(
+                            padding: const EdgeInsets.all(2),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Theme.of(context).cardColor,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.deepPurple.withValues(
+                                    alpha: 0.12,
+                                  ),
+                                  blurRadius: 12,
+                                ),
+                              ],
+                            ),
+                            child: _buildUserImage(context, currentUserState),
+                          ),
                         ),
                       ),
                     ),
@@ -93,22 +110,9 @@ class Header extends StatelessWidget {
 
         GestureDetector(
           onTap: () {
-            context.push('/profile');
+            context.push('/notification');
           },
-          child: Container(
-            padding: const EdgeInsets.all(2),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Theme.of(context).cardColor,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.deepPurple.withValues(alpha: 0.12),
-                  blurRadius: 12,
-                ),
-              ],
-            ),
-            child: _buildUserImage(context, currentUserState),
-          ),
+          child: _buildContainer(context, PhosphorIcons.bell),
         ),
       ],
     );

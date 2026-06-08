@@ -29,6 +29,7 @@ import '../../features/match/presentation/pages/match_loading_page.dart';
 import '../../features/match/presentation/pages/match_page.dart';
 import '../../features/match/presentation/pages/match_result_page.dart';
 import '../../features/auth/presentation/pages/onboarding_layout.dart';
+import '../../features/notification/presentation/pages/notification_page.dart';
 import '../../features/personalization/domain/entity/user_details_entity.dart';
 import '../../features/personalization/presentation/pages/create_user_details.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -83,6 +84,7 @@ class AppRouter {
 
       _fade('/premium-report', const PremiumReportPage()),
       _slide('/processing', const ProcessingPage()),
+      _slide('/notification', const NotificationPage()),
 
       // ─── Extra (with params) ───────────────────────────────────────────────
       GoRoute(
