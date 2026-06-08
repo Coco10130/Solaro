@@ -1,5 +1,6 @@
 const stripe = require("../lib/stripe");
 const UserDetails = require("../models/userDetailsModel");
+const { createUserNotification } = require("../services/notificationService");
 
 const getPeriodEndDate = (subscription) => {
   const timestamp =
@@ -9,6 +10,15 @@ const getPeriodEndDate = (subscription) => {
   return timestamp ? new Date(timestamp * 1000) : null;
 };
 
+const createSubscriptionNotification = async (userId) => {
+  await createUserNotification({
+    userId,
+    type: "purchase",
+    title: "Subscription activated",
+    body: "Your premium subscription is now active. Enjoy your unlocked astrology features.",
+  });
+};
+
 const activateSubscription = async (subscription, fallbackUserId) => {
   const userId = subscription.metadata?.userId || fallbackUserId;
 
@@ -16,6 +26,11 @@ const activateSubscription = async (subscription, fallbackUserId) => {
     console.log("No userId found in subscription metadata.");
     return;
   }
+
+  const currentUserDetails = await UserDetails.findOne({ user_id: userId });
+  const wasAlreadyActive =
+    currentUserDetails?.subscription_tier === "premium" &&
+    currentUserDetails?.subscription_status === "active";
 
   const updatedUserDetails = await UserDetails.findOneAndUpdate(
     { user_id: userId },
@@ -27,9 +42,13 @@ const activateSubscription = async (subscription, fallbackUserId) => {
       subscription_current_period_end: getPeriodEndDate(subscription),
     },
     {
-      new: true,
+      returnDocument: "after",
     },
   );
+
+  if (updatedUserDetails && !wasAlreadyActive) {
+    await createSubscriptionNotification(userId);
+  }
 };
 
 const cancelSubscription = async (subscription) => {

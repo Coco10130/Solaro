@@ -26,6 +26,7 @@ const houseRoute = require("./routes/houseRoute");
 const chartRoute = require("./routes/chartRoute.js");
 const subscriptionRoutes = require("./routes/subscriptionRoute.js");
 const stripeWebhookRoutes = require("./routes/stripeWebhookRoute.js");
+const { startNotificationJob } = require("./jobs/notificationJob.js");
 
 const { app, server } = require("./lib/socket");
 
@@ -81,6 +82,7 @@ mongoose
   .connect(process.env.MONGODB_URI)
   .then(async () => {
     console.log("Connected to MongoDB");
+    startNotificationJob();
 
     server.listen(port, () => {
       console.log(`Server is running on port ${port}`);
