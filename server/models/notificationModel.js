@@ -2,29 +2,17 @@ const mongoose = require("mongoose");
 
 const NotificationSchema = new mongoose.Schema(
   {
-    receiver_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      required: true,
-      ref: "User",
-      alias: "receiverId",
-    },
-
-    sender_id: {
+    user_id: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       default: null,
-      alias: "senderId",
+      alias: "userId",
     },
 
     type: {
       type: String,
-      enum: ["user", "system"],
+      enum: ["horoscope", "reading", "lucky_date", "cosmic", "purchase"],
       required: true,
-    },
-
-    image: {
-      type: String,
-      default: null,
     },
 
     title: {
@@ -32,15 +20,9 @@ const NotificationSchema = new mongoose.Schema(
       required: true,
     },
 
-    content: {
+    body: {
       type: String,
       required: true,
-    },
-
-    action_url: {
-      type: String,
-      default: null,
-      alias: "actionUrl",
     },
 
     is_read: {
@@ -54,7 +36,7 @@ const NotificationSchema = new mongoose.Schema(
       createdAt: "created_at",
       updatedAt: "updated_at",
     },
-  }
+  },
 );
 
 const Notification = mongoose.model("Notification", NotificationSchema);
