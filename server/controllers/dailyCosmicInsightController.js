@@ -40,30 +40,30 @@ const getDailyCosmicInsight = async (req, res) => {
   }
 };
 
-const getCustomDailyCosmicInsight = async (req, res) => {
-  try {
-    const { cosmicSignals, userProfile } = req.body;
+// const getCustomDailyCosmicInsight = async (req, res) => {
+//   try {
+//     const { cosmicSignals, userProfile } = req.body;
 
-    const signals = cosmicSignals || (await AstrologyService.cosmicSignals());
+//     const signals = cosmicSignals || (await AstrologyService.cosmicSignals());
 
-    const insight = await groqService.generateDailyCosmicInsight(
-      signals,
-      userProfile || null,
-    );
+//     const insight = await groqService.generateDailyCosmicInsight(
+//       signals,
+//       userProfile || null,
+//     );
 
-    return res.status(200).json({
-      success: true,
-      data: insight,
-    });
-  } catch (error) {
-    if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
-    }
-    return res.status(500).json({
-      serverError: error.message,
-    });
-  }
-};
+//     return res.status(200).json({
+//       success: true,
+//       data: insight,
+//     });
+//   } catch (error) {
+//     if (error instanceof HttpError) {
+//       return res.status(error.statusCode).json({ errorMessage: error.message });
+//     }
+//     return res.status(500).json({
+//       serverError: error.message,
+//     });
+//   }
+// };
 
 const getDailyChallenges = async (req, res) => {
   try {
@@ -104,6 +104,6 @@ const getDailyChallenges = async (req, res) => {
 
 module.exports = {
   getDailyCosmicInsight,
-  getCustomDailyCosmicInsight,
+  // getCustomDailyCosmicInsight,
   getDailyChallenges,
 };

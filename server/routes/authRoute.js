@@ -15,25 +15,25 @@ const {
 router.use(authRateLimiter);
 
 // Start Google login
-router.get(
-  "/v1/google/login",
-  passport.authenticate("google", {
-    scope: ["profile", "email"],
-    prompt: "select_account",
-  }),
-);
+// router.get(
+//   "/v1/google/login",
+//   passport.authenticate("google", {
+//     scope: ["profile", "email"],
+//     prompt: "select_account",
+//   }),
+// );
 
 // Start Apple login
 router.get("/v1/apple/login", passport.authenticate("apple"));
 
 // Google callback
-router.get(
-  "/v1/google/callback",
-  passport.authenticate("google", {
-    session: false,
-  }),
-  googleAuthCallback,
-);
+// router.get(
+//   "/v1/google/callback",
+//   passport.authenticate("google", {
+//     session: false,
+//   }),
+//   googleAuthCallback,
+// );
 
 router.post("/v1/email/otp", emailOtp);
 
