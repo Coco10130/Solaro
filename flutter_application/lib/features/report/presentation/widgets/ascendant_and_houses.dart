@@ -1,178 +1,192 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
+import '../bloc/ascendant/ascendant_state.dart';
+import 'ascendant_card.dart';
+import 'house_card.dart';
+import 'report_section_title.dart';
 
 class AscendantAndHouses extends StatelessWidget {
-  const AscendantAndHouses({super.key});
+  final AscendantState state;
+
+  const AscendantAndHouses({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 4),
+          child: ReportSectionTitle(title: 'Ascendant and Houses'),
+        ),
         const SizedBox(height: 16),
-        _buildAscendant(),
-        const SizedBox(height: 16),
-        _buildHouses(),
-        const SizedBox(height: 16),
-        _buildViewAllHousesButton(),
+        switch (state.status) {
+          AscendantStateStatus.loading => _buildLoading(context),
+          AscendantStateStatus.failure => _buildError(context),
+          AscendantStateStatus.success => _buildSuccess(context),
+          _ => const SizedBox.shrink(),
+        },
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text(
-        'Ascendant & Houses',
-        style: AppTextStyles.headingSemiBold.copyWith(
-          fontStyle: FontStyle.italic,
+  Widget _buildLoading(BuildContext context) {
+    final base = Theme.of(context).colorScheme.surface;
+    final highlight = Theme.of(context).cardColor;
+
+    return Column(
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            color: highlight,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomShimmer(width: 80, height: 16, radius: 12),
+              const SizedBox(height: 12),
+              CustomShimmer(width: 200, height: 24, radius: 12),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  CustomShimmer(width: 120, height: 16, radius: 12),
+                  const Spacer(),
+                  CustomShimmer(width: 120, height: 16, radius: 12),
+                ],
+              ),
+            ],
+          ),
         ),
-      ),
+        const SizedBox(height: 16),
+        MasonryGridView.count(
+          crossAxisCount: 2,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: 4,
+          itemBuilder: (_, _) => _buildShimmerGrid(context, base, highlight),
+        ),
+      ],
     );
   }
 
-  Widget _buildAscendant() {
+  Widget _buildShimmerGrid(BuildContext context, Color base, Color highlight) {
     return Container(
-      width: double.infinity,
+      height: 80,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.primaryDefault,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(24),
+        color: highlight,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "ascendant (rising)".toUpperCase(),
-                      style: AppTextStyles.captionBold.copyWith(
-                        color: Color(0xFFA0A0B8),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      "Libra",
-                      style: AppTextStyles.headingSemiBold.copyWith(
-                        color: Colors.white,
-                        fontSize: 32,
-                        height: 0.9,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white10,
-                  borderRadius: BorderRadius.circular(500),
-                  border: Border.all(color: Colors.white24),
-                ),
-                child: Icon(
-                  PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-                  color: AppColors.background,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Divider(height: 1, color: Colors.white10),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Text(
-                '1st House Cusp',
-                style: AppTextStyles.captionRegular.copyWith(
-                  color: Color(0xFFA0A0B8),
-                ),
-              ),
+              CustomShimmer(width: 60, height: 16, radius: 12),
               const Spacer(),
-              Text(
-                'Libra 05° 23\' 45"',
-                style: AppTextStyles.captionRegular.copyWith(
-                  color: Color(0xFFA0A0B8),
-                ),
-              ),
+              CustomShimmer(width: 24, height: 16, radius: 12),
             ],
           ),
+          const SizedBox(height: 16),
+          CustomShimmer(width: 120, height: 16, radius: 12),
         ],
       ),
     );
   }
 
-  Widget _buildHouses() {
-    return MasonryGridView.count(
-      crossAxisCount: 2,
-      mainAxisSpacing: 16,
-      crossAxisSpacing: 16,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: 4,
-      itemBuilder: (context, index) {
-        return _buildHousesCard();
-      },
-    );
-  }
-
-  Widget _buildHousesCard() {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderLight),
-        color: AppColors.secondaryBackground,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                'II House'.toUpperCase(),
-                style: AppTextStyles.captionBold.copyWith(
-                  color: AppColors.textTertiary,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                '08°',
-                style: AppTextStyles.captionBold.copyWith(
-                  color: AppColors.textTertiary,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text("Scorpion", style: AppTextStyles.subHeadingSemiBold),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildViewAllHousesButton() {
+  Widget _buildError(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
+        border: Border.all(color: Theme.of(context).dividerColor),
       ),
-      child: Center(
-        child: Text(
-          "View All 12 Houses",
-          style: AppTextStyles.bodySemiBold.copyWith(
-            color: AppColors.textSecondary,
+      child: Column(
+        children: [
+          Icon(
+            Icons.error_outline_rounded,
+            size: 40,
+            color: Theme.of(context).colorScheme.error,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Failed to load ascendant & houses',
+            style: AppTextStyles.subHeadingSemiBold(context),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Please try again later.',
+            style: AppTextStyles.captionRegular(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSuccess(BuildContext context) {
+    final ascendant = state.ascendantResponseEntity?.ascendant;
+    final houses = state.ascendantResponseEntity?.houses ?? [];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AscendantCard(
+          label: ascendant?.label ?? '',
+          sign: ascendant?.sign ?? '',
+          dms: ascendant?.ascendantDegree ?? '',
+        ),
+        const SizedBox(height: 16),
+        MasonryGridView.count(
+          crossAxisCount: 2,
+          mainAxisSpacing: 16,
+          crossAxisSpacing: 16,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: 4,
+          itemBuilder: (_, i) => HouseCard(
+            roman: houses[i].roman,
+            dms: houses[i].ascendantDegree,
+            sign: houses[i].sign,
+          ),
+        ),
+        const SizedBox(height: 16),
+        _buildViewAllHousesButton(context),
+      ],
+    );
+  }
+
+  Widget _buildViewAllHousesButton(BuildContext context) {
+    return InkWell(
+      onTap: () =>
+          context.push('/all-house', extra: state.ascendantResponseEntity),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Theme.of(context).dividerColor),
+        ),
+        child: Center(
+          child: Text(
+            'View All 12 Houses',
+            style: AppTextStyles.bodySemiBold(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
           ),
         ),
       ),

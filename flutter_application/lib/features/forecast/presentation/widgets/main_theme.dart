@@ -1,53 +1,125 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:flutter_application/core/presentation/ui/error_component.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
+import '../../../../core/utils/color_util.dart';
+import '../bloc/main_theme/main_theme_state.dart';
+import 'section_title.dart';
 
 class MainTheme extends StatelessWidget {
-  const  MainTheme({super.key});
+  final MainThemeState state;
+
+  const MainTheme({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle(),
+        SectionTitle(
+          title: "the main theme",
+          icon: PhosphorIcons.sparkleFill,
+          color: Theme.of(context).colorScheme.primary,
+        ),
         const SizedBox(height: 16),
-        _buildMainThemeCard(),
+        _buildMainThemeCard(context),
       ],
     );
   }
 
-  Widget _buildSectionTitle() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Icon(
-            PhosphorIcons.sparkle(PhosphorIconsStyle.fill),
-            color: AppColors.primary,
-            size: 20,
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'the main theme'.toUpperCase(),
-            style: AppTextStyles.bodyBold.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
+  Widget _buildMainThemeCardBody(BuildContext context) {
+    return switch (state.status) {
+      MainThemeStateStatus.loading => _buildLoadingBody(context),
+      MainThemeStateStatus.error => ErrorComponent(
+        heading: "Unable to load theme",
+        subheading: "Try again later",
+        border: false,
       ),
+      MainThemeStateStatus.success => _buildSuccessBody(context),
+      _ => SizedBox.shrink(),
+    };
+  }
+
+  Widget _buildLoadingBody(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CustomShimmer(width: 80, height: 80, radius: 24),
+        const SizedBox(height: 12),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
+        const SizedBox(height: 6),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
+        const SizedBox(height: 6),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
+        const SizedBox(height: 6),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
+        const SizedBox(height: 6),
+        CustomShimmer(width: double.infinity, height: 14, radius: 24),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            CustomShimmer(width: 64, height: 18, radius: 24),
+            const SizedBox(width: 16),
+            CustomShimmer(width: 64, height: 18, radius: 24),
+            const SizedBox(width: 16),
+            CustomShimmer(width: 64, height: 18, radius: 24),
+          ],
+        ),
+      ],
     );
   }
 
-  Widget _buildMainThemeCard() {
+  Widget _buildSuccessBody(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FadeInUp(
+          delay: const Duration(milliseconds: 200),
+          child: Text(
+            state.mainThemeEntity?.title ?? 'Loading ...',
+            style: AppTextStyles.headingRegular(context),
+          ),
+        ),
+        const SizedBox(height: 6),
+        FadeInUp(
+          delay: const Duration(milliseconds: 300),
+          child: Text(
+            state.mainThemeEntity?.description ?? 'Loading ...',
+            style: AppTextStyles.bodyRegular(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          children: (state.mainThemeEntity?.tags ?? []).asMap().entries.map((
+            entry,
+          ) {
+            final index = entry.key;
+            final tag = entry.value;
+            return FadeInUp(
+              delay: Duration(milliseconds: 400 + (100 * index)),
+              child: _buildStatus(context, tag),
+            );
+          }).toList(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMainThemeCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.card,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.borderLight),
+        border: Border.all(color: Theme.of(context).dividerColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -56,38 +128,22 @@ class MainTheme extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Freedom & Change', style: AppTextStyles.headingRegular),
-          const SizedBox(height: 6),
-          Text(
-            'Today vibrates with the energy of the number 5. You may feel a restless urge to break free from routine. The universe is encouraging spontaneity.',
-            style: AppTextStyles.bodyRegular.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [_buildStatus('#Adventure'), _buildStatus('#Movement')],
-          ),
-        ],
-      ),
+      child: _buildMainThemeCardBody(context),
     );
   }
 
-  Widget _buildStatus(String status) {
+  Widget _buildStatus(BuildContext context, String status) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(500),
-        color: Colors.red.shade50,
+        color: StringColorUtil.getColor(status).withValues(alpha: 0.05),
       ),
       child: Text(
         status,
-        style: AppTextStyles.captionSemiBold.copyWith(color: Colors.red),
+        style: AppTextStyles.captionSemiBold(
+          context,
+        ).copyWith(color: StringColorUtil.getColor(status)),
       ),
     );
   }

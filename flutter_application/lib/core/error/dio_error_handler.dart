@@ -14,7 +14,10 @@ class DioErrorHandler {
       final data = error.response?.data;
       String message;
       if (data is Map<String, dynamic>) {
-        message = data['errorMessage'] ?? 'Server error occurred';
+        message =
+            data['errorMessage'] ??
+            data['serverError'] ??
+            'Server error occurred';
       } else {
         message = 'Resource not found';
       }

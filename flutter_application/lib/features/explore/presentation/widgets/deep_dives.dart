@@ -1,8 +1,9 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/features/explore/domain/entity/deep_dives_entity.dart';
 import 'package:flutter_application/features/explore/presentation/widgets/explore_section_title.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:go_router/go_router.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 
@@ -14,16 +15,19 @@ class DeepDives extends StatelessWidget {
       heading: "Career & Vocation",
       description: "Mid heaven analysis",
       price: "\$39",
+      type: DeepDiveType.career,
     ),
     DeepDivesEntity(
       heading: "Karmic Lessons",
       description: "Saturn Return",
       price: "\$25",
+      type: DeepDiveType.karmic,
     ),
     DeepDivesEntity(
       heading: "Health",
       description: "Vitality & Wellness",
       price: "\$25",
+      type: DeepDiveType.health,
     ),
   ];
 
@@ -37,7 +41,15 @@ class DeepDives extends StatelessWidget {
           children: List.generate(items.length * 2 - 1, (index) {
             if (index.isEven) {
               final itemIndex = index ~/ 2;
-              return _buildDeepDivesCard(items[itemIndex]);
+              return FadeInLeft(
+                delay: Duration(milliseconds: 100 + 100 * itemIndex),
+                child: GestureDetector(
+                  onTap: () {
+                    context.push('/deep-dives', extra: items[itemIndex]);
+                  },
+                  child: _buildDeepDivesCard(context, items[itemIndex]),
+                ),
+              );
             } else {
               return SizedBox(height: 16);
             }
@@ -47,11 +59,11 @@ class DeepDives extends StatelessWidget {
     );
   }
 
-  Widget _buildDeepDivesCard(DeepDivesEntity item) {
+  Widget _buildDeepDivesCard(BuildContext context, DeepDivesEntity item) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -75,13 +87,13 @@ class DeepDives extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(item.heading, style: AppTextStyles.bodySemiBold),
+                Text(item.heading, style: AppTextStyles.bodySemiBold(context)),
                 const SizedBox(height: 4),
                 Text(
                   item.description,
-                  style: AppTextStyles.captionRegular.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTextStyles.captionRegular(
+                    context,
+                  ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
                 ),
               ],
             ),
@@ -89,19 +101,21 @@ class DeepDives extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.background,
+              color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
               item.price,
-              style: AppTextStyles.captionRegular.copyWith(height: 0.9),
+              style: AppTextStyles.captionRegular(
+                context,
+              ).copyWith(height: 0.9),
             ),
           ),
           const SizedBox(width: 12),
           Icon(
             PhosphorIconsRegular.caretRight,
             size: 16,
-            color: AppColors.textTertiary,
+            color: Theme.of(context).colorScheme.onTertiary,
           ),
         ],
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class LearnAstrology extends StatelessWidget {
   const LearnAstrology({super.key});
@@ -15,7 +15,7 @@ class LearnAstrology extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(24),
-        child: Stack(children: [_buildLightRadius(), _buildContents()]),
+        child: Stack(children: [_buildLightRadius(), _buildContents(context)]),
       ),
     );
   }
@@ -45,7 +45,7 @@ class LearnAstrology extends StatelessWidget {
     );
   }
 
-  Widget _buildContents() {
+  Widget _buildContents(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(24),
       child: Row(
@@ -58,7 +58,7 @@ class LearnAstrology extends StatelessWidget {
                   "Learn Astrology",
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.headingMedium.copyWith(
+                  style: AppTextStyles.headingMedium(context).copyWith(
                     color: Colors.white,
                     fontStyle: FontStyle.italic,
                     height: 0.9,
@@ -69,10 +69,9 @@ class LearnAstrology extends StatelessWidget {
                   "Master the basics of charts.",
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTextStyles.captionRegular.copyWith(
-                    color: Colors.white70,
-                    height: 0.9,
-                  ),
+                  style: AppTextStyles.captionRegular(
+                    context,
+                  ).copyWith(color: Colors.white70, height: 0.9),
                 ),
               ],
             ),
@@ -81,7 +80,7 @@ class LearnAstrology extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.white24,
+              color: Colors.white12,
               shape: BoxShape.circle,
             ),
             child: Center(

@@ -15,12 +15,14 @@ class SoftGradientCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final waves = customWaves ?? _generateWaves(numberOfWaves);
+    final waves = customWaves ?? _generateWaves(context, numberOfWaves);
 
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Color(0xFFEEDDD2),
+        color: Theme.of(context).brightness == Brightness.light
+            ? Color(0xFFEEDDD2)
+            : Color(0xFF7C6CFF),
         borderRadius: BorderRadius.circular(16),
       ),
       child: ClipRRect(
@@ -50,7 +52,7 @@ class SoftGradientCard extends StatelessWidget {
     );
   }
 
-  List<WaveConfig> _generateWaves(int count) {
+  List<WaveConfig> _generateWaves(BuildContext context, int count) {
     final waves = <WaveConfig>[];
 
     for (int i = 0; i < count; i++) {
@@ -58,7 +60,9 @@ class SoftGradientCard extends StatelessWidget {
         WaveConfig(
           bottomPosition: i * 12.0,
           height: 130 - (i * 10.0),
-          color: Color(0xFFF5EDE5).withValues(alpha: 1.0 - (i * 0.25)),
+          color: Theme.of(context).brightness == Brightness.light
+              ? Color(0xFFF5EDE5).withValues(alpha: 1.0 - (i * 0.25))
+              : Color(0xFF2C241F).withValues(alpha: 1.0 - (i * 0.25)),
           waveHeight: 20.0 + (i * 5.0),
           frequency: 1.5 + (i * 0.3),
           phase: i * 0.5,

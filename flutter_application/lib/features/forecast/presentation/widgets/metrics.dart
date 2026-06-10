@@ -1,13 +1,17 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:flutter_application/features/forecast/domain/entity/metrics_entity.dart';
+import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
 import 'package:intl/intl.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+
+import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/utils/text_util.dart';
+import '../bloc/metrics/metrics_state.dart';
 
 class Metrics extends StatelessWidget {
-  final List<MetricsEntity> item;
+  final MetricsState state;
 
-  const Metrics({super.key, required this.item});
+  const Metrics({super.key, required this.state});
 
   @override
   Widget build(BuildContext context) {
@@ -16,73 +20,112 @@ class Metrics extends StatelessWidget {
 
     return Column(
       children: [
-        _buildHeading(date),
+        _buildHeading(context, date),
         const SizedBox(height: 16),
         _buildGrid(context),
       ],
     );
   }
 
-  Widget _buildHeading(String date) {
+  Widget _buildGrid(BuildContext context) {
+    final item = state.metricsEntity;
+
+    return Wrap(
+      spacing: 16,
+      runSpacing: 16,
+      children: [
+        _buildMetricCard(context, "life path", item?.lifePath.toString() ?? ''),
+        _buildMetricCard(context, "destiny", item?.destiny.toString() ?? ''),
+        _buildMetricCard(context, "soul urge", item?.soulUrge.toString() ?? ''),
+        _buildMetricCard(
+          context,
+          "personality",
+          item?.personality.toString() ?? '',
+        ),
+        _buildMetricCard(context, "maturity", item?.maturity.toString() ?? ''),
+        _buildMetricCard(context, "balance", item?.balance.toString() ?? ''),
+      ],
+    );
+  }
+
+  Widget _buildMetricCard(BuildContext context, String heading, String value) {
+    final isLoading = state.status == MetricsStateStatus.loading;
+    final isSuccess = state.status == MetricsStateStatus.success;
+
+    return ZoomIn(
+      delay: const Duration(milliseconds: 200),
+      child: Container(
+        width: (MediaQuery.of(context).size.width - 32 - 32) / 3,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          children: [
+            Text(
+              heading.toUpperCase(),
+              style: AppTextStyles.captionBold(context).copyWith(
+                fontSize: 10,
+                color: Theme.of(context).colorScheme.onTertiary,
+              ),
+            ),
+            const SizedBox(height: 12),
+            isLoading
+                ? CustomShimmer(width: 32, height: 32, radius: 500)
+                : isSuccess
+                ? Text(
+                    value,
+                    style: AppTextStyles.headingMedium(context).copyWith(
+                      height: 0.9,
+                      fontSize: 32,
+                      color: _getValueColor(heading),
+                    ),
+                  )
+                : Icon(
+                    PhosphorIcons.xCircle,
+                    color: _getValueColor(heading),
+                  ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeading(BuildContext context, String date) {
+    final retrograde = switch (state.status) {
+      MetricsStateStatus.loading => "Loading",
+      MetricsStateStatus.failure => "Unknown",
+      MetricsStateStatus.success =>
+        state.metricsEntity?.activeRetrograde.capitalize() ?? "Unknown",
+      _ => "",
+    };
     return Padding(
       padding: const EdgeInsets.only(left: 4),
       child: Row(
         children: [
-          Text(date, style: AppTextStyles.headingMedium),
+          FadeInLeft(
+            delay: const Duration(milliseconds: 100),
+            child: Text(date, style: AppTextStyles.headingMedium(context)),
+          ),
           const Spacer(),
           const SizedBox(width: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(500),
-            ),
-            child: Text(
-              'Mercury Retrograde',
-              style: AppTextStyles.captionBold.copyWith(
-                color: AppColors.primary,
+          FadeInRight(
+            delay: const Duration(milliseconds: 100),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(500),
               ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildGrid(BuildContext context) {
-    return Wrap(
-      spacing: 16,
-      runSpacing: 16,
-      children: item
-          .map((metric) => _buildMetricCard(context, metric))
-          .toList(),
-    );
-  }
-
-  Widget _buildMetricCard(BuildContext context, MetricsEntity metric) {
-    return Container(
-      width: (MediaQuery.of(context).size.width - 32 - 32) / 3,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.secondaryBackground,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        children: [
-          Text(
-            metric.heading.toUpperCase(),
-            style: AppTextStyles.captionBold.copyWith(
-              fontSize: 10,
-              color: AppColors.textTertiary,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            metric.value,
-            style: AppTextStyles.headingMedium.copyWith(
-              height: 0.9,
-              fontSize: 32,
-              color: _getValueColor(metric.heading),
+              child: Text(
+                "$retrograde Retrograde",
+                style: AppTextStyles.captionBold(
+                  context,
+                ).copyWith(color: Theme.of(context).colorScheme.primary),
+              ),
             ),
           ),
         ],
@@ -92,17 +135,17 @@ class Metrics extends StatelessWidget {
 
   Color _getValueColor(String heading) {
     switch (heading) {
-      case "Life Path":
+      case 'life path':
         return Colors.blue;
-      case "Destiny":
+      case 'destiny':
         return Colors.pink;
-      case "Soul":
+      case 'soul urge':
         return Colors.purple;
-      case "Personality":
+      case 'personality':
         return Colors.cyan;
-      case "Maturity":
+      case 'maturity':
         return Colors.orange;
-      case "Balance":
+      case 'balance':
         return Colors.green;
       default:
         return Colors.grey;

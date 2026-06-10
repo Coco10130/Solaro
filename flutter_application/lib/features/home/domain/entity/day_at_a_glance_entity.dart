@@ -1,16 +1,29 @@
 import 'package:equatable/equatable.dart';
 
 class DayAtAGlanceEntity extends Equatable {
-  final String status;
-  final String heading;
-  final String subheading;
+  final DayAtAGlanceItemEntity love;
+  final DayAtAGlanceItemEntity work;
+  final DayAtAGlanceItemEntity self;
 
   const DayAtAGlanceEntity({
-    required this.status,
-    required this.heading,
-    required this.subheading,
+    required this.love,
+    required this.work,
+    required this.self,
   });
 
   @override
-  List<Object?> get props => [status, heading, subheading];
+  List<Object?> get props => [love, work, self];
+}
+
+class DayAtAGlanceItemEntity extends Equatable {
+  final String heading;
+  final String description;
+
+  const DayAtAGlanceItemEntity({
+    required this.heading,
+    required this.description,
+  });
+
+  @override
+  List<Object?> get props => [heading, description];
 }

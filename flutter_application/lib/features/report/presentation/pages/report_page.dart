@@ -1,89 +1,108 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/core/presentation/ui/header.dart';
-import 'package:flutter_application/features/report/domain/aspects_entity.dart';
-import 'package:flutter_application/features/report/presentation/widgets/ascendant_and_houses.dart';
-import 'package:flutter_application/features/report/presentation/widgets/aspects.dart';
-import 'package:flutter_application/features/report/presentation/widgets/calculated_points.dart';
-import 'package:flutter_application/features/report/presentation/widgets/introduction.dart';
-import 'package:flutter_application/features/report/presentation/widgets/planet_positions.dart';
-import 'package:flutter_application/features/report/presentation/widgets/user_data_card.dart';
+import 'package:flutter_application/features/report/presentation/bloc/natal_chart/natal_chart_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/planet_position_entity.dart';
+import '../../../../core/presentation/ui/header.dart';
+import '../../../../core/presentation/ui/scroll_animated_item.dart';
+import '../bloc/ascendant/ascendant_bloc.dart';
+import '../bloc/ascendant/ascendant_event.dart';
+import '../bloc/aspects_points/aspects_points_bloc.dart';
+import '../bloc/aspects_points/aspects_points_event.dart';
+import '../bloc/planet_positions/planet_positions_bloc.dart';
+import '../bloc/planet_positions/planet_positions_event.dart';
+import '../bloc/saved_matches/saved_matches_bloc.dart';
+import '../bloc/saved_matches/saved_matches_event.dart';
+import '../widgets/ascendant_and_houses.dart';
+import '../widgets/aspects.dart';
+import '../widgets/calculated_points.dart';
+import '../widgets/chart_overview/introduction.dart';
+import '../widgets/planet_positions.dart';
+import '../widgets/save_matches.dart';
+import '../widgets/user_data_card.dart';
 
-class ReportPage extends StatelessWidget {
+class ReportPage extends StatefulWidget {
   const ReportPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final List<AspectsEntity> aspects = [
-      AspectsEntity(
-        heading: "Sun Trine Moon",
-        subHeading: "Harmonious • Orb 1°23'",
-        status: "trine",
-      ),
-      AspectsEntity(
-        heading: "Sun Trine Moon",
-        subHeading: "Harmonious • Orb 1°23'",
-        status: "trine",
-      ),
-      AspectsEntity(
-        heading: "Sun Trine Moon",
-        subHeading: "Harmonious • Orb 1°23'",
-        status: "trine",
-      ),
-    ];
+  State<ReportPage> createState() => _ReportPageState();
+}
 
-    final List<PlanetPositionEntity> items = [
-      PlanetPositionEntity(
-        planet: 'Sun',
-        keyword: 'The Self',
-        sign: "Scorpio",
-        degree: "01° 24' 10\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Moon',
-        keyword: 'Emotions',
-        sign: "Gemini",
-        degree: "01° 24' 10\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Mercury',
-        keyword: 'Communication',
-        sign: "Libra",
-        degree: "18° 45' 12\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Venus',
-        keyword: 'Love',
-        sign: "Scorpio",
-        degree: "05° 11' 09\"",
-      ),
-      PlanetPositionEntity(
-        planet: 'Mars',
-        keyword: 'Action',
-        sign: "Sagittarius",
-        degree: "22° 18' 33\"",
-      ),
-    ];
+class _ReportPageState extends State<ReportPage> {
+  static const _sliversSpacing = SliverToBoxAdapter(
+    child: SizedBox(height: 24),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final savedMatchesState = context.watch<SavedMatchesBloc>().state;
+    final aspectsPointsState = context.watch<AspectsPointsBloc>().state;
+    final ascendantState = context.watch<AscendantBloc>().state;
+    final planetPositionsState = context.watch<PlanetPositionsBloc>().state;
+    final chartPlanetState = context.watch<NatalChartBloc>().state;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: CustomScrollView(
-        slivers: [
-          _buildAppBar(),
-          SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: Introduction()),
-          SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: PlanetPositions(items: items)),
-          SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: AscendantAndHouses()),
-          SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: Aspects(aspects: aspects)),
-          SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: CalculatedPoints()),
-          SliverToBoxAdapter(child: SizedBox(height: 24)),
-        ],
+      child: RefreshIndicator(
+        onRefresh: () async {
+          context.read<AspectsPointsBloc>().add(GetAspectsPointsEvent());
+          context.read<PlanetPositionsBloc>().add(GetPlanetPositionsEvent());
+          context.read<AscendantBloc>().add(GetAscendantEvent());
+          context.read<SavedMatchesBloc>().add(GetSavedMatchesEvent());
+        },
+        child: CustomScrollView(
+          slivers: [
+            _buildAppBar(),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_introduction',
+                child: Introduction(
+                  state: chartPlanetState,
+                  ascendantState: ascendantState,
+                ),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_planet_positions',
+                child: PlanetPositions(state: planetPositionsState),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_ascendant',
+                animationType: ScrollAnimationType.fadeInLeft,
+                child: AscendantAndHouses(state: ascendantState),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_aspects',
+                child: Aspects(state: aspectsPointsState),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_saved_matches',
+                child: SaveMatches(state: savedMatchesState),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'report_calculated_points',
+                animationType: ScrollAnimationType.zoomIn,
+                child: CalculatedPoints(state: aspectsPointsState),
+              ),
+            ),
+            _sliversSpacing,
+          ],
+        ),
       ),
     );
   }
@@ -93,21 +112,29 @@ class ReportPage extends StatelessWidget {
       pinned: true,
       expandedHeight: 143,
       collapsedHeight: 143,
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       elevation: 0,
       scrolledUnderElevation: 0,
       automaticallyImplyLeading: false,
-      flexibleSpace: Container(
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: AppColors.borderLight)),
-        ),
-        child: Column(
-          children: [
-            const SizedBox(height: 24),
-            Header(title: "Natal Chart Report"),
-            const SizedBox(height: 16),
-            UserDataCard(),
-          ],
+      flexibleSpace: FadeInDown(
+        duration: const Duration(milliseconds: 600),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: Theme.of(context).dividerColor),
+            ),
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 24),
+              Header(title: "Natal Chart Report"),
+              const SizedBox(height: 16),
+              FadeInLeft(
+                delay: const Duration(milliseconds: 200),
+                child: UserDataCard(),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../config/theme/app_colors.dart';
 import '../../../config/theme/app_text_styles.dart';
@@ -44,45 +44,43 @@ class MyBottomNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.borderLight)),
+        border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
       ),
       child: BottomNavigationBar(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         type: BottomNavigationBarType.fixed,
         currentIndex: _calculateSelectedIndex(context),
         onTap: (index) => _onItemTapped(context, index),
-        selectedItemColor: AppColors.primaryDefault,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
         unselectedItemColor: AppColors.textSecondary,
-        selectedLabelStyle: AppTextStyles.bodyBold,
-        unselectedLabelStyle: AppTextStyles.bodyRegular.copyWith(
-          color: AppColors.textSecondary,
-        ),
+        selectedLabelStyle: AppTextStyles.bodyBold(context),
+        unselectedLabelStyle: AppTextStyles.bodyRegular(
+          context,
+        ).copyWith(color: AppColors.textSecondary),
         items: [
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.house(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.house(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.house),
+            activeIcon: Icon(PhosphorIcons.houseFill),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.calendarBlank(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(
-              PhosphorIcons.calendarBlank(PhosphorIconsStyle.fill),
-            ),
+            icon: Icon(PhosphorIcons.calendarBlank),
+            activeIcon: Icon(PhosphorIcons.calendarBlankFill),
             label: 'Forecast',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.userCircle(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.userCircle(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.userCircle),
+            activeIcon: Icon(PhosphorIcons.userCircleFill),
             label: 'Report',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.heart(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.heart(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.heart),
+            activeIcon: Icon(PhosphorIcons.heartFill),
             label: 'Match',
           ),
           BottomNavigationBarItem(
-            icon: Icon(PhosphorIcons.compass(PhosphorIconsStyle.regular)),
-            activeIcon: Icon(PhosphorIcons.compass(PhosphorIconsStyle.fill)),
+            icon: Icon(PhosphorIcons.compass),
+            activeIcon: Icon(PhosphorIcons.compassFill),
             label: 'Explore',
           ),
         ],

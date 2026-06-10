@@ -1,15 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
-import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/header.dart';
-import 'package:flutter_application/features/home/domain/entity/day_at_a_glance_entity.dart';
+import 'package:flutter_application/core/presentation/ui/scroll_animated_item.dart';
+import 'package:flutter_application/features/home/presentation/bloc/transit/transit_bloc.dart';
 import 'package:flutter_application/features/home/presentation/widgets/ask_the_stars.dart';
 import 'package:flutter_application/features/home/presentation/widgets/daily_affirmation_card.dart';
+import 'package:flutter_application/features/home/presentation/widgets/day_at_a_glance.dart';
 import 'package:flutter_application/features/home/presentation/widgets/notification_banner.dart';
 import 'package:flutter_application/features/home/presentation/widgets/todays_focus.dart';
 import 'package:flutter_application/features/home/presentation/widgets/your_number_card.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
-import '../widgets/day_at_a_glance_card.dart';
+import '../bloc/daily_affirmation/daily_affirmation_bloc.dart';
+import '../bloc/daily_affirmation/daily_affirmation_event.dart';
+import '../bloc/daily_horoscope/daily_horoscope_bloc.dart';
+import '../bloc/daily_horoscope/daily_horoscope_event.dart';
+import '../bloc/personal_number/personal_number_bloc.dart';
+import '../bloc/personal_number/personal_number_event.dart';
+import '../bloc/transit/transit_event.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -19,73 +27,101 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final List<DayAtAGlanceEntity> items = [
-    DayAtAGlanceEntity(
-      status: "Love",
-      heading: "heading 1",
-      subheading: "subheading 1",
-    ),
-    DayAtAGlanceEntity(
-      status: "Work",
-      heading: "heading 2",
-      subheading: "subheading 2",
-    ),
-    DayAtAGlanceEntity(
-      status: "Self",
-      heading: "heading 3",
-      subheading: "subheading 3",
-    ),
-  ];
+  static const _sliversSpacing = SliverToBoxAdapter(
+    child: SizedBox(height: 24),
+  );
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    final personalNumberState = context.watch<PersonalNumberBloc>().state;
+    final dailyAffirmationState = context.watch<DailyAffirmationBloc>().state;
+    final dailyHoroscopeState = context.watch<DailyHoroscopeBloc>().state;
+    final transitState = context.watch<TransitBloc>().state;
+
+    return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const Header(title: 'Today',)),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const TodaysFocus()),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const AskTheStars()),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Text(
-                'Day at a glance',
-                style: AppTextStyles.headingMedium,
+      child: RefreshIndicator(
+        onRefresh: () async {
+          context.read<DailyHoroscopeBloc>().add(GetDailyHoroscopeEvent());
+          context.read<DailyAffirmationBloc>().add(GetDailyAffirmationEvent());
+          context.read<PersonalNumberBloc>().add(GetPersonalNumberEvent());
+          context.read<TransitBloc>().add(GetTransitEvent());
+        },
+        child: CustomScrollView(
+          clipBehavior: Clip.none,
+          slivers: [
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_header',
+                animationType: ScrollAnimationType.fadeInDown,
+                child: const Header(title: 'Today'),
               ),
             ),
-          ),
-          SliverToBoxAdapter(child: const SizedBox(height: 16)),
-          SliverList.builder(
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              final item = items[index];
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: DayAtAGlanceCard(item: item),
-              );
-            },
-          ),
-          SliverToBoxAdapter(child: const SizedBox(height: 12)),
-          SliverToBoxAdapter(child: DailyAffirmationCard()),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const YourNumberCard()),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(
-            child: Divider(
-              thickness: 1,
-              height: 1,
-              color: AppColors.borderLight,
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_todays_focus',
+                child: TodaysFocus(state: dailyHoroscopeState),
+              ),
             ),
-          ),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-          SliverToBoxAdapter(child: const NotificationBanner()),
-          SliverToBoxAdapter(child: const SizedBox(height: 24)),
-        ],
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_ask_the_stars',
+                animationType: ScrollAnimationType.fadeInLeft,
+                child: AskTheStars(
+                  onTap: () {
+                    context.push('/ask-the-stars');
+                  },
+                ),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_day_at_a_glance',
+                child: DayAtAGlance(state: dailyHoroscopeState),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_daily_affirmation',
+                animationType: ScrollAnimationType.zoomIn,
+                child: DailyAffirmationCard(state: dailyAffirmationState),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_your_number',
+                child: YourNumberCard(state: personalNumberState),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_divider',
+                animationType: ScrollAnimationType.fadeIn,
+                child: Divider(
+                  thickness: 1,
+                  height: 1,
+                  color: Theme.of(context).dividerColor,
+                ),
+              ),
+            ),
+            _sliversSpacing,
+            SliverToBoxAdapter(
+              child: ScrollAnimatedItem(
+                uniqueKey: 'home_notification_banner',
+                animationType: ScrollAnimationType.bounceInUp,
+                child: NotificationBanner(state: transitState),
+              ),
+            ),
+            _sliversSpacing,
+          ],
+        ),
       ),
     );
   }

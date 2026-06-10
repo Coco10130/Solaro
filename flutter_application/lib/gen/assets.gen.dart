@@ -104,6 +104,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/cancer.png
   AssetGenImage get cancer => const AssetGenImage('assets/icons/cancer.png');
 
+  /// File path: assets/icons/error.png
+  AssetGenImage get error => const AssetGenImage('assets/icons/error.png');
+
   /// File path: assets/icons/google.png
   AssetGenImage get google => const AssetGenImage('assets/icons/google.png');
 
@@ -111,7 +114,7 @@ class $AssetsIconsGen {
   AssetGenImage get leo => const AssetGenImage('assets/icons/leo.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [apple, cancer, google, leo];
+  List<AssetGenImage> get values => [apple, cancer, error, google, leo];
 }
 
 class $AssetsImagesGen {
@@ -128,13 +131,17 @@ class $AssetsImagesGen {
   AssetGenImage get askTheStarsImage =>
       const AssetGenImage('assets/images/ask_the_stars_image.jpg');
 
-  /// File path: assets/images/background.png
-  AssetGenImage get background =>
-      const AssetGenImage('assets/images/background.png');
-
   /// File path: assets/images/birth_chart.png
   AssetGenImage get birthChart =>
       const AssetGenImage('assets/images/birth_chart.png');
+
+  /// File path: assets/images/check_dark_mode.png
+  AssetGenImage get checkDarkMode =>
+      const AssetGenImage('assets/images/check_dark_mode.png');
+
+  /// File path: assets/images/check_light_mode.png
+  AssetGenImage get checkLightMode =>
+      const AssetGenImage('assets/images/check_light_mode.png');
 
   /// File path: assets/images/daily_cosmic_insights.png
   AssetGenImage get dailyCosmicInsights =>
@@ -149,16 +156,20 @@ class $AssetsImagesGen {
   /// File path: assets/images/moon.png
   AssetGenImage get moon => const AssetGenImage('assets/images/moon.png');
 
+  /// File path: assets/images/otp_dark_mode.png
+  AssetGenImage get otpDarkMode =>
+      const AssetGenImage('assets/images/otp_dark_mode.png');
+
+  /// File path: assets/images/otp_light_mode.png
+  AssetGenImage get otpLightMode =>
+      const AssetGenImage('assets/images/otp_light_mode.png');
+
   /// File path: assets/images/pisces.png
   AssetGenImage get pisces => const AssetGenImage('assets/images/pisces.png');
 
   /// File path: assets/images/scorpion.png
   AssetGenImage get scorpion =>
       const AssetGenImage('assets/images/scorpion.png');
-
-  /// File path: assets/images/second_background.png
-  AssetGenImage get secondBackground =>
-      const AssetGenImage('assets/images/second_background.png');
 
   /// File path: assets/images/star_1.png
   AssetGenImage get star1 => const AssetGenImage('assets/images/star_1.png');
@@ -176,15 +187,17 @@ class $AssetsImagesGen {
     a404,
     a404Image,
     askTheStarsImage,
-    background,
     birthChart,
+    checkDarkMode,
+    checkLightMode,
     dailyCosmicInsights,
     image1,
     leaves,
     moon,
+    otpDarkMode,
+    otpLightMode,
     pisces,
     scorpion,
-    secondBackground,
     star1,
     timeAndDate,
     transit,

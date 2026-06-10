@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/config/theme/app_colors.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class CustomInputField extends StatefulWidget {
   final String hintText;
   final bool isPassword;
+  final Function(String)? onChanged;
+  final String? errorText;
 
   const CustomInputField({
     super.key,
     required this.hintText,
     this.isPassword = false,
+    this.onChanged,
+    this.errorText,
   });
 
   @override
@@ -61,21 +64,27 @@ class _CustomInputFieldState extends State<CustomInputField>
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: widget.onChanged,
       obscureText: _obscureText,
       decoration: InputDecoration(
         hintText: widget.hintText,
-        hintStyle: AppTextStyles.bodySemiBold.copyWith(
-          color: AppColors.textTertiary,
+        errorText: widget.errorText,
+        hintStyle: AppTextStyles.bodySemiBold(
+          context,
+        ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
         ),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: Theme.of(context).dividerColor),
         ),
+
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: AnimatedBuilder(
@@ -87,9 +96,10 @@ class _CustomInputFieldState extends State<CustomInputField>
                         angle: _rotationAnimation.value * 3.14159,
                         child: Icon(
                           _obscureText
-                              ? PhosphorIcons.eyeClosed(PhosphorIconsStyle.bold)
-                              : PhosphorIcons.eye(PhosphorIconsStyle.bold),
-                          color: AppColors.textTertiary,
+                              ? PhosphorIcons.eyeClosedBold
+                              : PhosphorIcons.eyeBold,
+                          color: Theme.of(context).colorScheme.onTertiary,
+                          size: 20,
                         ),
                       ),
                     );
