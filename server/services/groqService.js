@@ -16,6 +16,7 @@ const personalNumberInterpretationPrompts = require("../config/personalNumberInt
 const dailyChallengePrompts = require("../config/dailyChallengePrompts");
 const houseInterpretationPrompts = require("../config/houseInterpretationPrompts");
 const natalPlanetInterpretationPrompts = require("../config/natalPlanetPrompt");
+const transitInterpretationPrompts = require("../config/transitInterpretationPrompt");
 
 class GroqService {
   constructor() {
@@ -477,6 +478,63 @@ class GroqService {
     } catch (err) {
       console.error("Groq Natal Planet Error:", err);
       throw new HttpError("Failed to interpret natal planet", 500);
+    }
+  }
+
+  async interpretDailyTransits(transits, userProfile, date) {
+    if (!Array.isArray(transits) || transits.length === 0) {
+      return [];
+    }
+
+    const userPrompt = transitInterpretationPrompts.buildUserPrompt({
+      date,
+      userProfile,
+      transits,
+    });
+
+    try {
+      const response = await this.client.chat.completions.create({
+        model: this.model,
+        messages: [
+          {
+            role: "system",
+            content: transitInterpretationPrompts.systemPrompt,
+          },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.75,
+        max_tokens: 1100,
+      });
+
+      const rawText = response.choices[0]?.message?.content?.trim();
+      const parsed = parseGroqJSON(rawText);
+      const interpretedTransits = Array.isArray(parsed.transits)
+        ? parsed.transits
+        : [];
+      const interpretationsById = new Map(
+        interpretedTransits.map((transit) => [transit.id, transit]),
+      );
+
+      return transits.map((transit) => {
+        const interpretation = interpretationsById.get(transit.id);
+
+        if (!interpretation) {
+          return transit;
+        }
+
+        return {
+          ...transit,
+          theme: interpretation.theme || transit.theme,
+          meaning: interpretation.meaning || transit.meaning,
+          guidance: interpretation.guidance || transit.guidance,
+          watch_out_for:
+            interpretation.watch_out_for || transit.watch_out_for,
+          best_use: interpretation.best_use || transit.best_use,
+        };
+      });
+    } catch (err) {
+      console.error("Groq Transit Interpretation Error:", err);
+      throw new HttpError("Failed to interpret daily transits", 500);
     }
   }
 }
