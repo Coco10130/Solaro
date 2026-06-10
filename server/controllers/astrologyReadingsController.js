@@ -1,4 +1,5 @@
 const UserDetails = require("../models/userDetailsModel");
+const UserTransit = require("../models/userTransitModel");
 const astrologyService = require("../services/astroService");
 const groqService = require("../services/groqService");
 const HttpError = require("../utils/httpErrorUtil");
@@ -6,6 +7,32 @@ const tokenDecode = require("../helpers/tokenDecoderHelper");
 const getTimezoneOffset = require("../helpers/getTimezoneOffsetHelper");
 const formatAscendantAndHouses = require("../helpers/formatAscendantsAndHousesHelper");
 const { DateTime } = require("luxon");
+
+const formatTransitCards = (transits = []) =>
+  transits.map((transit) => ({
+    id: transit.id,
+    title: transit.title,
+    category: transit.category,
+    theme: transit.theme,
+    meaning: transit.meaning,
+    guidance: transit.guidance,
+    watch_out_for: transit.watch_out_for,
+    best_use: transit.best_use,
+    timing: transit.timing,
+    intensity: transit.intensity,
+    astrology_details: transit.astrology_details,
+  }));
+
+const getUserLocalDate = (timezone) => {
+  const localDate = DateTime.now().setZone(timezone);
+  return localDate.isValid ? localDate : DateTime.now().setZone("UTC");
+};
+
+const buildTransitUserProfile = (userDetails) => ({
+  zodiac_sign: userDetails.zodiac_sign,
+  gender: userDetails.gender,
+  relationship_status: userDetails.relationship_status,
+});
 
 const getPlanetPositions = async (req, res) => {
   try {
@@ -114,16 +141,47 @@ const getUserTransits = async (req, res) => {
 
     const userBirthDate = userDetails.birth_date;
     const userBirthPlace = userDetails.birth_place;
+    const transitDate = getUserLocalDate(userBirthPlace.timezone);
     const userTimezone = getTimezoneOffset(userBirthPlace.timezone);
+    const dateToday = transitDate.toFormat("yyyy-MM-dd");
+
+    const savedTransit = await UserTransit.findOne({
+      user_id: userId,
+      date: dateToday,
+    })
+      .select("transits interpretation_source -_id")
+      .lean();
+
+    if (savedTransit?.interpretation_source === "ai") {
+      return res.status(200).json({ data: savedTransit.transits });
+    }
 
     const astroData = await astrologyService.transits(
       userBirthDate,
       userBirthPlace.lat,
       userBirthPlace.lon,
       userTimezone,
+      transitDate,
+    );
+    const transitFacts = formatTransitCards(astroData.transits);
+    const transits = await groqService.interpretDailyTransits(
+      transitFacts,
+      buildTransitUserProfile(userDetails),
+      dateToday,
     );
 
-    return res.status(200).json({ data: astroData.transits });
+    await UserTransit.findOneAndUpdate(
+      { user_id: userId, date: dateToday },
+      {
+        user_id: userId,
+        date: dateToday,
+        transits,
+        interpretation_source: "ai",
+      },
+      { upsert: true },
+    );
+
+    return res.status(200).json({ data: transits });
   } catch (error) {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });

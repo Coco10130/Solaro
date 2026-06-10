@@ -306,7 +306,7 @@ class AstrologyService {
     return response.data;
   }
 
-  async transits(userBirthDate, lat, lon, tz) {
+  async transits(userBirthDate, lat, lon, tz, transitDate = null) {
     const normalizedDate = new Date(userBirthDate);
 
     const year = normalizedDate.getFullYear();
@@ -314,9 +314,17 @@ class AstrologyService {
     const day = normalizedDate.getDate();
     const hour = normalizedDate.getHours();
     const minute = normalizedDate.getMinutes();
+    const transitParams = transitDate
+      ? {
+          transit_year: transitDate.year,
+          transit_month: transitDate.month,
+          transit_day: transitDate.day,
+          transit_tz: tz,
+        }
+      : {};
 
     const response = await axios.get(`${ASTRO_URL}/transits`, {
-      params: { year, month, day, hour, minute, lat, lon, tz },
+      params: { year, month, day, hour, minute, lat, lon, tz, ...transitParams },
       headers: {
         "X-API-Key": API_KEY,
       },

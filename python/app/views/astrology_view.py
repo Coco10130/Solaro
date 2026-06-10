@@ -166,10 +166,9 @@ def jsonify_aspects_and_points(meta, aspects, calculated_points):
         "calculated_points": calculated_points
     })
 
-def jsonify_transits(meta, transits):
+def jsonify_transits(transits):
     """Format transits response."""
     return jsonify({
-        "meta": meta,
         "transits": transits
     })
 
