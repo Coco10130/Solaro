@@ -97,28 +97,40 @@ class _NotificationPageState extends State<NotificationPage> {
 
     return Scaffold(
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
-                child: NotificationHeader(
-                  count: _unreadCount,
-                  onMarkAllRead: _markAllRead,
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: Theme.of(context).dividerColor,
+                    width: 1,
+                  ),
                 ),
               ),
+              child: NotificationHeader(
+                count: _unreadCount,
+                onMarkAllRead: _markAllRead,
+              ),
             ),
-            if (isEmpty)
-              _buildEmpty(context)
-            else
-              ..._groups
-                  .where((g) => g.notifications.isNotEmpty)
-                  .expand(
-                    (g) => [
-                      _buildGroupLabel(context, g.label),
-                      _buildGroup(context, g),
-                    ],
-                  ),
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  if (isEmpty)
+                    _buildEmpty(context)
+                  else
+                    ..._groups
+                        .where((g) => g.notifications.isNotEmpty)
+                        .expand(
+                          (g) => [
+                            _buildGroupLabel(context, g.label),
+                            _buildGroup(context, g),
+                          ],
+                        ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -128,14 +140,20 @@ class _NotificationPageState extends State<NotificationPage> {
   SliverToBoxAdapter _buildGroupLabel(BuildContext context, String label) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
-        child: Text(
-          label.toUpperCase(),
-          style: AppTextStyles.captionRegular(context).copyWith(
-            color: Theme.of(context).colorScheme.onTertiary,
-            letterSpacing: 0.8,
-            fontSize: 11,
-          ),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 8),
+            Text(
+              label.toUpperCase(),
+              style: AppTextStyles.captionRegular(context).copyWith(
+                color: Theme.of(context).colorScheme.onTertiary,
+                letterSpacing: 0.8,
+                fontSize: 11,
+              ),
+            ),
+          ],
         ),
       ),
     );
