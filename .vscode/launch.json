@@ -28,7 +28,7 @@
             "name": "flutter_application",
             "request": "launch",
             "type": "dart",
-            "toolArgs": ["--dart-define-from-file=env.json"]
+            "toolArgs": ["--dart-define-from-file=.env.json"]
         }
     ]
 }

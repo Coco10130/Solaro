@@ -59,4 +59,9 @@ class ApiConstants {
 
   // -------------------------- PAYMENT -------------------------- //
   static const String checkoutSession = 'subscriptions/v1/checkout-session';
+
+  // -------------------------- PAYMENT -------------------------- //
+  static const String getNotifications = 'notification/v1/user';
+  static const String markAllAsRead = 'notification/v1/mark-read';
+  static const String getUnreadCount = 'notification/v1/unread-count';
 }

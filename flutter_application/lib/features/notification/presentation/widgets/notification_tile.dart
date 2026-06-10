@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_application/features/notification/presentation/widgets/notification_icon.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
@@ -62,7 +61,7 @@ class NotificationTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  item.time,
+                  item.displayTime,
                   style: AppTextStyles.captionRegular(context).copyWith(
                     color: Theme.of(context).colorScheme.onTertiary,
                     fontSize: 11,

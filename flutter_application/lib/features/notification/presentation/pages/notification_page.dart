@@ -1,134 +1,92 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_application/config/di/dependency_injection.dart';
+import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
-import '../../../../config/theme/app_text_styles.dart';
+import '../../../../core/presentation/ui/loading/custom_loading_indicator.dart';
 import '../../domain/entity/notification_item_entity.dart';
+import '../bloc/notification/notification_bloc.dart';
+import '../bloc/notification/notification_event.dart';
+import '../bloc/notification/notification_state.dart';
 import '../widgets/notification_header.dart';
 import '../widgets/notification_tile.dart';
 
-class NotificationPage extends StatefulWidget {
+class NotificationPage extends StatelessWidget {
   const NotificationPage({super.key});
 
   @override
-  State<NotificationPage> createState() => _NotificationPageState();
-}
-
-class _NotificationPageState extends State<NotificationPage> {
-  late final List<NotificationGroupEntity> _groups = [
-    NotificationGroupEntity(
-      label: 'Today',
-      notifications: [
-        NotificationItemEntity(
-          title: 'Daily horoscope ready',
-          body:
-              'Your cosmic energy is at a peak today. Venus aligns with Jupiter bringing abundance and clarity.',
-          time: '2m ago',
-          type: NotificationType.horoscope,
-        ),
-        NotificationItemEntity(
-          title: 'Lucky date alert',
-          body:
-              'Today is a powerful day for new beginnings. The stars favour bold decisions.',
-          time: '1h ago',
-          type: NotificationType.luckyDate,
-        ),
-      ],
-    ),
-    NotificationGroupEntity(
-      label: 'Yesterday',
-      notifications: [
-        NotificationItemEntity(
-          title: 'Your reading is ready',
-          body:
-              'Your 2026 Year Ahead Report has been generated and is ready to view.',
-          time: '3:45 PM',
-          type: NotificationType.reading,
-          isRead: true,
-        ),
-        NotificationItemEntity(
-          title: 'New moon in Scorpio',
-          body:
-              'Tonight\'s new moon brings transformation and deep renewal to your chart.',
-          time: '9:00 PM',
-          type: NotificationType.cosmic,
-          isRead: true,
-        ),
-      ],
-    ),
-    NotificationGroupEntity(
-      label: 'Earlier',
-      notifications: [
-        NotificationItemEntity(
-          title: 'Purchase confirmed',
-          body:
-              'Your 2026 Year Ahead Report purchase of \$29.99 was successful.',
-          time: 'Dec 12',
-          type: NotificationType.purchase,
-          isRead: true,
-        ),
-        NotificationItemEntity(
-          title: 'Mercury retrograde ends',
-          body:
-              'Communication and travel return to normal flow. A great time to sign contracts.',
-          time: 'Dec 10',
-          type: NotificationType.cosmic,
-          isRead: true,
-        ),
-      ],
-    ),
-  ];
-
-  List<NotificationItemEntity> get _allItems =>
-      _groups.expand((g) => g.notifications).toList();
-  int get _unreadCount => _allItems.where((n) => !n.isRead).length;
-
-  void _markAllRead() => setState(() {
-    for (final item in _allItems) {
-      item.isRead = true;
-    }
-  });
-
-  void _markRead(NotificationItemEntity item) =>
-      setState(() => item.isRead = true);
-
-  @override
   Widget build(BuildContext context) {
-    final isEmpty = _allItems.isEmpty;
+    return BlocProvider(
+      create: (context) => getIt<NotificationBloc>()
+        ..add(GetNotificationEvent())
+        ..add(GetUnreadCountEvent()),
+      child: _view(context),
+    );
+  }
 
+  Widget _view(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            Container(
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    color: Theme.of(context).dividerColor,
-                    width: 1,
+            // Header
+            BlocBuilder<NotificationBloc, NotificationState>(
+              buildWhen: (prev, curr) => prev.unreadCount != curr.unreadCount,
+              builder: (context, state) => Container(
+                padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: Theme.of(context).dividerColor),
+                  ),
+                ),
+                child: NotificationHeader(
+                  count: state.unreadCount,
+                  onMarkAllRead: () => context.read<NotificationBloc>().add(
+                    MarkAllNotificationsReadEvent(),
                   ),
                 ),
               ),
-              child: NotificationHeader(
-                count: _unreadCount,
-                onMarkAllRead: _markAllRead,
-              ),
             ),
+
+            // Body
             Expanded(
-              child: CustomScrollView(
-                slivers: [
-                  if (isEmpty)
-                    _buildEmpty(context)
-                  else
-                    ..._groups
-                        .where((g) => g.notifications.isNotEmpty)
-                        .expand(
-                          (g) => [
-                            _buildGroupLabel(context, g.label),
-                            _buildGroup(context, g),
-                          ],
-                        ),
-                ],
+              child: BlocBuilder<NotificationBloc, NotificationState>(
+                builder: (context, state) {
+                  return switch (state.status) {
+                    NotificationStateStatus.loading => const Center(
+                      child: CustomLoadingIndicator(),
+                    ),
+                    NotificationStateStatus.failure => _buildError(
+                      context,
+                      state.errorMessage,
+                    ),
+                    NotificationStateStatus.success when state.isEmpty =>
+                      _buildEmpty(context),
+                    NotificationStateStatus.success => RefreshIndicator(
+                      onRefresh: () => Future.sync(() {
+                        context.read<NotificationBloc>().add(
+                          GetNotificationEvent(),
+                        );
+                        context.read<NotificationBloc>().add(
+                          GetUnreadCountEvent(),
+                        );
+                      }),
+                      child: CustomScrollView(
+                        slivers: state.notifications
+                            .where((g) => g.notifications.isNotEmpty)
+                            .expand(
+                              (g) => [
+                                _buildGroupLabel(context, g.label),
+                                _buildGroup(context, g),
+                              ],
+                            )
+                            .toList(),
+                      ),
+                    ),
+                    _ => const SizedBox.shrink(),
+                  };
+                },
               ),
             ),
           ],
@@ -140,20 +98,14 @@ class _NotificationPageState extends State<NotificationPage> {
   SliverToBoxAdapter _buildGroupLabel(BuildContext context, String label) {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 8),
-            Text(
-              label.toUpperCase(),
-              style: AppTextStyles.captionRegular(context).copyWith(
-                color: Theme.of(context).colorScheme.onTertiary,
-                letterSpacing: 0.8,
-                fontSize: 11,
-              ),
-            ),
-          ],
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+        child: Text(
+          label.toUpperCase(),
+          style: AppTextStyles.captionRegular(context).copyWith(
+            color: Theme.of(context).colorScheme.onTertiary,
+            letterSpacing: 0.8,
+            fontSize: 11,
+          ),
         ),
       ),
     );
@@ -161,12 +113,15 @@ class _NotificationPageState extends State<NotificationPage> {
 
   SliverList _buildGroup(BuildContext context, NotificationGroupEntity group) {
     return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (context, i) => Column(
+      delegate: SliverChildBuilderDelegate((context, i) {
+        final item = group.notifications[i];
+        return Column(
           children: [
             NotificationTile(
-              item: group.notifications[i],
-              onTap: () => _markRead(group.notifications[i]),
+              item: item,
+              onTap: () => context.read<NotificationBloc>().add(
+                MarkNotificationReadEvent(item.id),
+              ),
             ),
             if (i < group.notifications.length - 1)
               Divider(
@@ -177,14 +132,13 @@ class _NotificationPageState extends State<NotificationPage> {
                 color: Theme.of(context).dividerColor,
               ),
           ],
-        ),
-        childCount: group.notifications.length,
-      ),
+        );
+      }, childCount: group.notifications.length),
     );
   }
 
-  SliverFillRemaining _buildEmpty(BuildContext context) {
-    return SliverFillRemaining(
+  Widget _buildEmpty(BuildContext context) {
+    return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -209,6 +163,40 @@ class _NotificationPageState extends State<NotificationPage> {
             style: AppTextStyles.captionRegular(
               context,
             ).copyWith(color: Theme.of(context).colorScheme.onTertiary),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildError(BuildContext context, String? message) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            PhosphorIcons.warningFill,
+            color: Theme.of(context).colorScheme.error,
+            size: 32,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            message ?? 'Something went wrong.',
+            style: AppTextStyles.bodyRegular(
+              context,
+            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          TextButton(
+            onPressed: () =>
+                context.read<NotificationBloc>().add(GetNotificationEvent()),
+            child: Text(
+              'Try again',
+              style: AppTextStyles.bodySemiBold(
+                context,
+              ).copyWith(color: Theme.of(context).colorScheme.primary),
+            ),
           ),
         ],
       ),

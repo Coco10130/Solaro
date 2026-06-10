@@ -1,24 +1,52 @@
+import 'package:equatable/equatable.dart';
+
+import '../../../../core/utils/text_util.dart';
+
 enum NotificationType { horoscope, reading, luckyDate, cosmic, purchase }
 
-class NotificationItemEntity {
+class NotificationItemEntity extends Equatable {
+  final String id;
   final String title;
   final String body;
-  final String time;
+  final DateTime createdAt;
   final NotificationType type;
-  bool isRead;
+  final bool isRead;
 
-  NotificationItemEntity({
+  const NotificationItemEntity({
+    required this.id,
     required this.title,
     required this.body,
-    required this.time,
+    required this.createdAt,
     required this.type,
     this.isRead = false,
   });
+
+  String get displayTime => createdAt.toIso8601String().timeAgo();
+
+  NotificationItemEntity copyWith({bool? isRead}) {
+    return NotificationItemEntity(
+      id: id,
+      title: title,
+      body: body,
+      createdAt: createdAt,
+      type: type,
+      isRead: isRead ?? this.isRead,
+    );
+  }
+
+  @override
+  List<Object?> get props => [id, title, body, createdAt, type, isRead];
 }
 
-class NotificationGroupEntity {
+class NotificationGroupEntity extends Equatable {
   final String label;
   final List<NotificationItemEntity> notifications;
 
-  NotificationGroupEntity({required this.label, required this.notifications});
+  const NotificationGroupEntity({
+    required this.label,
+    required this.notifications,
+  });
+
+  @override
+  List<Object?> get props => [label, notifications];
 }

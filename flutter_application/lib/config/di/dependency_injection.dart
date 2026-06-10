@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_application/config/di/ask_the_stars.dart';
 import 'package:flutter_application/config/di/forecast.dart';
+import 'package:flutter_application/config/di/notification.dart';
 import 'package:flutter_application/config/di/profile.dart';
 import 'package:flutter_application/config/router/app_router.dart';
 import 'package:flutter_application/features/auth/domain/entity/user_cache_entity.dart';
@@ -37,6 +38,8 @@ Future<void> setup(AppRouter appRouter) async {
   explore();
 
   askTheStars();
+
+  notification();
 
   await getIt.allReady();
 }
