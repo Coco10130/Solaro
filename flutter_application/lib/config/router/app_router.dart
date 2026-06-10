@@ -23,6 +23,8 @@ import '../../features/explore/domain/entity/deep_dives_entity.dart';
 import '../../features/explore/presentation/pages/explore_page.dart';
 import '../../features/forecast/presentation/pages/forecast_page.dart';
 import '../../features/ask_the_stars/presentation/pages/ask_the_stars_page.dart';
+import '../../features/home/domain/entity/transit_entity.dart';
+import '../../features/home/presentation/pages/transit_page.dart';
 import '../../features/match/domain/entity/match_entity.dart';
 import '../../features/match/domain/entity/match_response_entity.dart';
 import '../../features/match/presentation/pages/match_loading_page.dart';
@@ -84,6 +86,7 @@ class AppRouter {
 
       _fade('/premium-report', const PremiumReportPage()),
       _slide('/processing', const ProcessingPage()),
+
       _slide('/notification', const NotificationPage()),
 
       // ─── Extra (with params) ───────────────────────────────────────────────
@@ -164,6 +167,14 @@ class AppRouter {
             NavigationUtils.buildPageWithSlideTransition(
               key: state.pageKey,
               child: DeepDivesPage(item: state.extra as DeepDivesEntity),
+            ),
+      ),
+      GoRoute(
+        path: '/transit',
+        pageBuilder: (context, state) =>
+            NavigationUtils.buildPageWithSlideTransition(
+              key: state.pageKey,
+              child: TransitPage(transit: state.extra as List<TransitEntity>?),
             ),
       ),
     ];

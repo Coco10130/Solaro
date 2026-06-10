@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
@@ -95,7 +93,6 @@ class Introduction extends StatelessWidget {
         ascendantState.ascendantResponseEntity?.ascendant.ascendantDegree ?? '';
     final ascendantDegree =
         double.tryParse(degreeString.replaceAll('°', '')) ?? 0.0;
-    log("ASCENDANT $ascendantDegree");
     return FadeInUp(
       delay: const Duration(milliseconds: 300),
       child: Center(

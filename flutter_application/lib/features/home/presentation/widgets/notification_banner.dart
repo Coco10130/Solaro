@@ -1,9 +1,14 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:flutter_application/core/presentation/ui/loading/custom_shimmer.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
-import '../../../../gen/assets.gen.dart';
+import '../../../../core/presentation/ui/error_component.dart';
 import '../bloc/transit/transit_state.dart';
+import 'transit_banner_card.dart';
+import 'transit_banner_card_sheet.dart';
 
 class NotificationBanner extends StatelessWidget {
   final TransitState state;
@@ -12,20 +17,68 @@ class NotificationBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (state.status) {
-      TransitStateStatus.loading => _buildLoading(context),
-      TransitStateStatus.error => _buildError(context),
-      TransitStateStatus.success => _buildSuccess(context),
-      _ => SizedBox.shrink(),
-    };
+    return Column(
+      children: [
+        _buildSectionTitle(context),
+        const SizedBox(height: 16),
+        switch (state.status) {
+          TransitStateStatus.loading => _buildLoading(context),
+          TransitStateStatus.error => ErrorComponent(
+            heading: "No transit insights for today",
+            subheading: "Please check back tomorrow for new insights",
+          ),
+          TransitStateStatus.success => _buildSuccess(context),
+          _ => SizedBox.shrink(),
+        },
+      ],
+    );
   }
 
   Widget _buildLoading(BuildContext context) {
-    return Container();
-  }
-
-  Widget _buildError(BuildContext context) {
-    return Container();
+    return SizedBox(
+      width: double.infinity,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          spacing: 16,
+          children: List.generate(
+            3,
+            (index) => Container(
+              width: MediaQuery.of(context).size.width * 0.8,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      CustomShimmer(width: 80, height: 16, radius: 24),
+                      const SizedBox(width: 8),
+                      CustomShimmer(width: 60, height: 16, radius: 24),
+                      const Spacer(),
+                      CustomShimmer(width: 40, height: 16, radius: 24),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  CustomShimmer(width: double.infinity, height: 20, radius: 24),
+                  const SizedBox(height: 8),
+                  CustomShimmer(width: 120, height: 16, radius: 24),
+                  const SizedBox(height: 12),
+                  CustomShimmer(width: double.infinity, height: 16, radius: 24),
+                  const SizedBox(height: 6),
+                  CustomShimmer(width: double.infinity, height: 16, radius: 24),
+                  const SizedBox(height: 12),
+                  CustomShimmer(width: 80, height: 16, radius: 24),
+                ],
+              ),
+            ),
+          ).toList(),
+        ),
+      ),
+    );
   }
 
   Widget _buildSuccess(BuildContext context) {
@@ -34,51 +87,57 @@ class NotificationBanner extends StatelessWidget {
     if (transits == null || transits.isEmpty) {
       return const SizedBox.shrink();
     }
-    return Column(
-      spacing: 16,
-      children: transits
-          .map((item) => _buildCard(context, item.aspect, item.description))
-          .toList(),
+    return SizedBox(
+      width: double.infinity,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          spacing: 16,
+          children: transits
+              .take(3)
+              .map(
+                (item) => GestureDetector(
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      useRootNavigator: true,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      barrierColor: Colors.black.withValues(alpha: 0.6),
+                      builder: (context) => BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                        child: TransitBannerCardSheet(transit: item),
+                      ),
+                    );
+                  },
+                  child: TransitBannerCard(transit: item),
+                ),
+              )
+              .toList(),
+        ),
+      ),
     );
-    // final item = transits.first;
-    // return _buildCard(context, item.aspect, item.description);
   }
 
-  Widget _buildCard(BuildContext context, String aspect, String description) {
-    return Row(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(500),
-          child: Image(
-            image: Assets.images.transit.provider(),
-            height: 32,
-            width: 32,
-            fit: BoxFit.cover,
-          ),
-        ),
-        const SizedBox(width: 16),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              aspect.toUpperCase(),
-              style: AppTextStyles.captionMedium(context),
+  Widget _buildSectionTitle(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Row(
+        children: [
+          Text('Transit Insights', style: AppTextStyles.headingMedium(context)),
+          const Spacer(),
+          GestureDetector(
+            onTap: () {
+              context.push('/transit', extra: state.transitEntity);
+            },
+            child: Text(
+              'See all',
+              style: AppTextStyles.captionRegular(context),
             ),
-            Text(description, style: AppTextStyles.bodyMedium(context)),
-          ],
-        ),
-        const Spacer(),
-        const SizedBox(width: 16),
-        Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            border: Border.all(color: Theme.of(context).dividerColor),
-            borderRadius: BorderRadius.circular(500),
           ),
-          child: Center(child: Icon(PhosphorIcons.caretDown, size: 16)),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

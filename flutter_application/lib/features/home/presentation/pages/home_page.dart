@@ -102,18 +102,6 @@ class _HomePageState extends State<HomePage> {
             _sliversSpacing,
             SliverToBoxAdapter(
               child: ScrollAnimatedItem(
-                uniqueKey: 'home_divider',
-                animationType: ScrollAnimationType.fadeIn,
-                child: Divider(
-                  thickness: 1,
-                  height: 1,
-                  color: Theme.of(context).dividerColor,
-                ),
-              ),
-            ),
-            _sliversSpacing,
-            SliverToBoxAdapter(
-              child: ScrollAnimatedItem(
                 uniqueKey: 'home_notification_banner',
                 animationType: ScrollAnimationType.bounceInUp,
                 child: NotificationBanner(state: transitState),

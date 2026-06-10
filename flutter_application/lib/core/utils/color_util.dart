@@ -58,4 +58,19 @@ class StringColorUtil {
         return Colors.grey;
     }
   }
+  
+
+  // For transit category colors ------------------------
+  static Color getCategoryColor(String category) {
+    switch (category.toLowerCase()) {
+      case 'harmonious':
+        return Color(0xFF10B981);
+      case 'tension':
+        return Color(0xFFF87171);
+      case 'neutral':
+        return Color(0xFF8F88A9);
+      default:
+        return Color(0xFF6B7280);
+    }
+  }
 }
