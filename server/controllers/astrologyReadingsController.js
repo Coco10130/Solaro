@@ -34,6 +34,17 @@ const buildTransitUserProfile = (userDetails) => ({
   relationship_status: userDetails.relationship_status,
 });
 
+const getTransitDepth = (userDetails) => {
+  const subscriptionTier = userDetails.subscription_tier || "";
+  const subscriptionStatus = userDetails.subscription_status || "";
+
+  if (subscriptionTier === "premium" && subscriptionStatus === "active") {
+    return "premium";
+  }
+
+  return "free";
+};
+
 const getPlanetPositions = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -144,15 +155,19 @@ const getUserTransits = async (req, res) => {
     const transitDate = getUserLocalDate(userBirthPlace.timezone);
     const userTimezone = getTimezoneOffset(userBirthPlace.timezone);
     const dateToday = transitDate.toFormat("yyyy-MM-dd");
+    const transitDepth = getTransitDepth(userDetails);
 
     const savedTransit = await UserTransit.findOne({
       user_id: userId,
       date: dateToday,
     })
-      .select("transits interpretation_source -_id")
+      .select("transits interpretation_source subscription_tier -_id")
       .lean();
 
-    if (savedTransit?.interpretation_source === "ai") {
+    if (
+      savedTransit?.interpretation_source === "ai" &&
+      savedTransit.subscription_tier === transitDepth
+    ) {
       return res.status(200).json({ data: savedTransit.transits });
     }
 
@@ -168,6 +183,7 @@ const getUserTransits = async (req, res) => {
       transitFacts,
       buildTransitUserProfile(userDetails),
       dateToday,
+      transitDepth,
     );
 
     await UserTransit.findOneAndUpdate(
@@ -177,6 +193,7 @@ const getUserTransits = async (req, res) => {
         date: dateToday,
         transits,
         interpretation_source: "ai",
+        subscription_tier: transitDepth,
       },
       { upsert: true },
     );

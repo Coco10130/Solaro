@@ -33,6 +33,17 @@ const VALID_SIGNS = [
   "pisces",
 ];
 
+const getSubscriptionDepth = (userDetails) => {
+  const subscriptionTier = userDetails.subscription_tier || "";
+  const subscriptionStatus = userDetails.subscription_status || "";
+
+  if (subscriptionTier === "premium" && subscriptionStatus === "active") {
+    return "premium";
+  }
+
+  return "free";
+};
+
 const generateHoroscope = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -268,15 +279,16 @@ const personalNumberInterpretation = async (req, res) => {
     const DATE_TODAY = DateTime.now()
       .setZone(userTimezone)
       .toFormat("yyyy-MM-dd");
+    const interpretationDepth = getSubscriptionDepth(userDetail);
 
     const cachedInterpretation = await NumberInterpretation.findOne({
       user_id: userId,
       date: DATE_TODAY,
     })
-      .select("title description tags -_id")
+      .select("title description tags subscription_tier -_id")
       .lean();
 
-    if (cachedInterpretation) {
+    if (cachedInterpretation?.subscription_tier === interpretationDepth) {
       return res.status(200).json({ data: cachedInterpretation, cached: true });
     }
 
@@ -292,8 +304,10 @@ const personalNumberInterpretation = async (req, res) => {
       personalYearNumber,
     );
 
-    const interpretation =
-      await groqService.interpretPersonalNumberCalculation(personalNumber);
+    const interpretation = await groqService.interpretPersonalNumberCalculation(
+      personalNumber,
+      interpretationDepth,
+    );
 
     await NumberInterpretation.findOneAndUpdate(
       {
@@ -306,6 +320,7 @@ const personalNumberInterpretation = async (req, res) => {
         title: interpretation.title,
         description: interpretation.description,
         tags: interpretation.tags,
+        subscription_tier: interpretationDepth,
       },
       { upsert: true },
     );

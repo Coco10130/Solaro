@@ -16,7 +16,22 @@ ABSOLUTE RULES:
 
 CRITICAL: Your response must be ONLY the JSON object, nothing else.`,
 
-  buildUserPrompt: ({ date, userProfile, transits }) => {
+  buildUserPrompt: ({ date, userProfile, transits, depth = "free" }) => {
+    const depthRules =
+      depth === "premium"
+        ? `PREMIUM DEPTH:
+- theme: 2-4 words with a specific emotional or practical focus
+- meaning: 2-3 sentences with deeper psychological nuance, connecting the transit planet, natal planet, aspect, intensity, and today's date
+- guidance: 1-2 practical sentences with a concrete reflective action
+- watch_out_for: 1-2 sentences naming the likely inner pattern or behavior to avoid
+- best_use: 1 specific action sentence that feels useful for the user's day`
+        : `FREE DEPTH:
+- theme: 2-3 words
+- meaning: 1 short sentence only
+- guidance: 1 short practical sentence
+- watch_out_for: 1 short caution sentence
+- best_use: 1 short action phrase or sentence
+- Keep every field brief to reduce output length`;
     const transitFacts = transits
       .map((transit, index) => {
         const details = transit.astrology_details || {};
@@ -43,16 +58,13 @@ USER PROFILE:
 - Zodiac sign: ${userProfile.zodiac_sign || "Unknown"}
 - Gender: ${userProfile.gender || "Not specified"}
 - Relationship status: ${userProfile.relationship_status || "Not specified"}
+- Subscription depth: ${depth}
 
 TRANSIT FACTS:
 ${transitFacts}
 
-For each transit, write:
-- theme: 2-4 words
-- meaning: 1-2 sentences, specific to the transit planet, aspect, natal planet, intensity, and today's date
-- guidance: 1 practical sentence
-- watch_out_for: 1 practical caution sentence
-- best_use: 1 short action-oriented sentence
+For each transit, follow these depth rules:
+${depthRules}
 
 OUTPUT FORMAT:
 {

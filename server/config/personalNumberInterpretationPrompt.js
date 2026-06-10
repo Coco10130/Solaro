@@ -24,14 +24,31 @@ STYLE:
 - Suitable for a mobile UI card
 `,
 
-  buildUserPrompt: (personalNumber) => {
+  buildUserPrompt: (personalNumber, depth = "free") => {
+    const depthRules =
+      depth === "premium"
+        ? `PREMIUM DEPTH:
+- Title must be max 35 characters
+- Description must be 4-5 sentences, 80-110 words total
+- Include deeper emotional nuance, practical reflection, and how the user can work with this number today
+- Tags must be 3 short keywords or phrases`
+        : `FREE DEPTH:
+- Title must be max 30 characters
+- Description must be 2 short sentences, 35-50 words total
+- Keep it useful but lighter and less detailed
+- Tags must be 2 short keywords or phrases`;
+
     return `
 Interpret today's personal number: ${personalNumber}
+Subscription depth: ${depth}
 
 Provide a description that explains:
 - What energy or theme this number brings today
 - How the user might feel or what they might experience
 - What the universe or day is encouraging them to do
+
+DEPTH RULES:
+${depthRules}
 
 OUTPUT RULES:
 - Return a JSON object ONLY
@@ -43,10 +60,7 @@ OUTPUT RULES:
   "tags": ["Tag1", "Tag2"]
 }
 
-- Title must be max 30 characters
-- Description must be 3-4 sentences, 50-70 words total
 - First sentence should mention "Today vibrates with the energy of the number ${personalNumber}" or similar
-- Tags must be 2 single words or very short phrases (capitalize first letter)
 - Do NOT add extra keys
 - Do NOT add text outside the JSON
 - Focus on TODAY'S energy and what it means for the user

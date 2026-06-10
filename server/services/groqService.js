@@ -27,16 +27,22 @@ class GroqService {
     this.model = config.groq.model || "llama-3.3-70b-versatile";
   }
 
-  async generateDailyCosmicInsight(cosmicSignals, userProfile = null) {
+  async generateDailyCosmicInsight(
+    cosmicSignals,
+    userProfile = null,
+    depth = "free",
+  ) {
     if (!cosmicSignals) {
       throw new HttpError("Missing cosmic signals", 400);
     }
 
     const suggestedTags = buildSuggestedTags(cosmicSignals);
+    const isPremium = depth === "premium";
 
     const userPrompt = cosmicInsightPrompts.buildUserPrompt(
       cosmicSignals,
       userProfile,
+      isPremium ? "premium" : "free",
     );
 
     try {
@@ -47,7 +53,7 @@ class GroqService {
           { role: "user", content: userPrompt },
         ],
         temperature: 0.8,
-        max_tokens: 300,
+        max_tokens: isPremium ? 450 : 220,
       });
 
       const rawText = response.choices[0]?.message?.content?.trim();
@@ -361,9 +367,13 @@ class GroqService {
     return parsed;
   }
 
-  async interpretPersonalNumberCalculation(personalNumber) {
+  async interpretPersonalNumberCalculation(personalNumber, depth = "free") {
+    const isPremium = depth === "premium";
     const userPrompt =
-      personalNumberInterpretationPrompts.buildUserPrompt(personalNumber);
+      personalNumberInterpretationPrompts.buildUserPrompt(
+        personalNumber,
+        isPremium ? "premium" : "free",
+      );
 
     const response = await this.client.chat.completions.create({
       model: this.model,
@@ -375,7 +385,7 @@ class GroqService {
         { role: "user", content: userPrompt },
       ],
       temperature: 0.4,
-      max_tokens: 700,
+      max_tokens: isPremium ? 700 : 350,
     });
 
     const rawText = response.choices[0]?.message?.content?.trim();
@@ -384,10 +394,12 @@ class GroqService {
     return parsed;
   }
 
-  async generateDailyChallenge(astroData, userInterests) {
+  async generateDailyChallenge(astroData, userInterests, depth = "free") {
+    const isPremium = depth === "premium";
     const userPrompt = dailyChallengePrompts.buildUserPrompt(
       astroData,
       userInterests,
+      isPremium ? "premium" : "free",
     );
 
     const response = await this.client.chat.completions.create({
@@ -399,6 +411,7 @@ class GroqService {
           content: userPrompt,
         },
       ],
+      max_tokens: isPremium ? 420 : 220,
     });
 
     const rawText = response.choices[0]?.message?.content?.trim();
@@ -481,15 +494,18 @@ class GroqService {
     }
   }
 
-  async interpretDailyTransits(transits, userProfile, date) {
+  async interpretDailyTransits(transits, userProfile, date, depth = "free") {
     if (!Array.isArray(transits) || transits.length === 0) {
       return [];
     }
+
+    const isPremium = depth === "premium";
 
     const userPrompt = transitInterpretationPrompts.buildUserPrompt({
       date,
       userProfile,
       transits,
+      depth: isPremium ? "premium" : "free",
     });
 
     try {
@@ -503,7 +519,7 @@ class GroqService {
           { role: "user", content: userPrompt },
         ],
         temperature: 0.75,
-        max_tokens: 1100,
+        max_tokens: isPremium ? 1400 : 650,
       });
 
       const rawText = response.choices[0]?.message?.content?.trim();

@@ -27,6 +27,13 @@ const NumberInterpretationSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+
+    subscription_tier: {
+      type: String,
+      enum: ["free", "premium"],
+      default: "free",
+      alias: "subscriptionTier",
+    },
   },
   {
     timestamps: {

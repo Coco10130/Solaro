@@ -4,6 +4,31 @@ const User = require("../models/userModel.js");
 const withTransaction = require("../utils/withTransaction.js");
 const HttpError = require("../utils/httpErrorUtil.js");
 const tokenDecode = require("../helpers/tokenDecoderHelper.js");
+const mongoose = require("mongoose");
+
+const validateObjectId = (value, fieldName) => {
+  if (!value) throw new HttpError(`${fieldName} is required`, 400);
+
+  if (!mongoose.Types.ObjectId.isValid(value)) {
+    throw new HttpError(`Invalid ${fieldName}`, 400);
+  }
+};
+
+const isDuplicateKeyError = (error) => error?.code === 11000;
+
+const handleFriendError = (res, error) => {
+  if (error instanceof HttpError) {
+    return res.status(error.statusCode).json({ errorMessage: error.message });
+  }
+
+  if (isDuplicateKeyError(error)) {
+    return res.status(400).json({
+      errorMessage: "Friend request or friendship already exists",
+    });
+  }
+
+  return res.status(500).json({ serverError: error.message });
+};
 
 const sendFriendRequest = async (req, res) => {
   try {
@@ -12,7 +37,7 @@ const sendFriendRequest = async (req, res) => {
       const senderId = userToken.id;
       const { receiverId } = req.body;
 
-      if (!receiverId) throw new HttpError("Receiver ID is required", 400);
+      validateObjectId(receiverId, "receiverId");
 
       if (senderId === receiverId)
         throw new HttpError("You can't add yourself as a friend", 400);
@@ -64,10 +89,7 @@ const sendFriendRequest = async (req, res) => {
     });
     return res.status(201).json(result);
   } catch (error) {
-    if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
-    }
-    return res.status(500).json({ serverError: error.message });
+    return handleFriendError(res, error);
   }
 };
 
@@ -78,7 +100,7 @@ const acceptFriendRequest = async (req, res) => {
       const userId = userToken.id;
       const { requestId } = req.params;
 
-      if (!requestId) throw new HttpError("Request ID is required", 400);
+      validateObjectId(requestId, "requestId");
 
       const friendRequest = await FriendRequest.findOne({
         _id: requestId,
@@ -110,10 +132,7 @@ const acceptFriendRequest = async (req, res) => {
 
     return res.status(200).json(result);
   } catch (error) {
-    if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
-    }
-    return res.status(500).json({ serverError: error.message });
+    return handleFriendError(res, error);
   }
 };
 
@@ -123,6 +142,8 @@ const rejectFriendRequest = async (req, res) => {
       const userToken = tokenDecode(req.headers.authorization);
       const userId = userToken.id;
       const { requestId } = req.params;
+
+      validateObjectId(requestId, "requestId");
 
       const friendRequest = await FriendRequest.findOneAndDelete(
         { _id: requestId, receiver_id: userId, status: "pending" },
@@ -136,10 +157,7 @@ const rejectFriendRequest = async (req, res) => {
 
     return res.status(200).json(result);
   } catch (error) {
-    if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
-    }
-    return res.status(500).json({ serverError: error.message });
+    return handleFriendError(res, error);
   }
 };
 
@@ -150,7 +168,7 @@ const cancelFriendRequest = async (req, res) => {
       const userId = userToken.id;
       const { requestId } = req.params;
 
-      if (!requestId) throw new HttpError("Request ID is required", 400);
+      validateObjectId(requestId, "requestId");
 
       const friendRequest = await FriendRequest.findOneAndDelete({
         _id: requestId,
@@ -165,10 +183,7 @@ const cancelFriendRequest = async (req, res) => {
 
     return res.status(200).json(result);
   } catch (error) {
-    if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
-    }
-    return res.status(500).json({ serverError: error.message });
+    return handleFriendError(res, error);
   }
 };
 
@@ -184,7 +199,7 @@ const getPendingRequests = async (req, res) => {
 
     return res.status(200).json({ data: requests });
   } catch (error) {
-    return res.status(500).json({ serverError: error.message });
+    return handleFriendError(res, error);
   }
 };
 
@@ -201,10 +216,7 @@ const getFriends = async (req, res) => {
 
     return res.status(200).json({ friends });
   } catch (error) {
-    if (error instanceof HttpError) {
-      return res.status(error.statusCode).json({ errorMessage: error.message });
-    }
-    return res.status(500).json({ serverError: error.message });
+    return handleFriendError(res, error);
   }
 };
 
@@ -214,6 +226,11 @@ const removeFriend = async (req, res) => {
       const userToken = tokenDecode(req.headers.authorization);
       const userId = userToken.id;
       const { friendId } = req.params;
+
+      validateObjectId(friendId, "friendId");
+
+      if (userId === friendId)
+        throw new HttpError("You can't remove yourself as a friend", 400);
 
       const friendship = await Friendship.findOne({
         user_id: userId,
@@ -241,7 +258,7 @@ const removeFriend = async (req, res) => {
 
     return res.status(200).json(result);
   } catch (error) {
-    return res.status(500).json({ serverError: error.message });
+    return handleFriendError(res, error);
   }
 };
 

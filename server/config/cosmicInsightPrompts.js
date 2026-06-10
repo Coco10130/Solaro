@@ -13,9 +13,8 @@ const cosmicInsightPrompts = {
 You are a cosmic insight writer for a mobile astrology dating app.
 
 STRICT RULES:
-- Generate a compelling, action-oriented title (2-4 words) that captures the insight's essence
-- Write exactly 2–3 sentences for the message
-- 30–50 words total for the message
+- Generate a compelling, action-oriented title that captures the insight's essence
+- Follow the requested subscription depth rules for message length
 - No markdown, emojis, or lists
 - Write in second person ("you")
 - Mystical but grounded
@@ -32,8 +31,19 @@ Return ONLY valid JSON:
 }
   `,
 
-  buildUserPrompt: (cosmicSignals, userInterests = []) => {
+  buildUserPrompt: (cosmicSignals, userInterests = [], depth = "free") => {
     const interestContext = buildInterestFocus(userInterests);
+    const depthRules =
+      depth === "premium"
+        ? `PREMIUM DEPTH:
+- Title: 2-5 words
+- Message: 3-4 sentences, 65-95 words total
+- Give deeper emotional nuance and practical reflection
+- Blend the user's interests with more specificity`
+        : `FREE DEPTH:
+- Title: 2-4 words
+- Message: 1-2 sentences, 22-38 words total
+- Keep it useful, shallow, and quick to read`;
 
     const baseContext = `
 Cosmic Data:
@@ -57,15 +67,18 @@ User Interests: General guidance
 
     return `
 Generate a Daily Cosmic Insight.
+Subscription depth: ${depth}
 
 ${baseContext}
 ${userContext}
+
+DEPTH RULES:
+${depthRules}
 
 IMPORTANT:
 - Create a powerful, actionable title that relates to the user's interests
 - Do NOT mention planets or astrology terms directly in the message
 - Make it feel personal and timely
-- Keep it short and emotionally resonant
 - If multiple interests, weave them together naturally in one message
 
 Return ONLY JSON.
@@ -94,7 +107,6 @@ function buildInterestFocus(userInterests) {
     return `${validInterests[0]} and ${validInterests[1]}`;
   }
 
-  // For 3+ interests
   const lastInterest = validInterests.pop();
   return `${validInterests.join(", ")}, and ${lastInterest}`;
 }

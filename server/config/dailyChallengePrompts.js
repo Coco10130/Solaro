@@ -51,7 +51,20 @@ STYLE:
 - Actionable
   `,
 
-  buildUserPrompt: (dailySignals, userInterests) => {
+  buildUserPrompt: (dailySignals, userInterests, depth = "free") => {
+    const depthRules =
+      depth === "premium"
+        ? `PREMIUM DEPTH:
+- Title must be EXACTLY 2-4 words
+- Description must be EXACTLY 38-65 words
+- Advice must be EXACTLY 10-18 words
+- Give a deeper, more specific challenge that blends every selected interest
+- Name the likely inner friction or behavior pattern without sounding harsh`
+        : `FREE DEPTH:
+- Title must be EXACTLY 2-3 words
+- Description must be EXACTLY 18-32 words
+- Advice must be EXACTLY 5-10 words
+- Keep it useful, shallow, and quick to read`;
     const {
       dominant_element,
       dominant_quality,
@@ -81,6 +94,9 @@ STYLE:
 User's selected interests (MUST blend ALL):
 ${interestsText}
 
+Subscription depth:
+${depth}
+
 Daily signals:
 - Dominant element: ${dominant_element.name} (${dominant_element.count}/7)
 - Dominant quality: ${dominant_quality.name} (${dominant_quality.count}/7)
@@ -94,6 +110,8 @@ Generate:
 - EXACTLY 1 challenge
 - Challenge MUST combine ALL interests: ${interestsText}
 - Find the intersection or common theme between these areas
+- Follow these depth rules:
+${depthRules}
 
 OUTPUT RULES:
 - Return a JSON object ONLY

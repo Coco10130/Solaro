@@ -16,6 +16,12 @@ const FriendRequestSchema = new mongoose.Schema(
       alias: "receiverId",
     },
 
+    pair_key: {
+      type: String,
+      required: true,
+      alias: "pairKey",
+    },
+
     status: {
       type: String,
       enum: ["pending", "accepted", "rejected"],
@@ -25,12 +31,29 @@ const FriendRequestSchema = new mongoose.Schema(
   {
     timestamps: {
       createdAt: "created_at",
-      updated_at: "updated_at",
+      updatedAt: "updated_at",
     },
   }
 );
 
 FriendRequestSchema.index({ sender_id: 1, receiver_id: 1 }, { unique: true });
+FriendRequestSchema.index(
+  { pair_key: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { pair_key: { $type: "string" } },
+  },
+);
+
+FriendRequestSchema.pre("validate", function setPairKey(next) {
+  if (this.sender_id && this.receiver_id) {
+    this.pair_key = [this.sender_id.toString(), this.receiver_id.toString()]
+      .sort()
+      .join(":");
+  }
+
+  next();
+});
 
 const FriendRequest = mongoose.model("FriendRequest", FriendRequestSchema);
 

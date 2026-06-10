@@ -19,7 +19,7 @@ const FriendshipSchema = new mongoose.Schema(
   {
     timestamps: {
       createdAt: "created_at",
-      updated_at: "updated_at",
+      updatedAt: "updated_at",
     },
   }
 );

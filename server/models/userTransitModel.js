@@ -153,6 +153,13 @@ const UserTransitSchema = new mongoose.Schema(
       default: "deterministic",
       alias: "interpretationSource",
     },
+
+    subscription_tier: {
+      type: String,
+      enum: ["free", "premium"],
+      default: "free",
+      alias: "subscriptionTier",
+    },
   },
   {
     timestamps: {
