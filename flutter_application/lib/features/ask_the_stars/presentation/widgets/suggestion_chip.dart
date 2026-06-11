@@ -18,7 +18,6 @@ class SuggestionChip extends StatelessWidget {
       onTap: () => onSubmit(question),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,

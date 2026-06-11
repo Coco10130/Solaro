@@ -27,7 +27,7 @@ class ChatList extends StatelessWidget {
           left: 16,
           right: 16,
           top: 12,
-          bottom: 104,
+          bottom: 144,
         ),
         itemCount: messages.length + (isLoading ? 1 : 0),
         separatorBuilder: (_, _) => const SizedBox(height: 16),

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../features/auth/presentation/bloc/auth_redirect/auth_redirect_bloc.dart';
 import '../../../features/auth/presentation/bloc/auth_redirect/auth_redirect_event.dart';
 import '../../../features/auth/presentation/bloc/auth_redirect/auth_redirect_state.dart';
+import '../ui/loading/custom_loading_page.dart';
 
 class SplashPage extends StatelessWidget {
   const SplashPage({super.key});
@@ -32,20 +33,12 @@ class SplashPage extends StatelessWidget {
           }
         },
         child: Scaffold(
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                height: 120,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Text("SOLARO"),
-            ],
+          body: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: CustomLoadingPage(
+              label: 'Gazing at the stars',
+              subLabel: 'Charting your cosmic path',
+            ),
           ),
         ),
       ),

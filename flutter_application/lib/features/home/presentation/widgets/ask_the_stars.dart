@@ -131,7 +131,11 @@ class _AskTheStarsState extends State<AskTheStars> {
             }
           },
           child: widget.isLoading
-              ? CircularProgressIndicator.adaptive(strokeWidth: 2)
+              ? SizedBox(
+                  height: 16,
+                  width: 16,
+                  child: CircularProgressIndicator.adaptive(strokeWidth: 1),
+                )
               : Icon(
                   PhosphorIcons.paperPlaneRightFill,
                   color: Theme.of(context).colorScheme.primary,

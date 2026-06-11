@@ -6,8 +6,13 @@ import 'suggestion_chip.dart';
 
 class AskTheStarEmptyState extends StatelessWidget {
   final void Function(String) onSubmit;
+  final bool isHorizontal;
 
-  const AskTheStarEmptyState({super.key, required this.onSubmit});
+  const AskTheStarEmptyState({
+    super.key,
+    required this.onSubmit,
+    this.isHorizontal = false,
+  });
 
   static const _suggestions = [
     "What does my Sun sign say about me?",
@@ -20,6 +25,19 @@ class AskTheStarEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (isHorizontal) {
+      return SizedBox(
+        height: 40,
+        width: double.infinity,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: _suggestions.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          itemBuilder: (context, i) =>
+              SuggestionChip(question: _suggestions[i], onSubmit: onSubmit),
+        ),
+      );
+    }
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 160),
       child: Column(

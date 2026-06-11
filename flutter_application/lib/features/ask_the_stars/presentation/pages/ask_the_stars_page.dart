@@ -90,6 +90,12 @@ class _AskTheStarsPageState extends State<AskTheStarsPage> {
                       bottom: false,
                       child: _buildBody(context, isLoading),
                     ),
+                    Positioned(
+                      right: 0,
+                      left: 0,
+                      bottom: 0,
+                      child: _gradient(context),
+                    ),
                     _buildAskContainer(context, isLoading),
                   ],
                 ),
@@ -232,45 +238,65 @@ class _AskTheStarsPageState extends State<AskTheStarsPage> {
     );
   }
 
+  Widget _gradient(BuildContext context) {
+    return Container(
+      height: 160,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Theme.of(context).colorScheme.primary.withValues(alpha: 0),
+            Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+            // Colors.black.withValues(alpha: 0),
+            // Colors.black.withValues(alpha: 0.6),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildAskContainer(BuildContext context, bool isLoading) {
     return Positioned(
-      bottom: 0,
-      left: 0,
-      right: 0,
-      child: Container(
-        height: 160,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Theme.of(context).colorScheme.primary.withValues(alpha: 0),
-              Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
-            ],
-          ),
-        ),
-        padding: const EdgeInsets.only(
-          top: 16,
-          left: 16,
-          right: 16,
-          bottom: 24,
-        ),
-        alignment: Alignment.bottomCenter,
-        child: AskTheStars(
-          asInput: true,
-          isLoading: isLoading,
-          onSubmit: (question) {
-            _addMessage(question, isUser: true);
-            context.read<SendMessageBloc>().add(
-              AskEvent(
-                request: AskTheStarsEntity(
-                  message: question,
-                  timezone: "Asia/Manila",
+      bottom: 16,
+      left: 16,
+      right: 16,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _messages.isNotEmpty
+              ? AskTheStarEmptyState(
+                  isHorizontal: true,
+                  onSubmit: (question) {
+                    _addMessage(question, isUser: true);
+                    context.read<SendMessageBloc>().add(
+                      AskEvent(
+                        request: AskTheStarsEntity(
+                          message: question,
+                          timezone: "Asia/Manila",
+                        ),
+                      ),
+                    );
+                  },
+                )
+              : const SizedBox.shrink(),
+          const SizedBox(height: 12),
+          AskTheStars(
+            asInput: true,
+            isLoading: isLoading,
+            onSubmit: (question) {
+              _addMessage(question, isUser: true);
+              context.read<SendMessageBloc>().add(
+                AskEvent(
+                  request: AskTheStarsEntity(
+                    message: question,
+                    timezone: "Asia/Manila",
+                  ),
                 ),
-              ),
-            );
-          },
-        ),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
