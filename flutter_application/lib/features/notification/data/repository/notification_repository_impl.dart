@@ -27,4 +27,9 @@ class NotificationRepositoryImpl implements NotificationRepository {
   Future<Either<Failure, void>> markAllAsRead() {
     return repoRequest(() => notificationRemoteDataSource.markAllAsRead());
   }
+
+  @override
+  Future<Either<Failure, void>> markAsRead(String id) {
+    return repoRequest(() => notificationRemoteDataSource.markAsRead(id));
+  }
 }

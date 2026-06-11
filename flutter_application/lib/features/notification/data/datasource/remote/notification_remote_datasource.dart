@@ -33,4 +33,8 @@ class NotificationRemoteDatasource {
   Future<void> markAllAsRead() async {
     await apiClient.put(ApiConstants.markAllAsRead, auth: true);
   }
+
+  Future<void> markAsRead(String id) async {
+    await apiClient.put(ApiConstants.markAsRead(id), auth: true);
+  }
 }

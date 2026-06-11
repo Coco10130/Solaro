@@ -6,6 +6,7 @@ import '../../../domain/entity/notification_item_entity.dart';
 import '../../../domain/usecase/get_notification_use_case.dart';
 import '../../../domain/usecase/get_unread_count_use_case.dart';
 import '../../../domain/usecase/put_mark_all_as_read_use_case.dart';
+import '../../../domain/usecase/put_mark_as_read_use_case.dart';
 import 'notification_event.dart';
 import 'notification_state.dart';
 
@@ -13,11 +14,13 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   final GetNotificationUseCase getNotificationUseCase;
   final GetUnreadCountUseCase getUnreadCountUseCase;
   final PutMarkAllAsReadUseCase putMarkAllAsReadUseCase;
+  final PutMarkAsReadUseCase putMarkAsReadUseCase;
 
   NotificationBloc({
     required this.getNotificationUseCase,
     required this.getUnreadCountUseCase,
     required this.putMarkAllAsReadUseCase,
+    required this.putMarkAsReadUseCase,
   }) : super(const NotificationState(status: NotificationStateStatus.initial)) {
     on<GetNotificationEvent>(_getNotificationEvent);
     on<GetUnreadCountEvent>(_getUnreadCountEvent);
@@ -60,37 +63,22 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     GetUnreadCountEvent event,
     Emitter<NotificationState> emit,
   ) async {
-    emit(state.copyWith(status: NotificationStateStatus.loading));
     try {
       final result = await getUnreadCountUseCase();
       result.fold(
-        (failure) => emit(
-          state.copyWith(
-            status: NotificationStateStatus.failure,
-            errorMessage: failure.toString(),
-          ),
-        ),
-        (count) => emit(
-          state.copyWith(
-            status: NotificationStateStatus.success,
-            unreadCount: count,
-          ),
-        ),
+        (_) => null,
+        (count) => emit(state.copyWith(unreadCount: count)),
       );
-    } catch (e) {
-      emit(
-        state.copyWith(
-          status: NotificationStateStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
-    }
+    } catch (_) {}
   }
 
-  void _onMarkRead(
+  FutureOr<void> _onMarkRead(
     MarkNotificationReadEvent event,
     Emitter<NotificationState> emit,
-  ) {
+  ) async {
+    final wasUnread = state.notifications
+        .expand((g) => g.notifications)
+        .any((item) => item.id == event.id && !item.isRead);
     final updatedGroups = state.notifications.map((group) {
       return NotificationGroupEntity(
         label: group.label,
@@ -100,7 +88,16 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
       );
     }).toList();
 
-    emit(state.copyWith(notifications: updatedGroups));
+    emit(
+      state.copyWith(
+        notifications: updatedGroups,
+        unreadCount: wasUnread
+            ? (state.unreadCount - 1).clamp(0, double.maxFinite.toInt())
+            : state.unreadCount,
+      ),
+    );
+
+    await putMarkAsReadUseCase.call(params: event.id);
   }
 
   Future<void> _onMarkAllRead(

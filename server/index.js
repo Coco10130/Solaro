@@ -20,7 +20,6 @@ const notificationRoute = require("./routes/notificationRoute");
 const friendRoute = require("./routes/friendRoute");
 const astrologyRoute = require("./routes/astrologyReadingRoute");
 const cosmicInsightRoute = require("./routes/dailyCosmicInsightRoute");
-const planetaryHourRoute = require("./routes/planetaryHourRoute");
 const voidRoute = require("./routes/voidRoute");
 const houseRoute = require("./routes/houseRoute");
 const chartRoute = require("./routes/chartRoute.js");

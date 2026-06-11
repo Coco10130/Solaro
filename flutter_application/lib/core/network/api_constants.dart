@@ -64,4 +64,5 @@ class ApiConstants {
   static const String getNotifications = 'notification/v1/user';
   static const String markAllAsRead = 'notification/v1/mark-read';
   static const String getUnreadCount = 'notification/v1/unread-count';
+  static String markAsRead(String id) => 'notification/v1/mark-read/$id';
 }

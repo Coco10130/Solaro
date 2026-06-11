@@ -6,6 +6,7 @@ import '../../features/notification/data/repository/notification_repository_impl
 import '../../features/notification/domain/repository/notification_repository.dart';
 import '../../features/notification/domain/usecase/get_notification_use_case.dart';
 import '../../features/notification/domain/usecase/get_unread_count_use_case.dart';
+import '../../features/notification/domain/usecase/put_mark_as_read_use_case.dart';
 import '../../features/notification/presentation/bloc/notification/notification_bloc.dart';
 import 'dependency_injection.dart';
 
@@ -38,6 +39,9 @@ void _notificationUseCase() {
   getIt.registerLazySingleton<PutMarkAllAsReadUseCase>(
     () => PutMarkAllAsReadUseCase(getIt()),
   );
+  getIt.registerLazySingleton<PutMarkAsReadUseCase>(
+    () => PutMarkAsReadUseCase(getIt()),
+  );
 }
 
 void _notificationBloc() {
@@ -46,6 +50,7 @@ void _notificationBloc() {
       getNotificationUseCase: getIt(),
       getUnreadCountUseCase: getIt(),
       putMarkAllAsReadUseCase: getIt(),
+      putMarkAsReadUseCase: getIt(),
     ),
   );
 }
