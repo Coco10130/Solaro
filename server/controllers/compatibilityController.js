@@ -16,6 +16,9 @@ const {
   getZodiacSignFromBirthDate,
   normalizeZodiacSign,
 } = require("../helpers/zodiacSignHelper");
+const {
+  mapMatchHistoryResponse,
+} = require("../helpers/matchHistoryResponseHelper");
 
 const FREE_COMPATIBILITY_LIMIT = 3;
 
@@ -175,6 +178,24 @@ const manualCompatibilityCheck = async (req, res) => {
   }
 };
 
+const getCompatibilityHistory = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const matches = await MatchHistory.find({ user_id: userId })
+      .populate("user_id", "user_name user_image full_name")
+      .sort({ created_at: -1 })
+      .lean();
+
+    const responseData = matches.map(mapMatchHistoryResponse);
+
+    return res.status(200).json({ data: responseData });
+  } catch (error) {
+    return res.status(500).json({ serverError: error.message });
+  }
+};
+
 const saveCompatibilityResult = async (req, res) => {
   try {
     const { matchId } = req.params;
@@ -257,6 +278,7 @@ const getCompatibilityInsights = async (req, res) => {
 
 module.exports = {
   manualCompatibilityCheck,
+  getCompatibilityHistory,
   saveCompatibilityResult,
   getSavedCompatibility,
   getCompatibilityInsights,
