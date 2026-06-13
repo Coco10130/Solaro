@@ -21,6 +21,7 @@ import 'match.dart';
 import 'personalization.dart';
 import 'place.dart';
 import 'report.dart';
+import 'settings.dart';
 
 final getIt = GetIt.instance;
 
@@ -41,6 +42,8 @@ Future<void> setup(AppRouter appRouter) async {
   askTheStars();
 
   notification();
+
+  settings();
 
   await getIt.allReady();
 }

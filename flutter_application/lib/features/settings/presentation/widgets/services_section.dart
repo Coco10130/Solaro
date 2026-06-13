@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/section_card.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/settings_card_background.dart';
 import 'package:flutter_application/features/settings/presentation/widgets/settings_section_title.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class ServicesSection extends StatelessWidget {
@@ -38,8 +39,9 @@ class ServicesSection extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               SectionCard(
-                icon: PhosphorIconsFill.heart,
-                title: 'Saved Matches',
+                icon: PhosphorIconsFill.clockCounterClockwise,
+                title: 'Matches History',
+                onTap: () => context.push('/matches-history'),
               ),
             ],
           ),

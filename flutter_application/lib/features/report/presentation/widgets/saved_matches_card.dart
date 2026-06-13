@@ -1,19 +1,30 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application/features/report/domain/entity/saved_matches_response_entity.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/utils/text_util.dart';
+import '../../domain/entity/saved_matches_response_entity.dart';
+import '../../domain/entity/compatibility_data_entity.dart';
 
 class SavedMatchesCard extends StatelessWidget {
   final int index;
-  final SavedMatchesResponseEntity match;
+  final int totalScore;
+  final String createdAt;
+  final SummaryEntity summary;
+  final PersonBEntity personB;
 
-  const SavedMatchesCard({super.key, required this.index, required this.match});
+  const SavedMatchesCard({
+    super.key,
+    required this.totalScore,
+    required this.index,
+    required this.createdAt,
+    required this.summary,
+    required this.personB,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final zodiacPairing = match.compatibilityData.summary.zodiacPairing;
+    final zodiacPairing = summary.zodiacPairing;
     final hasValidPairing = zodiacPairing != 'Not Provided x Not Provided';
 
     return FadeInLeft(
@@ -27,11 +38,11 @@ class SavedMatchesCard extends StatelessWidget {
         child: Row(
           children: [
             CircleAvatar(
-              backgroundImage: NetworkImage(match.personB.image),
+              backgroundImage: NetworkImage(personB.image),
               onBackgroundImageError: (_, _) {},
               child: ClipOval(
                 child: Image.network(
-                  match.personB.image,
+                  personB.image,
                   errorBuilder: (_, _, _) => const Icon(Icons.person, size: 30),
                 ),
               ),
@@ -42,7 +53,7 @@ class SavedMatchesCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    match.personB.name,
+                    personB.name,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style: AppTextStyles.subHeadingBold(context),
@@ -50,8 +61,8 @@ class SavedMatchesCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     hasValidPairing
-                        ? '$zodiacPairing • ${match.createdAt.timeAgo()}'
-                        : 'Compatibility Report • ${match.createdAt.timeAgo()}',
+                        ? '$zodiacPairing • ${createdAt.timeAgo()}'
+                        : 'Compatibility Report • ${createdAt.timeAgo()}',
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style: AppTextStyles.bodyRegular(context).copyWith(
@@ -62,7 +73,7 @@ class SavedMatchesCard extends StatelessWidget {
               ),
             ),
             Text(
-              "${match.compatibilityData.summary.totalScore}%",
+              "$totalScore%",
               style: AppTextStyles.subHeadingBold(
                 context,
               ).copyWith(color: Theme.of(context).colorScheme.primary),

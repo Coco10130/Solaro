@@ -36,10 +36,13 @@ import '../../features/personalization/domain/entity/user_details_entity.dart';
 import '../../features/personalization/presentation/pages/create_user_details.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/report/domain/entity/ascendant_response_entity.dart';
+import '../../features/report/domain/entity/compatibility_data_entity.dart';
 import '../../features/report/domain/entity/saved_matches_response_entity.dart';
 import '../../features/report/presentation/pages/all_houses_page.dart';
 import '../../features/report/presentation/pages/report_page.dart';
 import '../../features/report/presentation/pages/saved_match_detail_page.dart';
+import '../../features/settings/presentation/pages/manage_subscription_page.dart';
+import '../../features/settings/presentation/pages/matches_history_page.dart';
 
 class AppRouter {
   static final _shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -88,6 +91,8 @@ class AppRouter {
       _slide('/processing', const ProcessingPage()),
 
       _slide('/notification', const NotificationPage()),
+      _slide('/manage-subscription', const ManageSubscriptionPage()),
+      _slide('/matches-history', const MatchesHistoryPage()),
 
       // ─── Extra (with params) ───────────────────────────────────────────────
       GoRoute(
@@ -130,13 +135,17 @@ class AppRouter {
       ),
       GoRoute(
         path: '/saved-match-detail',
-        pageBuilder: (context, state) =>
-            NavigationUtils.buildPageWithSlideTransition(
-              key: state.pageKey,
-              child: SavedMatchDetailPage(
-                match: state.extra as SavedMatchesResponseEntity,
-              ),
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          return NavigationUtils.buildPageWithSlideTransition(
+            key: state.pageKey,
+            child: SavedMatchDetailPage(
+              summary: extra['summary'] as SummaryEntity,
+              keyInsights: extra['keyInsights'] as KeyInsightsEntity,
+              cosmicTips: extra['cosmicTips'] as CosmicTipsEntity,
             ),
+          );
+        },
       ),
       GoRoute(
         path: '/all-saved-matches',

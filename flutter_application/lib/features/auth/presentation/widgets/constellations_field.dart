@@ -4,28 +4,16 @@ import 'package:flutter/material.dart';
 
 import '../../../../config/theme/app_colors.dart';
 
-// ── NOTE ─────────────────────────────────────────────────────────────────
-// Assumes AppColors exposes: primary, darkPrimary, border, darkBorder,
-// secondaryBackground, darkSurface, textMuted, darkTextPrimary,
-// darkTextSecondary, borderLight, background, darkBackground, textPrimary,
-// textSecondary — same set used by the previous cosmic screens.
-// ────────────────────────────────────────────────────────────────────────
+const double _fov = 700;
+const double _zRange = 110;
 
-/// Same perspective cues as OrbitingPlanets — a slight vertical squish plus
-/// a gentle rotational tilt make the star map read as a tilted 3D plane
-/// rather than a flat grid of dots.
-const double _squish = 0.86;
-const double _tiltAngle = -0.12; // radians (~ -7°)
+// ── Data ──────────────────────────────────────────────────────────────────
 
-// ── Constellation data ─────────────────────────────────────────────────
-
-/// A constellation is a set of stars (normalized 0..1 across the whole
-/// canvas) connected by lines, plus a label anchor point.
 class ConstellationData {
   final String name;
-  final List<Offset> stars; // normalized positions
-  final List<double> magnitudes; // relative star sizes, 1.0 = brightest
-  final List<List<int>> edges; // pairs of star indices to connect
+  final List<Offset> stars;
+  final List<double> magnitudes;
+  final List<List<int>> edges;
 
   const ConstellationData({
     required this.name,
@@ -37,7 +25,7 @@ class ConstellationData {
 
 const List<ConstellationData> zodiacConstellations = [
   ConstellationData(
-    name: 'Leo',
+    name: '',
     stars: [
       Offset(0.12, 0.55),
       Offset(0.22, 0.35),
@@ -62,24 +50,54 @@ const List<ConstellationData> zodiacConstellations = [
   ),
 ];
 
-// ── Constellation field ─────────────────────────────────────────────────
+// ── Projection ────────────────────────────────────────────────────────────
 
-class ConstellationsField extends StatefulWidget {
+Offset _project({
+  required double nx,
+  required double ny,
+  required double z,
+  required double tiltX,
+  required double tiltY,
+  required Size size,
+}) {
+  final lx = (nx - 0.5) * size.width * 0.85;
+  final ly = (ny - 0.5) * size.height * 0.85;
+
+  final ax = tiltY * 0.55;
+  final ry = ly * math.cos(ax) - z * math.sin(ax);
+  final rz0 = ly * math.sin(ax) + z * math.cos(ax);
+
+  final az = tiltX * 0.35;
+  final rx = lx * math.cos(az) - ry * math.sin(az);
+  final ry2 = lx * math.sin(az) + ry * math.cos(az);
+
+  final scale = _fov / (_fov + rz0);
+  return Offset(size.width * 0.5 + rx * scale, size.height * 0.5 + ry2 * scale);
+}
+
+double _perspScale(double z) => (_fov / (_fov + z)).clamp(0.1, 2.0);
+
+// ── Widget ────────────────────────────────────────────────────────────────
+
+class ConstellationsField3D extends StatefulWidget {
   final List<ConstellationData> constellations;
 
-  const ConstellationsField({
+  const ConstellationsField3D({
     super.key,
     this.constellations = zodiacConstellations,
   });
 
   @override
-  State<ConstellationsField> createState() => _ConstellationsFieldState();
+  State<ConstellationsField3D> createState() => _ConstellationsField3DState();
 }
 
-class _ConstellationsFieldState extends State<ConstellationsField>
+class _ConstellationsField3DState extends State<ConstellationsField3D>
     with TickerProviderStateMixin {
   late final AnimationController _twinkle;
   late final AnimationController _drift;
+
+  Offset? _touchTilt;
+  Offset _tiltSmooth = Offset.zero;
 
   @override
   void initState() {
@@ -89,11 +107,9 @@ class _ConstellationsFieldState extends State<ConstellationsField>
       duration: const Duration(seconds: 4),
     )..repeat(reverse: true);
 
-    // Slow back-and-forth tumble — gives the tilted plane a gentle sense
-    // of drifting through space, and drives per-star parallax.
     _drift = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 24),
+      duration: const Duration(seconds: 30),
     )..repeat(reverse: true);
   }
 
@@ -104,42 +120,53 @@ class _ConstellationsFieldState extends State<ConstellationsField>
     super.dispose();
   }
 
+  void _onPointerMove(PointerMoveEvent event, BoxConstraints constraints) {
+    final rx = (event.localPosition.dx / constraints.maxWidth - 0.5) * 2;
+    final ry = (event.localPosition.dy / constraints.maxHeight - 0.5) * 2;
+    _touchTilt = Offset(rx.clamp(-1.0, 1.0), ry.clamp(-1.0, 1.0));
+  }
+
+  void _onPointerUp(PointerUpEvent _) => _touchTilt = null;
+
+  Offset _computeTilt() {
+    if (_touchTilt != null) return _touchTilt!;
+    final d = _drift.value * math.pi * 2;
+    return Offset(math.sin(d) * 0.35, math.sin(d * 0.5) * 0.25);
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    // SizedBox.expand forces this widget to take the full size offered by
-    // its parent — important because widgets like AnimatedBackground place
-    // their child inside a Stack, which otherwise gives loose (min: 0)
-    // constraints and lets LayoutBuilder collapse to zero size.
     return SizedBox.expand(
       child: LayoutBuilder(
         builder: (context, constraints) {
           final size = Size(constraints.maxWidth, constraints.maxHeight);
-
           return ClipRect(
-            child: AnimatedBuilder(
-              animation: Listenable.merge([_twinkle, _drift]),
-              builder: (context, _) {
-                // Oscillate gently around the base tilt for a slow 3D tumble.
-                final driftAngle = (_drift.value - 0.5) * 0.08;
-
-                return Transform(
-                  alignment: Alignment.center,
-                  transform: Matrix4.identity()
-                    ..rotateZ(_tiltAngle + driftAngle)
-                    ..scale(1.0, _squish),
-                  child: CustomPaint(
-                    size: size,
-                    painter: _ConstellationsPainter(
-                      constellations: widget.constellations,
-                      twinkle: _twinkle.value,
-                      drift: _drift.value,
-                      isDark: isDark,
-                    ),
-                  ),
-                );
-              },
+            child: Listener(
+              onPointerMove: (e) => _onPointerMove(e, constraints),
+              onPointerUp: _onPointerUp,
+              child: RepaintBoundary(
+                child: AnimatedBuilder(
+                  animation: Listenable.merge([_twinkle, _drift]),
+                  builder: (context, _) {
+                    final target = _computeTilt();
+                    _tiltSmooth = Offset(
+                      _tiltSmooth.dx + (target.dx - _tiltSmooth.dx) * 0.06,
+                      _tiltSmooth.dy + (target.dy - _tiltSmooth.dy) * 0.06,
+                    );
+                    return CustomPaint(
+                      size: size,
+                      painter: _ConstellationPainter(
+                        constellations: widget.constellations,
+                        twinkle: _twinkle.value,
+                        tilt: _tiltSmooth,
+                        isDark: isDark,
+                      ),
+                    );
+                  },
+                ),
+              ),
             ),
           );
         },
@@ -148,111 +175,110 @@ class _ConstellationsFieldState extends State<ConstellationsField>
   }
 }
 
-class _ConstellationsPainter extends CustomPainter {
+// ── Painter ───────────────────────────────────────────────────────────────
+
+class _ConstellationPainter extends CustomPainter {
   final List<ConstellationData> constellations;
   final double twinkle;
-  final double drift;
+  final Offset tilt;
   final bool isDark;
 
-  _ConstellationsPainter({
+  _ConstellationPainter({
     required this.constellations,
     required this.twinkle,
-    required this.drift,
+    required this.tilt,
     required this.isDark,
   });
 
+  Color get _accent => isDark ? AppColors.darkPrimary : AppColors.primary;
+  Color get _starColor =>
+      isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
+
+  Color _acc(double a) => _accent.withValues(alpha: a.clamp(0.0, 1.0));
+  Color _star(double a) => _starColor.withValues(alpha: a.clamp(0.0, 1.0));
+
+  Offset _proj(double nx, double ny, double z, Size s) =>
+      _project(nx: nx, ny: ny, z: z, tiltX: tilt.dx, tiltY: tilt.dy, size: s);
+
   @override
   void paint(Canvas canvas, Size size) {
-    // Accent (lines + bright star cores) comes straight from the brand
-    // primary; base star color adapts so stars stay visible on both the
-    // light lavender and dark navy backgrounds.
-    final accent = isDark ? AppColors.darkPrimary : AppColors.primary;
-    final starColor =
-        isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
-
-    // -1..1, used to push brighter (closer) stars further than dim
-    // (farther) ones — a simple depth-parallax cue.
-    final parallax = (drift - 0.5) * 2;
-
     for (final c in constellations) {
-      final points = <Offset>[];
+      // Project all stars.
+      final pts = <Offset>[];
+      final scales = <double>[];
+
       for (var i = 0; i < c.stars.length; i++) {
-        final p = c.stars[i];
-        final mag = c.magnitudes[i];
-        // Brighter/closer stars drift a little more than dim/far ones.
-        final dx = parallax * 10 * mag;
-        points.add(Offset(
-          p.dx * size.width + dx,
-          p.dy * size.height,
-        ));
+        final z = (0.5 - c.magnitudes[i]) * _zRange * 2;
+        pts.add(_proj(c.stars[i].dx, c.stars[i].dy, z, size));
+        scales.add(_perspScale(z));
       }
 
-      // ── Connecting lines (soft glow + crisp line) ───────────────────
-      final lineOpacity = 0.25 + 0.15 * math.sin(twinkle * math.pi);
+      // Edges — glow pass then crisp pass.
+      final lineAlpha = 0.20 + 0.10 * math.sin(twinkle * math.pi);
+      final glowPaint = Paint()
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
+      final crispPaint = Paint()
+        ..color = _acc(lineAlpha + 0.28)
+        ..strokeWidth = 0.85
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
 
-      for (final edge in c.edges) {
-        final a = points[edge[0]];
-        final b = points[edge[1]];
-
-        canvas.drawLine(
-          a,
-          b,
-          Paint()
-            ..color = accent.withValues(alpha: lineOpacity * 0.6)
-            ..strokeWidth = 3
-            ..strokeCap = StrokeCap.round
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2),
-        );
-        canvas.drawLine(
-          a,
-          b,
-          Paint()
-            ..color = accent.withValues(alpha: lineOpacity + 0.25)
-            ..strokeWidth = 0.8
-            ..strokeCap = StrokeCap.round,
-        );
+      for (final e in c.edges) {
+        final avg = (c.magnitudes[e[0]] + c.magnitudes[e[1]]) * 0.5;
+        glowPaint
+          ..color = _acc(lineAlpha * 0.45 * avg)
+          ..strokeWidth = 4 * avg;
+        canvas.drawLine(pts[e[0]], pts[e[1]], glowPaint);
+      }
+      for (final e in c.edges) {
+        canvas.drawLine(pts[e[0]], pts[e[1]], crispPaint);
       }
 
-      // ── Stars ──────────────────────────────────────────────────────
-      for (var i = 0; i < points.length; i++) {
-        final pos = points[i];
+      // Stars — dim first so bright render on top.
+      final order = List.generate(pts.length, (i) => i)
+        ..sort((a, b) => c.magnitudes[a].compareTo(c.magnitudes[b]));
+
+      for (final i in order) {
+        final pos = pts[i];
         final mag = c.magnitudes[i];
+        final sc = scales[i];
         final phase = (twinkle + i * 0.17) % 1.0;
-        final twinkleAmt = 0.6 + 0.4 * math.sin(phase * math.pi);
-        final radius = (1.6 + 2.2 * mag) * twinkleAmt;
-        final opacity = (0.55 + 0.45 * mag * twinkleAmt).clamp(0.0, 1.0);
+        final tw = 0.62 + 0.38 * math.sin(phase * math.pi);
+        final radius = (1.6 + 2.8 * mag) * tw * sc;
+        final opacity = (0.55 + 0.45 * mag * tw).clamp(0.0, 1.0);
 
-        // glow
-        canvas.drawCircle(
-          pos,
-          radius * 3,
-          Paint()
-            ..color = accent.withValues(alpha: 0.14 * twinkleAmt)
-            ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 1.6),
-        );
-
-        // core
-        canvas.drawCircle(
-          pos,
-          radius,
-          Paint()
-            ..color = starColor.withValues(alpha: opacity)
-            ..style = PaintingStyle.fill,
-        );
-
-        // accent center for the brightest stars
-        if (mag > 0.85) {
-          canvas.drawCircle(
-            pos,
-            radius * 0.5,
-            Paint()..color = accent.withValues(alpha: 0.85 * twinkleAmt),
-          );
-        }
+        // Gradient core: white centre → accent rim.
+        final shader = RadialGradient(
+          colors: [
+            Colors.white.withValues(alpha: opacity),
+            _star(opacity * 0.85),
+            _acc(opacity * 0.4),
+          ],
+          stops: const [0.0, 0.45, 1.0],
+        ).createShader(Rect.fromCircle(center: pos, radius: radius));
+        canvas.drawCircle(pos, radius, Paint()..shader = shader);
       }
+
+      // Label near brightest star.
+      final brightIdx = c.magnitudes.indexOf(c.magnitudes.reduce(math.max));
+      final labelAlpha = 0.40 + 0.10 * math.sin(twinkle * math.pi * 0.3);
+      (TextPainter(
+        text: TextSpan(
+          text: c.name.toUpperCase(),
+          style: TextStyle(
+            color: _acc(labelAlpha),
+            fontSize: 10,
+            letterSpacing: 2.2,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout()).paint(canvas, pts[brightIdx] + const Offset(8, -14));
     }
   }
 
   @override
-  bool shouldRepaint(_ConstellationsPainter old) =>
-      old.twinkle != twinkle || old.drift != drift;
+  bool shouldRepaint(_ConstellationPainter old) =>
+      old.twinkle != twinkle || old.tilt != tilt || old.isDark != isDark;
 }

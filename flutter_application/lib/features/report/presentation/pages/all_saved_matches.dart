@@ -89,7 +89,13 @@ class AllSavedMatches extends StatelessWidget {
               onTap: () {
                 context.push('/saved-match-detail', extra: savedMatches);
               },
-              child: SavedMatchesCard(index: index, match: savedMatches),
+              child: SavedMatchesCard(
+                index: index,
+                totalScore: savedMatches.compatibilityData.summary.totalScore,
+                createdAt: savedMatches.createdAt,
+                summary: savedMatches.compatibilityData.summary,
+                personB: savedMatches.personB,
+              ),
             ),
           );
         }, childCount: item.length),

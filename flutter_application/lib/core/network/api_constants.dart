@@ -54,6 +54,7 @@ class ApiConstants {
 
   // -------------------------- MATCH -------------------------- //
   static const String postMatch = 'compatibility/v1/manual-check';
+  static const String getMatchesHistory = 'compatibility/v1/get/history';
   static String saveMatch(String id) => 'compatibility/v1/save/$id';
 
   // -------------------------- ASK THE STARS -------------------------- //

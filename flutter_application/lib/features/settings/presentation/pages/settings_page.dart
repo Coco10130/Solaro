@@ -16,6 +16,7 @@ import '../../../auth/presentation/bloc/auth/auth_state.dart';
 import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
 import '../../../auth/presentation/bloc/current_user/current_user_state.dart';
 import '../widgets/services_section.dart';
+import '../widgets/subscription_section.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -90,7 +91,7 @@ class SettingsPage extends StatelessWidget {
     BuildContext context,
     CurrentUserState currentUserState,
     AuthState authState,
-) {
+  ) {
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -108,6 +109,8 @@ class SettingsPage extends StatelessWidget {
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),
                   const SliverToBoxAdapter(child: ServicesSection()),
+                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                  const SliverToBoxAdapter(child: SubscriptionSection()),
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),
                   const SliverToBoxAdapter(child: FeedbackSection()),
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),

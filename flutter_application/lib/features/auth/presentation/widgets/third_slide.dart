@@ -45,7 +45,7 @@ class _ThirdSlideState extends State<ThirdSlide> with TickerProviderStateMixin {
           spawnMaxRadius: 2.5,
         ),
       ),
-      child: ConstellationsField(),
+      child: ConstellationsField3D(),
     );
   }
 

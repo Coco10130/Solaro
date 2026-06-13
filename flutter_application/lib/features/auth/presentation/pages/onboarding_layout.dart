@@ -20,19 +20,34 @@ class OnboardingLayout extends StatefulWidget {
 class _OnboardingLayoutState extends State<OnboardingLayout>
     with TickerProviderStateMixin {
   int _currentPage = 0;
-  final int _totalPages = 4;
+  List<Widget> _pages = [];
+  int get _totalPages => _pages.length;
   late final PageController _pageController;
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController();
+    _initializePages();
   }
 
   @override
   void dispose() {
     _pageController.dispose();
     super.dispose();
+  }
+
+  Future<void> _initializePages() async {
+    final status = await Permission.notification.status;
+
+    _pages = [
+      FirstSlide(),
+      SecondSlide(),
+      ThirdSlide(),
+      if (!status.isGranted) NotificationSlide(),
+    ];
+
+    setState(() {});
   }
 
   void _nextPage() {
@@ -103,16 +118,14 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
   }
 
   Widget _buildPageContent() {
+    if (_pages.isEmpty) {
+      return const Center(child: CircularProgressIndicator.adaptive());
+    }
     return PageView(
       controller: _pageController,
       physics: const BouncingScrollPhysics(),
       onPageChanged: (index) => setState(() => _currentPage = index),
-      children: [
-        FirstSlide(),
-        SecondSlide(),
-        ThirdSlide(),
-        NotificationSlide(),
-      ],
+      children: _pages,
     );
   }
 
@@ -141,6 +154,9 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
 
   Widget _buildButtons(BuildContext context) {
     final bool isLast = _currentPage == _totalPages - 1;
+    final bool hasNotificationPage = _pages.any(
+      (page) => page is NotificationSlide,
+    );
 
     return IntrinsicHeight(
       child: Row(
@@ -150,42 +166,57 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
             curve: Curves.easeInOut,
             child: AnimatedOpacity(
               duration: const Duration(milliseconds: 300),
-              opacity: 1,
-              child: GestureDetector(
-                onTap: _skipToEnd,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeInOut,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Theme.of(context).dividerColor),
-                    borderRadius: BorderRadius.circular(500),
-                  ),
-                  child: Center(
-                    child: Text(
-                      isLast ? 'Maybe Later' : 'Skip',
-                      style: AppTextStyles.bodyMedium(context),
+              opacity: isLast ? 0 : 1,
+              child: isLast
+                  ? const SizedBox.shrink()
+                  : GestureDetector(
+                      onTap: _skipToEnd,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: Theme.of(context).dividerColor,
+                          ),
+                          borderRadius: BorderRadius.circular(500),
+                        ),
+                        child: Center(
+                          child: Text(
+                            isLast && hasNotificationPage
+                                ? "Maybe Later"
+                                : 'Skip',
+                            style: AppTextStyles.bodyMedium(context),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
             ),
           ),
-          SizedBox(width: 16),
+          SizedBox(width: isLast ? 0 : 16),
           Expanded(
             child: AnimatedSize(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
               child: PrimaryButton(
                 key: ValueKey(isLast),
-                label: isLast ? 'Enable Notifications' : 'Continue',
+                label: isLast && hasNotificationPage
+                    ? 'Enable Notifications'
+                    : isLast
+                    ? 'Get Started'
+                    : 'Continue',
                 onTap: isLast
                     ? () async {
-                        await requestNotificationPermission();
-                        if (context.mounted) context.go('/auth-layout');
+                        if (hasNotificationPage) {
+                          await requestNotificationPermission();
+                        }
+
+                        if (context.mounted) {
+                          context.go('/auth-layout');
+                        }
                       }
                     : _nextPage,
               ),

@@ -173,8 +173,21 @@ class SaveMatches extends StatelessWidget {
       children: [
         for (int i = 0; i < matches.length; i++) ...[
           GestureDetector(
-            onTap: () => context.push('/saved-match-detail', extra: matches[i]),
-            child: SavedMatchesCard(index: i, match: matches[i]),
+            onTap: () => context.push(
+              '/saved-match-detail',
+              extra: {
+                'summary': matches[i].compatibilityData.summary,
+                'keyInsights': matches[i].compatibilityData.keyInsights,
+                'cosmicTips': matches[i].compatibilityData.cosmicTips,
+              },
+            ),
+            child: SavedMatchesCard(
+              index: i,
+              totalScore: matches[i].compatibilityData.summary.totalScore,
+              createdAt: matches[i].createdAt,
+              summary: matches[i].compatibilityData.summary,
+              personB: matches[i].personB,
+            ),
           ),
           if (i < matches.length - 1) const SizedBox(height: 16),
         ],
