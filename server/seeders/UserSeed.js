@@ -8,7 +8,7 @@ async function seedUser() {
   console.log("✅ MongoDB connected");
 
   const clientEmail = "client@gmail.com";
-  const clientPassword = "12345678";
+  const clientPassword = "ClientPassword123!@#";
 
   let clientUser = await User.findOne({ email: clientEmail });
 

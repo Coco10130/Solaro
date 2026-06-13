@@ -264,7 +264,7 @@ class AstrologyService {
     const day = normalizedDate.getDate();
     const hour = normalizedDate.getHours();
     const minute = normalizedDate.getMinutes();
-    console.log(year, month, day, hour, minute);
+    // console.log(year, month, day, hour, minute);
 
     const response = await axios.get(`${ASTRO_URL}/natal-chart`, {
       params: { year, month, day, lon, lat, tz, minute, hour },
@@ -324,7 +324,17 @@ class AstrologyService {
       : {};
 
     const response = await axios.get(`${ASTRO_URL}/transits`, {
-      params: { year, month, day, hour, minute, lat, lon, tz, ...transitParams },
+      params: {
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        lat,
+        lon,
+        tz,
+        ...transitParams,
+      },
       headers: {
         "X-API-Key": API_KEY,
       },

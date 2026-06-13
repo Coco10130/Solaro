@@ -9,7 +9,6 @@ const client = new OAuth2Client(process.env.GOOGLE_ANDROID_CLIENT_ID);
 exports.googleAndroidLogin = async (req, res) => {
   try {
     const { idToken } = req.body;
-    console.log(idToken);
 
     if (!idToken) {
       return res.status(400).json({ message: "Missing idToken" });
