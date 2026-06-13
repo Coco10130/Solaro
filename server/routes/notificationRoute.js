@@ -22,8 +22,8 @@ router.get("/v1/unread-count", getUnreadCount);
 
 router.put("/v1/mark-read/:notificationId", markSingleNotificationRead);
 
-router.post("/v1/device-token", registerNotificationToken);
+router.post("/v1/device-token/register", registerNotificationToken);
 
-router.delete("/v1/device-token", removeNotificationToken);
+router.delete("/v1/device-token/remove", removeNotificationToken);
 
 module.exports = router;
