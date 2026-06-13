@@ -5,6 +5,7 @@ import 'package:flutter_application/config/di/notification.dart';
 import 'package:flutter_application/config/di/profile.dart';
 import 'package:flutter_application/config/router/app_router.dart';
 import 'package:flutter_application/features/auth/domain/entity/user_cache_entity.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get_it/get_it.dart';
 
@@ -46,9 +47,27 @@ Future<void> setup(AppRouter appRouter) async {
 
 // ==================== CORE ==================== //
 Future<void> _registerCore(AppRouter appRouter) async {
+  // Initialize local notifications
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
+
+  const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+
+  const iosInit = DarwinInitializationSettings();
+
+  const settings = InitializationSettings(android: androidInit, iOS: iosInit);
+
+  await flutterLocalNotificationsPlugin.initialize(settings: settings);
+
+  getIt.registerSingleton<FlutterLocalNotificationsPlugin>(
+    flutterLocalNotificationsPlugin,
+  );
+
+  // Initialize Stripe
   Stripe.publishableKey = AppEnv.stripePublishableKey;
   await Stripe.instance.applySettings();
 
+  // Register other core dependencies
   final store = await openStore();
   getIt.registerSingleton<Store>(store);
 

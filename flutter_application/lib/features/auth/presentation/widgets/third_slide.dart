@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import 'bottom_expanded.dart';
+import 'constellations_field.dart';
 import 'star_particle_behaviour.dart';
 
 class ThirdSlide extends StatefulWidget {
@@ -13,24 +14,17 @@ class ThirdSlide extends StatefulWidget {
 }
 
 class _ThirdSlideState extends State<ThirdSlide> with TickerProviderStateMixin {
-  
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(child: _buildTopExpanded(context)),
+        Expanded(flex: 2, child: _buildTopExpanded(context)),
         const SizedBox(height: 24),
         Expanded(
+          flex: 1,
           child: Padding(
             padding: const EdgeInsets.only(left: 24, right: 24),
-            child: BottomExpanded(
-              icon: PhosphorIconsFill.heart,
-              tag: 'COMPATIBILITY',
-              heading1: 'Find your',
-              heading2: 'cosmic match.',
-              description:
-                  'Compare any two charts to reveal elemental synergy, karmic bonds, and the celestial forces at work in your relationships.',
-            ),
+            child: _buildBottomExpanded(context),
           ),
         ),
       ],
@@ -51,7 +45,18 @@ class _ThirdSlideState extends State<ThirdSlide> with TickerProviderStateMixin {
           spawnMaxRadius: 2.5,
         ),
       ),
-      child: Container(),
+      child: ConstellationsField(),
+    );
+  }
+
+  Widget _buildBottomExpanded(BuildContext context) {
+    return BottomExpanded(
+      icon: PhosphorIconsFill.heart,
+      tag: 'COMPATIBILITY',
+      heading1: 'Find your',
+      heading2: 'cosmic match.',
+      description:
+          'Compare any two charts to reveal elemental synergy, karmic bonds, and the celestial forces at work in your relationships.',
     );
   }
 }

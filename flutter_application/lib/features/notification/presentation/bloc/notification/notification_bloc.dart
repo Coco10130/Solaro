@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../../../../../config/di/dependency_injection.dart';
 import '../../../domain/entity/notification_item_entity.dart';
 import '../../../domain/usecase/get_notification_use_case.dart';
 import '../../../domain/usecase/get_unread_count_use_case.dart';
@@ -32,21 +34,50 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     GetNotificationEvent event,
     Emitter<NotificationState> emit,
   ) async {
+    final existingId = state.notifications
+        .expand((g) => g.notifications)
+        .map((n) => n.id)
+        .toSet();
+
     emit(state.copyWith(status: NotificationStateStatus.loading));
     try {
-      final result = await getNotificationUseCase();
-      result.fold(
-        (failure) => emit(
+      final result = await getNotificationUseCase.call();
+
+      if (result.isLeft()) {
+        final failure = result.swap().getOrElse(() => throw Exception());
+
+        emit(
           state.copyWith(
             status: NotificationStateStatus.failure,
             errorMessage: failure.toString(),
           ),
-        ),
-        (notifications) => emit(
-          state.copyWith(
-            status: NotificationStateStatus.success,
-            notifications: notifications,
-          ),
+        );
+        return;
+      }
+
+      final notifications = result.getOrElse(() => []);
+
+      final allNotifications = notifications
+          .expand((g) => g.notifications)
+          .where((n) => !existingId.contains(n.id))
+          .toList();
+
+      final newNotifications = allNotifications
+          .where((n) => !n.isRead)
+          .toList();
+
+      for (final notification in newNotifications) {
+        await _showNotification(
+          int.tryParse(notification.id) ?? notification.id.hashCode,
+          notification.title,
+          notification.body,
+        );
+      }
+
+      emit(
+        state.copyWith(
+          status: NotificationStateStatus.success,
+          notifications: notifications,
         ),
       );
     } catch (e) {
@@ -116,5 +147,27 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     emit(state.copyWith(notifications: updatedGroups, unreadCount: 0));
 
     await putMarkAllAsReadUseCase.call();
+  }
+
+  Future<void> _showNotification(int id, String title, String body) async {
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'notifications',
+        'Notifications',
+        channelDescription: 'App notifications',
+        importance: Importance.max,
+        priority: Priority.high,
+      ),
+    );
+
+    final notifications = getIt<FlutterLocalNotificationsPlugin>();
+
+    await notifications.show(
+      id: id,
+      title: title,
+      body: body,
+      payload: '',
+      notificationDetails: details,
+    );
   }
 }

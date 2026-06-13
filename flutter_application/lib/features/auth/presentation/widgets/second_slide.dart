@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import 'bottom_expanded.dart';
+import 'orbiting_planets.dart';
 import 'star_particle_behaviour.dart';
 
 class SecondSlide extends StatefulWidget {
@@ -14,14 +15,14 @@ class SecondSlide extends StatefulWidget {
 
 class _SecondSlideState extends State<SecondSlide>
     with TickerProviderStateMixin {
-      
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(child: _buildTopExpanded(context)),
+        Expanded(flex: 2, child: _buildTopExpanded(context)),
         const SizedBox(height: 24),
         Expanded(
+          flex: 1,
           child: Padding(
             padding: const EdgeInsets.only(left: 24, right: 24),
             child: BottomExpanded(
@@ -52,7 +53,17 @@ class _SecondSlideState extends State<SecondSlide>
           spawnMaxRadius: 2.5,
         ),
       ),
-      child: Container(),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            left: -100,
+            top: 0,
+            bottom: 0,
+            child: OrbitingPlanets(size: 500),
+          ),
+        ],
+      ),
     );
   }
 }

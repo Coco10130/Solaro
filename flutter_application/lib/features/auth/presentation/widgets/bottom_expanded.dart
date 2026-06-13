@@ -64,7 +64,7 @@ class BottomExpanded extends StatelessWidget {
             height: 0.9,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         Text(
           heading2,
           style: GoogleFonts.cormorantGaramond(
@@ -75,7 +75,12 @@ class BottomExpanded extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 24),
-        Text(description, style: AppTextStyles.bodyMedium(context)),
+        Text(
+          description,
+          style: AppTextStyles.bodyRegular(
+            context,
+          ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+        ),
         const SizedBox(height: 24),
       ],
     );

@@ -1,12 +1,12 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/core/presentation/ui/error_component.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
 import '../../../../core/utils/color_util.dart';
 import '../../../../core/utils/text_util.dart';
+import '../../../../gen/assets.gen.dart';
 import '../bloc/daily_horoscope/daily_horoscope_state.dart';
 import 'soft_gradient_card.dart';
 
@@ -154,23 +154,7 @@ class TodaysFocus extends StatelessWidget {
             ],
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: isDark
-                ? Colors.white38
-                : Theme.of(context).scaffoldBackgroundColor,
-            shape: BoxShape.circle,
-          ),
-          child: Center(
-            child: Icon(
-              PhosphorIcons.info,
-              color: isDark
-                  ? Colors.white
-                  : Theme.of(context).colorScheme.onSecondary,
-            ),
-          ),
-        ),
+        Image(image: Assets.images.moon.provider(), height: 32),
       ],
     );
   }

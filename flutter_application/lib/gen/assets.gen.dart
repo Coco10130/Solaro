@@ -204,12 +204,28 @@ class $AssetsImagesGen {
   ];
 }
 
+class $AssetsLogoGen {
+  const $AssetsLogoGen();
+
+  /// File path: assets/logo/logo_dark_mode.png
+  AssetGenImage get logoDarkMode =>
+      const AssetGenImage('assets/logo/logo_dark_mode.png');
+
+  /// File path: assets/logo/logo_light_mode.png
+  AssetGenImage get logoLightMode =>
+      const AssetGenImage('assets/logo/logo_light_mode.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [logoDarkMode, logoLightMode];
+}
+
 class Assets {
   const Assets._();
 
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsLogoGen logo = $AssetsLogoGen();
 }
 
 class AssetGenImage {

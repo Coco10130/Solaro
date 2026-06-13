@@ -9,11 +9,18 @@ import 'package:flutter_application/features/profile/presentation/widgets/profil
 import 'package:flutter_application/features/profile/presentation/widgets/custom_tab_bar_delegate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
+import '../../../auth/presentation/bloc/current_user/current_user_event.dart';
+import '../../../report/presentation/bloc/ascendant/ascendant_bloc.dart';
+import '../../../report/presentation/bloc/ascendant/ascendant_event.dart';
+import '../../../report/presentation/bloc/natal_chart/natal_chart_event.dart';
+import '../../../report/presentation/widgets/user_data_card.dart';
 import '../bloc/house_placement/house_placement_bloc.dart';
 import '../bloc/house_placement/house_placement_event.dart';
 import '../bloc/natal_chart/natal_chart_bloc.dart';
 import '../bloc/natal_chart/natal_chart_event.dart';
-import '../widgets/user_details.dart';
+import '../../../report/presentation/bloc/natal_chart/natal_chart_bloc.dart'
+    as report_natal_chart;
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -63,6 +70,17 @@ class _ProfilePageState extends State<ProfilePage>
         BlocProvider(
           create: (context) =>
               getIt<NatalChartBloc>()..add(GetNatalChartResponseEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<CurrentUserBloc>()..add(GetCurrentUserEvent()),
+        ),
+        BlocProvider(
+          create: (context) => getIt<AscendantBloc>()..add(GetAscendantEvent()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<report_natal_chart.NatalChartBloc>()..add(GetNatalChart()),
         ),
       ],
       child: Scaffold(
@@ -123,7 +141,7 @@ class _ProfilePageState extends State<ProfilePage>
       child: Container(
         width: double.infinity,
         padding: EdgeInsets.symmetric(horizontal: 16),
-        child: UserDetails(),
+        child: UserDataCard(),
       ),
     );
   }

@@ -11,11 +11,13 @@ import 'chart_overview_widget.dart';
 class Introduction extends StatelessWidget {
   final AscendantState ascendantState;
   final NatalChartState state;
+  final bool isReport;
 
   const Introduction({
     super.key,
     required this.state,
     required this.ascendantState,
+    this.isReport = false,
   });
 
   @override
@@ -23,21 +25,27 @@ class Introduction extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4.0),
-          child: ReportSectionTitle(title: 'Introduction to Your Birth Chart'),
-        ),
-        const SizedBox(height: 16),
-        FadeInLeft(
-          delay: const Duration(milliseconds: 200),
-          child: Text(
-            "This report provides a detailed analysis of the sky at the exact moment of your birth. Your natal chart is a blueprint of your soul, mapping the position of the planets, the sign of the zodiac they were in, and the relationships they formed with one another.",
-            style: AppTextStyles.bodyRegular(
-              context,
-            ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
-          ),
-        ),
-        const SizedBox(height: 16),
+        isReport
+            ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                child: ReportSectionTitle(
+                  title: 'Introduction to Your Birth Chart',
+                ),
+              )
+            : const SizedBox.shrink(),
+        SizedBox(height: isReport ? 16 : 0),
+        isReport
+            ? FadeInLeft(
+                delay: const Duration(milliseconds: 200),
+                child: Text(
+                  "This report provides a detailed analysis of the sky at the exact moment of your birth. Your natal chart is a blueprint of your soul, mapping the position of the planets, the sign of the zodiac they were in, and the relationships they formed with one another.",
+                  style: AppTextStyles.bodyRegular(
+                    context,
+                  ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
+                ),
+              )
+            : const SizedBox.shrink(),
+        SizedBox(height: isReport ? 16 : 0),
         _buildContent(context),
       ],
     );

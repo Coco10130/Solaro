@@ -6,6 +6,10 @@ import 'package:flutter_application/features/auth/presentation/widgets/second_sl
 import 'package:flutter_application/features/auth/presentation/widgets/third_slide.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:permission_handler/permission_handler.dart';
+import '../widgets/cosmic_background.dart';
+import '../widgets/notification_slide.dart';
+
 class OnboardingLayout extends StatefulWidget {
   const OnboardingLayout({super.key});
 
@@ -16,7 +20,7 @@ class OnboardingLayout extends StatefulWidget {
 class _OnboardingLayoutState extends State<OnboardingLayout>
     with TickerProviderStateMixin {
   int _currentPage = 0;
-  final int _totalPages = 3;
+  final int _totalPages = 4;
   late final PageController _pageController;
 
   @override
@@ -48,6 +52,16 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
     );
   }
 
+  Future<void> requestNotificationPermission() async {
+    final status = await Permission.notification.status;
+
+    debugPrint("CURRENT STATUS: $status");
+
+    final result = await Permission.notification.request();
+
+    debugPrint("AFTER REQUEST: $result");
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -62,24 +76,26 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
         }
       },
       child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: _buildPageContent()),
-              const SizedBox(height: 24),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                child: Column(
-                  children: [
-                    _buildSlider(),
-                    const SizedBox(height: 16),
-                    _buildButtons(context),
-                  ],
+        body: CosmicBackground(
+          child: SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: _buildPageContent()),
+                const SizedBox(height: 24),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  child: Column(
+                    children: [
+                      _buildSlider(),
+                      const SizedBox(height: 24),
+                      _buildButtons(context),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
-            ],
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
@@ -91,7 +107,12 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
       controller: _pageController,
       physics: const BouncingScrollPhysics(),
       onPageChanged: (index) => setState(() => _currentPage = index),
-      children: [FirstSlide(), SecondSlide(), ThirdSlide()],
+      children: [
+        FirstSlide(),
+        SecondSlide(),
+        ThirdSlide(),
+        NotificationSlide(),
+      ],
     );
   }
 
@@ -129,48 +150,44 @@ class _OnboardingLayoutState extends State<OnboardingLayout>
             curve: Curves.easeInOut,
             child: AnimatedOpacity(
               duration: const Duration(milliseconds: 300),
-              opacity: isLast ? 0.0 : 1.0,
-              child: isLast
-                  ? const SizedBox.shrink()
-                  : GestureDetector(
-                      onTap: _skipToEnd,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOut,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Theme.of(context).dividerColor,
-                          ),
-                          borderRadius: BorderRadius.circular(500),
-                        ),
-                        child: Center(
-                          child: Text(
-                            'Skip',
-                            style: AppTextStyles.bodyMedium(context),
-                          ),
-                        ),
-                      ),
+              opacity: 1,
+              child: GestureDetector(
+                onTap: _skipToEnd,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOut,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Theme.of(context).dividerColor),
+                    borderRadius: BorderRadius.circular(500),
+                  ),
+                  child: Center(
+                    child: Text(
+                      isLast ? 'Maybe Later' : 'Skip',
+                      style: AppTextStyles.bodyMedium(context),
                     ),
+                  ),
+                ),
+              ),
             ),
           ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-            child: SizedBox(width: isLast ? 0 : 16),
-          ),
+          SizedBox(width: 16),
           Expanded(
             child: AnimatedSize(
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
               child: PrimaryButton(
                 key: ValueKey(isLast),
-                label: isLast ? 'Get Started' : 'Continue',
-                onTap: isLast ? () => context.go('/auth-layout') : _nextPage,
-                // onTap: isLast ? () => context.go('/email-otp') : _nextPage,
+                label: isLast ? 'Enable Notifications' : 'Continue',
+                onTap: isLast
+                    ? () async {
+                        await requestNotificationPermission();
+                        if (context.mounted) context.go('/auth-layout');
+                      }
+                    : _nextPage,
               ),
             ),
           ),

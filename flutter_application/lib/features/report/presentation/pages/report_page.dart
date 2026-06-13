@@ -60,6 +60,7 @@ class _ReportPageState extends State<ReportPage> {
                 child: Introduction(
                   state: chartPlanetState,
                   ascendantState: ascendantState,
+                  isReport: true,
                 ),
               ),
             ),

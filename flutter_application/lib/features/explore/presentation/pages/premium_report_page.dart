@@ -2,10 +2,16 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_application/config/theme/app_text_styles.dart';
 import 'package:flutter_application/core/presentation/ui/primary_button.dart';
+import 'package:flutter_application/core/utils/text_util.dart';
+import 'package:flutter_application/features/auth/presentation/bloc/current_user/current_user_event.dart';
 import 'package:flutter_application/features/explore/presentation/widgets/checkout_sheet.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
+import '../../../../config/di/dependency_injection.dart';
+import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
+import '../../../auth/presentation/bloc/current_user/current_user_state.dart';
 import '../widgets/light_radius.dart';
 
 class PremiumReportPage extends StatelessWidget {
@@ -48,55 +54,62 @@ class PremiumReportPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      bottomNavigationBar: _buildBottomBar(context),
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            pinned: true,
-            elevation: 0,
-            scrolledUnderElevation: 0,
+    return BlocProvider(
+      create: (context) => getIt<CurrentUserBloc>()..add(GetCurrentUserEvent()),
+      child: BlocBuilder<CurrentUserBloc, CurrentUserState>(
+        builder: (context, state) {
+          return Scaffold(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            leading: IconButton(
-              onPressed: () => context.pop(),
-              icon: Icon(
-                Theme.of(context).platform == TargetPlatform.iOS
-                    ? PhosphorIconsBold.caretLeft
-                    : PhosphorIconsBold.arrowLeft,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
+            bottomNavigationBar: _buildBottomBar(context),
+            body: CustomScrollView(
+              slivers: [
+                SliverAppBar(
+                  pinned: true,
+                  elevation: 0,
+                  scrolledUnderElevation: 0,
+                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                  leading: IconButton(
+                    onPressed: () => context.pop(),
+                    icon: Icon(
+                      Theme.of(context).platform == TargetPlatform.iOS
+                          ? PhosphorIconsBold.caretLeft
+                          : PhosphorIconsBold.arrowLeft,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate([
+                      _buildHero(context, isDark),
+                      const SizedBox(height: 24),
+                      _buildSectionTitle(context, "What's Included"),
+                      const SizedBox(height: 16),
+                      _buildIncludedGrid(context),
+                      const SizedBox(height: 24),
+                      _buildSectionTitle(context, "Personalized For You"),
+                      const SizedBox(height: 16),
+                      _buildPersonalizedSection(context, state),
+                      const SizedBox(height: 24),
+                      _buildSectionTitle(context, "Report Preview"),
+                      const SizedBox(height: 16),
+                      _buildPreviewCard(context),
+                      const SizedBox(height: 24),
+                      _buildSectionTitle(context, "Report Highlights"),
+                      const SizedBox(height: 16),
+                      _buildHighlights(context),
+                      const SizedBox(height: 24),
+                      _buildSectionTitle(context, "What People Are Saying"),
+                      const SizedBox(height: 16),
+                      _buildTestimonials(context),
+                    ]),
+                  ),
+                ),
+              ],
             ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                _buildHero(context, isDark),
-                const SizedBox(height: 24),
-                _buildSectionTitle(context, "What's Included"),
-                const SizedBox(height: 16),
-                _buildIncludedGrid(context),
-                const SizedBox(height: 24),
-                _buildSectionTitle(context, "Personalized For You"),
-                const SizedBox(height: 16),
-                _buildPersonalizedSection(context),
-                const SizedBox(height: 24),
-                _buildSectionTitle(context, "Report Preview"),
-                const SizedBox(height: 16),
-                _buildPreviewCard(context),
-                const SizedBox(height: 24),
-                _buildSectionTitle(context, "Report Highlights"),
-                const SizedBox(height: 16),
-                _buildHighlights(context),
-                const SizedBox(height: 24),
-                _buildSectionTitle(context, "What People Are Saying"),
-                const SizedBox(height: 16),
-                _buildTestimonials(context),
-              ]),
-            ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -271,7 +284,10 @@ class PremiumReportPage extends StatelessWidget {
 
   // ── Personalized ──────────────────────────────────────────────────────────
 
-  Widget _buildPersonalizedSection(BuildContext context) {
+  Widget _buildPersonalizedSection(
+    BuildContext context,
+    CurrentUserState state,
+  ) {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Column(
@@ -285,10 +301,25 @@ class PremiumReportPage extends StatelessWidget {
           padding: EdgeInsets.zero,
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            _infoCard(context, 'Birth Date', 'Sep 12, 2003'),
-            _infoCard(context, 'Birth Time', '6:45 AM'),
-            _infoCard(context, 'Location', 'San Vicente, PH'),
-            _infoCard(context, 'Zodiac Sign', 'Virgo ♍'),
+            _infoCard(
+              context,
+              'Birth Date',
+              state.userEntity?.userDetails?.birthDate.toReadableDate() ??
+                  'Sep 12, 2003',
+            ),
+            _infoCard(context, 'Birth Time', 'N/A'),
+            _infoCard(
+              context,
+              'Location',
+              state.userEntity?.userDetails?.birthPlace.name ??
+                  'San Vicente, PH',
+            ),
+            _infoCard(
+              context,
+              'Zodiac Sign',
+              state.userEntity?.userDetails?.zodiacSign.capitalize() ??
+                  'Virgo ♍',
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -337,7 +368,12 @@ class PremiumReportPage extends StatelessWidget {
             ).copyWith(color: Theme.of(context).colorScheme.onSecondary),
           ),
           const SizedBox(height: 4),
-          Text(value, style: AppTextStyles.bodySemiBold(context)),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.bodySemiBold(context),
+          ),
         ],
       ),
     );

@@ -11,6 +11,8 @@ import 'package:flutter_application/features/home/presentation/widgets/your_numb
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../auth/presentation/bloc/current_user/current_user_bloc.dart';
+import '../../../auth/presentation/bloc/current_user/current_user_event.dart';
 import '../bloc/daily_affirmation/daily_affirmation_bloc.dart';
 import '../bloc/daily_affirmation/daily_affirmation_event.dart';
 import '../bloc/daily_horoscope/daily_horoscope_bloc.dart';
@@ -38,7 +40,7 @@ class _HomePageState extends State<HomePage> {
     final dailyHoroscopeState = context.watch<DailyHoroscopeBloc>().state;
     final transitState = context.watch<TransitBloc>().state;
 
-    return Container(
+  return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: RefreshIndicator(
         onRefresh: () async {
@@ -46,6 +48,7 @@ class _HomePageState extends State<HomePage> {
           context.read<DailyAffirmationBloc>().add(GetDailyAffirmationEvent());
           context.read<PersonalNumberBloc>().add(GetPersonalNumberEvent());
           context.read<TransitBloc>().add(GetTransitEvent());
+          context.read<CurrentUserBloc>().add(GetCurrentUserEvent());
         },
         child: CustomScrollView(
           clipBehavior: Clip.none,

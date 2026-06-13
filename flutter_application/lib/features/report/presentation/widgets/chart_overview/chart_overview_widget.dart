@@ -14,6 +14,7 @@ class ChartOverviewWidget extends StatefulWidget {
   final List<double> houseCusps;
   final List<ChartPlanetEntity> planets;
   final double size;
+  final bool isOnboarding;
 
   const ChartOverviewWidget({
     super.key,
@@ -21,6 +22,7 @@ class ChartOverviewWidget extends StatefulWidget {
     required this.houseCusps,
     required this.planets,
     this.size = 320,
+    this.isOnboarding = false,
   });
 
   @override
@@ -92,7 +94,7 @@ class _ChartOverviewWidgetState extends State<ChartOverviewWidget>
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapUp: _onTap,
+      onTapUp: widget.isOnboarding ? null : _onTap,
       child: Stack(
         children: [
           SizedBox(

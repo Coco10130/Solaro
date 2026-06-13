@@ -4,13 +4,23 @@ import 'package:flutter/material.dart';
 
 import '../../../../config/theme/app_text_styles.dart';
 import '../../../../core/presentation/ui/loading/custom_shimmer.dart';
+import '../../../report/presentation/bloc/ascendant/ascendant_state.dart';
+import '../../../report/presentation/widgets/chart_overview/introduction.dart';
 import '../bloc/natal_chart/natal_chart_state.dart';
-import 'space_chart_painter.dart'; // Import your painter
+import '../../../report/presentation/bloc/natal_chart/natal_chart_state.dart'
+    as report_natal_chart;
 
 class SpaceChart extends StatefulWidget {
+  final AscendantState ascendantState;
   final NatalChartState state;
+  final report_natal_chart.NatalChartState chartPlanetState;
 
-  const SpaceChart({super.key, required this.state});
+  const SpaceChart({
+    super.key,
+    required this.state,
+    required this.ascendantState,
+    required this.chartPlanetState,
+  });
 
   @override
   State<SpaceChart> createState() => _SpaceChartState();
@@ -45,7 +55,7 @@ class _SpaceChartState extends State<SpaceChart>
     };
   }
 
-  Widget _buildLabel(BuildContext context) {
+  Widget _buildLabel(BuildContext context, bool isDark) {
     return Positioned(
       bottom: 16,
       left: 0,
@@ -58,7 +68,7 @@ class _SpaceChartState extends State<SpaceChart>
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.white12,
+                color: isDark ? Colors.white12 : Colors.black12,
                 border: Border.all(color: Colors.white12),
                 borderRadius: BorderRadius.circular(500),
               ),
@@ -136,34 +146,37 @@ class _SpaceChartState extends State<SpaceChart>
   }
 
   Widget _buildSuccess(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          height: 350,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: const RadialGradient(
-              colors: [Color(0xFF2a1a3e), Color(0xFF200E35), Color(0xFF1a0a2e)],
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: Center(
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  return CustomPaint(
-                    size: const Size(320, 320), // Adjust size as needed
-                    painter: SpaceChartPainter(animation: _controller),
-                  );
-                },
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return Container(
+      padding: const EdgeInsets.only(bottom: 16, left: 8, right: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        gradient: isDark
+            ? const RadialGradient(
+                colors: [
+                  Color(0xFF2A1A3E),
+                  Color(0xFF200E35),
+                  Color(0xFF1A0A2E),
+                ],
+              )
+            : const RadialGradient(
+                colors: [
+                  Color(0xFFF7F3FF),
+                  Color(0xFFEEE7FF),
+                  Color(0xFFE3D8FF),
+                ],
               ),
-            ),
+      ),
+      child: Column(
+        children: [
+          Introduction(
+            ascendantState: widget.ascendantState,
+            state: widget.chartPlanetState,
           ),
-        ),
-        _buildLabel(context),
-      ],
+          _buildLabel(context, isDark),
+        ],
+      ),
     );
   }
 }

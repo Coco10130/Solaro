@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/presentation/ui/scroll_animated_item.dart';
+import '../../../report/presentation/bloc/ascendant/ascendant_bloc.dart';
 import '../../domain/entity/natal_chart_response_entity.dart';
 import '../bloc/elemental_balance/elemental_balance_bloc.dart';
 import '../bloc/elemental_balance/elemental_balance_event.dart';
@@ -12,6 +13,8 @@ import '../widgets/big_three_card.dart';
 import '../widgets/elemental_balance.dart';
 import '../widgets/house_placement.dart';
 import '../widgets/space_chart.dart';
+import '../../../report/presentation/bloc/natal_chart/natal_chart_bloc.dart'
+    as report_natal_chart;
 
 class ChartTab extends StatelessWidget {
   const ChartTab({super.key});
@@ -24,6 +27,10 @@ class ChartTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final natalChartState = context.watch<NatalChartBloc>().state;
     final housePlacementState = context.watch<HousePlacementBloc>().state;
+    final chartPlanetState = context
+        .watch<report_natal_chart.NatalChartBloc>()
+        .state;
+    final ascendantState = context.watch<AscendantBloc>().state;
     final elementalBalanceState = context.watch<ElementalBalanceBloc>().state;
 
     final bigThree = natalChartState.natalChartResponseEntity?.bigThree;
@@ -44,7 +51,11 @@ class ChartTab extends StatelessWidget {
               child: ScrollAnimatedItem(
                 uniqueKey: 'chart_tab_space_chart',
                 animationType: ScrollAnimationType.fadeInUp,
-                child: SpaceChart(state: natalChartState),
+                child: SpaceChart(
+                  state: natalChartState,
+                  ascendantState: ascendantState,
+                  chartPlanetState: chartPlanetState,
+                ),
               ),
             ),
             _sliversSpacing,

@@ -91,6 +91,11 @@ class DailyAffirmationCard extends StatelessWidget {
               color: Color(0xFFEAD6C9),
               shape: BoxShape.circle,
             ),
+            child: Icon(
+              PhosphorIcons.sparkleFill,
+              color: Color(0xFFFFA726),
+              size: 20,
+            ),
           ),
         ),
         const SizedBox(height: 16),

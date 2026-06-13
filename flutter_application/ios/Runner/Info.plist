@@ -88,6 +88,8 @@
 		<key>NSCameraUsageDescription</key>
 		<string>To scan cards</string>
 		<key>UIStatusBarHidden</key>
+		<key>NSUserNotificationUsageDescription</key>
+		<string>We use notifications to send daily cosmic insights.</string>
 		<false/>
 	</dict>
 </plist>

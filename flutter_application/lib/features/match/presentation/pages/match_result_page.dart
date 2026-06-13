@@ -56,10 +56,6 @@ class MatchResultPage extends StatelessWidget {
       body: Stack(
         children: [
           SafeArea(top: false, child: _buildBody(context)),
-          Container(
-            height: MediaQuery.of(context).padding.top,
-            color: Theme.of(context).scaffoldBackgroundColor,
-          ),
           if (isLoading)
             Positioned(
               top: 0,
@@ -78,29 +74,26 @@ class MatchResultPage extends StatelessWidget {
   }
 
   Widget _buildBody(BuildContext context) {
+    const sliversSpacing = SliverToBoxAdapter(child: SizedBox(height: 24));
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: CustomScrollView(
         clipBehavior: Clip.none,
         slivers: [
-          SliverToBoxAdapter(
-            child: Container(height: MediaQuery.of(context).padding.top),
-          ),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
-          SliverToBoxAdapter(child: BackHeader(title: 'Match Result')),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          _appBar(context),
+          const SliverToBoxAdapter(child: SizedBox(height: 12)),
           SliverToBoxAdapter(
             child: RelationshipTypeCard(
               summaryEntity: matchResponseEntity.compatibilityData.summary,
             ),
           ),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          sliversSpacing,
           SliverToBoxAdapter(
             child: CompatibilityScoreCard(
               summary: matchResponseEntity.compatibilityData.summary,
             ),
           ),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          sliversSpacing,
           SliverToBoxAdapter(
             child: KeyInsights(
               relationshipType: matchResponseEntity
@@ -110,19 +103,30 @@ class MatchResultPage extends StatelessWidget {
               keyInsights: matchResponseEntity.compatibilityData.keyInsights,
             ),
           ),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          sliversSpacing,
           SliverToBoxAdapter(
             child: CosmicGuidance(
               cosmicTip: matchResponseEntity.compatibilityData.cosmicTip,
             ),
           ),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          sliversSpacing,
           const SliverToBoxAdapter(child: ShareResult()),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          sliversSpacing,
           SliverToBoxAdapter(child: _buildButton(context)),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          sliversSpacing,
         ],
       ),
+    );
+  }
+
+  Widget _appBar(BuildContext context) {
+    return SliverAppBar(
+      pinned: true,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      leadingWidth: double.infinity,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      leading: BackHeader(title: 'Match Result'),
     );
   }
 
