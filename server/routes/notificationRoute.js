@@ -5,6 +5,10 @@ const {
   getUnreadCount,
   markSingleNotificationRead,
 } = require("../controllers/notificationController");
+const {
+  registerNotificationToken,
+  removeNotificationToken,
+} = require("../controllers/deviceTokenController");
 const { clientAuthMiddleware } = require("../middlewares/authMiddleware");
 const router = express.Router();
 
@@ -17,5 +21,9 @@ router.put("/v1/mark-read", markRead);
 router.get("/v1/unread-count", getUnreadCount);
 
 router.put("/v1/mark-read/:notificationId", markSingleNotificationRead);
+
+router.post("/v1/device-token", registerNotificationToken);
+
+router.delete("/v1/device-token", removeNotificationToken);
 
 module.exports = router;

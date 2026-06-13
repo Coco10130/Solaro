@@ -1,14 +1,22 @@
 const Notification = require("../models/notificationModel");
 const { DateTime } = require("luxon");
+const { sendNotificationPush } = require("./pushNotificationService");
 
 const createUserNotification = async ({ userId, type, title, body }) => {
   try {
-    return await Notification.create({
+    const notification = await Notification.create({
       user_id: userId,
       type,
       title,
       body,
     });
+
+    await sendNotificationPush({
+      userId,
+      notification,
+    });
+
+    return notification;
   } catch (error) {
     console.error("Unable to create notification:", error.message);
     return null;
