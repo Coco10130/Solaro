@@ -1,6 +1,7 @@
 const express = require("express");
 const {
   manualCompatibilityCheck,
+  getCompatibilityHistory,
   saveCompatibilityResult,
   getSavedCompatibility,
   getCompatibilityInsights,
@@ -25,6 +26,8 @@ router.post(
 );
 
 router.post("/v1/save/:matchId", saveCompatibilityResult);
+
+router.get("/v1/get/history", getCompatibilityHistory);
 
 router.get("/v1/get/saves", getSavedCompatibility);
 

@@ -17,6 +17,7 @@ const updateProfile = async (req, res) => {
       const {
         // User model fields
         userName,
+        fullName,
         // UserDetails model fields
         birthDate,
         birthTime,
@@ -50,6 +51,17 @@ const updateProfile = async (req, res) => {
       const userDetailsUpdate = {};
 
       // ============ USER MODEL UPDATES ============
+
+      // Full name validation and update
+      if (fullName !== undefined) {
+        const trimmedFullName = fullName.trim();
+
+        if (!trimmedFullName) {
+          throw new HttpError("Full name cannot be empty", 400);
+        }
+
+        userUpdate.full_name = trimmedFullName;
+      }
 
       // Username validation and update
       if (userName !== undefined) {
@@ -235,7 +247,7 @@ const updateProfile = async (req, res) => {
         updatedUserDetails = await UserDetails.findOneAndUpdate(
           { user_id: userId },
           userDetailsUpdate,
-          { new: true, session },
+          { returnDocument: "after", session },
         );
       }
 

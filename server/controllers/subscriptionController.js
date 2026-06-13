@@ -7,6 +7,10 @@ const {
   getInvoiceClientSecret,
   getInvoiceId,
 } = require("../helpers/stripeInvoiceHelper");
+const {
+  getSubscriptionPeriodEndDate,
+  getSubscriptionCancelAtDate,
+} = require("../helpers/stripeSubscriptionHelper");
 
 const createCheckoutSession = async (req, res) => {
   try {
@@ -103,6 +107,69 @@ const createCheckoutSession = async (req, res) => {
   }
 };
 
+const cancelSubscription = async (req, res) => {
+  try {
+    const userToken = tokenDecode(req.headers.authorization);
+    const userId = userToken.id;
+
+    const userDetails = await UserDetails.findOne({ user_id: userId });
+    if (!userDetails) throw new HttpError("User details not found", 404);
+
+    if (!userDetails.stripe_subscription_id) {
+      throw new HttpError("Active Stripe subscription not found.", 404);
+    }
+
+    if (
+      userDetails.subscription_tier !== "premium" ||
+      userDetails.subscription_status !== "active"
+    ) {
+      throw new HttpError("No active subscription to cancel.", 400);
+    }
+
+    const subscription = await stripe.subscriptions.update(
+      userDetails.stripe_subscription_id,
+      {
+        cancel_at_period_end: true,
+        metadata: {
+          userId: userId.toString(),
+        },
+      },
+    );
+
+    userDetails.subscription_status = subscription.status;
+    userDetails.subscription_current_period_end =
+      getSubscriptionPeriodEndDate(subscription);
+    userDetails.subscription_cancel_at_period_end =
+      subscription.cancel_at_period_end;
+    userDetails.subscription_cancel_at =
+      getSubscriptionCancelAtDate(subscription);
+    await userDetails.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Subscription will be canceled at the end of the billing period.",
+      data: {
+        subscriptionStatus: userDetails.subscription_status,
+        cancelAtPeriodEnd: userDetails.subscription_cancel_at_period_end,
+        cancelAt: userDetails.subscription_cancel_at,
+        currentPeriodEnd: userDetails.subscription_current_period_end,
+      },
+    });
+  } catch (error) {
+    if (error instanceof HttpError) {
+      return res.status(error.statusCode).json({
+        success: false,
+        errorMessage: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      serverError: error.message,
+    });
+  }
+};
+
 const createCustomerPortalSession = async (req, res) => {
   try {
     const userToken = tokenDecode(req.headers.authorization);
@@ -143,5 +210,6 @@ const createCustomerPortalSession = async (req, res) => {
 
 module.exports = {
   createCheckoutSession,
+  cancelSubscription,
   createCustomerPortalSession,
 };

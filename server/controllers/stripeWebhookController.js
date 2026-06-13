@@ -1,14 +1,10 @@
 const stripe = require("../lib/stripe");
 const UserDetails = require("../models/userDetailsModel");
 const { createUserNotification } = require("../services/notificationService");
-
-const getPeriodEndDate = (subscription) => {
-  const timestamp =
-    subscription.current_period_end ||
-    subscription.items?.data?.[0]?.current_period_end;
-
-  return timestamp ? new Date(timestamp * 1000) : null;
-};
+const {
+  getSubscriptionPeriodEndDate,
+  getSubscriptionCancelAtDate,
+} = require("../helpers/stripeSubscriptionHelper");
 
 const createSubscriptionNotification = async (userId) => {
   await createUserNotification({
@@ -39,7 +35,11 @@ const activateSubscription = async (subscription, fallbackUserId) => {
       subscription_status: subscription.status,
       payment_provider: "stripe",
       stripe_subscription_id: subscription.id,
-      subscription_current_period_end: getPeriodEndDate(subscription),
+      subscription_current_period_end:
+        getSubscriptionPeriodEndDate(subscription),
+      subscription_cancel_at_period_end:
+        subscription.cancel_at_period_end || false,
+      subscription_cancel_at: getSubscriptionCancelAtDate(subscription),
     },
     {
       returnDocument: "after",
@@ -62,7 +62,10 @@ const cancelSubscription = async (subscription) => {
       subscription_tier: "free",
       subscription_status: "canceled",
       stripe_subscription_id: subscription.id,
-      subscription_current_period_end: getPeriodEndDate(subscription),
+      subscription_current_period_end:
+        getSubscriptionPeriodEndDate(subscription),
+      subscription_cancel_at_period_end: false,
+      subscription_cancel_at: getSubscriptionCancelAtDate(subscription),
     },
     {
       returnDocument: "after",
@@ -121,7 +124,11 @@ const handleStripeWebhook = async (req, res) => {
             { stripe_subscription_id: subscription.id },
             {
               subscription_status: subscription.status,
-              subscription_current_period_end: getPeriodEndDate(subscription),
+              subscription_current_period_end:
+                getSubscriptionPeriodEndDate(subscription),
+              subscription_cancel_at_period_end:
+                subscription.cancel_at_period_end || false,
+              subscription_cancel_at: getSubscriptionCancelAtDate(subscription),
             },
             {
               returnDocument: "after",

@@ -110,6 +110,16 @@ const UserDetailsSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    subscription_cancel_at_period_end: {
+      type: Boolean,
+      default: false,
+    },
+
+    subscription_cancel_at: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: {

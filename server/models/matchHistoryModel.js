@@ -4,6 +4,8 @@ const {
   getPublicIdFromUrl,
 } = require("../helpers/cloudinaryDeleteResourceHelper");
 
+const MAX_MATCH_HISTORY_PER_USER = 10;
+
 const SummarySchema = mongoose.Schema(
   {
     relationship_type: {
@@ -147,7 +149,7 @@ MatchHistorySchema.pre("save", async function () {
       user_id: this.user_id,
     });
 
-    if (matchCount >= 3) {
+    if (matchCount >= MAX_MATCH_HISTORY_PER_USER) {
       const toDeleteMatch = await this.constructor.findOneAndDelete(
         { user_id: this.user_id },
         { sort: { created_at: 1 } },

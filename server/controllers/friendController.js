@@ -1,4 +1,5 @@
 const FriendRequest = require("../models/friendRequestModel.js");
+const UserDetails = require("../models/userDetailsModel.js");
 const Friendship = require("../models/friendshipModel.js");
 const User = require("../models/userModel.js");
 const withTransaction = require("../utils/withTransaction.js");
@@ -195,11 +196,39 @@ const getFriends = async (req, res) => {
 
     const friendships = await Friendship.find({
       user_id: userId,
-    }).populate("friend_id", "name email user_image");
+    }).populate("friend_id", "email user_image full_name");
 
-    const friends = friendships.map((f) => f.friend_id);
+    const friends = await Promise.all(
+      friendships.map(async (f) => {
+        const friendUserId = f.friend_id._id;
 
-    return res.status(200).json({ friends });
+        const rawUserDetails = await UserDetails.findOne({
+          user_id: friendUserId,
+        })
+          .select("birth_date birth_place")
+          .lean();
+
+        const birthPlace = rawUserDetails?.birth_place;
+
+        const userDetails = {
+          birth_date: rawUserDetails?.birth_date || null,
+          birth_place: birthPlace?.name || null,
+          lon: birthPlace?.lon || null,
+          lat: birthPlace?.lat || null,
+          timezone: birthPlace?.timezone || null,
+        };
+
+        const data = {
+          ...f.friend_id.toObject(),
+          user_id: friendUserId,
+          user_details: userDetails,
+        };
+
+        return data;
+      }),
+    );
+
+    return res.status(200).json({ data: friends });
   } catch (error) {
     if (error instanceof HttpError) {
       return res.status(error.statusCode).json({ errorMessage: error.message });
