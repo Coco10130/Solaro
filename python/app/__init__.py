@@ -26,7 +26,7 @@ def create_app():
     # --------------------------------------------------
     @app.before_request
     def check_api_key():
-        public_endpoints = ["health.health_check"]
+        public_endpoints = ["health.root_check", "health.health_check"]
 
         if request.endpoint in public_endpoints:
             return None
