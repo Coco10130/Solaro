@@ -4,8 +4,11 @@ const {
   cancelSubscription,
   createCustomerPortalSession,
 } = require("../controllers/subscriptionController");
+const { subscriptionLimiter } = require("../middlewares/rateLimiterMiddleware");
 
 const router = express.Router();
+
+router.use(subscriptionLimiter);
 
 router.post("/v1/checkout-session", createCheckoutSession);
 
